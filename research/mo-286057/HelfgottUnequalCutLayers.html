@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharp fixed-cut probabilities for weak matching laws</title>
+<style>
+body{max-width:77ch;margin:2.5rem auto;padding:0 1rem;color:#20282c;font:1.07rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2;color:#183747}.eq{background:#edf3f5;padding:.5rem .8rem;overflow-wrap:anywhere}
+a{color:#165879} @media print{body{margin:0}h2{break-after:avoid}}
+</style>
+<main>
+<h1>Sharp fixed-cut probabilities for weak matching laws</h1>
+<p>Fix a perfect matching on even N and a target cut of even size with fraction tending to b ∈ (0, 0.5]. Use Helfgott’s two-sided ordered tuple bound through size 100, with fixed 0 &lt; ε ≤ 1/16. The maximum closure probability is p<sub>*</sub>(b,ε)+o(1). Two independent images have maximum common closure probability p<sub>*</sub>(b,ε)<sup>2</sup>+o(1). A two-layer law attains the limit. The limit increases strictly with b, so the balanced cut gives the weakest probability bound for a cover that treats all eligible cuts alike. An odd cut has closure probability zero.</p>
+<p>At b=0.1 and ε=0.01 the limits are approximately <strong>2.02261 × 10<sup>−52</sup></strong> and <strong>4.09095 × 10<sup>−104</sup></strong>. These are large-N limits at fixed tolerance.</p>
+
+<h2>Formula</h2>
+<p>Put q=1−b, r=b/q and H=b<sup>−50</sup>. For 0 ≤ δ ≤ ε/40 define</p>
+<div class="eq">y=1−δ, T=1+rδ, B=1−r²δ,<br>
+p(δ)=(1+ε−y<sup>50</sup>)/(H−y<sup>50</sup>), w=1−p(δ).</div>
+<p>Take the largest δ in that interval for which both inequalities hold.</p>
+<div class="eq">w y<sup>49</sup>T ≥ 1−ε, &nbsp;&nbsp; w T<sup>50</sup> ≤ 1+ε.</div>
+<p>Then p<sub>*</sub>=p(δ). At b=0.1 the first inequality binds and the second is slack. The small-tolerance expansion at b=0.1 is p<sub>*</sub>(0.1,ε)=2.022727… × 10<sup>−50</sup> ε + O(ε²), with the exact coefficient (99−r)/[(49−r)(H−1)+50]. The layers have crossing counts 0 and approximately bqNT, respectively.</p>
+
+<h2>Actual permutation tuple ratios</h2>
+<p>Average over source matching automorphisms and permutations of target labels within each side. This preserves the two-sided tuple bounds and cut mass. Conditional on the crossing count X, the resulting law is uniform over all permutations with that count, by transitivity. Write x=X/N. The counts of edges internal to the small side, internal to the large side, and crossing are (bN−X)/2, (qN−X)/2 and X. Ordered orientations give pair color probabilities b−x, q−x, x, x, in the order LL, RR, LR, RL. Dividing by the corresponding unconstrained probabilities b², q², bq, bq gives ratios</p>
+<div class="eq">Y=(b−x)/b², &nbsp; Z=(q−x)/q², &nbsp; S=x/(bq).</div>
+<p>A tuple prescription involving i complete LL source edges, j complete RR edges and k complete crossing edges has conditional probability ratio Y<sup>i</sup>Z<sup>j</sup>S<sup>k</sup>+O(1/N) to its uniform probability, uniformly in X for fractions in any fixed compact subset of (0, 0.5]. To see this, sample the inspected source edges without replacement from the profile and orient them uniformly. Drawing with replacement changes the color distribution by O(1/N) since at most 100 edges are inspected. Each source edge inspected at only one endpoint has marginal side probabilities b and q under the replacement model. Once the colors are fixed, every compatible assignment of distinct target labels has equal probability by target-side symmetry. The uniform reference color probability tends to the product of the one-vertex color probabilities with error O(1/N), and is bounded away from zero for fixed tuple size. This proves the ratio, including prescriptions with singleton source vertices. The finite argument uses the actual fraction |A|/N in place of b.</p>
+<p>All limiting constraints are the expectation of these monomials in [1−ε,1+ε] for i+j+k ≤50. It suffices to check i+j+k=50. Multiplication by the missing powers of b²Y+q²Z+2bqS=1 expresses each smaller monomial as a convex combination of degree-50 monomials. Conversely, every degree-50 monomial arises by specifying 50 complete source pairs.</p>
+
+<h2>Upper bound from three tuple patterns</h2>
+<p>At closure Y=1/b, Z=1/q and S=0. On the other layer or any residual distribution use U=Y<sup>50</sup>. Then S=(1−bY)/q. For residual mass w=1−p, the all-LL upper constraint gives E[U | X&gt;0] ≤ (1+ε−pH)/w. The LL pattern with one crossing requires w E[Y<sup>49</sup>S | X&gt;0] ≥ 1−ε. The all-crossing pattern requires w E[S<sup>50</sup> | X&gt;0] ≤ 1+ε.</p>
+<p>The function Y<sup>49</sup>S=(U<sup>49/50</sup>−bU)/q is concave in U and increasing for 0≤U≤1. The function S<sup>50</sup> is convex and decreasing in U on the whole domain [0,H], since U↦(1−bU<sup>1/50</sup>)/q is nonnegative, convex and decreasing. Jensen's inequality therefore bounds both residual tests by replacing U with the all-LL upper budget, whenever that budget is at most 1. In particular any p&gt;p<sub>*</sub> must pass both tests with y=[(1+ε−pH)/w]<sup>1/50</sup>, or is excluded outright if the budget is negative.</p>
+<p>The budget permits the parametrization above. At δ=0 the tests are strict. The mixed lower expression decreases strictly for 0≤δ&lt;1 since both w and y<sup>49</sup>(1+rδ) decrease. At δ=ε/40 it already fails, since y<sup>49</sup>T ≤ exp(−48ε/40)&lt;1−ε. The crossing expression increases on [0,ε/40]. Its logarithmic derivative is 50r/(1+rδ)−50y<sup>49</sup>/(H−y<sup>50</sup>), which is positive because r(H−1) ≥ b(H−1)=b<sup>−49</sup>−b ≥ 2<sup>49</sup>−1/2. At b=0.1, exp(50rε/40)&lt;1+ε proves the crossing test is slack. These facts prove the upper bound for the limiting constraints. For finite N, take any convergent subsequence of the cut masses and of the residual profile measures on a common compact interval. The O(1/N) tuple errors vanish and the same Jensen bound applies, even if some residual profiles converge to zero crossings in normalized coordinates.</p>
+
+<h2>Two layers satisfy every mixed constraint</h2>
+<p>Put mass p=p<sub>*</sub> at closure and residual mass w at (Y,Z,S)=(y,B,T). These coordinates are feasible with 0≤y≤B≤1≤T. The pure LL and crossing upper bounds hold by construction.</p>
+<p>When k≥1 the closure contribution is zero. Every residual monomial is at least y<sup>49</sup>T and at most T<sup>50</sup>, which proves both constraints. For a pattern with j large-side pairs and 50−j small-side pairs, the residual contribution is wy<sup>50−j</sup>B<sup>j</sup> and the closure contribution is pHr<sup>j</sup>. For the lower bound apply Bernoulli’s inequality to both powers.</p>
+<div class="eq">y<sup>50−j</sup>B<sup>j</sup> ≥ y<sup>49</sup>[y+j(1−r²)δ],<br>
+y<sup>49</sup>T − y<sup>50−j</sup>B<sup>j</sup> ≤ y<sup>49</sup>(1+r)δ[1−j(1−r)] ≤ y<sup>49</sup>(1+r)δr<sup>j</sup>.</div>
+<p>The closure contribution covers this deficit because pH=1+ε−wy<sup>50</sup> ≥ w(1−y<sup>50</sup>) ≥ 50wδy<sup>49</sup>.</p>
+<p>For the all-RR upper bound, use concavity of g(s)=1−(1−sδ)<sup>50</sup> on [0,1]. It gives 1−B<sup>50</sup> ≥ r²(1−y<sup>50</sup>). Hence B<sup>50</sup>−y<sup>50</sup> ≤ (1−r²)(1−y<sup>50</sup>). Since r<sup>50</sup>≤r², the closure contribution drops by at least this increase multiplied by w. Thus the all-RR ratio is at most the all-LL ratio, 1+ε. Hölder’s inequality gives the upper bound for every mixed LL/RR pattern from the two pure upper bounds.</p>
+<p>For finite N choose the closest feasible positive crossing count to bqNT. The finite tuple ratios of the resulting law converge uniformly over prescriptions to the displayed limits. Mixing in any fixed positive fraction of the uniform permutation law creates strict slack on both bounds, so the finite laws are admissible for all sufficiently large N. Taking the uniform fraction to zero gives the sharp asymptotic supremum. The strict bounds in the question give the same limit. Independence multiplies the cut masses, and two independent copies give the sharp product.</p>
+
+<h2>Which cut size controls a uniform cover?</h2>
+<p>Fix b and the optimal p. At a larger b, H decreases, so the maximum allowed residual y under the all-LL budget increases. If this new y exceeds 1, use 1. The mixed lower test improves strictly, since y<sup>49</sup>(1+r(1−y)) increases in y for 0≤y≤1 and increases in r for y&lt;1.</p>
+<p>For the crossing test, keep the old crossing deviation d=rδ fixed and consider p(d/r) as r grows, with H=((1+r)/r)<sup>50</sup>. The numerator ε+1−(1−d/r)<sup>50</sup> has logarithmic derivative with respect to log r at least −1, by concavity in d/r. The denominator H−(1−d/r)<sup>50</sup> has logarithmic derivative at most −50/(1+r), since H decreases and the subtracted term increases. Thus p(d/r) grows strictly. At the larger b one can keep the old p and take a strictly smaller crossing deviation under the all-LL budget, which improves the crossing test. Both tests now have strict slack and p can increase. The comparisons apply on (0,0.5] and use δ&gt;0 at the optimum, since both tests are strict at zero. Continuity or the compactness argument makes the balanced bound uniform over eligible fractions. A deterministic cover of all outcomes by specified eligible common cuts of two independent laws must therefore have at least (p<sub>*</sub>(0.5,ε)²+o(1))<sup>−1</sup> members, by the union bound. This is a necessary size bound for such a cover.</p>
+
+<h2>Relation to the existing bounds</h2>
+<p>The exact tuple-strength argument in Triple Product uses polynomial moment equality and gives polynomial decay for a fixed cut under exact triple-image laws. Here the tolerance is positive and fixed, and the matching profile has a single free coordinate. Cut Stability’s mixture supplies a positive constant lower bound for this weak matching problem. The two-layer law gives the sharp constant and the dependence on cut size. Cut Stability’s separate two-cut entropy bound concerns uniform orbit density, with its entropy minimum at b=0.1. The present probability computation concerns weighted weak laws, with its maximum at b=0.5.</p>
+<p><a href="HelfgottTripleProduct.html">Triple Product</a> · <a href="HelfgottCutStability.py">Cut Stability</a> · <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a></p>
+</main>
+</html>
