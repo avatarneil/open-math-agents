@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of the two-fresh-edge mass bound</title>
+<style>
+body{max-width:75ch;margin:2.5rem auto;padding:0 1rem 3rem;color:#203039;font:1.05rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2} h2{margin-top:1.6em} .bound{padding:.7rem 1rem;background:#edf4f4}
+a{color:#165768}
+</style>
+</head>
+<body><main>
+<h1>Audit of the two-fresh-edge mass bound</h1>
+<p class="bound">The proof gives δ ≥ <i>s b</i><sub>R</sub><i>b</i><sub>B</sub>/6 for <i>k</i> ≥ 2 and <i>m</i> ≥ <i>k</i>+2. For fixed <i>k</i>, <i>s</i> tends to 1 as <i>N</i> tends to infinity, so the exact laws give liminf δ ≥ 1/6. <a href="HelfgottPinnedMassGap.html">Final proof</a></p>
+
+<h2>Frame probability and conditioning</h2>
+<p>With blue first and red last, each ordered simple frame has a missing red partner at its start <i>x</i> and a missing blue partner at its end <i>c</i>. Each missing partner lies outside the frame since all the other vertices of its color are matched within it. Agreement closes a component of width <i>k</i>+1. A repeated vertex before the frame is complete arises only at width at most <i>k</i>. A root and first color determine the frame uniquely. Its probability is <i>rq</i>/(<i>ND</i><sub>k</sub><sup>2</sup>), where <i>r</i> and <i>q</i> are the red and blue densities for the prescribed edges. Summing over the (<i>N</i>)<sub>2<i>k</i>+1</sub> ordered frames gives δ = <i>s</i> E[<i>rqe</i>] with <i>e</i> the conditional disagreement probability. Canceling the odd factors gives <i>s</i> = ∏<sub><i>i</i>=1</sub><sup><i>k</i></sup> (<i>N</i>−2<i>i</i>)/(<i>N</i>−2<i>i</i>+1).</p>
+<p>The common blue pins join <i>x</i> to <i>b</i> and link <i>a</i> to <i>d</i> through the retained chain. The chain traverse has odd length 2<i>k</i>−3 and has blue links at both ends. Reversing it preserves each link’s color. Both switched frames keep the same open endpoints and are fixed permutations of a uniform tuple. The separate conditional partner comparisons with <i>B</i>(<i>c</i>) each average at most <i>h</i> = δ/(<i>s b</i><sub>R</sub><i>b</i><sub>B</sub>). The expected fraction of differing residual red edges is therefore at most 2<i>h</i>, since <i>x</i> is uniform over their common residual vertex set and each differing edge accounts for two disagreeing vertices.</p>
+
+<h2>Natural sampling after retaining the common pins</h2>
+<p>Fix <i>A</i> in the matching-first experiment and forget all orientations except the endpoint chosen on the first original edge. Given a proposed <i>k</i>-subset <i>R</i> of <i>A</i> and an outside vertex <i>a</i>, the first original edge and its marked endpoint are forced. The second original edge can be any of the other <i>m</i>−<i>k</i>−1 edges outside <i>R</i>. The retained original edges can be any ordered selection of <i>k</i>−2 edges of <i>R</i>. The two fresh edges are then forced as a set. The multiplicity (<i>m</i>−<i>k</i>−1)<i>k</i>!/2 is constant. The forgotten orientations contribute the same factor to every outcome. Consequently <i>R</i> is a uniform <i>k</i>-subset and <i>a</i> is uniform outside it, conditional on <i>A</i> and <i>R</i> as applicable.</p>
+<p>The primed original pin list is also uniform because the switch permutes its ordered labels, and its first oriented edge still starts at <i>a</i>. Given both completions and all original pins, the residual-edge bijection sends a uniform two-edge subset to a uniform two-edge subset. Averaging out the opposite side preserves this conditional sampling law on the primed side. The same constant count therefore applies to its own matching-first experiment. The shared retained pins only affect the joint law.</p>
+
+<h2>Only lower bounds are needed</h2>
+<p>Independence of the conditional red and blue partners makes the deterministic red modal error <i>d</i> at most <i>e</i>. Sampling the matching first and then its pins gives the red pin density <i>r</i> relative to the uniform frame marginal, so the natural error is E[<i>rd</i>] ≤ δ/(<i>s b</i><sub>B</sub>). On each side, reweighting the matching-first law to sample pins first multiplies the density by 1/<i>r</i>(original pins) ≤ 1/<i>b</i><sub>R</sub>, and keeps the law of the fresh pair conditional on that side’s matching and pins. Each actual prediction error is at most <i>h</i>.</p>
+<p>The coupling fixes every common residual edge. The probability that either of the two fresh edges is moved is at most twice the fraction of differing residual edges, and hence at most 4<i>h</i> after averaging. The original pins force distinct partners at <i>a</i>. If <i>R</i>=<i>R</i>′ and both predictions are correct, the common input to the deterministic predictor forces equal partners. Therefore 1 ≤ 4<i>h</i>+2<i>h</i>. For <i>k</i>=50 and lower factors 15/16 on each side, the limiting lower bound is (15/16)²/6 = 75/512, at width at least 52, or 104 vertices.</p>
+
+<h2>Finite check</h2>
+<p>At <i>k</i>=3 and <i>m</i>=6 the previous denominator is 13/2 and the new denominator is 6. The Python check counts 120 distinct natural pin-set and marked-vertex outcomes with multiplicity six each after discarding the unused orientations. It also enumerates all 225 pairs of residual completions, verifies both fresh-pair marginals for each pair, and checks the mismatch bound. The frame and normalization checks cover <i>k</i>=2, 3, 4 and 50. <a href="HelfgottTwoFreshPinAudit.py">Exact check</a> · <a href="HelfgottPinnedMassGapAudit.html">Previous audit</a></p>
+</main></body>
+</html>

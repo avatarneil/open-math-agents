@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixed-root pinned mass gap audit</title>
+<style>
+body{max-width:75ch;margin:2.5rem auto;padding:0 1rem 2rem;color:#1e2f36;font:1.05rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2}.eq{padding:.6rem .9rem;background:#edf4f4}a{color:#165768}
+</style>
+</head>
+<body><main>
+<h1>Fixed-root pinned mass gap audit</h1>
+<p>For two independent matching laws with <i>k</i>-edge pin floors <i>b</i><sub>R</sub> and <i>b</i><sub>B</sub>, the bound <i>c</i> = <i>s b</i><sub>R</sub><i>b</i><sub>B</sub>/6 holds at every label. This gives a geometric bound on the mass left in small components after adding independent pairs, even when each pair has different label biases. <a href="HelfgottPinnedMassGap.html">Pinned mass gap proof</a></p>
+
+<h2>Frame offsets and the two density ratios</h2>
+<p>Number positions from 0, with blue first. The switched endpoint <i>a</i> occupies positions 2 and 2<i>k</i>−1 in the two common-blue frames. Fix <i>a</i>=<i>v</i>. Each frame map permutes the distinct labels and so is a bijection onto the frames with <i>v</i> at its designated position. For any realized matching pair, invert the prescribed prefix of the walk from <i>v</i> to recover the unique possible start. The forward walk contributes a simple frame with unequal open partners exactly when the component at <i>v</i> has width at least <i>k</i>+2. The frame count at each offset is (2<i>m</i>−1)<sub>2<i>k</i></sub>, giving the original factor <i>s</i>.</p>
+<p>For the original list <i>P</i>, the mark has mass 1/(2<i>m</i>) under both the uniform-list experiment and the matching-first experiment. In the latter experiment this mass is constant given the matching. Conditioning the two laws on the same mark therefore leaves their density ratio 1/<i>r</i>(<i>P</i>) unchanged. The same count applies on the primed side, since <i>a</i> is the first oriented endpoint in <i>P</i>′ too.</p>
+<p>Given a matching and <i>a</i>=<i>v</i>, the first edge is fixed and the subsequent edges, including the two fresh ones, form a uniform ordered sample from the remaining edges. The retained <i>k</i> entries are therefore uniform among the edges avoiding <i>v</i>. In the ordinary natural prediction experiment, the probability of selecting <i>v</i> is ((<i>m</i>−<i>k</i>)/<i>m</i>)/(2(<i>m</i>−<i>k</i>)) = 1/(2<i>m</i>) given every matching. Its conditional pin marginal has density <i>r</i>(<i>R</i>) relative to uniform pins avoiding <i>v</i>. Thus with <i>h</i>=δ(<i>v</i>)/(<i>s b</i><sub>R</sub><i>b</i><sub>B</sub>), each modal error is at most <i>h</i>. The two frame comparisons give expected outside disagreement at most 2<i>h</i>, so the two fresh edges mismatch with probability at most 4<i>h</i>. The prescribed partners of <i>v</i> differ, forcing 1≤6<i>h</i>. <a href="HelfgottFixedRootFrames.py">Exact check of 40 frame identities and eight pointwise bounds</a></p>
+
+<h2>Independent batches and fixed small cut sides</h2>
+<p>Let the batches be independent pairs with pointwise bounds <i>c</i><sub>i</sub> for the same <i>k</i>. A component in the full union containing <i>v</i> has at most 2<i>k</i>+2 labels only if the component at <i>v</i> is that small in every batch. Let <i>L</i> count labels in small components of the full union. Since a nonzero <i>L</i> is at least two,</p>
+<p class="eq">E[<i>L</i>] ≤ 2<i>m</i> ∏<sub>i</sub>(1−<i>c</i><sub>i</sub>), &nbsp; Pr(<i>L</i>&gt;0) ≤ <i>m</i> ∏<sub>i</sub>(1−<i>c</i><sub>i</sub>)</p>
+<p>A common positive lower bound on <i>c</i><sub>i</sub> therefore gives no small components with high probability after sufficiently many logarithmic batches. The estimate also holds conditional on earlier data when the fresh batches preserve the hypotheses given those data. For a nonempty cut side of size at most 2<i>k</i>+2 fixed by the earlier data, choose one label in the side. The probability that every fresh batch preserves that cut is at most ∏<sub>i</sub>(1−<i>c</i><sub>i</sub>).</p>
+
+<h2>Conditioning on pins or on a cut</h2>
+<p>For a fixed <i>t</i>-edge prescription <i>F</i>, exact <i>k</i>-edge marginals give exact residual (<i>k</i>−<i>t</i>)-edge marginals. A floor alone gives the residual floor factor <i>b</i>/(<i>D</i><sub>t</sub> Pr(<i>F</i>)), by dividing the floor for <i>F</i> together with the residual prescription by Pr(<i>F</i>). Here <i>D</i><sub>t</sub> uses the original vertex count. This factor can decay even for <i>t</i>=1. Mix a uniform matching with weight <i>b</i> and a deterministic completion of <i>F</i> with weight 1−<i>b</i>. Conditional on <i>F</i>, the residual uniform weight is exactly the displayed factor. Exactness of the other law leaves this loss untouched. The fixed-root proof uses deterministic frame offsets and unconditional pin floors throughout, so it retains both full strengths.</p>
+<p>Conditioning each independent matching to preserve a fixed cut keeps them independent. Applying the pointwise theorem within one side requires pin floors there under the conditional laws. To see why the original floors alone are insufficient, take a cut with two even sides of at least 2<i>k</i>+4 labels each. Choose one cut-preserving matching <i>M</i>. Use a law with positive mass on <i>M</i> and every matching crossing the cut, supported on precisely those matchings. Every <i>k</i>-edge prescription has a crossing completion. If it does not already cross, there are free labels on both sides, and one can match two of them across and pair the remaining free labels arbitrarily. Thus the law has a positive pin floor. Conditioning on closure makes it deterministic. Even with the other law uniform, conditional on closure on both sides there is positive probability of a common edge at any fixed root, and the deterministic side has zero residual floor for prescriptions outside its support. Taking both laws equal to the constructed law gives width one everywhere under closure.</p>
+</main></body>
+</html>

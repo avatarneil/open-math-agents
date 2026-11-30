@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parity codes for Hamiltonian folded matchings</title>
+<style>
+body { max-width: 76ch; margin: 2rem auto; padding: 0 1rem; font: 1.08rem/1.55 Georgia, serif; color: #18212b; }
+h1, h2 { line-height: 1.2; }
+.result { border-left: 3px solid #37717d; padding-left: 1rem; }
+@media print { body { margin: 0; max-width: none; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Parity codes for Hamiltonian folded matchings</h1>
+
+<p class="result"><strong>Odd and even sizes behave differently.</strong> When the number <em>m</em> of token pairs is odd, both mask-parity classes contain a full alternating tour against every matching <em>A</em>. For each even <em>m</em> ≥ 4, an explicit <em>A</em> limits every even mask to a largest circuit of width at most <em>m</em> − ⌈<em>m</em>/4⌉. The even-parity code has dual distance <em>m</em> in both cases and contains no free coordinate.</p>
+
+<p>Fix a matching <em>H</em> on 2<em>m</em> endpoints and a matching <em>B</em><sub>0</sub> whose projection after contracting <em>H</em> is a Hamiltonian cycle. A mask <em>x</em> swaps the two endpoints at each selected <em>H</em>-pair to produce <em>B</em><sub>x</sub>. The width of an alternating circuit in <em>A</em> ∪ <em>B</em><sub>x</sub> is its number of blue edges, or half its endpoint count. A strict giant has width &gt; 0.9<em>m</em>. Count coincident red and blue edges as distinct edges of their circuit.</p>
+
+<h2>Odd size gives a full tour in each parity class</h2>
+<p>Start at any mask. If more than one circuit remains, some pair has its two blue half-edges on different circuits. Otherwise their circuit labels would be equal across consecutive blue edges all the way around the folded Hamiltonian cycle. Swapping the blue half-edges between the two endpoints of the pair merges the two circuits. Iterating reaches a full tour.</p>
+<p>Orient that tour and examine the two blue half-edges at a pair. If one enters and one leaves, swapping them preserves a single circuit. To see this, cut the tour at the two local red-blue junctions. There are two paths. The swap joins the two incoming ends together and the two outgoing ends together, connecting the two paths into a tour with one path reversed. If the two blue half-edges both enter or both leave, the swap instead joins each path to itself.</p>
+<p>If every pair had both blue half-edges entering or both leaving, the oriented folded Hamiltonian cycle would alternate sinks and sources, which requires even length. At odd size, therefore, some single flip takes the full tour to a full tour of opposite mask parity. This works for arbitrary <em>A</em>, whose folded order plays no role.</p>
+
+<h2>Even size admits an explicit obstruction</h2>
+<p>Write <em>m</em> = 2<em>n</em>. Label the pairs around the fixed folded cycle so that the blue edges are of type 0 from S<sub>i</sub> to T<sub>i</sub> and type 1 from S<sub>i</sub> to T<sub>i+1</sub>, with indices modulo <em>n</em>. The labels S and T designate the two alternating classes of pairs. At each pair label the two endpoints by the type of their incident edge in <em>B</em><sub>0</sub>.</p>
+<p>For each <em>i</em>, put two red edges from T<sub>i</sub> to S<sub>i+1</sub> by matching endpoints of equal type. If <em>n</em> is even, cross these two red edges just for <em>i</em> = <em>n</em> − 1. This defines a perfect matching <em>A</em>. At mask zero, the uncrossed construction has a single circuit of type 0, with cell increment 1, and gcd(<em>n</em>, 2) circuits of type 1, with cell increment 2. When <em>n</em> is even, the red crossing merges the type-0 circuit with one type-1 circuit. In either case the chosen mask-zero overlay has exactly two circuits.</p>
+<p>Direct every blue edge from S to T and every red edge from T to S. At each endpoint there is one incoming and one outgoing edge for every mask. Thus the alternating circuits are the cycles of the permutation of blue edges obtained by following each blue edge, then the next red edge, to the next blue edge. At an S pair a flip swaps two destinations in this permutation. At a T pair a flip swaps two inputs. Either transposition toggles the parity of the number of circuits, so every even mask has at least two circuits.</p>
+<p>Every blue-red step starting at S<sub>i</sub> advances the cell index by 1 or 2, independently of the mask. A circuit returns to its starting index, so the sum of its positive increments is a positive multiple of <em>n</em>. Its width is at least ⌈<em>n</em>/2⌉ = ⌈<em>m</em>/4⌉. Because at least one other circuit has this width or more, the largest circuit under an even mask has width at most <em>m</em> − ⌈<em>m</em>/4⌉ ≤ 0.75<em>m</em>. A flip at a pair shared by the two initial circuits merges them, so the opposite parity class does contain a full tour for this example. Conjugating <em>A</em> by one pair flip exchanges the roles of the two parity classes.</p>
+
+<h2>Other parity checks and tuple uniformity</h2>
+<p>Let a single parity check have support <em>U</em> of even size <em>s</em> ≥ 4. Set <em>A</em> equal to <em>H</em> on pairs outside <em>U</em>. At such a pair the two blue half-edges are always linked through its red edge, regardless of its mask bit. Compress the intervening blue-red paths to blue edges to obtain a folded Hamiltonian cycle on <em>U</em>. Apply the even-size construction to its endpoints. Expanding the paths preserves the number of circuits and can only increase their widths. Thus every even-checked mask has at least two circuits of width at least ⌈<em>s</em>/4⌉ in the original overlay as well. This rules out a strict giant whenever ⌈<em>s</em>/4⌉ ≥ 0.1<em>m</em>. It gives obstructions even at odd <em>m</em> when, for example, the check covers all but one pair. Any code contained in such a parity class inherits the obstruction.</p>
+<p>For a binary linear code, uniform projection onto a coordinate set holds exactly when the dual has no nonzero vector supported there. Indeed a proper projected subspace has a nonzero vanishing linear functional, and a surjective linear projection has equal-sized fibers. The full even-parity code is therefore exactly (<em>m</em> − 1)-wise uniform on masks. The permutation that implements a mask sends each endpoint into its fixed <em>H</em>-pair, so its image law already differs from the uniform permutation law on one-point tuples. The result concerns coordinate masking in a fixed Hamiltonian fold.</p>
+
+<h2>Verification</h2>
+<p>The Python check enumerates every mask for the adverse matching at <em>m</em> = 4, 6, 8, 10, 12, 14. It also enumerates all first matchings at <em>m</em> = 1, 3, 5 and verifies full tours in both parity classes. <a href="HelfgottParityOrientationCodes.py">Verification script</a></p>
+</main>
+</body>
+</html>
