@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the mixed Hamiltonian and two-image endpoint</title>
+<style>
+body{max-width:51rem;margin:2rem auto;padding:0 1rem;color:#202836;background:#fff;font:1.07rem/1.6 Georgia,serif}
+h1,h2{line-height:1.2}a{color:#086565} .eq{background:#f0f4f7;padding:.65rem .85rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+<h1>Mixed Hamiltonian and two-image endpoint audit</h1>
+<p>The enlarged P3 region and bounded-deletion argument pass. With one exact matching law and one upper-only pin cap κ, the relative Hamiltonian error is bounded by a uniform polynomial times √κ exp(−.0000287m) at m ≤ 2.043380001B. The endpoint for two independent relabelings of isolate-free graphs at N ≤ 2.04338w follows for sufficiently large N. For the graph statement, take integer width 1 ≤ w ≤ N and impose the cap on ordered image tuples through width w.</p>
+</header>
+<main>
+<section>
+<h2>Coverage and effective budget</h2>
+<p>Set β₀ = 1/2.043380001 and s = ⌈β₀m⌉ ≤ B. For m ≥ 1000, s ≤ ⌊m/2⌋ and s/m &gt; .48938. The exact red pin span kills every nonconstant degree m−a ≤ s, including equality. All other shapes have a ≤ m−s−1, so a/m ≤ 1−β₀ and a/m ≤ 1−s/m. Both clips matter. The first is used by the real P3 grid and the second by the boundary floor estimate.</p>
+<ul>
+<li>For a ≥ b ≥ 2 and c ≤ .1m, apply the band estimate, including c=0. The required b+c&gt;s is exactly the surviving degree condition.</li>
+<li>For a ≥ b ≥ 2 and c ≥ .1m, use the 24-cell certificate if b ≥ .005m. Its rectangle has a ≥ .005m and b ≤ .45m automatically, since b ≤ a and a+b ≤ .9m. For b ≤ .005m, use the same-arm strip if a ≥ .04m, and the column corner if a &lt; .04m, since a+b ≤ .045m there.</li>
+<li>Hooks with a ≥ .04m use the b<sub>max</sub>=0 grid. Shorter hooks and the pure column use the short-hook reduction, with the empty closed set allowed for the column.</li>
+</ul>
+<p>The .005m and .1m edges overlap when integral. All other nonconstant shapes have zero Hamiltonian eigenvalue by the content formula. The corner bounds are taken from the companion audit. <a href="HelfgottMixedMatchingCorners.html">Band and column estimates</a> · <a href="HelfgottMiddleInteriorAudit.html">P3 lift and spectral assembly</a></p>
+</section>
+<section>
+<h2>P3 rounding and cap accounting</h2>
+<p>The rational checker reproduced 5 F2, 11 F1 and 8 G cells. The largest bound was −.0010726759013. The F2 convex bound, the F1 tangent plus convex b-term, and the G concave tangent all bound their clipped polygons. The floating-point search only selects a candidate G witness. Feasibility and its bound are checked with rational arithmetic. <a href="HelfgottMixedHamilton.py">Enlarged grid</a></p>
+<p>All three real witnesses fit 0 ≤ K ≤ b, K ≤ A ≤ a and 0 ≤ C ≤ c, where A,K,C are the retained row, row and leg counts. Their unrounded sum is m−β₀m. Floor each coordinate, then raise to the respective minima (2,2,1). These operations preserve A≥K and cost at most five units in total. Adjust to m−s by increasing in order A,K,C or decreasing in order K,A,C, skipping saturated coordinates. The ascending and descending paths reach the box extremes, and m−s is between 5 and m. The final start is within eleven units in ℓ¹ of the real witness. This handles F2 at zero removal slack and F1 at equality of the real removal bounds. Each factorial entropy term changes by O(log m) uniformly, including at zero, because u log u has a uniform logarithmic modulus for a bounded displacement in [0,m]. The polynomial P3 prefactor and upward path bound apply to the repaired diagram. <a href="HelfgottHamiltonAssemblyAudit.html">Ordered-box repair</a></p>
+<p>The strip grid uses the actual budget density s/m in its integer path construction. For branch A, the x=a−2 shift lies within the expanded interval. For branch B, the .003 clamp absorbs the floor and gives x≥3 and a−x≥3 for m≥1000. Both branches keep B−x≥4(b−2) with B set to s, and the retained leg meets the P3 minimum because a≤m−s−1. The perturbed grids gave decay about .00002874087638 for both the strip and hooks, with floor-derivative bounds below 1.84. Rounding costs only a constant in their exponents. <a href="HelfgottMiddleHookBoundaryAudit.html">Boundary inequalities</a></p>
+<p>The lifted PSD projector energy is bounded using Σ<sub>Q</sub>Pr(Q)² ≤ κp<sub>s</sub>Σ<sub>Q</sub>Pr(Q) = κp<sub>s</sub>binom(m,s). Dividing by the projector eigenvalue adds no further cap factors. This gives linear κ dependence on the blue side in both the P3 and hook lifts. Independence and per-shape Cauchy–Schwarz give √κ in the cross charge. With the corner rates, the slowest decay is the lifted boundary rate. The O(m²) sum and all fixed powers from rounding and dimension bounds fit a uniform polynomial. At κ ≤ exp(.00005m), the resulting relative error is O(poly(m) exp(−.0000037m)). Any fixed multiplicative factor in the cap changes the prefactor by its square root. <a href="HelfgottLiftedProjectorAudit.html">Cap normalization</a></p>
+</section>
+<section>
+<h2>All-graph deletion and tuple widths</h2>
+<p>Split each component into virtual pairs and, for an odd component, one triple. Isolate-freeness ensures that each odd component admits a triple. If q is the maximum triple count, then q≡N mod 2 and 3q≤N. Mark one vertex of each triple. A shore with qᵢ triples has (N−3qᵢ)/2 pairs, enough to mark both vertices of (q−qᵢ)/2 further pairs because q+2qᵢ≤3q≤N. Each shore leaves a perfect matching on N−q vertices. A virtual path stays within a connected component of the union of the original graph images. In fact every deleted label is connected to a surviving label on a shore attaining q, so a spanning residual cycle lifts to full connectivity in this branch.</p>
+<p>Let D be a q-subset of the target labels, M=binom(N,q), and p<sub>D</sub> the blue probability of mapping its full mark set to D. Sets with p<sub>D</sub>≥1/(2M) have at least half the total blue mass. Red maps its mark set to any D with probability 1/M. Given such a common D, independence persists because each conditioning event lies on a separate law. For each valid residual k-tuple mapping with k≤w−q, the joint event with the mark-set map is a disjoint union of q! prescriptions of q+k images. Under uniformity it has probability 1/[M(N−q)<sub>k</sub>], where (N−q)<sub>k</sub> is a falling factorial. Divide by the probability of the respective mark-set event. This gives exact residual red tuples and cap κ/(Mp<sub>D</sub>)≤2κ for residual blue. The event of alignment on the retained sets has probability at least 1/(2M). The same computation includes q=0.</p>
+<p>Each s-pin event for a matching image is a disjoint union of ordered 2s-tuple prescriptions, so the tuple bounds apply through B=⌊(w−q)/2⌋ pins. With R=2.04338, R₊=2.043380001 and N≤Rw,</p>
+<p class="eq">2R₊B−(N−q) ≥ (R₊−R)w − (R₊−1)q − R₊.</p>
+<p>This is nonnegative uniformly for q&lt;2<sup>44</sup> and w≥18,355,335,092,615,952,124,416. The same order assumption ensures q≤w. One convenient original tuple cap is κ≤exp(.000025N). After deletion, 2κ≤2exp(.000025(2<sup>44</sup>−1))exp(.00005m) for m=(N−q)/2, so the matching error still tends to zero. This cap transfer uses bounded q and the strictly positive net decay margin.</p>
+<p>For q≥2<sup>44</sup>, choose the relative relabeling σ<sub>red</sub><sup>−1</sup>σ<sub>blue</sub>. Condition on the entire blue permutation. Exact ordered tuple statistics of σ<sub>red</sub> also give exact inverse statistics through w, so the relative map is exact at those widths. The sparse exploration uses at most w assignments when w≥N/3, which follows from N≤Rw. Its two-root failure is below .009, yielding positive probability of a component larger than .9N. This branch has no restriction on the blue tuple cap. <a href="HelfgottSparseBranchAudit.html">Sparse exploration and cutoff</a></p>
+</section>
+<section>
+<h2>Positive red error</h2>
+<p>The available fixed-degree redraw bounds do not provide a uniform positive red tolerance in this regime. A two-sided red error ε gives centered pin variance at most ε², and a blue cap gives variance at most κ−1. At fixed degree the spectral Cauchy–Schwarz bound still has a factor ε√(κ−1). Extending that argument would also require estimates across degrees growing with m and a red replacement for exact corner bounds. <a href="HelfgottHamiltonProductSpectrum.html">Fixed-degree spectral estimates</a></p>
+</section>
+<p>Run <code>python3 -B HelfgottMixedHamiltonAudit.py</code> for the exact endpoint, net-rate and integer-repair checks. Add <code>--boundary</code> to rerun the two perturbed boundary grids. <a href="HelfgottMixedHamiltonAudit.py">Audit checker</a></p>
+</main>
+</body>
+</html>

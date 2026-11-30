@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak tilted majorants</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Weak pins through the tilted Bessel functional: shadow gauges, not the Gram multiplier</h1>
+
+<p><b>Question.</b> <a href="HelfgottWeakPinGramGrowth.html">Weak-pin Gram growth</a> reduced the weak-pin (ε = 1/16) versions of <a href="HelfgottJointColumnEnergy.html">joint column energy</a> and <a href="HelfgottBalancedKreinEnergy.html">balanced Krein energy</a> to the worst Gram multiplier η on all of V<sub>s</sub>, and to a repair constant t that is exponentially large. Both theorems, however, need only one specific quantity:</p>
+<div class="eq">A<sub>T</sub>(μ) = E<sub>μ×μ</sub>[K<sub>s</sub> T] = Σ<sub>ν</sub> κ<sup>T</sup><sub>ν</sub> ‖f<sub>ν</sub>‖²/d<sub>ν</sub>,  κ<sup>T</sup> ≥ 0 (Krein),  T = ω<sub>col</sub> or ω<sub>ν</sub>.</div>
+<p>Exact pins through 2s give A<sub>T</sub> ≤ 1. Can that be transferred to relative pin error ε through B, at m = (2+δ)B with δ small, with a polynomial or O(ε) loss? The tools are a positive pin-cylinder majorant for the specific tilted functions, or a coupled bilinear majorant for two independent laws. This note is not another sweep of the Gram LP. Its targets are linear functionals of degree &gt; 2s, not squares φ² of degree ≤ 2s.</p>
+
+<p><b>Answer in one line.</b> The weak-pin loss is exactly one scalar, the <i>gauge</i> of f's target-shape part in the exact-pin shadow. That scalar has a clean dual: positive pin-cylinder majorants of the target-isotypic functions. This gives a theorem with only upper caps: <i>A ≤ (1+ε)²ρ²</i>, where ρ is the positivity gap of those majorants. Under ε = 1/16 the gauge is 1 (t* = 0) on every ℓ-law and c-law tried, including the laws with t up to 4.5·10³. Over ρ-laws (any function of the overlay type) it is at most 1.143. In radial directions the gap is 1 + (0.4–0.92)ε up to m = 24 (24 is the largest m run), which is exact over <i>all</i> laws by symmetrization. At m = 6, over all laws, sampled non-radial directions reach 1 + 1.24ε (caps only). Not proved: a bound on ρ uniform over non-radial directions.</p>
+
+<h2>1. The reduction (proved)</h2>
+<ol>
+<li><b>Only the target shapes matter.</b> Let Keep be any set of shapes of degree &gt; 2s, and let R = {deg &gt; 2s} ∖ Keep. For T = ω<sub>col</sub>, the Krein support S = {ℓ(ν) ≥ m−s} of K<sub>s</sub>ω<sub>col</sub> has degree ≥ m−s−1 &gt; 2s once m ≥ 3s+2. So A<sub>col</sub>(μ) is a quadratic form in f<sub>S</sub> alone, and low-degree pin errors never enter it directly. For a single-shape bound (Theorem C for col, Theorem B for bal, Corollary W for a band shape), Keep = {ν}. Here deg bal = ⌊m/2⌋ &gt; 2s since s &lt; m/4. The self-tilted balanced functional itself <i>does</i> carry low-degree Krein terms. Taking Keep = {bal} means those signed low-degree contributions never have to be bounded.</li>
+
+<li><b>Lemma G (shadow gauge = optimal corrector).</b> Let K<sub>Keep</sub> = {g<sub>Keep</sub> : g ≥ 0 a density with g<sub>λ</sub> = 0 for 1 ≤ deg λ ≤ 2s}. This is the projection of the exact-pin laws onto the Keep coordinates. It is convex, S<sub>2m</sub>-invariant and contains a neighbourhood of 0 in the Keep span. For any density f put γ(f) = max(1, gauge of f<sub>Keep</sub> in K<sub>Keep</sub>). Then
+<div class="eq">γ(f) = 1 + t*,  t* = min{ t ≥ 0 : 1 + t + f<sub>Keep</sub> + r ≥ 0 for some r ∈ span R },</div>
+and therefore
+<div class="eq">‖f<sub>col</sub>‖² ≤ γ<sub>col</sub>²/Π<sub>m</sub>(λ<sub>1</sub> ≥ m−s),  A<sub>col</sub>(μ) ≤ γ<sub>S</sub>²,  ‖f<sub>bal</sub>‖² ≤ γ<sub>bal</sub>²/Q<sub>bal</sub>(m−λ<sub>1</sub> ≤ s).</div>
+<i>Proof.</i> If 1+t+f<sub>Keep</sub>+r ≥ 0, then g = (1+t+f<sub>Keep</sub>+r)/(1+t) is a density with exact pins through 2s and g<sub>Keep</sub> = f<sub>Keep</sub>/(1+t). Conversely, if f<sub>Keep</sub> = λg<sub>Keep</sub> with g exact-pin and λ ≥ 1, then λg = λ + f<sub>Keep</sub> + λg<sub>R</sub> ≥ 0, so t = λ−1 and r = λg<sub>R</sub>. Apply Theorems C, J and B to g, and use that each target is homogeneous of degree 2 in the Keep coordinates. ∎<br>
+The repair lemma of the Gram note is the special case r = f<sub>R</sub> (keep f's own high part), t = sup f<sub>≤2s</sub> − 1. It ignores the freedom to rebuild positivity from the high non-target shapes R, which is huge (|R| ≫ |S|).</li>
+
+<li><b>Theorem P (weak caps; positive pin-cylinder majorants).</b> For a Keep-isotypic function F, let h(F) = sup<sub>exact-pin laws</sub> E F (the support function of K<sub>Keep</sub>). Let
+<div class="eq">Γ<sub>ε</sub>(F) = min{ c + (1+ε)Σ<sub>Q</sub> a<sub>Q</sub>U(Q) :  c + Σ<sub>1≤|Q|≤B</sub> a<sub>Q</sub>1<sub>Q</sub> ≥ F pointwise, a<sub>Q</sub> ≥ 0 },   ρ<sub>Keep</sub> = sup<sub>F</sub> Γ<sub>ε</sub>(F)/h(F).</div>
+If μ satisfies only the upper caps μ(Q) ≤ (1+ε)U(Q) for 1 ≤ |Q| ≤ B, with B ≥ 2s, then γ(f) ≤ ρ<sub>Keep</sub>, and so A<sub>col</sub>(μ) ≤ ρ<sub>S</sub>² and ‖f<sub>ν</sub>‖² ≤ ρ<sub>ν</sub>²/(tail) for ν = col, bal.<br>
+<i>Proof.</i> E<sub>μ</sub>F ≤ c + Σa<sub>Q</sub>μ(Q) ≤ Γ<sub>ε</sub>(F) ≤ ρ·h(F) for every F. By the gauge/support-function duality for a closed convex body containing 0, f<sub>Keep</sub> ∈ ρ·K<sub>Keep</sub>. Then apply Lemma G. ∎<br>
+With two-sided error, signed a<sub>Q</sub> are allowed at cost ε|a<sub>Q</sub>|U(Q). Starting from an optimal exact majorant gives γ ≤ 1 + ε·Λ, where Λ = sup<sub>F</sub> min Σ|a<sub>Q</sub>|U(Q)/h(F) is the relative pin-ℓ¹ mass of optimal exact majorants of the <i>target</i> functions. At ε = 0, Γ<sub>0</sub> = h, since caps with total mass 1 force exact pins. So the whole gap is first order in ε, with slope Λ.</li>
+
+<li><b>Lemma Sym (radial targets are global).</b> For F = ω<sub>T</sub>(·, x<sub>0</sub>), and for any target radial about x<sub>0</sub>, averaging a law over Stab(x<sub>0</sub>) preserves every relative pin bound and E<sub>μ</sub>F. So sup<sub>all weak laws</sub> E<sub>μ</sub>F is an LP over <i>ρ-laws</i>, whose densities are arbitrary functions of the overlay type ρ(x, x<sub>0</sub>), with p(m) variables. Its pin constraints are indexed by Stab(x<sub>0</sub>)-orbits of Q. An orbit is the multiset of closed-cycle sizes and open-path sizes of Q ∪ x<sub>0</sub>. The count of completions of each overlay type is
+<div class="eq">#{Y ⊇ Q : ρ(Y,x<sub>0</sub>) = ρ} = Σ over set partitions of the super-edges (paths and free x<sub>0</sub>-edges) into blocks b of ∏<sub>b</sub> 2<sup>|b|−1</sup>(|b|−1)!,</div>
+where block b closes into one overlay cycle of length Σ<sub>i∈b</sub>(j<sub>i</sub>+1) and the closed cycles of Q ∪ x<sub>0</sub> are kept. The checker confirms these rows against enumeration of every pin at (m, B) = (5, 3) and (6, 2). So the radial-direction gauge below is exact over all laws, not a family artefact.</li>
+</ol>
+
+<h2>2. Measurements at ε = 1/16</h2>
+<p><b>(a) The exponential repair constant is a fake loss.</b> Take the laws that maximize t = sup f<sub>≤2s</sub> − 1 (the laws of the Gram note's item 5). On those same laws the optimal correctors vanish:</p>
+<table>
+<tr><th>family, (m, B)</th><th>t</th><th>t*<sub>S</sub> (joint)</th><th>t*<sub>col</sub></th><th>t*<sub>bal</sub></th></tr>
+<tr><td>ℓ-laws (10, 4)</td><td>84.0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>ℓ-laws (12, 5)</td><td>211.5</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>ℓ-laws (13, 6)</td><td>2290</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>ℓ-laws (14, 6)</td><td>4516</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>c-laws (12, 5)</td><td>194.4</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>c-laws (14, 6)</td><td>4032</td><td>0</td><td>0</td><td>0</td></tr>
+</table>
+<p>Here t* is an LP optimum over the full radial corrector space. The corrector LP is convex and Stab(x<sub>0</sub>)-invariant, so the radial optimum is the global one. "0" means γ = 1: for these laws Theorems C, J and B hold <i>verbatim</i>, with no factor at all.</p>
+
+<p><b>(b) Adversarial search for γ.</b> t* is convex in the law, so I maximized it over each family by alternating LPs. I started from every t-maximizing law and from 60 random dual certificates. These maxima are lower bounds, not certified maxima.</p>
+<table>
+<tr><th>family, (m, B, s)</th><th>max t*<sub>S</sub></th><th>max t*<sub>col</sub></th><th>max t*<sub>bal</sub></th><th>max A<sub>col</sub>: exact → ε</th><th>max A<sub>bal</sub>: exact → ε</th><th>worst radial η</th></tr>
+<tr><td>ℓ (10, 4, 2)</td><td>0</td><td>0</td><td>0</td><td>0.0064 → 0.0078</td><td>~0</td><td>0.128 (at A-max)</td></tr>
+<tr><td>ℓ (13, 6, 3)</td><td>0.112</td><td>0.016</td><td>0</td><td>0.0007 → 0.0027</td><td>~0</td><td>0.164</td></tr>
+<tr><td>ℓ (14, 6, 3)</td><td>0</td><td>0</td><td>0</td><td>0.0003 → 0.0011</td><td>~0</td><td>0.171</td></tr>
+<tr><td>ρ (8, 3, 1)</td><td>0</td><td>0</td><td>0</td><td>0.0132 → 0.0138</td><td>0.0160 → 0.0179</td><td>0.0625</td></tr>
+<tr><td>ρ (10, 4, 2)</td><td>0.143</td><td>0.042</td><td>0.059</td><td>0.0128 → 0.0135</td><td>0.0189 → 0.0213</td><td>0.137</td></tr>
+<tr><td>ρ (12, 5, 2)</td><td>0</td><td>0</td><td>0</td><td>0.0015 → 0.0016</td><td>0.0026 → 0.0031</td><td>0.129</td></tr>
+</table>
+<p class="note">c-laws give t* = 0 throughout (m = 10–14). The worst ρ-law certificate at (10, 4) is a probability on overlay types orthogonal to R, concentrated on (6,2,2), (6,4), (5,3,1,1) and (4,2,2,1,1). It is a mid-range set of types, not the anchor. The non-monotone pattern in m (positive t* at (10, 4) and (13, 6), zero at (12, 5) and (14, 6)) tracks B − 2s ∈ {0, 1}. Odd B supplies pins one level above what the shadow needs.</p>
+
+<p><b>(c) Radial support functions over all laws (Lemma Sym).</b> Ratio = sup over ε-weak laws of E<sub>μ</sub>ω<sub>T</sub>(x<sub>0</sub>,·) divided by sup over exact-pin laws (pins through 2s). Every ratio is a lower bound for the gauge γ<sub>Keep</sub> of the worst law. "caps" uses only upper caps, the nonnegative-majorant LP Γ<sub>ε</sub> of Theorem P.</p>
+<table>
+<tr><th>(m, B)</th><th>+col two-sided / caps</th><th>−col two-sided / caps</th><th>+bal two-sided / caps</th><th>−bal two-sided / caps</th></tr>
+<tr><td>(10, 4)</td><td>1.025 / 1.025</td><td>1.042 / 1.042</td><td>1.059 / 1.162</td><td>1.059 / 1.059</td></tr>
+<tr><td>(14, 6)</td><td>1.030 / 1.030</td><td>1.048 / 1.048</td><td>1.097 / 1.237</td><td>1.060 / 1.060</td></tr>
+<tr><td>(18, 8)</td><td>1.034 / 1.035</td><td>1.051 / 1.051</td><td>—</td><td>—</td></tr>
+<tr><td>(22, 10)</td><td>1.035 / 1.037</td><td>1.047 / 1.052</td><td>—</td><td>—</td></tr>
+<tr><td>(24, 10)</td><td>1.045 / 1.057</td><td>1.059 / 1.080</td><td>—</td><td>—</td></tr>
+<tr><td>(12, 5), (16, 7), (20, 9)</td><td>0.90, 0.91, 0.92</td><td>0.81, 0.85, 0.87</td><td>0.86 (m=12)</td><td>0.49 (m=12)</td></tr>
+</table>
+<p>For odd B = 2s+1 the ratios are &lt; 1: one weak pin level above 2s is worth more than exactness at 2s. Slopes (ratio − 1)/ε as ε → 0 measure the relative pin-ℓ¹ mass Λ of optimal exact majorants of the actual target function. For +col they are 0.41, 0.49, 0.56, 0.59 and for −col 0.67, 0.83, 0.87, 0.92, at m = 10, 14, 18, 22. They are linear in ε (the values at ε = 1/16, 1/64 and 1/256 agree within 10%) and grow slowly in m. That is the opposite of the 2<sup>1.05m</sup> growth of t and of ‖φ²‖<sub>pin-ℓ¹</sub>.</p>
+
+<p id="alllaws"><b>(d) Non-radial directions, all laws, no symmetry (m = 6, B = 2).</b> Each direction is F = Σ<sub>k</sub> c<sub>k</sub>ω<sub>col</sub>(·, y<sub>k</sub>), with random anchors y<sub>k</sub> and Gaussian c<sub>k</sub>. These are 14 directions in the 132-dimensional column space, with full LPs over all 10395 matchings and all 1551 pins. The two radial directions give ratios 1.020 and 1.036. The 12 non-radial ones give 1.040–1.054 two-sided and 1.050–1.078 with caps only, so the slopes are at most 0.86 and 1.24 respectively. Non-radial directions are somewhat worse than radial ones, but of the same O(ε) order. I found no direction with a large positivity gap. These are samples, so they give a lower bound on ρ<sub>col</sub> at m = 6 (ρ ≥ 1.078), not its value.</p>
+
+<h2>3. Two laws, coupling, orientations</h2>
+<ol>
+<li><b>Two independent laws (proved).</b> κ ≥ 0 gives |E<sub>μ×ν</sub>[K<sub>s</sub>T]| ≤ (A<sub>T</sub>(μ)A<sub>T</sub>(ν))<sup>1/2</sup>. Shape by shape, |⟨f<sub>λ</sub>, g<sub>λ</sub>⟩| ≤ γ<sub>f</sub>γ<sub>g</sub>·(exact bound). So the two-image problem costs the <i>product of the two gauges</i>, and each gauge is a one-law question. A coupled bilinear majorant (an LP over joint laws π on pairs with rectangle pins π(Q×Q′) ≈ U(Q)U(Q′)) is a relaxation of the product set. It can only be larger than γ<sub>f</sub>γ<sub>g</sub>, and the labelled-cut Delsarte LP is already one such relaxation. Coupling does not help with the gauge.</li>
+<li><b>Orientation (cut) averaging: an exact identity, with no gain on its own.</b> With z uniform in {±1}<sup>2m</sup> and v(x)(z) = 2<sup>m/2</sup>∏<sub>ab∈x</sub>(z<sub>a</sub>−z<sub>b</sub>)/2, one has |⟨v(x), v(y)⟩| = 2<sup>ℓ−m</sup> = |ω<sub>col</sub>(x,y)| (checked for all pairs at m = 4; the sign is the Pfaffian orientation sign). The summand vanishes unless z cuts every edge. So A<sub>col</sub> = 2<sup>m</sup>E<sub>z</sub>A<sub>z</sub>, where A<sub>z</sub> is a sign-twisted S<sub>m</sub> Bessel functional of μ restricted to the bipartite slice C<sub>z</sub>. Each A<sub>z</sub> is a nonnegative sum of squares. Its Bessel bound needs the Gram of V<sub>s</sub> under μ·1<sub>C<sub>z</sub></sub>, and E<sub>z</sub>1<sub>C<sub>z</sub></sub> = 2<sup>−m</sup> for every x. So averaging the per-orientation bounds reproduces the global Bessel bound <i>exactly</i>. Slice masses μ(Q ⊆ X, z cuts X) are degree-m functionals and are not pin-controlled. Orientation averaging therefore restores nothing unless one has cut-slice pins, which ε-pins do not give. The averaging that does help is over the anchor: Stab(x<sub>0</sub>)-symmetrization of the target (Lemma Sym). It makes the majorant problem p(m)-dimensional and exact.</li>
+<li><b>Single-shape sup-norm route (an obstruction to a shortcut, measured).</b> The bound ‖f<sub>col</sub>‖² ≤ Cat(m)·sup<sub>y</sub>E<sub>μ</sub>ω<sub>col</sub>(·,y) uses only radial support functions, so it is fully weak-pin robust (loss ×1.05). But it bounds ‖f<sub>col</sub>‖<sub>∞</sub>, not ‖f<sub>col</sub>‖². Against Theorem C it loses 1.7, 2.8, 4.8 and 8.3 at m = 10, 14, 18 and 22 (about 2<sup>0.13m</sup>), and it does not beat the labelled-cut certificates. The loss is an exact-pin effect, not a weak-pin one. The gauge (Theorem P) is the right normalization.</li>
+</ol>
+
+<h2>4. Status</h2>
+<p><b>Proved.</b> Lemma G (exact weak→exact transfer with factor γ²), Theorem P (caps-only, positive pin-cylinder majorants of the target-isotypic functions), the two-sided slope version γ ≤ 1 + εΛ, the product-of-gauges reduction for two laws, Lemma Sym with the orbit-count formula, and the orientation identity. None of them needs the Gram hypothesis (H<sub>η</sub>), sup f<sub>≤2s</sub>, or pin-ℓ¹ norms of squares.</p>
+<p><b>Measured, not proved.</b> In radial directions the gauge γ is 1 + O(ε) through m = 24, with a slowly growing slope Λ ≤ 0.92. It is exactly 1 for every ℓ-law and c-law tried, and at most 1.143 over ρ-laws through m = 12. No exponential obstruction appeared for these actual functions. The lower bounds that do appear (γ ≥ 1.06 for col, ≥ 1.10 two-sided and ≥ 1.24 caps-only for bal) show that the transfer is not lossless, but they cost at most a constant factor.</p>
+<p><b>Open, and what would finish it.</b> A bound on ρ<sub>Keep</sub>, or on Λ, uniformly over <i>non-radial</i> Keep-isotypic F. For the column this means every F = ⟨u, v(·)⟩, u ∈ S<sup>(2<sup>m</sup>)</sup>, with u not of the form v(x<sub>0</sub>). It needs a construction: for each such F, an optimal exact majorant c + Σa<sub>Q</sub>1<sub>Q</sub> (pins through 2s) whose relative pin-ℓ¹ mass is poly(m). The margin at δ ≤ 0.001 is 2<sup>0.207m</sup>, so even ρ ≤ 2<sup>0.1m</sup> would do. The radial data suggest Λ = O(1) or O(log m). The conjecture to aim at: <i>ρ<sub>S</sub>, ρ<sub>col</sub>, ρ<sub>bal</sub> ≤ 1 + Cε·m<sup>k</sup></i>. A counterexample would have to be a non-radial F whose optimal majorants all need exponentially large signed pin coefficients. Section 2(d) found none at m = 6.</p>
+
+<p class="note">Checker: <code>HelfgottWeakTiltedMajorants.py</code>. Run <code>python3 HelfgottWeakTiltedMajorants.py</code> (about 80 s; numpy and scipy). <code>--big</code> adds ρ-laws at m = 14, radial directions at m = 20–24, and the all-laws direction LPs at m = 6 (several minutes). It imports MatchingAssociationBounds.py, HelfgottJointColumnEnergy.py and HelfgottWeakPinGramGrowth.py, all read-only. Exact or brute-force checks: [1] A = Σκ f̂² against a brute-force double sum (m = 5); [2] the orientation Gram identity (m = 4); [3] ρ-law pin-orbit rows against enumeration of every pin. Every LP is solved in floating point (HiGHS). Every reported weak law is rationalized and its pins rechecked exactly (error 0.0625 = ε). The t* maxima and family maxima come from alternating LPs and are lower bounds. The radial support functions are single LPs and therefore global optima up to solver tolerance. They are not exact-rational certificates.</p>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak-pin Gram growth</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Weak pins and the Gram multiplier on V<sub>s</sub></h1>
+
+<p><b>Question.</b> The exact-pin bounds of <a href="HelfgottJointColumnEnergy.html">joint column energy</a> and <a href="HelfgottBalancedKreinEnergy.html">balanced Krein energy</a> survive relative pin error if the Gram hypothesis holds:</p>
+<div class="eq">(H<sub>η</sub>)  E<sub>μ</sub>[φ²] ≤ (1+η) E<sub>U</sub>[φ²] for every φ ∈ V<sub>s</sub>, s = ⌊B/2⌋ (or a smaller s′).</div>
+<p>The budget is generous. At m ≤ 2.001B the column and balanced margins are 2<sup>−0.207m</sup> (σ = s/m ≈ 0.2497), so η ≤ 2<sup>γm</sup> with γ &lt; 0.207 bits would suffice. The question is whether two-sided relative pin error ε through B gives such an η. This note does not touch the exact-pin Hamiltonian assembly, the P3/dual grid, or four-corner identities.</p>
+
+<p><b>Answer in one line.</b> Not proved. In every family I could solve exactly, η stays between 1·ε and 2.7·ε. But the quantities that existing arguments reduce to are exponentially large under the same pins: sup f<sub>≤2s</sub>, the entrywise transfer, and the no-positivity pin-ℓ¹ norm. Any proof of (H<sub>η</sub>) has to use positivity of μ as a quadratic-form statement, not pointwise.</p>
+
+<h2>Results</h2>
+<ol>
+<li><b>Exact LP duality (proved).</b> For φ ∈ V<sub>s</sub>, the worst value of E<sub>μ</sub>φ² over laws with relative pin error ≤ ε through B equals
+<div class="eq">min { E<sub>U</sub>P + ε Σ<sub>Q</sub>|a<sub>Q</sub>| U(Q) :  P = c + Σ<sub>1≤|Q|≤B</sub> a<sub>Q</sub>1<sub>Q</sub> ≥ φ² pointwise }.</div>
+So (H<sub>η</sub>) holds exactly when every φ² has a pin-polynomial majorant with E<sub>U</sub>P ≈ E<sub>U</sub>φ² and small weighted ℓ¹ coefficients. Taking P = φ² recovers the no-positivity bound ε·‖φ²‖<sub>pin-ℓ¹</sub>, and taking P constant recovers ‖φ‖<sub>∞</sub>². Both are exponential in general.</li>
+
+<li><b>Locality lemma (proved).</b> Let the <i>local view</i> of a vertex set W be the partner of every vertex of W. If |W| ≤ B, every atom of the local view is a pin of at most |W| edges (internal pairs plus cross edges). So every nonnegative function F of the local view has E<sub>μ</sub>F ∈ [1−ε, 1+ε]·E<sub>U</sub>F.
+<br>In particular, if the density f is a function of the local view of some window with |W| ≤ B, then 1−ε ≤ f ≤ 1+ε pointwise. Then η ≤ ε on every V<sub>s</sub>, and every shape energy is at most ε²-small. This covers the Stab(W)-invariant "window-count" laws. Amplifying inclusion–exclusion inside one window is not a route to growth: once B ≥ |W|, the full-cover pins pin every atom directly.</li>
+
+<li><b>Repair lemma (proved), and why it is not enough.</b> Let D ∈ {2s, B} and h = f<sub>≤D</sub> − 1, the projection of f−1 onto the pin degrees 1..D. Put t = max(0, sup<sub>x</sub> h(x)). Then
+<div class="eq">f′ = (f + t − h)/(1+t)</div>
+is a density, since f ≥ 0 and t − h ≥ 0. It has <i>exact</i> pins through D, and f′<sub>λ</sub> = f<sub>λ</sub>/(1+t) for every shape λ of degree &gt; D.
+<br>The column, every deep shape of Theorem J (degree ≥ m−s−1 &gt; 2s once m ≥ 3s+2), and the balanced shape (degree ⌊m/2⌋ &gt; 2s since s &lt; m/4) all have degree &gt; 2s. So every exact-pin single-shape bound for them holds under weak pins with a factor (1+t)². With D = B, the high-shape part of the exact-pin Hamiltonian theorem transfers the same way, with factor (1+t<sub>f</sub>)(1+t<sub>g</sub>) for two laws. That leaves only the pin-span shapes, deg ≤ B, which are a separate low-degree question.
+<br>This is the cleanest reduction of the weak problem to the exact one, but t is exponentially large under fixed ε (item 5): log<sub>2</sub>t/m ≈ 1.05 at m = 24. Since η ≤ t trivially, this also shows the sup-norm route to (H<sub>η</sub>) fails. A useful repair would need a corrector r supported away from the protected shapes with t − h + r ≥ 0. Its optimal t* is again a moment-cone (positivity) question, which I did not solve.</li>
+
+<li><b>Two exactly solvable law families around an anchor x<sub>0</sub> (proved reductions, exact checks).</b>
+<ul>
+<li><b>c-laws</b>: the density is a function of c = |X ∩ x<sub>0</sub>|. Every pin Q, of any size, has c-conditional count
+<div class="eq">#{X ⊇ Q : c(X)=c} = F(m−q, m−q−p, c−a),  F(M,u,r) = C(u,r) Σ<sub>i</sub>(−1)<sup>i</sup>C(u−r,i) D<sub>M−r−i</sub>,</div>
+where q = |Q|, a = #(Q ∩ x<sub>0</sub>) and p = #open paths of Q ∪ x<sub>0</sub>. Also Σ<sub>c(X)=c</sub> ω<sub>col</sub> = (−1)<sup>m+c</sup>C(m,c)(c+1−m). Brute force checks every pin for m ≤ 5.</li>
+<li><b>ℓ-laws</b>: the density is a function of ℓ = #cycles of X ∪ x<sub>0</sub>. Then Σ<sub>X⊇Q</sub> z<sup>ℓ</sup> = z<sup>κ</sup>∏<sub>i&lt;m−q</sub>(z+2i), where κ is the number of closed components of Q ∪ x<sub>0</sub>. So pins depend only on (q, κ). Every shape coefficient is exact by content evaluation: f̂(ν) = E<sub>μ</sub>ω<sub>ν</sub> = Σ<sub>j</sub> g<sub>j</sub>[z<sup>j</sup>]θ<sub>ν</sub>(z), with θ<sub>ν</sub>(z) = ∏<sub>(i,k)∈ν</sub>(z+2k−i)/D<sub>m</sub>. Brute force checks m ≤ 5.</li>
+</ul>
+Both families are one-dimensional LPs. Every reported law is rationalized and all its pins through B are rechecked in exact arithmetic (pin error 0.06250).</li>
+
+<li><b>Measured Gram multipliers (ε = 1/16; lower bounds from explicit laws).</b>
+<table>
+<tr><th>family</th><th>sizes</th><th>worst η found</th><th>sup-norm quantity t</th></tr>
+<tr><td>c-laws, functions of c of degree ≤ s′</td><td>m ≤ 40, B ≈ m/2.3, s′ ∈ {1, B/4, B/2}</td><td>1.00ε, 1.2–1.4ε, 1.5–1.66ε</td><td>—</td></tr>
+<tr><td>ℓ-laws, radial V<sub>s</sub></td><td>m = 8–14, s = 2, 3</td><td>1.84ε → 2.73ε</td><td>18 → 4515</td></tr>
+<tr><td>ℓ-laws maximizing t</td><td>m = 16, 20, 24</td><td>—</td><td>3.4·10⁴, 1.8·10⁶, 4.0·10⁷ (≈ 2<sup>1.05m</sup>)</td></tr>
+<tr><td>all laws, full pin polytope, V<sub>1</sub></td><td>m = 4, 5 (B = 2)</td><td>1.80ε, 2.53ε</td><td>—</td></tr>
+</table>
+In the same ℓ-law where t = 4515 (m = 14), the radial Gram multiplier is 0.153. Gram energy and sup-norm energy separate by more than four orders of magnitude here, and the gap is growing.</li>
+
+<li><b>Positivity is the mechanism (exact model computation, hypercube).</b> On {±1}<sup>n</sup> take h = ε·e<sub>2s</sub>, the sum of all characters of degree 2s. Every 2s-marginal of 1+h is 1 + εχ<sub>S</sub>, so the relative error is exactly ε. Compressed to degree ≤ s, multiplication by e<sub>2s</sub> is the Kneser graph K(n,s), with spectrum [−C(n−s−1, s−1), C(n−s, s)]. Ignoring positivity, η = εC(n−s, s), which is exponential at fixed ε. But E<sub>μ</sub>φ² ≥ 0 forces ε ≤ 1/C(n−s−1, s−1), hence η ≤ (n−s)/s, which is O(1) at s ∝ n. The ε·cond transfer of the column note's §6 is the no-positivity bound. Its exponential loss is real for signed perturbations and disappears for actual laws in every case computed.</li>
+
+<li><b>Does weak-pin growth harm the spectral shapes?</b> Separately from η, I maximized the column charge directly.
+<table>
+<tr><th>(m, B)</th><th>c-laws, ε</th><th>ℓ-laws, exact pins</th><th>ℓ-laws, ε = 1/16</th><th>log<sub>2</sub>/m</th><th>U<sub>C</sub> (exact Bessel)</th></tr>
+<tr><td>(12, 5)</td><td>5.4e−11</td><td>1.07e−4</td><td>2.01e−4</td><td>−1.02</td><td>0.251</td></tr>
+<tr><td>(16, 7)</td><td>1.1e−16</td><td>1.77e−6</td><td>1.27e−5</td><td>−1.02</td><td>0.111</td></tr>
+<tr><td>(20, 9)</td><td>6.1e−23</td><td>2.19e−8</td><td>7.42e−7</td><td>−1.02</td><td>0.0519</td></tr>
+<tr><td>(24, 10)</td><td>4.3e−27</td><td>7.81e−10</td><td>4.37e−8</td><td>−1.02</td><td>0.0249</td></tr>
+<tr><td>(32, 14)</td><td>2.8e−56</td><td>4.65e−14</td><td>1.33e−10</td><td>−1.03</td><td>0.00609</td></tr>
+<tr><td>(32, 12)</td><td>—</td><td>8.05e−13</td><td>1.37e−10</td><td>−1.02</td><td>0.0619</td></tr>
+</table>
+Weak pins do raise the column charge of ℓ-laws above the exact-pin optimum of the same family, by a growing factor (×2.9·10³ at (32, 14)). But the weak value tracks ε²·2<sup>−m</sup>·poly: f̂<sub>col</sub> is an ε-size perturbation of the 2<sup>−(m−1)</sup>-scale values of ω<sub>col</sub> on typical shells. It stays exponentially below U<sub>C</sub>, even at m/B = 2.67, where U<sub>C</sub> itself is not small. So within these families, relative error harms neither the column nor the deep Bessel functional. The Gram blow-up that does occur (in t) sits in low degrees, which the column-tilted Bessel functional E<sub>μ×μ</sub>[K<sub>s</sub>ω<sub>col</sub>] = Σκ<sub>ν</sub>‖f<sub>ν</sub>‖²/d<sub>ν</sub> never sees: κ<sub>ν</sub> = 0 unless ℓ(ν) ≥ m−s.</li>
+
+<li><b>Smaller s′.</b> The Bessel rate allows s′ down to σ*m = 0.1893m, against B/2 ≈ 0.2497m at δ = .001. Margins in bits per m are 0.207 (σ = .2497), 0.175 (.24), 0.109 (.22), 0.039 (.20) and 0.003 (.19). In c-laws, η(s′) rises only from 1.0ε to 1.66ε as s′ goes from 1 to B/2. None of the solvable families shows a regime where shrinking s′ is needed. If a general bound has to pay a factor C<sup>s′</sup>, the table gives the trade-off: s′ = 0.24m tolerates C<sup>0.24</sup> &lt; 2<sup>0.175</sup>, that is C &lt; 1.66.</li>
+</ol>
+
+<h2>Exact versus weak, energy versus Hamiltonicity</h2>
+<ul>
+<li><b>Exact pins:</b> G<sub>μ</sub> = Id on V<sub>s</sub>, and the bounds of the column and balanced notes hold as stated.</li>
+<li><b>Weak pins, Gram:</b> (H<sub>η</sub>) is open. Measured values are η = O(ε) with slow growth (≤ 2.7ε). Items 2, 3 and 6 rule out, respectively, window-local amplification, sup-norm repair and no-positivity transfers as ways to prove or disprove it.</li>
+<li><b>Weak pins, energy:</b> the repair lemma converts the problem into one scalar, t* (the best corrector). The naive t is exponential, but energies in the solvable families stay far below the exact bounds.</li>
+<li><b>Hamiltonicity:</b> with D = B, the repair splits Pr(single cycle)/h<sub>0</sub> − 1 into a high-shape part, (1+t)² times the exact-pin theorem's error, and a pin-span part Σ<sub>1≤deg λ≤B</sub> ω<sub>λ</sub>((m))‖h<sub>λ</sub>‖². The second part is a low-degree question about h alone and is not addressed here.</li>
+</ul>
+
+<h2>Conjecture and next step</h2>
+<p><b>Conjecture.</b> There are C and k such that relative pin error ε ≤ 1/2 through B = 2s gives (H<sub>η</sub>) with η ≤ Cε(m+1)<sup>k</sup>.</p>
+<p>By item 1 it is enough to construct, for each φ, a pin majorant P ≥ φ² with E<sub>U</sub>P ≤ (1+O(ε))E<sub>U</sub>φ² and polynomially bounded weighted ℓ¹ norm. The Kneser computation suggests the spectral form: positivity caps λ<sub>max</sub> of the compressed perturbation by (m/s)·|λ<sub>min</sub>|. Showing that the pin box forces this "spectral symmetry" for general h is the missing step. A counterexample would have to beat every family above, and in particular could not be window-local, radial in c, or radial in ℓ.</p>
+
+<p class="note">Checker: <a href="HelfgottWeakPinGramGrowth.py">HelfgottWeakPinGramGrowth.py</a>. Run <code>python3 HelfgottWeakPinGramGrowth.py</code> (about 1 minute; numpy and scipy). <code>--big</code> adds the all-laws LP at m = 6, which did not finish within 10 minutes here. It imports HelfgottJointColumnEnergy.py and MatchingAssociationBounds.py. Exact checks: [1, 2] c-law pin reduction and column shell identity (brute force, m ≤ 5); [4] ℓ-law pin reduction (brute force, m ≤ 5); [7] Kneser spectrum (n = 8, s = 2). LPs are solved in floating point (HiGHS), and every reported law is rationalized and its pins rechecked exactly. Alternating-LP Gram values are lower bounds on the worst case, not certified maxima.</p>
+</body>
+</html>

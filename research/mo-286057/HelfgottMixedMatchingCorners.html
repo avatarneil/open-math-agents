@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott 286057(b) · Mixed matching corners</title>
+<style>
+body { max-width: 51rem; margin: 3rem auto; padding: 0 1.2rem; color: #182428; background: #fcfdfb; font: 1.08rem/1.55 Georgia, serif; }
+h1,h2 { line-height: 1.2; }
+a { color: #13536b; }
+table { border-collapse: collapse; }
+th,td { text-align: left; border-bottom: 1px solid #c8d2d3; padding: .45rem .6rem; }
+.eq { overflow-wrap: anywhere; padding: .7rem .9rem; background: #eef3f2; }
+</style>
+</head>
+<body>
+<header>
+<h1>Mixed matching laws at the Hamiltonian corners</h1>
+<p>The proposed geometric mean decays in the band and column corners. A single factor of κ enters the blue charge, even when some conditioning events have zero probability. The estimates below hold for independent laws on perfect matchings of 2m labels, with red exact through B pins and blue bounded above by κ times uniform through B pins.</p>
+</header>
+<main>
+<section>
+<h2>Cross charge and low modes</h2>
+<p>Let C<sub>μ</sub>(λ) = |ω<sub>λ</sub>((m))|‖f<sub>μ,λ</sub>‖², where f is the density relative to uniform, and the norm is in uniform L². Independence makes each nonconstant contribution to the Hamiltonian probability, divided by its uniform value, at most √(C<sub>red</sub>(λ)C<sub>blue</sub>(λ)) in absolute value. The trivial summand gives the uniform value. Eigenvalues vanish for λ<sub>3</sub> ≥ 2 by the content factor at cell (2,1), in zero-based coordinates.</p>
+<p>For exact red pins, f<sub>red</sub> − 1 is orthogonal to every B-pin indicator. Their span is the range of the positive kernel obtained by summing their rank-one kernels. Its eigenvalue on λ is a positive constant times q<sub>B</sub>(λ→(m−B)), which is positive exactly when the row (m−B) can be reached by deleting B boxes. Thus every nonconstant mode with m−λ<sub>1</sub> ≤ B has zero mixed contribution, regardless of the blue pin error. <a href="HelfgottLiftedProjectorAudit.html">Lifted projector audit</a></p>
+</section>
+
+<section>
+<h2>Upper-only conditioning in the reductions</h2>
+<p>Write D<sub>j</sub> = (2j−1)!!, with D<sub>0</sub> = 1. For a fixed 2v-set T and a perfect matching z of T, put p = Pr(z⊂X) and p<sub>v</sub> = D<sub>m−v</sub>/D<sub>m</sub>. If p&gt;0, the residual blue law has cap A<sub>z</sub> = κp<sub>v</sub>/p through B−v pins. This follows by bounding Pr(z∪Q⊂X) for each residual pin Q and using p<sub>v+|Q|</sub> = p<sub>v</sub>D<sub>m−v−|Q|</sub>/D<sub>m−v</sub>.</p>
+<p>In Theorem M, the product kernel uses a PSD zonal on T and another on its complement. The Gram trace bound replaces the zonal on T by its operator norm D<sub>v</sub>/d<sub>shape on T</sub>, leaving a sum of p² times the normalized residual spectral energy. The same argument works with the two shapes swapped. If the residual charge under cap A is at most A times an envelope U, use p²A<sub>z</sub> = κp<sub>v</sub>p, interpreting a zero-probability summand as zero. Each full matching contains exactly binom(m,v) v-pins, so</p>
+<p class="eq">Σ<sub>T,z</sub> p = binom(m,v) = Σ<sub>T,z</sub> p<sub>v</sub>.<br>
+Σ<sub>T,z : p&gt;0</sub> p²A<sub>z</sub> = κ Σ<sub>T,z</sub> p<sub>v</sub>².</p>
+<p>The upper-only reduction therefore retains the exact-pin multiplier and applies it to κU. On red, every residual law is exact and the squared weights are already uniform. This is a per-shape statement and requires a uniform residual envelope for the designated shape. <a href="HelfgottNearBandMiddle.html">Theorem M and its column-side dual</a></p>
+<p>For Theorem R with t=a−1, let w<sub>T</sub> be the probability that the 2t-set T is closed. Its uniform value is w<sub>0</sub>=D<sub>t</sub>p<sub>t</sub>. The disjoint union over matchings z of T gives a conditional cap κw<sub>0</sub>/w<sub>T</sub> through B−t, whenever w<sub>T</sub>&gt;0. The row kernel on T is all ones, so Theorem R has weights w<sub>T</sub>². Every matching has exactly binom(m,t) closed 2t-sets, and Σ<sub>T</sub>w<sub>T</sub> = Σ<sub>T</sub>w<sub>0</sub>. The same cancellation results, with the exact multiplier m(m−t+1)/[(m−t)(m+t+1)] ≤ 1. For t=0 the empty set is always closed, the residual law is the original law, and the multiplier is 1. <a href="HelfgottNearColumnEnergy.html">Theorem R</a></p>
+</section>
+
+<section>
+<h2>Residual blue bounds</h2>
+<p>On n edges with cap A through k pins, the lifted residual projector indexed by ν⊢n−k has eigenvalue p<sub>k</sub>(n)binom(n,k)q<sub>k</sub>(θ→ν) on θ. Its one-law energy is at most dim(2ν)Σ<sub>Q</sub>Pr(Q)² ≤ dim(2ν)A p<sub>k</sub>(n)binom(n,k). The first inequality follows from the bound dim(2ν) for a residual point mass, which also bounds the energy of any mixture by convexity. PSD gives q<sub>k</sub>(θ→ν)‖f<sub>θ</sub>‖² ≤ A dim(2ν). This uses the upper cap alone. <a href="HelfgottLiftedProjectorAudit.html">Lifted projector normalization</a></p>
+<p>For a two-row θ=(a,b), sum this inequality over reachable residual shapes. The q weights sum to 1. There are at most n+1 residual shapes, each of dimension at most 4<sup>n−k</sup> since its doubled two-row dimension is at most binom(2(n−k),2ν<sub>2</sub>). From the content product and D<sub>b−1</sub> ≤ 2<sup>b−1</sup>(b−1)! we get</p>
+<p class="eq">|ω<sub>(a,b)</sub>((n))| = (a−1)!D<sub>b−1</sub> / [2<sup>b</sup>(n−1)!] ≤ n/[2ab binom(n,b)].</p>
+<p>For a column θ=(1<sup>n</sup>) there is one reachable residual, also a column. Its dimension is Cat(n−k) ≤ 4<sup>n−k</sup>, giving the column charge envelope 2A·2<sup>n−2k</sup>. <a href="HelfgottAsymptoticProjectorRange.html">Lifted column bound</a></p>
+</section>
+
+<section>
+<h2>Uniform corner rates</h2>
+<p>Take m≥1000 and .48938 ≤ β=B/m ≤ 1/2. This covers the proposed ratio m/B ≤ 2.043380001 in this pin range. A larger available B can be truncated to ⌊m/2⌋ when needed, which still meets the lower bound .48938. Write H(x)=−x ln x−(1−x)ln(1−x) and G(x)=H(x)+x ln 3. Thus G is the four-cell entropy with masses (1−x,x/3,x/3,x/3). All exponent bounds below allow uniform polynomial prefactors in m and an extra κ on blue.</p>
+<h3>Band, including the two-row boundary</h3>
+<p>Let λ=(a,b,1<sup>c</sup>), a≥b≥2, c≤.1m, and b+c&gt;B. Put n=m−c, k=B−c and r=c/m. Theorem M's multiplier is bounded by (m/n)(c+1)2<sup>−c</sup>. For c=0 the reduction is the identity. Since b&gt;k and b≤n/2, the two-row bound and the binomial type lower bound give the following blue exponent per m:</p>
+<p class="eq">(1−2β)ln 2 + (1−r)[ln 2−H(k/n)].</p>
+<p>Red uses Corollary W since b&gt;k. Its exponent is −r ln 2+(1−r)[ln 2−G(3⌊k/6⌋/n)], and replacing the atom argument by k/(2n) changes the log bound by O(1) in this range. For a uniform numerical margin, k/n ≥ (.48938−.1)/.9 and 3⌊k/6⌋/n ≥ (.48938−.1−.005)/1.8. Here the latter inequality uses 6⌊k/6⌋ ≥ k−5. H increases up to 1/2 and G increases up to 3/4. Dropping −r ln 2 gives the red bound in the table, using n≥.9m and the negative entropy difference. The blue entropy deficit is nonnegative, so we can bound n/m by 1 there. <a href="HelfgottBalancedKreinEnergy.html">Corollary W</a></p>
+<h3>Column and short hooks</h3>
+<p>For a middle shape with u=a+b≤.045m, use the dual with v=u and the column on n=m−u edges. Its exact reduction multiplier is at most m/n, by the explicit dual formula. For hooks with a≤.04m take u=t=a−1 in Theorem R, including t=0. In both cases k=B−u, so blue uses the exponent (1−2β+u/m)ln 2. Red uses Theorem C and the one-atom lower bound from Lemma S at (n−3j,j,j,j), j=⌊k/6⌋. This yields a polynomial times exp[n(ln 2−G(3j/n))]. The argument is at least (.48938−.045−.005)/1.91 since (β−u/m−.005)/(1−u/m) decreases in u/m. Using n≥.955m and the negative entropy difference gives the uniform red rate. <a href="HelfgottMiddleHookBoundary.html">Dual multiplier and one-atom bound</a> · <a href="HelfgottJointColumnEnergy.html">Theorem C</a></p>
+<table>
+<thead><tr><th scope="col">Shape range</th><th scope="col">Red</th><th scope="col">Blue</th><th scope="col">Mixed</th></tr></thead>
+<tbody>
+<tr><th scope="row">Band</th><td>−.054</td><td>+.024</td><td>−.015</td></tr>
+<tr><th scope="row">Column and short hooks</th><td>−.094</td><td>+.046</td><td>−.024</td></tr>
+</tbody>
+</table>
+<p>The table gives strict exponent upper bounds in nats per m. The checker encloses every logarithm with rational endpoints from the atanh series and its geometric remainder. There are O(m²) shapes in these ranges. Their total absolute cross charge, normalized by the uniform Hamiltonian probability, is bounded by a polynomial in m times √κ exp(−.015m). The complementary shape region and the extension to general graphs are outside this audit. <a href="HelfgottMixedMatchingCorners.py">Rational rate checker</a></p>
+</section>
+</main>
+</body>
+</html>
