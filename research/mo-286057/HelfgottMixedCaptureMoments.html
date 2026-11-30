@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mixed-moment certificate for third-seed capture</title>
+<style>
+body { margin: 2rem auto; padding: 0 1rem; max-width: 52rem; color: #202723; background: #fcfcf9; font: 1.05rem/1.55 system-ui, sans-serif }
+h1, h2 { line-height: 1.2 }
+h1 { font-size: clamp(1.65rem, 5vw, 2.4rem) }
+a { color: #1a5e4c }
+.eq { padding: .6rem .85rem; background: #eef3ee; border-left: .2rem solid #47775e; overflow-wrap: anywhere }
+</style>
+</head>
+<body>
+<header>
+<h1>A mixed-moment certificate for third-seed capture</h1>
+<p>At load 651/200 = 3.255, a fresh independent width-100 permutation gives a connected union of the seed and its hit old components covering strictly more than 90% of the vertices with limiting lower probability above 10<sup>−23</sup>. At load 163/50 = 3.26, the lower probability is above 10<sup>−22</sup>. The bounds are uniform over qualifying old histories and allow unequal component sizes. <a href="HelfgottMixedCaptureMoments.py">Exact arithmetic checker</a></p>
+</header>
+<main>
+<section>
+<h2>Conditional setting</h2>
+<p>Fix the history of the first two permutations. On the resulting partition of the N vertices into old connected components, let β be the mass fraction in components of size below d. Assume d → ∞, d/N → 0 and β → 0. The third source graph has a connected seed of size s chosen before the third permutation, with λ<sub>N</sub> = sd/N → λ. The fresh permutation is independent and every injective prescription of at most 100 labels has probability between L = 15/16 and U = 17/16 times its uniform probability.</p>
+<p>Place weight |C|/N on the uniform distribution of d-subsets B of each eligible component C. Write μ for this measure, X<sub>B</sub> for the number of fresh seed images in B and T<sub>j</sub> = ∫(X<sub>B</sub>)<sub>j</sub> dμ, where (x)<sub>j</sub> is the falling factorial. The measure has total mass 1−β and each eligible label has inclusion weight d/N. If F is the fraction of the seed in the small old components, T<sub>1</sub> = λ<sub>N</sub>(1−F) and E F ≤ Uβ. Let E be the event F ≤ √β, using E as the whole sample space when β=0. Then Pr(E<sup>c</sup>) ≤ U√β.</p>
+<p>For any fixed product of positive-order T<sub>j</sub> with index sum J ≤ 100, its expectation lies between Lλ<sup>J</sup>−o(1) and Uλ<sup>J</sup>+o(1). The nonnegative expansion turns each term into a weighted membership event on at most J distinct labels, so the tuple distortion applies once to that term. Under the uniform reference, the disjoint terms contribute λ<sup>J</sup>+o(1). To see that overlaps contribute o(1), set q=s/N. Given r≥1 prescribed shared labels, the sum of weights of the remaining positions of a j-tuple is at most (d/N)d<sup>j−r</sup> by the inclusion weight of one shared label. Charging q for each new label gives O(d/N). There are finitely many overlap patterns, and the same estimate controls the removal of overlap terms when computing the disjoint weight. The errors are uniform when β is bounded by a specified vanishing sequence. <a href="HelfgottThirdSeedAudit.html">Full aggregate moment argument</a></p>
+</section>
+<section>
+<h2>The mixed-moment polynomial</h2>
+<p>For every nonnegative integer x the polynomial P(x) = (x−2)(x−3)(x−5)(x−6)(x−10)(x−11) is nonnegative. Its factorial coefficients in orders 0 through 6 are (19800, −16200, 6300, −1500, 232, −22, 1). Write K=P(0)/10=1980 and</p>
+<div class="eq">
+h<sub>N</sub> = 16200λ<sub>N</sub>(1−√β) − 17820,<br>
+A = 6300T<sub>2</sub> + 232T<sub>4</sub>, &nbsp;
+D = h<sub>N</sub> + 1500T<sub>3</sub> + 22T<sub>5</sub>,<br>
+Δ = D−A−T<sub>6</sub>.
+</div>
+<p>The missed mass M is at most β + μ(X<sub>B</sub>=0) ≤ β + ∫P(X<sub>B</sub>)dμ/P(0). A strict direct-capture failure therefore implies ∫P(X<sub>B</sub>)dμ ≥ (0.1−β)P(0). On E the factorial expansion gives</p>
+<div class="eq">Δ = (0.1−β)P(0) + 16200λ<sub>N</sub>(F−√β) − ∫P(X<sub>B</sub>)dμ.</div>
+<p>Thus Δ≤0 on E and failure. For the two loads proved here h<sub>N</sub>&gt;0 for sufficiently large N. Multiply Δ by the nonnegative sum S(A,D) = ∑<sub>k=0</sub><sup>18</sup>A<sup>k</sup>D<sup>18−k</sup>. Telescoping gives</p>
+<div class="eq">Q = Δ S(A,D) = D<sup>19</sup> − A<sup>19</sup> − T<sub>6</sub>S(A,D).</div>
+<p>The top input factorial uses six labels, but it appears only linearly in Q. The index sums of the three terms are at most 95, 76 and 96, respectively. Each unsigned term has a nonnegative expansion. Set h = 16200λ−17820, a = 6300λ²+232λ⁴ and b = h+1500λ³+22λ⁵. Keeping the constant term h<sub>N</sub><sup>19</sup> exact gives E Q ≥ g−o(1), where</p>
+<div class="eq">g = Lb<sup>19</sup> + (1−L)h<sup>19</sup> − U[a<sup>19</sup> + λ<sup>6</sup>S(a,b)].</div>
+</section>
+<section>
+<h2>Probability bound</h2>
+<p>On E and Q&gt;0 we have 0&lt;Δ≤K and ∫P(X<sub>B</sub>)dμ≤K. For every nonnegative integer x,</p>
+<div class="eq">
+6300(x)<sub>2</sub>+232(x)<sub>4</sub> ≤ 240000x+94P(x),<br>
+1500(x)<sub>3</sub>+22(x)<sub>5</sub> ≤ 250000x+142P(x).
+</div>
+<p>The checker verifies the two inequalities for 0≤x&lt;1000 by integer arithmetic. For x≥1000, use P(x)≥x⁶/64 and the respective bounds 6532x⁴ and 1522x⁵ on the left sides. Integrating and using T<sub>1</sub>≤λ<sub>N</sub> proves A≤240000λ<sub>N</sub>+94K and D≤h<sub>N</sub>+250000λ<sub>N</sub>+142K on E and Q&gt;0. Consequently Q is bounded above there by B+o(1), where</p>
+<div class="eq">B = K S(240000λ+94K, h+250000λ+142K).</div>
+<p>On E<sup>c</sup>, the positive part of Q is at most DS(A,D). The 20th moments of A and D are bounded by the aggregate argument, since their index sums are at most 80 and 100. Hölder gives E[A<sup>k</sup>D<sup>19−k</sup>1<sub>E<sup>c</sup></sub>] ≤ (E A<sup>20</sup>)<sup>k/20</sup>(E D<sup>20</sup>)<sup>(19−k)/20</sup>Pr(E<sup>c</sup>)<sup>1/20</sup>, which is o(1) for each k. Combining the estimates and Q≤0 on E and failure yields liminf Pr(M&lt;0.1) ≥ g/B. The checker verifies g&gt;10<sup>−23</sup>B at 651/200 and g&gt;10<sup>−22</sup>B at 163/50 using exact rational arithmetic.</p>
+</section>
+<section>
+<h2>Relation to the original question</h2>
+<p>Part (b) asks for the smallest number of independent weak images that works for arbitrary isolate-free source graphs. The certificate requires qualifying first-two histories and a source component large enough to supply a connected seed of size ⌈(651/200)N/d⌉. A connected subset of that size can be selected by growing a subtree, and rounding changes the load by at most d/N. If the qualifying histories occur with probability p<sub>N</sub>, then the unconditional success probability is at least p<sub>N</sub>(10<sup>−23</sup>−o(1)) under a uniform vanishing bound on β there. The preceding affine startup argument obtains suitable old histories by modifying the second image law. Establishing that startup property for arbitrary prescribed laws and finding giants for source graphs without the required large component remain separate parts of the original question. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s MathOverflow question</a> · <a href="HelfgottCriticalThirdSeed.html">Earlier conditional bound</a></p>
+</section>
+</main>
+</body>
+</html>

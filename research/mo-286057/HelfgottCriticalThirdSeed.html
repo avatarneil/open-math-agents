@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A third image at the critical seed scale</title>
+<style>
+body{max-width:52rem;margin:2rem auto;padding:0 1rem 2rem;font:1.05rem/1.6 Georgia,serif;color:#202b2b}
+h1,h2{line-height:1.2;color:#194843}
+.eq,.summary{background:#edf4f1;padding:.55rem .85rem;overflow-wrap:anywhere}
+a{color:#145c60}
+</style>
+</head>
+<body><main>
+<h1>A third image at the critical seed scale</h1>
+<p class="summary">Suppose a first pair of images has all but o(N) labels in components of size at least d, with d → ∞ and d = o(N). A third independent weak width-100 image with a connected seed of size s ∼ λN/d gives a strict 90% giant with positive limiting lower probability for λ &gt; 9.0509943235…, compared with the previous sufficient cutoff 18.852206. At λ = 10, the lower probability is 41.48%. The proof uses the exact seed size and the 50th moment of a weighted collision count. <a href="HelfgottFreshSeedAbsorption.html">Previous absorption bound</a></p>
+
+<h2>Conditional bound</h2>
+<p>Fix the entire first-pair history. Each ordered injective prescription of 1 through 100 labels under the fresh permutation has probability in [15/16, 17/16] times its uniform probability. Write U = 17/16, β for the fraction in old components smaller than d, and λ<sub>N</sub> = sd/N. Assume β = o(1) and λ<sub>N</sub> → λ &gt; 0. Let G be the event that the third seed and the old components it meets cover strictly more than 0.9N labels. Then</p>
+<p class="eq">liminf Pr(G | old history) ≥ max(0, 1 − U/R(λ)<sup>50</sup>),<br>
+R(λ) = max<sub>a ∈ {1, 2, …}</sub> [2aλ − 0.9a(a+1)]/λ²,</p>
+<p>where the bound is taken as zero if R ≤ 0. When λ ≥ 0.9 the maximum is attained at a = ⌊λ/0.9⌋, with either neighboring maximizer valid at a tie. At λ = 12 and 15 the lower bounds are 74.76% and 88.42%, respectively. The error in the bound tends to zero uniformly over histories with β bounded by a specified vanishing sequence.</p>
+
+<h2>Keep the mass of unequal components</h2>
+<p>For each old component C of size at least d, place weight |C|/N on the uniform distribution of its d-subsets B. Denote the resulting measure on B by μ. It has mass 1−β. Each eligible vertex belongs to subsets of total weight exactly d/N. Let X<sub>B</sub> be the number of fresh seed labels in B and let F be the fraction of the s seed labels in ineligible old components. Then</p>
+<p class="eq">∫ X<sub>B</sub> dμ = λ<sub>N</sub>(1−F), &nbsp; E F ≤ Uβ.</p>
+<p>The first identity uses the fixed seed size. The second uses the one-label law. Thus F = o(1) in probability, uniformly in the stated histories. Let M be the fractional mass of labels in old components missed by the seed. A missed eligible component contributes all its weight to the empty-subset integral. A hit eligible component can also contribute empty subsets. Consequently M ≤ β + ∫ 1<sub>Xᴮ=0</sub> dμ.</p>
+<p>For any integer a ≥ 1 the signed factorial polynomial</p>
+<p class="eq">Q<sub>a</sub>(x) = 1 − 2x/(a+1) + (x)<sub>2</sub>/(a(a+1)) = (x−a)(x−a−1)/(a(a+1))</p>
+<p>majorizes 1<sub>x=0</sub> on the nonnegative integers. With T = ∫ (X<sub>B</sub>)<sub>2</sub> dμ, this gives M ≤ 1 − 2λ<sub>N</sub>(1−F)/(a+1) + T/[a(a+1)]. Therefore failure, which requires M ≥ 0.1, implies T ≥ 2aλ<sub>N</sub>(1−F) − 0.9a(a+1). The negative linear term uses the exact aggregate seed load.</p>
+
+<h2>Charge the width-100 distortion once</h2>
+<p>Write I<sub>v</sub> for seed membership and T = Σ<sub>u≠v</sub> c<sub>uv</sub>I<sub>u</sub>I<sub>v</sub>, where c<sub>uv</sub> is the μ-weight of subsets containing both labels. For two labels in the same eligible component C, c<sub>uv</sub> = d(d−1)/[N(|C|−1)], and otherwise it is zero. Thus c<sub>uv</sub> ≤ d/N, each row sums to at most d(d−1)/N, and the total sum is at most d(d−1).</p>
+<p>In the nonnegative expansion of T<sup>50</sup> each monomial uses at most 100 distinct labels. Membership of j fixed labels is a disjoint union of j-label cylinders, over possible seed preimages. Each monomial expectation is therefore at most U times its uniform value, so E T<sup>50</sup> ≤ U E<sub>unif</sub> T<sup>50</sup>.</p>
+<p>To bound the uniform expectation let q = s/N. Membership of v distinct labels has probability (s)<sub>v</sub>/(N)<sub>v</sub> ≤ q<sup>v</sup>. Generate the ordered pairs of an expansion term in sequence and give each newly seen label a factor q. For a pair with two new endpoints the sum of its weighted factors is at most d(d−1)q² ≤ λ<sub>N</sub>². If exactly one endpoint has appeared, at most 100 earlier labels and the row bound give O(d²q/N) = O(d/N). If both have appeared, the entry bound gives O(d/N). Summing the finitely many types of terms yields E<sub>unif</sub> T<sup>50</sup> ≤ λ<sub>N</sub><sup>100</sup> + O(d/N). The constant can be taken uniformly for λ<sub>N</sub> in a compact interval. This accounts for overlapping test subsets and repeated pairs.</p>
+<p>Apply Markov to T<sup>50</sup> at the failure threshold on F ≤ √β (use F = 0 when β = 0). The excluded event has probability at most U√β. Taking the limit and choosing a to maximize the threshold gives the bound. For λ ≥ 0.9, R is continuous and increasing: between a tie and the next tie the derivative is 2a[0.9(a+1)−λ]/λ³. The first crossing of U<sup>1/50</sup> occurs on a = 10 and solves (20λ−99)/λ² = U<sup>1/50</sup>. In particular λ = 9.050995 is sufficient, as ((20λ−99)/λ²)<sup>50</sup> &gt; 17/16 at that rational value.</p>
+
+<h2>Three images with a logarithmic first-pair scale</h2>
+<p>Use the frame-modified second law from AllOrderSparseFrame, whose first pair has expected mass O((ln N)²N<sup>−1/8</sup>) below d = ⌊(log₂ N)/8⌋+1. By Markov, this mass is o(1) with probability 1−o(1). An independent third width-100 image of an isolate-free source with a connected component of size at least ⌈10N/d⌉ gives a strict 90% giant with probability at least 0.4148−o(1). Choose a connected subset of exactly that size before drawing the third image, for example by growing a subtree. The same conclusion holds for any first-pair laws that provide the stated mass condition with high probability. If a qualifying first-pair event has probability p<sub>N</sub> and a uniform vanishing bound on β there, the unconditional lower bound is p<sub>N</sub>(0.4148−o(1)). <a href="HelfgottAllOrderSparseFrame.html">AllOrderSparseFrame startup</a></p>
+
+<h2>A fixed-partition lower example</h2>
+<p>Take m equal old cells of size d, with m,d → ∞ and N = md, and put s = ⌊λm⌋. Use a histogram of seed occupancies approaching the Poisson law of mean λ with δ added at 0 and 2 and 2δ subtracted at 1. This leaves the total probability and mean exact. It changes the second factorial moment to λ²+2δ and leaves every higher factorial moment at λ<sup>j</sup>. Assume</p>
+<p class="eq">0 &lt; 2δ &lt; λe<sup>−λ</sup>, &nbsp;
+(1 + 2δ/λ²)<sup>50</sup> &lt; U, &nbsp; e<sup>−λ</sup>+δ &gt; 0.1.</p>
+<p>For a finite histogram, choose K → ∞ slowly with K ≤ d and K<sup>102</sup>/m → 0. Round down the prescribed cell counts for 2 through K. Set the count at 1 to s minus the load already assigned and the count at 0 to the remaining number of cells. Since the limiting masses at 0 and 1 are positive, both counts are eventually nonnegative. The rounded histogram has total load s and converges in factorial moments through order 100. Randomly assign its occupancies to cells, draw uniform subsets of the assigned sizes within them, and choose uniform bijections from the seed and its complement to their respective images.</p>
+<p>For i seed pins whose targets have multiplicities j<sub>1</sub>, …, j<sub>r</sub> in distinct cells, the ratio to uniform for seed-membership of the i targets tends to the product of normalized factorial moments of these orders. Indeed, the membership probability is the average product of (occupancy)<sub>j</sub> over distinct histogram entries divided by the product of (d)<sub>j</sub>. Replacing the average over distinct entries by sampling with replacement has error O(K<sup>100</sup>/m) in the numerator, by counting the repeated indices. Under the uniform seed law the reference probability is (s)<sub>i</sub>/(N)<sub>i</sub> ∼ (λ/d)<sup>i</sup>. For any additional complement target, the probability that it is a seed label conditional on the seed targets is O(1/d), from the same ratio formula with one extra target. This uses at most 100 labels when a complement pin is present. The uniform bijection factors cancel against the uniform reference. Thus for a full permutation cylinder the limiting ratio is (1+2δ/λ²)<sup>b</sup>, where b counts cells with exactly two seed targets. It lies in [1,U) because b ≤ 50. There are finitely many multiplicity patterns, so the law satisfies both width-100 bounds for large N.</p>
+<p>Every outcome misses a fraction e<sup>−λ</sup>+δ+o(1) of the cells. For instance λ = 7/3 and δ = 1/320 satisfy the inequalities. The alternating Taylor sum for e<sup>−7/3</sup> through degree 15 already exceeds 0.1−1/320, and the moment inequality is rational. Letting δ approach λ²(U<sup>1/50</sup>−1)/2 gives examples up to the crossing near 2.336255. This endpoint is sharp for the stated histogram perturbation near that crossing, since the cylinder with two pins in each of 50 cells reaches the upper distortion. The optimal cutoff for general direct capture remains open between this obstruction and the sufficient bound above. The example concerns a fixed old partition. Fresh exterior edges may connect missed cells, and the construction does not realize the first-pair law.</p>
+</main></body>
+</html>
