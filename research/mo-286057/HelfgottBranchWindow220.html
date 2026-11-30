@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closed-union witnesses for two-image giants at orders 220–222</title>
+<style>
+:root{color-scheme:light dark}
+body{font:1.05rem/1.6 Georgia,serif;max-width:76ch;margin:2.5rem auto;padding:0 1rem 2rem}
+h1,h2{line-height:1.2}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.25rem .55rem;text-align:left;border-bottom:1px solid gray}
+.eq{border-left:3px solid #59877e;padding:.3rem .75rem}
+</style>
+</head>
+<body>
+<h1>Closed-union witnesses for two-image giants at orders 220–222</h1>
+<p>Two independent relabelings with ordered 100-tuple relative error at most 1/16 give a component strictly larger than 90% of the order for the odd-component counts below. At order 220 the lower bounds are <strong>0.004250599</strong> for four odd components and <strong>0.008967874</strong> for six. Together with the matching and mark transfers at 220 and 221, the only profile left at these three orders is 222 vertices with two odd components.</p>
+
+<table>
+<thead><tr><th>Order</th><th>Odd-component counts certified here</th><th>Minimum lower bound</th></tr></thead>
+<tbody>
+<tr><td>220</td><td>Even counts from 4 to 72</td><td>0.000002866, at 40</td></tr>
+<tr><td>221</td><td>Odd counts from 3 to 73</td><td>0.000001404, at 41</td></tr>
+<tr><td>222</td><td>Even counts from 4 to 74</td><td>0.000000282, at 44</td></tr>
+</tbody>
+</table>
+
+<h2>Count unions of small components</h2>
+<p>Split each even source component into pairs and each odd source component into one triple and pairs. In the incidence graph joining the two images of these partitions, component size is the number of common labels. Each incidence component is contained in an original union component. If the source has <var>q</var> odd components, both partitions have <var>q</var> triples and (<var>n</var>−3<var>q</var>)/2 pairs. The relative permutation has tuple error δ=1/256 by the product of the two centered tuple densities. <a href="HelfgottNewFiniteGeneralWindow.html">Relative-law reduction</a></p>
+
+<p>A witness <var>W</var> is any closed set of labels, so it is a union of complete incidence components. Use every size <var>w</var> from <var>n</var>−201 through ⌈<var>n</var>/10⌉−1. These ranges are 19–21, 20–22 and 21–22 at the three orders. Put <var>c</var>=100−max <var>w</var>. For a fixed witness, order the components disjoint from it of size at most <var>c</var> by increasing size, breaking ties by label order. For each such component of size <var>s</var>, choose a cutoff ≤<var>s</var> and let <var>X</var> count its predecessors whose sizes are at most that cutoff. Charge 1−<var>X</var>+binom(<var>X</var>,2). Each charge is nonnegative and the first eligible component pays one.</p>
+
+<p>Let <var>S</var> be the sum over witnesses of one minus their charges. If there is any component of size at most <var>c</var> outside a witness, that witness contributes at most zero. A witness with no such component outside it must equal the union of all components of size at most <var>c</var>, since the witness has total size at most <var>c</var>. At most one witness can therefore contribute positively, and it contributes one.</p>
+
+<p>Let <var>H</var> count components of sizes <var>c</var>+1 through 100. When <var>H</var>=0, a positively contributing witness leaves at most 201 labels, all in components larger than 100. The remainder is consequently a single component, and its size exceeds 90% of <var>n</var>. When <var>H</var>≥1, it covers the possible positive contribution to <var>S</var>. Thus the pointwise bound is</p>
+<div class="eq">1{strict giant} ≥ <var>S</var> − <var>H</var>.</div>
+
+<h2>Rational expectations</h2>
+<p>A closed <var>w</var>-set with specified block lists on its two sides has uniform closure probability 1/binom(<var>n</var>,<var>w</var>). Given closure, the residual stub bijection is uniform with the reduced block counts. Multiply by the uniform mean for the disjoint residual component set, then sum over both choices of witness block lists. The residual recurrence counts connected stub bijections and divides by repeated-size factorials. <a href="HelfgottNewFiniteGeneralWindow.py">Exact component-count recurrence</a></p>
+
+<p>Every term involving one witness and up to three residual components is exposed using their total size. For a size-<var>s</var> component, predecessor cutoffs are restricted to <var>t</var> with <var>w</var>+<var>s</var>+2<var>t</var>≤100. The last component in the fixed order determines the charge for each unordered pair or triple, even when sizes tie. Relative error enters separately on each signed count. The checker chooses a cutoff using exact rational comparisons and also allows no predecessors. The tail <var>H</var> is charged unconditionally using component means through size 100.</p>
+
+<p>The six smallest certified counts use predecessor cutoffs of at most 20. Their lower bounds, in order (220,4), (220,6), (221,3), (221,5), (222,4), (222,6), are 0.004250599, 0.008967874, 0.006960896, 0.018773747, 0.001392572 and 0.006225179. For higher counts, the checker first tries the weighted closed-cut bound and otherwise uses the closed-union sieve with no predecessors.</p>
+
+<h2>Remaining profile</h2>
+<p>The closed-union bound at (222,2) is approximately −0.025332 with the tested cutoff. The unconditional large-component tail accounts for about 0.033444 of the charge there. The witness range is chosen to exclude two residual components larger than 100 by size alone. Using a smaller witness would require bounding that additional possibility.</p>
+<p>Run <code>python3 -B HelfgottBranchWindow220.py</code> to verify all 107 profiles in the table. The other profiles at these orders use the matching certificates, two common marks at (220,2), and one dummy at (221,1). <a href="HelfgottBranchWindow220.py">Runnable checker</a> · <a href="HelfgottFractionalProjectors.html">Matching certificates</a> · <a href="HelfgottMarkedProjectorAudit.html">Mark and dummy transfers</a></p>
+</body>
+</html>

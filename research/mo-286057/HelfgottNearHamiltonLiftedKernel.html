@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A weighted pair of cycle lengths forces a strict 90% giant</title>
+<style>
+body{font:17px/1.65 Georgia,serif;color:#242421;background:#faf9f5;margin:0}
+main{max-width:800px;margin:auto;padding:48px 24px 70px}
+h1,h2{line-height:1.2;color:#193937}
+h1{font-size:2.2em;margin:0 0 .6em}
+h2{margin:1.7em 0 .5em;font-size:1.4em}
+.eq{border-left:3px solid #45837a;background:#edf3ee;padding:.65em 1em;overflow:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:.45em .6em;border-bottom:1px solid #bdcbc2;text-align:right}
+th:first-child,td:first-child{text-align:left}a{color:#27645f}
+code{font-size:.86em}
+</style>
+<main>
+<h1>A weighted pair of cycle lengths forces a strict 90% giant</h1>
+<p>Two independent matching laws with relative error at most 1/16 on pins of up to 50 edges have a strict 90% giant with probability at least 0.064023 on 212 vertices and 0.022820 on 214 vertices. Weak permutation images of a fixed matching satisfy these pin bounds by summing their ordered tuple probabilities.</p>
+<h2>A weighted pair of overlay profiles</h2>
+<p>On 2<i>m</i> labels, assign weight one to a Hamiltonian overlay and weight two to a single shared edge together with a cycle on the other 2<i>m</i>−2 labels. Let <i>K</i> denote this kernel. Its mean divided by two bounds the probability of a strict 90% giant from below for <i>m</i>&gt;10. The constant eigenvalue is <i>h</i>[1+<i>m</i>/(<i>m</i>−1)], where <i>h</i> is the uniform Hamiltonian probability.</p>
+<h2>Cancellation on hook shapes</h2>
+<p>Write P(λ) for the product of 2<i>j</i>−<i>i</i> over zero-indexed boxes except the origin, D<sub>m</sub>=(2<i>m</i>−1)!!, and c<sub>λμ</sub>=[J<sub>μ</sub>]∂J<sub>λ</sub>/∂p₁. The eigenvalue of K on shape 2λ is</p>
+<div class="eq">[P(λ)+2 Σ<sub>μ</sub> c<sub>λμ</sub>P(μ)]/D<sub>m</sub>.</div>
+<p>The derivative marks the unique common edge on profile (<i>m</i>−1,1). The Hamiltonian product can survive only on shapes with third-row length at most one. A shape gaining a nonzero term from one deletion therefore either already belongs to this set or has the form (<i>a,b</i>,2,1<sup>z</sup>), with exactly one Hamiltonian child.</p>
+<p>For a hook (<i>a</i>,1<sup>k</sup>) with <i>a</i>≥2 and <i>k</i>≥1, the contents of its removable boxes are 2(<i>a</i>−1) and −<i>k</i>. Pieri gives <i>c</i>=(<i>a</i>−1)(2<i>a</i>+<i>k</i>)/(2<i>a</i>+<i>k</i>−2) on the arm and <i>m</i>−<i>c</i> on the leg. Direct substitution gives 1+2[<i>c</i>/(2(<i>a</i>−1))−(<i>m</i>−<i>c</i>)/<i>k</i>]=0. The pure column remains. At <i>m</i>=106 the enumeration has 2,809 nonconstant Hamiltonian shapes, 104 cancelled hooks, and 2,601 additional shapes.</p>
+<h2>Energy of the two laws</h2>
+<p>For residual shape ν after <i>s</i> common edges, the projector has eigenvalue D<sub>m−s</sub>c<sup>(s)</sup><sub>λν</sub>/(<i>s</i>!D<sub>m</sub>) under uniform normalization. The same-law energy is at most A<sub>s</sub> binom(<i>m</i>,<i>s</i>)D<sub>m−s</sub> dim(2ν)/D<sub>m</sub>, with A<sub>s</sub>=17/16 through 50 pins and the additional nesting factor D<sub>m−50</sub>/D<sub>m−s</sub> beyond 50. Cauchy–Schwarz charges each group of shapes assigned to this projector the largest ratio of absolute target eigenvalue to projector eigenvalue in that group, times the energy bound. For the added shapes, the assignment uses a Hamiltonian child to choose a projector and evaluates the entire path sum from the parent. A centered 50-pin projector controls the nonconstant low-degree group with energy at most 1/256. <a href="Helfgott206GiantCross.html">Lifted-projector proof</a></p>
+<p>Floating-point search chooses the assignment. An integer propagation on a mesh of 2<sup>−90</sup> rounds each positive path contribution down before the final rational charge calculation. This bounds the charged amount from above. <a href="HelfgottNearHamiltonLiftedKernel.py">Exact checker</a></p>
+<h2>Finite verification</h2>
+<table>
+<thead><tr><th scope="col">Vertices</th><th scope="col">Constant eigenvalue</th><th scope="col">High charge</th><th scope="col">Low charge</th><th scope="col">Absolute probability ≥</th></tr></thead>
+<tbody>
+<tr><th scope="row">212</th><td>0.173179827253</td><td>0.045131675546</td><td>5.225 × 10<sup>−7</sup></td><td>0.064023</td></tr>
+<tr><th scope="row">214</th><td>0.172359069778</td><td>0.126718159512</td><td>5.505 × 10<sup>−7</sup></td><td>0.022820</td></tr>
+</tbody>
+</table>
+<p>The probability lower bounds are rounded down. At 212 and 214 labels, the smaller of the two target cycle orders is 210 and 212 respectively. The checker also compares every eigenvalue, including omitted sectors, against exact zonal sums at four through eight pairs. At 216 labels, this assignment of projectors charges more than the constant eigenvalue. The verified range for this kernel is 212–214, restricted to even orders.</p>
+<p>Two further complements follow by applying ∂₁²/2 to count two common edges and [∂₁,[∂₁,D]]/2=∂₂ to count a width-two cycle. <a href="HelfgottFractionalProjectors.html">Four-profile certificate</a></p></main></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-image giants with odd components at finite orders</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#222b32;--rule:#bfc7ce;--eq:#f1f4f6;--link:#175781}
+@media(prefers-color-scheme:dark){:root{--bg:#171b20;--fg:#e4e9ed;--rule:#4c5964;--eq:#242b34;--link:#a7d9fb}}
+body{margin:2.5rem auto;padding:0 1.1rem 2rem;max-width:77ch;background:var(--bg);color:var(--fg);font:1.05rem/1.6 Georgia,serif}
+h1,h2{line-height:1.2}h2{margin-top:1.7em}a{color:var(--link)}
+.eq{padding:.5rem .8rem;background:var(--eq);overflow-wrap:anywhere}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.22rem .65rem;text-align:left;border-bottom:1px solid var(--rule)}
+@media print{h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Two-image giants with odd components at finite orders</h1>
+<p>For every isolate-free graph on 206–210 vertices with at least one odd-order component, two independent 100-tuple relabelings of relative error at most 1/16 have positive probability of producing a component of size strictly greater than 90% of the order. The proof also covers every positive odd-component count at 212 and the classes listed below through 219. It uses only the two-sided relative tuple law.</p>
+<p>For even orders 206, 208 and 210 with zero odd components, pairing vertices separately inside each source component reduces directly to the independent matching certificate. Thus a positive matching certificate at the stated strength and error completes that entire order. If all three matching rows hold, the earlier window through 205 extends through 210 for arbitrary isolate-free graphs. The matching input is undergoing a separate projector audit. <a href="Helfgott206GiantCross.html">Matching certificate</a> · <a href="HelfgottTwoImageOddWindow.py">Earlier window through 205</a></p>
+
+<h2>Refinement and relative law</h2>
+<p>Write <i>n</i> for the order and <i>q</i> for the number of odd-order source components. Split each even component into pairs and each odd component into one triple plus pairs. The resulting partition has <i>q</i> triples and (<i>n</i>−3<i>q</i>)/2 pairs. Every block lies inside a connected component of the source, so each component of the join of the two relabeled partitions lies inside a component of the original union. This argument uses paths in the original graphs to realize block connectivity. It applies also to two different source graphs with the same <i>q</i>.</p>
+<p>Pull back the join by the first relabeling. With the two source partitions now fixed, the relative map σ = π₁⁻¹π₂ has tuple error at most δ = 1/256. For any prescribed map between ordered <i>t</i>-tuples, its probability is the dot product of the two individual output distributions on ordered <i>t</i>-tuples. Write their densities as 1+<i>e</i>₁ and 1+<i>e</i>₂ with respect to uniform. The linear terms average to zero and |<i>e</i>₁<i>e</i>₂| ≤ 1/256. Summing tuple probabilities proves the same comparison for disjoint unions of cylinders of a common width at most 100.</p>
+<p>The join is the bipartite incidence multigraph on the source blocks, with a relabeling interpreted as a bijection of stubs. Its connected component sizes are counted in incidence edges. A specified collection of disjoint components of total size <i>s</i> is detected by summing the cylinders of its compatible connected stub bijections, using exactly <i>s</i> tuple positions. Hence each nonnegative component-set count of total size ≤100 has expectation within 1±δ of its uniform mean. All signed estimates below apply this comparison separately to their positive and negative terms.</p>
+
+<h2>Mark one cycle to bring the remaining sizes within budget</h2>
+<p>Choose an even witness size <i>w</i> with <i>n</i>−<i>w</i> ≤201 and 10<i>w</i>&lt;<i>n</i>. A witness is a whole component on <i>w</i> labels using only pair blocks in both colors. Write <i>M</i> for their number and <i>A</i> for {<i>M</i>≥1}. On <i>A</i>, remove one witness from the size count. At most one remaining component exceeds 100. On giant failure the remaining components of size ≤100 therefore have total size at least <i>n</i>/10−<i>w</i>. The needed integer mass is <i>d</i> = ⌈<i>n</i>/10⌉−<i>w</i>.</p>
+<p>The first bound charges the sum of the truncated sizes min(1, <i>s</i>/(<i>n</i>/10−<i>w</i>)) of those remaining components. For size <i>w</i>, the expected count on <i>A</i> is bounded by the unconditional count of all size-<i>w</i> components minus a lower bound on P(<i>A</i>). At every other size, count sets of one component with a disjoint witness.</p>
+<p>The second bound charges every inclusion-minimal set of remaining components whose sizes sum to at least <i>d</i>. These are either a single component of size <i>d</i> through 100 or a multiset of smaller components with total size at least <i>d</i> and total minus the smallest size less than <i>d</i>. A candidate set is charged only when a witness exists disjoint from it. Let <i>K</i> count such candidates in the full incidence graph. On <i>A</i> and giant failure, <i>K</i>≥1.</p>
+<p>To correct for overlap, let <i>T</i> count components with sizes in [<i>d</i>,30] other than <i>w</i>, multiplied by 1<sub><i>A</i></sub>. Each contributes a singleton candidate to <i>K</i>. The pointwise upper bound on joint witness presence and giant failure becomes</p>
+<p class="eq"><i>K</i> − binom(<i>T</i>,2) + binom(<i>T</i>,3).</p>
+<p>For <i>T</i>=0 this is <i>K</i>. For <i>T</i>≥1, the three-term Bonferroni expression with first term <i>T</i> is at least one, and <i>K</i>≥<i>T</i>. Two and three marked components in this size range use at most 90 positions before any witnesses are specified. The correction is what gives a positive bound for <i>q</i>=1 at 209 and <i>q</i>=2 at 212.</p>
+
+<h2>Exact counting</h2>
+<p>Uniform means use the connected-bijection recurrence from the earlier window. For specified left and right block lists of equal weight <i>s</i>, begin with <i>s</i>! bijections and subtract each proper connected component containing a fixed left block, times the factorial of the remaining size. Choosing the two block lists gives the uniform expected count after division by (<i>n</i>)<sub><i>s</i></sub>. For several components, remove them successively, updating each color’s pair and triple counts. Divide by the factorial of each repeated size multiplicity to count unordered sets.</p>
+<p>For a candidate component set <i>S</i>, apply Bonferroni to the number of witnesses disjoint from <i>S</i>. The unsigned <i>r</i>-th term counts <i>S</i> together with an unordered set of <i>r</i> compatible witnesses. Under uniformity it factors as the mean of binom(<i>M</i>,<i>r</i>) times the mean candidate count in the residual profile on <i>n</i>−<i>rw</i> labels and <i>q</i> triples per color. The verifier uses odd truncations for upper bounds, even truncations for lower bounds, and only terms with total size ≤100. It uses an even truncation of at most eight terms for the lower bound on P(<i>A</i>).</p>
+<p>For larger <i>q</i> the earlier weighted closed-set estimate is cheaper. On giant failure the total size of components up to ⌊<i>n</i>/2⌋ is at least <i>n</i>/10. Charge each closed set of size <i>s</i> in that range with weight min(1,10<i>s</i>/<i>n</i>). For specified closed block lists of size <i>s</i> on the two sides, test that the first min(<i>s</i>,100) left stubs have images in the right list. This gives the necessary event’s uniform probability (<i>s</i>)<sub>min(<i>s</i>,100)</sub>/(<i>n</i>)<sub>min(<i>s</i>,100)</sub>, with upper comparison factor 1+δ. All positive margins in the table were checked over the rationals.</p>
+
+<h2>Certified odd-component counts</h2>
+<p>The table ranges over all positive <i>q</i> with 3<i>q</i>≤<i>n</i> and <i>q</i>≡<i>n</i> mod 2. The minimum bounds are rounded down across the covered counts. At orders 4–210 where both-image coverage holds, two is worst-case optimal since a single image of the partition into pairs, with one triple at odd orders, need not have a giant.</p>
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Counts outside this certificate</th><th scope="col">Minimum lower bound</th></tr></thead>
+<tbody>
+<tr><td>206</td><td>None</td><td>0.02597</td></tr>
+<tr><td>207</td><td>None</td><td>0.01876</td></tr>
+<tr><td>208</td><td>None</td><td>0.00888</td></tr>
+<tr><td>209</td><td>None</td><td>0.00507</td></tr>
+<tr><td>210</td><td>None</td><td>0.00258</td></tr>
+<tr><td>211</td><td>1</td><td>0.00212</td></tr>
+<tr><td>212</td><td>None</td><td>0.000225</td></tr>
+<tr><td>213</td><td>1</td><td>0.000153</td></tr>
+<tr><td>214</td><td>2</td><td>0.00000703</td></tr>
+<tr><td>215</td><td>1</td><td>0.0000388</td></tr>
+<tr><td>216</td><td>2</td><td>0.00000338</td></tr>
+<tr><td>217</td><td>1, 3</td><td>0.00000235</td></tr>
+<tr><td>218</td><td>2, 4</td><td>0.000000125</td></tr>
+<tr><td>219</td><td>1, 3</td><td>0.0000000809</td></tr>
+</tbody>
+</table>
+
+<h2>Single odd component and a Hamiltonian input</h2>
+<p>There is also a transfer independent of the sieve when <i>n</i> is odd and <i>q</i>=1. Pair all but a single marked vertex in its source component and pair every other component internally. Add one dummy label and match it to the mark. Extend each independent relabeling by fixing the dummy. The extension of a uniform permutation of the real labels gives a uniform perfect matching of all <i>n</i>+1 labels, since permutations fixing the dummy act transitively on perfect matchings. A prescribed <i>s</i>-pin event for <i>s</i>≤50 is a union of disjoint cylinders on at most 2<i>s</i> real labels. This preserves the same pin error; if the pin includes the dummy edge, only 2<i>s</i>−1 real labels are prescribed. A spanning alternating cycle on <i>n</i>+1 leaves a spanning path on the real labels after deleting the dummy. Each surviving pair lies inside its original connected component. This gives spanning connectivity at odd order <i>n</i> with one odd component whenever the pin-based Hamiltonian certificate holds at <i>n</i>+1. For instance, a future positive row at 212 would cover the missing <i>q</i>=1 case at 211.</p>
+<p>Run <code>python3 -B HelfgottNewFiniteGeneralWindow.py</code> for the odd-block certificate. <a href="HelfgottNewFiniteGeneralWindow.py">Exact checker</a></p>
+</main>
+</body>
+</html>

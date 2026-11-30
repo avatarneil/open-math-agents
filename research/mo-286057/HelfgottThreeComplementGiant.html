@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giant matching cycles with a three-edge complement</title>
+<style>
+body{max-width:52rem;margin:3rem auto;padding:0 1.25rem;font:1.08rem/1.55 system-ui,sans-serif;color:#213046}
+h1,h2{line-height:1.18;color:#142137} h2{margin-top:2rem}
+table{border-collapse:collapse;width:100%} th,td{text-align:left;padding:.55rem;border-bottom:1px solid #ccd4de}
+.eq{font:1.08rem/1.5 Georgia,serif;background:#f1f4f8;padding:.75rem 1rem;overflow-x:auto}
+code{overflow-wrap:anywhere} a{color:#124d96}
+</style>
+</head>
+<body>
+<main>
+<h1>Giant matching cycles with a three-edge complement</h1>
+<p id="result"><strong>At 220 vertices the probability of an alternating cycle on at least 214 vertices is at least 0.062982013.</strong> This holds for two independent perfect-matching laws with every prescribed set of up to 50 disjoint edges within relative error 1/16 of its uniform probability. The same assumption follows for images of fixed matchings under independent permutation laws satisfying the ordered 100-tuple bounds. A prescribed matching event is a disjoint union of ordered image assignments on the prescribed endpoints, and shorter assignments follow by summation.</p>
+<p>Give weights (2/3, 1, 1, 1, 0, 1, 1) to the profiles (110), (109,1), (108,1,1), (108,2), (107,1,1,1), (107,2,1), and (107,3) respectively. The weights are nonnegative, and their maximum is one. The shortest selected cycle has 214 vertices, which exceeds 90% of 220.</p>
+<h2>Exact shell spectra</h2>
+<p>Write J<sub>λ</sub> for the integral Jack polynomial at α = 2 with coefficient one on p<sub>1</sub><sup>m</sup>. Its coefficient on p<sub>ρ</sub> is the adjacency eigenvalue of the overlay shell ρ on the matching constituent indexed by 2λ. The uniform-measure operator divides this eigenvalue by (2m−1)!!. Measure all eigenvalues below in units of the Hamiltonian valency H<sub>m</sub> = 2<sup>m−1</sup>(m−1)!.</p>
+<p>Let D denote the Jack operator with eigenvalue equal to the sum of the contents over λ, where the content at zero-based row i and column j is 2j−i. Its second-order term is a sum of p<sub>i+j</sub>∂<sub>i</sub>∂<sub>j</sub>. Its first-order term quadratic in the power sums is ½∑<sub>i,j≥1</sub>(i+j)p<sub>i</sub>p<sub>j</sub>∂<sub>i+j</sub>, and its other first-order term is linear in the power sums. Consequently [∂<sub>a</sub>,[∂<sub>b</sub>,D]] = (a+b)∂<sub>a+b</sub>.</p>
+<p>The operators that mark each complement are ∂<sub>1</sub><sup>3</sup>/6, ∂<sub>1</sub>∂<sub>2</sub>, and ∂<sub>3</sub>. Apply each to J<sub>λ</sub> and extract p<sub>m−3</sub>. The first marking has factor 1/6. The second uses 2∂<sub>2</sub> = [∂<sub>1</sub>,[∂<sub>1</sub>,D]], producing the difference of the first two removed contents. For the third, use 3∂<sub>3</sub> = [∂<sub>1</sub>,[∂<sub>2</sub>,D]]. The two terms act along a path with contents x,y,z and give a difference of (x−y)(x+y)/2 and (y−z)(y+z)/2.</p>
+<p>For each three-step deletion path let μ be its endpoint and q its probability under the normalized one-box derivative. Define R(μ) = [p<sub>m−3</sub>]J<sub>μ</sub>/H<sub>m−3</sub>. The contribution of this path to the shell eigenvalue is qR(μ)m/(48(m−3)) times the multiplier below. The common factor uses (m)<sub>3</sub>H<sub>m−3</sub>/H<sub>m</sub> = m/(8(m−3)).</p>
+<table>
+<thead><tr><th scope="col">Overlay profile</th><th scope="col">Path multiplier</th><th scope="col">Constant-sector multiplier</th></tr></thead>
+<tbody>
+<tr><td>(m−3,1,1,1)</td><td>1</td><td>1</td></tr>
+<tr><td>(m−3,2,1)</td><td>3(x−y)</td><td>6</td></tr>
+<tr><td>(m−3,3)</td><td>x²−2y²+z²</td><td>8</td></tr>
+</tbody>
+</table>
+<p>The Hamiltonian coefficient is the product of contents outside the origin. It vanishes when μ contains the box at row 2 and column 1. Therefore every possibly active λ has at most three boxes outside its first two rows and first column. This gives a deletion-closed enumeration for the certificate, including zero eigenvalues within that enumeration. Exact comparison against independent zonal Gram–Schmidt covers all seven profiles and all partitions at widths 7, 8 and 9.</p>
+<h2>Hook cancellation</h2>
+<p>For λ = (a,1<sup>ℓ</sup>) with a ≥ 4 and ℓ ≥ 3, divide each shell eigenvalue by the Hamiltonian eigenvalue. In profile order (m), (m−1,1), (m−2,1,1), (m−2,2) and the three rows above, the ratios are</p>
+<div class="eq">(1, −1/2, 1/8, −1/4, −1/48, 1/8, −1/6).</div>
+<p>To obtain this row, put t = 2a+ℓ−2. Each arm deletion contributes (t+2)/(2t) after multiplying its derivative coefficient by the ratio of Hamiltonian content products. Each leg deletion contributes −(t+1)/t. Update t by −2 or −1 respectively, then sum the two- or three-step products with the corresponding commutator weights. All hook paths of length up to three are available under the given size restrictions. The chosen weights have dot product zero with this row and cancel all 104 such hooks at width 110. The boundary hooks use their individual values from the same path formulas.</p>
+<h2>Fractional projector cover</h2>
+<p>Use the normalized lifted projectors from the earlier fractional cover. A projector seeded at residual shape ν and width k has eigenvalue equal to the probability of reaching ν from λ by m−k one-box deletions. Let E<sub>ν</sub> bound its energy for either matching law. Each supplied charge w<sub>ν</sub> purchases w<sub>ν</sub>/E<sub>ν</sub> units of the projector. For each nonconstant λ the checker requires the sum of purchased eigenvalues to dominate the absolute target eigenvalue. Consequently Cauchy–Schwarz on the two matching densities limits the absolute error in the weighted shell expectation by the total charge, in Hamiltonian units.</p>
+<p>At 48 or 49 prescribed edges, the search also uses the residual energy bound from commuting transpositions. Write H for the number of residual shared edges and k for the residual width. If the spherical overlap is bounded above by a + H/k, the normalized energy divided by the residual dimension is at most a(1+ε²) + (1+ε)/(2k−1). This follows by summing the available one-more-pin marginal over the edges of one residual matching and averaging over the prescribed pins. The same argument applies for either pin count. <a href="HelfgottResidualPinEnergy.html">Residual energy proof</a></p>
+<p>The checker computes a using the side bounds on the squared overlap from all moving flips and from an independent set of moving flips. On the latter set, the number S of minus signs has factorial moments determined by the spherical values of products of j disjoint switches. The polynomial bound minimizes E[P(S)²] over polynomials of degree at most seven with P(0) = 1. For the needed spherical values up to 14 switches, remove ordinary shared edges using the one-box derivative. At residual width 2j, apply the ∂<sub>2</sub> commutator, then use the value for j−1 switches. Dividing by the one-row coefficient leaves the path multiplier (x−y)/2. The integer square-root step rounds the upper bound up before taking the affine intercept a.</p>
+<p>The checker propagates integer lower bounds on purchased eigenvalues, floors each positive transition, and multiplies the charges by the worst exact demand-to-cover ratio. The probability lower bound is the Hamiltonian probability times the resulting constant-sector margin. The maximum shell weight is one, so each overlay contributes at most its indicator of having the required giant. The checker floors the final absolute probability to billionths.</p>
+<h2>Reproducing the finite bound</h2>
+<p>The certificate uses twelve residual projectors with widths 59, 60 and 61. For the first four shells and the lifted eigenvalues it imports the base projector routines. It verifies the remaining spectrum, all cover inequalities, and the final floor with rational and integer arithmetic. Run <code>python3 HelfgottThreeComplementGiant.py</code> to reproduce <code>N=220, probability &gt;= 62982013/10^9</code>. Run <code>python3 HelfgottThreeComplementGiant.py --check-spectrum</code> to compare the shell eigenvalues and switch-moment recurrence with independent exact zonal sums. SciPy is used only for optional search.</p>
+<p><a href="HelfgottThreeComplementGiant.json">Rational certificate data</a> · <a href="HelfgottThreeComplementGiant.py">Exact checker</a> · <a href="HelfgottFractionalProjectors.py">Base projector routines</a> · <a href="Helfgott206GiantCross.html">Projector energy argument</a></p>
+</main>
+</body>
+</html>

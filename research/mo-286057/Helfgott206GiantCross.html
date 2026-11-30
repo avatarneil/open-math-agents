@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifted projectors at 206</title>
+<style>
+:root { --fg: #17212a; --bg: #ffffff; --eq: #f2f5f7; --rule: #cbd5dd; --link: #174d78; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fg: #dde4ea; --bg: #12171c; --eq: #1d252c; --rule: #34414c; --link: #8cc0ea; } }
+:root[data-theme="dark"] { --fg: #dde4ea; --bg: #12171c; --eq: #1d252c; --rule: #34414c; --link: #8cc0ea; }
+body { max-width: 49rem; margin: 3rem auto; padding: 0 1rem; font: 1.08rem/1.55 Georgia, serif; color: var(--fg); background: var(--bg); }
+h1, h2 { line-height: 1.2; }
+.eq { overflow-x: auto; padding: .6rem .8rem; background: var(--eq); }
+table { width: 100%; border-collapse: collapse; display: block; overflow-x: auto; }
+th, td { padding: .3rem .5rem; text-align: left; border-bottom: 1px solid var(--rule); }
+a { color: var(--link); }
+</style>
+</head>
+<body>
+<main>
+<h1>Lifted projectors force a Hamiltonian overlay at N = 206, 208 and 210</h1>
+<p><b>Result.</b> Take two independent permutation laws on 206 points whose 100-tuple marginals each have relative error at most 1/16. Their matching images then form a Hamiltonian overlay with probability at least 0.0806. A Hamiltonian component has width 103, which is at least 93, so a component larger than 0.9<i>N</i> occurs with positive probability. The same certificate gives at least 0.0710 at <i>N</i> = 208 and 0.0374 at <i>N</i> = 210, and its tested bounds at 212 and 220 are inconclusive. This settles the independent-law matching case at the three even orders 206–210 left open in first open even orders, using only product structure and the given marginals.</p>
+<p>The new ingredient is a PSD kernel that conditions on <i>s</i> common pins and projects the residual overlay onto one constituent ν. It bounds the energies of the near-column, hook and middle shapes, which the atom cap in <a href="HelfgottIndependentWindowSpectrum.html">independent window spectra</a> charged at about 10<sup>51</sup>. Every inequality behind the verdict is checked in exact rational arithmetic. The proof is written mathematics and nothing is kernel-checked.</p>
+
+<h2>Setting</h2>
+<p>Write <i>N</i> = 2<i>m</i>, <i>B</i> = 50, ε = 1/16, <i>D</i><sub><i>k</i></sub> = (2<i>k</i>−1)!! and <i>p</i><sub><i>s</i></sub> = <i>D</i><sub><i>m</i>−<i>s</i></sub>/<i>D</i><sub><i>m</i></sub>. Let <i>f</i> and <i>g</i> be the densities of the two matching images relative to the uniform law. Every <i>s</i>-pin with <i>s</i> ≤ <i>B</i> has probability in [(1−ε)<i>p</i><sub><i>s</i></sub>, (1+ε)<i>p</i><sub><i>s</i></sub>]. For λ ⊢ <i>m</i>, the projection of <i>f</i> onto the constituent with Specht shape 2λ is <i>f</i><sub>λ</sub>. As in the window note, write <i>h</i><sub>λ</sub> for the Hamiltonian eigenvalue in uniform normalization. Its magnitude is |∏(2<i>j</i>−<i>i</i>)|/<i>D</i><sub><i>m</i></sub> over the zero-based cells other than (0,0), so it vanishes unless λ<sub>3</sub> ≤ 1. Then</p>
+<div class="eq">Pr(Hamiltonian) = <i>h</i><sub>0</sub> + Σ<sub>λ ≠ (<i>m</i>)</sub> <i>h</i><sub>λ</sub>⟨<i>f</i><sub>λ</sub>, <i>g</i><sub>λ</sub>⟩,  with <i>h</i><sub>0</sub> = 0.087429 at <i>m</i> = 103.</div>
+<p>The surviving shapes are (<i>a</i>, <i>b</i>, 1<sup><i>k</i></sup>). There are 1275 nontrivial ones of degree <i>m</i>−λ<sub>1</sub> ≤ 50 and 1377 of degree above 50. The high-degree set includes the column (1<sup>103</sup>) and the two-row shape (52,51). Neither the cut envelopes nor the margin <i>b</i> from the window note is used here.</p>
+
+<h2>The lifted projector kernel</h2>
+<p>Fix <i>s</i> and a partition ν ⊢ <i>m</i>−<i>s</i>. For an <i>s</i>-pin <i>Q</i>, let <i>P</i><sub>ν</sub><sup><i>Q</i></sup> be the ν-isotypic projector on matchings of the 2(<i>m</i>−<i>s</i>) labels outside <i>Q</i>. Define</p>
+<div class="eq"><i>K</i><sub><i>s</i>,ν</sub>(<i>x</i>,<i>y</i>) = Σ<sub><i>Q</i> ⊂ <i>x</i> ∩ <i>y</i></sub> <i>P</i><sub>ν</sub><sup><i>Q</i></sup>(<i>x</i>−<i>Q</i>, <i>y</i>−<i>Q</i>).</div>
+<p><b>PSD.</b> Each summand is 1<sub><i>Q</i>⊂<i>x</i></sub>1<sub><i>Q</i>⊂<i>y</i></sub> times a projector kernel on the residual space, so each summand is PSD. The kernel is invariant under relabeling, so it is diagonal on the multiplicity-free constituents and its eigenvalues are nonnegative.</p>
+<p><b>Eigenvalue.</b> Let <i>c</i><sub>λν</sub> be the coefficient of <i>J</i><sub>ν</sub> in ∂<sup><i>s</i></sup><i>J</i><sub>λ</sub>/∂<i>p</i><sub>1</sub><sup><i>s</i></sup>, for Jack polynomials at α = 2. The raw eigenvalue of <i>K</i><sub><i>s</i>,ν</sub> on λ, summed over <i>y</i>, is <i>D</i><sub><i>m</i>−<i>s</i></sub><i>c</i><sub>λν</sub>/<i>s</i>!. To see this, recall that Σ<sub>ρ</sub> |class ρ| ω<sub>λ</sub>(ρ) <i>p</i><sub>ρ</sub> = <i>J</i><sub>λ</sub> in the matching scheme. The operator ∂<sup><i>s</i></sup>/∂<i>p</i><sub>1</sub><sup><i>s</i></sup> sends <i>p</i><sub>ρ</sub> to <i>s</i>!·binom(<i>c</i><sub>1</sub>(ρ), <i>s</i>)·<i>p</i><sub>ρ−1<sup><i>s</i></sup></sub>, which marks <i>s</i> common edges. A residual kernel <i>k</i> acts on power sums by the functional <i>p</i><sub>ρ′</sub> ↦ <i>k</i>(ρ′), and this functional sends <i>J</i><sub>ν′</sub> to the raw eigenvalue of <i>k</i> on ν′. For <i>k</i> = <i>P</i><sub>ν</sub> that eigenvalue is <i>D</i><sub><i>m</i>−<i>s</i></sub> at ν′ = ν and 0 elsewhere. The coefficients <i>c</i><sub>λν</sub> are sums over box-adding chains from ν to λ of Stanley's column Pieri weights for <i>p</i><sub>1</sub>, transferred to ∂ by α-adjointness. The checker confirms the formula against brute-force zonal spherical sums in all 319 cases at <i>m</i> = 6.</p>
+<p><b>Energy.</b> Since |ω<sub>ν</sub>| ≤ 1, a projector satisfies <i>E</i><sub><i>u</i>⊗<i>u</i></sub><i>P</i><sub>ν</sub> = ‖<i>P</i><sub>ν</sub><i>u</i>‖² ≤ dim(2ν) for any probability density <i>u</i>. Conditioning on <i>Q</i> ⊂ <i>x</i> gives</p>
+<div class="eq"><i>E</i><sub><i>f</i>⊗<i>f</i></sub><i>K</i><sub><i>s</i>,ν</sub> = Σ<sub><i>Q</i></sub> Pr(<i>Q</i>)² <i>E</i><sub><i>f</i>|<i>Q</i> ⊗ <i>f</i>|<i>Q</i></sub><i>P</i><sub>ν</sub> ≤ <i>A</i><sub><i>s</i></sub> binom(<i>m</i>,<i>s</i>) <i>p</i><sub><i>s</i></sub> dim(2ν),</div>
+<p>because Σ<sub><i>Q</i></sub> Pr(<i>Q</i>) = binom(<i>m</i>,<i>s</i>) for every law. Here <i>A</i><sub><i>s</i></sub> = 1+ε for <i>s</i> ≤ 50. For <i>s</i> &gt; 50, nesting an <i>s</i>-pin over a 50-pin gives the cap <i>A</i><sub><i>s</i></sub> = (1+ε)<i>D</i><sub><i>m</i>−50</sub>/<i>D</i><sub><i>m</i>−<i>s</i></sub>, which gives the extra factor 105 for <i>m</i> = 103 at <i>s</i> = 51. Consequently</p>
+<div class="eq">‖<i>f</i><sub>λ</sub>‖² ≤ <i>A</i><sub><i>s</i></sub> · <i>m</i>!/(<i>m</i>−<i>s</i>)! · dim(2ν) / <i>c</i><sub>λν</sub>, and likewise for <i>g</i>.</div>
+<p><b>Grouping.</b> Let <i>e</i><sub>λ</sub> be the eigenvalues of one kernel and let <i>G</i> be the shapes assigned to it. Cauchy–Schwarz gives Σ<sub><i>G</i></sub>|<i>h</i><sub>λ</sub>⟨<i>f</i><sub>λ</sub>,<i>g</i><sub>λ</sub>⟩| ≤ max<sub><i>G</i></sub>(|<i>h</i><sub>λ</sub>|/<i>e</i><sub>λ</sub>)·√(<i>E</i><sub><i>ff</i></sub><i>K</i>·<i>E</i><sub><i>gg</i></sub><i>K</i>). The two laws enter only through their own same-law energies, which is where independence is used. Each kernel therefore costs the largest single-shape charge in its group, not the sum.</p>
+<p>Special cases recover earlier tools. A one-row ν gives the common-pin kernels <i>F</i><sub><i>s</i></sub>. Taking ν to be the column at <i>s</i> = 0 gives the column charge. The residual kernels (−1)<sup><i>m</i>′+<i>C</i>′</sup>(2<i>j</i>)<sup><i>C</i>′</sup> and <i>z</i><sup><i>C</i>′</sup> are positive combinations of the projectors.</p>
+
+<h2>Low degree</h2>
+<p>For 1 ≤ <i>m</i>−λ<sub>1</sub> ≤ <i>s</i> ≤ 50, the pin kernel <i>F</i><sub><i>s</i></sub> has eigenvalue θ<sub><i>s</i></sub>(λ) = <i>c</i><sub>λ,(<i>m</i>−<i>s</i>)</sub>(<i>m</i>−<i>s</i>)!/<i>m</i>!. Its centered energy is the variance of Pr(<i>Q</i>)/<i>p</i><sub><i>s</i></sub>, which is at most ε². Each shape takes its best <i>s</i>, and the shapes are grouped by <i>s</i>. The total low-degree charge is 3.4·10<sup>−6</sup>.</p>
+
+<h2>Certificate</h2>
+<p>For each shape, floating point picks the cheapest (<i>s</i>, ν) among all ν ⊂ λ. Every chosen <i>c</i><sub>λν</sub>, dimension, cap and charge is then recomputed over Q, and the totals are exact rationals.</p>
+<table>
+<tr><th><i>N</i></th><th>ε</th><th><i>h</i><sub>0</sub></th><th>High-degree charge</th><th>Kernels</th><th>Low-degree charge</th><th>Pr(Hamiltonian) ≥</th></tr>
+<tr><td>206</td><td>1/16</td><td>0.087429</td><td>0.0068205</td><td>65</td><td>3.4·10<sup>−6</sup></td><td><b>0.080605</b></td></tr>
+<tr><td>206</td><td>0</td><td>0.087429</td><td>0.0064193</td><td>65</td><td>0</td><td>0.081009</td></tr>
+<tr><td>208</td><td>1/16</td><td>0.087006</td><td>0.015919</td><td>66</td><td>3.4·10<sup>−6</sup></td><td>0.071084*</td></tr>
+<tr><td>210</td><td>1/16</td><td>0.086590</td><td>0.049100</td><td>69</td><td>3.4·10<sup>−6</sup></td><td>0.037486*</td></tr>
+<tr><td>212</td><td>1/16</td><td>0.086180</td><td>0.175</td><td>70</td><td></td><td>fails (−0.089)</td></tr>
+<tr><td>220</td><td>1/16</td><td>0.084594</td><td>22.95</td><td>77</td><td></td><td>fails</td></tr>
+</table>
+<p>* These rows were obtained by the same floating-point search, with the 206 rows' exact recheck as the template. <code>--m 104</code> and <code>--m 105</code> rerun them exactly, which was not done here. The 206 margin leaves a factor of more than 10 against the charge. At 206 the most expensive kernels cost 2.7·10<sup>−3</sup> each. Examples are the hook (39,1<sup>63</sup>) with <i>s</i> = 50 and ν = (31,1<sup>22</sup>), the column with ν = (1<sup>53</sup>), and (52,51) with ν = (27,26).</p>
+
+<h2>Checks against the claim</h2>
+<ul>
+<li>The checker compares the fast (<i>a</i>,<i>b</i>,1<sup><i>k</i></sup>) recursion with the generic Pieri sum, and the closed-form norms and dimensions with hook formulas. At <i>m</i> = 103, exact and floating-point <i>c</i><sub>λν</sub> agree for the worst kernels, and the largest chain weight is 1.5·10<sup>57</sup>, with no overflow.</li>
+<li>Extreme laws do not break the energy bounds. Over LP vertices of the exact-pin polytope (<i>m</i> = 5 with <i>B</i> = 1, 2, 3, and <i>m</i> = 6 with <i>B</i> = 2), ‖<i>f</i><sub>λ</sub>‖² reached at most 0.39 of the best bound.</li>
+<li>The small-order lower bounds are consistent with direct search. At <i>m</i> = 5, the per-shape version of the bound gives 0.113 (<i>B</i> = 2) and 0.356 (<i>B</i> = 3). The alternating-LP minima over product laws are 0.372 and 0.398, so the bound never exceeds the search value.</li>
+</ul>
+<p><b>Relation to the giant event.</b> The certificate uses the Hamiltonian kernel, a sub-event of the event that a component has width at least 93. The giant indicator is exactly Σ<sub><i>w</i>≥93</sub><i>C</i><sub><i>w</i></sub>, but its eigenvalues are nonzero on every shape, not only on those with λ<sub>3</sub> ≤ 1. That route would raise the baseline from 0.087 to 0.335 but needs more of the spectrum. It is the natural next step for 212 and above. There, the binding shapes are hooks around (40,1<sup>63</sup>) together with the middle shapes, and the bound Pr(<i>Q</i>)² ≤ <i>A</i><sub><i>s</i></sub><i>p</i><sub><i>s</i></sub>Pr(<i>Q</i>) wastes the residual conditional structure.</p>
+<p>Checker: <a href="Helfgott206GiantCross.py">Helfgott206GiantCross.py</a> (about 11 minutes for both ε values at 206; <code>--quick</code> runs the <i>m</i> = 6 validations in seconds). It imports <code>MatchingAssociationBounds.py</code> for the brute-force zonal functions. Background: <a href="HelfgottIndependentWindowSpectrum.html">independent window spectra</a>, <a href="HelfgottFirstOrderProductWitness.html">conditioned product witness</a>, deletion induction, product entropy audit.</p>
+</main>
+</body>
+</html>

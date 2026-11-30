@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-spanning matching profiles and the finite graph window</title>
+<style>
+:root{color-scheme:light dark}
+body{font:1.05rem/1.6 Georgia,serif;max-width:78ch;margin:2.5rem auto;padding:0 1rem 2rem}
+h1,h2{line-height:1.2}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.25rem .55rem;text-align:left;border-bottom:1px solid gray}
+.eq{border-left:3px solid #59877e;padding:.3rem .75rem}
+@media print{h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Near-spanning matching profiles and the finite graph window</h1>
+<p>At order 214, two independent 100-tuple relabelings with relative error at most 1/16 produce a strict 90% giant with probability at least <b>0.009895</b> when the graph has exactly two odd components. The argument counts pure pair cycles of sizes 14, 16 and 18. Together with the matching rows and the dummy transfer at 211 and 213, this completes the isolate-free graph window through 214. The even orders 206, 208 and 210 with zero odd components use the earlier Hamiltonian rows. The same sieve also covers three odd components at order 217 and four at order 218.</p>
+
+<h2>Dummy transfer at 211 and 213</h2>
+<p>In each copy, pair vertices internally in their source components, leaving one marked vertex in the unique odd component. Pair that mark to a new dummy. Relabel the real vertices and fix the dummy. The uniform real permutation pushes forward to a uniform perfect matching because permutations fixing the dummy act transitively on perfect matchings. For any specified set of at most 50 disjoint edges, enumerate the real input vertices sent to their real endpoints. These disjoint cylinders use at most 100 real tuple entries, or at most 99 if an edge contains the dummy. The matching-pin error remains 1/16 and the two image laws remain independent.</p>
+<table>
+<thead><tr><th scope="col">Dummy location</th><th scope="col">Real labels kept at 211</th><th scope="col">Real labels kept at 213</th></tr></thead>
+<tbody>
+<tr><th scope="row">Spanning alternating cycle</th><td>211</td><td>213</td></tr>
+<tr><th scope="row">Long cycle with a shared edge outside</th><td>209</td><td>211</td></tr>
+<tr><th scope="row">Shared edge outside the long cycle</th><td>210</td><td>212</td></tr>
+</tbody>
+</table>
+<p>Removing the dummy from a cycle leaves a path, and any cycle avoiding the dummy survives intact. Every surviving matched pair belongs to a single source component in its own image. Replacing those pairs by paths in the original components preserves connectivity. The smallest sizes in the table exceed 189.9 and 191.7, respectively. Thus the same probability lower bounds of 0.064023 and 0.022820 transfer from 212 and 214. <a href="HelfgottNearHamiltonLiftedKernel.html">Two matching profiles</a></p>
+
+<h2>Audit of the existing certificates</h2>
+<p>For the matching kernel, the single-pin lift counts profile (m−1,1) once, since its shared edge is unique. Differentiating the zonal expansion in p₁ performs that marking. The only newly contributing diagrams are those for which a single deletion removes the first vanishing content cell, giving shape (a,b,2,1,…,1). The absolute spectral charge uses the same PSD energy estimate for each image law and takes a maximum within each projector group. The residual shape determines the pin count for fixed m. Downward rounding of the positive Pieri sums increases every charged ratio. The small-order exact zonal checks include omitted sectors. The exact reruns reproduced 0.064023 at 212 and 0.022820 at 214, rounded down. For a source graph with zero odd components, pairing every component internally reduces the graph claim to the matching rows at that order. The matching HTML has damaged math escapes in its early formulas, while its checker uses the corresponding clean arithmetic. <a href="HelfgottNearHamiltonLiftedKernel.py">Matching checker</a> · <a href="Helfgott206GiantCross.html">Projector and earlier even rows</a></p>
+<p>The finite graph sieve applies the 1/256 relative error to each nonnegative tuple count before taking signed sums. The disjoint witness moments leave the prescribed residual block profile, and the recurrence divides by repeated-size factorials to count unordered sets. The linear charge at the witness size correctly subtracts one witness on each outcome with a witness. The exact rerun reproduced every positive-q row at 206–214. Its only omitted cases in that interval were (211,1), (213,1) and (214,2). <a href="HelfgottNewFiniteGeneralWindow.html">Finite graph sieve</a> · <a href="HelfgottNewFiniteGeneralWindow.py">Original graph checker</a></p>
+
+<h2>Count several witness sizes and charge the tail once</h2>
+<p>Write A(w), or A<sub>w</sub>, for the event that a pure pair cycle of size w exists. Use witness sizes W = {14,16,18} at 214 and a common cap c = 100 − max W = 82. Write H for the count of components of sizes c+1 through 100. If A<sub>w</sub> holds, removing a witness leaves at most 201 labels. At most one residual component exceeds 100. If the strict giant fails, the residual components of size at most 100 therefore carry at least d<sub>w</sub> = ⌈n/10⌉ − w labels.</p>
+<p>On H = 0, the residual failure has either a singleton component of size d<sub>w</sub> through c or an inclusion-minimal set of components of smaller sizes reaching total d<sub>w</sub>. Count a candidate only when it has a disjoint witness of size w. Call the local upper bound B<sub>w</sub>. Its construction below gives B<sub>w</sub> ≥ 0, B<sub>w</sub> ≥ 1 if any candidate singleton exists, and B<sub>w</sub> ≥ 1 on A<sub>w</sub> and giant failure when H = 0.</p>
+<p class="eq">1<sub>giant</sub> ≥ Σ<sub>w∈W</sub> (1<sub>A(w)</sub> − B<sub>w</sub>) − H.</p>
+<p>If two different witness sizes occur, each witness is a singleton candidate for the other. Each such local term is then nonpositive. If exactly one witness size occurs, the right side is at most one. On failure it is at most zero because the local bound covers failure when H = 0 and the tail count covers it when H ≥ 1. When no witness occurs, nonnegativity of the charges gives a nonpositive right side.</p>
+
+<h2>Local overlap corrections</h2>
+<p>Order the candidate singletons by size, breaking ties with any fixed total order. Keep the full charge for size w. For each other singleton of size s, choose a size cutoff for earlier singletons of sizes different from w. If X counts these predecessors, charge 1 − X + binom(X,2). Every such contribution is nonnegative for integer X ≥ 0. The earliest eligible singleton pays one. These charges expand into singleton, pair and triple counts with a disjoint witness. A singleton of size different from w is automatically disjoint from every w-witness. With size ties, only the last member of an unordered pair or triple serves as its final singleton, so each eligible set is counted once.</p>
+<p>For each inclusion-minimal set of smaller components with a disjoint witness, use the same factor 1 − X + binom(X,2), now with X counting eligible singletons through a size cutoff chosen for that set's size profile. Its members have size below d<sub>w</sub>, so they are distinct from the additional singleton components. When no candidate singleton exists, this factor is one. Each charge is nonnegative on every outcome.</p>
+<p>All corrections take expectations of component sets of total size at most 100. To impose the existence of a disjoint witness, use the exact witness moments and even or odd Bonferroni truncations as appropriate. Each additional witness uses w more tuple positions. When a joint moment exceeds the budget, an upper bound can drop the disjoint witness condition and a lower bound can use zero. Cutoffs are selected by comparing exact rational bounds for each size profile. The final tail charge uses the unconditional component means.</p>
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Odd components</th><th scope="col">Cycle sizes</th><th scope="col">Probability at least</th></tr></thead>
+<tbody>
+<tr><td>214</td><td>2</td><td>14, 16, 18</td><td>0.009895</td></tr>
+<tr><td>217</td><td>3</td><td>16, 18, 20</td><td>0.007302</td></tr>
+<tr><td>218</td><td>4</td><td>18, 20</td><td>0.001698</td></tr>
+</tbody>
+</table>
+<p>At (216,2), each tested pair of distinct sizes from {16,18,20} and the full three-size set give negative margins. At (218,2), sizes (18,20) also give a negative margin. The checker asserts the three positive bounds over the rationals. <a href="HelfgottNearSpanningGraphAudit.py">Runnable checker</a></p>
+</main>
+</body>
+</html>

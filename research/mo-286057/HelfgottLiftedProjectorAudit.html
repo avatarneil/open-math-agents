@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifted projector audit</title>
+<style>
+body { max-width: 48rem; margin: 3rem auto; padding: 0 1.25rem; font: 1.06rem/1.6 Georgia, serif; color: #203036; background: #fff; }
+h1, h2 { font-family: system-ui, sans-serif; line-height: 1.2; }
+h2 { margin-top: 1.9em; } a { color: #145970; }
+.eq { padding: .45rem .9rem; border-left: 3px solid #34746d; background: #f2f6f5; overflow-wrap: anywhere; }
+table { border-collapse: collapse; font-size: .95rem; margin: 1rem 0; width: 100%; }
+th, td { border-bottom: 1px solid #cdd8d6; padding: .3rem .5rem; text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+.wrap { overflow-x: auto; }
+</style>
+<main>
+<h1>Audit of the lifted projector certificate at N = 206, 208 and 210</h1>
+<p><b>Verdict.</b> No error was found in the argument of <a href="Helfgott206GiantCross.html">lifted projectors at 206</a>. Every step was rechecked, and the kernel eigenvalue formula was confirmed by a computation that uses no Jack or zonal code. Exact rational reruns certify the bounds Pr(Hamiltonian) ≥ 0.0806 at N = 206, ≥ 0.0710 at 208 and ≥ 0.0374 at 210, for two independent laws with 100-tuple relative error 1/16. The note has three presentation defects. Its 208 and 210 entries were not exact reruns. Its displayed 0.0711 and 0.0375 are rounded up from the lower bounds 0.071084 and 0.037486. Its phrase "fails from 212 onward" was checked only at 212 and 220. The same certificate also gives the odd orders 205, 207 and 209, through one dummy label, for any source graph that contains a near-perfect matching. It does not transfer to sources with two or more odd components.</p>
+
+<h2>What was checked and how</h2>
+<p><b>Tuple transport.</b> Let x = σ(M₀) for a fixed source matching M₀. The event that an s-pin Q lies in x is a disjoint union of (m)<sub>s</sub>2<sup>s</sup> prescriptions of 2s-tuples. Each has relative error at most ε, so Pr(Q) lies in [(1−ε)p<sub>s</sub>, (1+ε)p<sub>s</sub>] for 2s ≤ 100. The certificate uses nothing else about the laws, apart from the independence of x and y. Closed tolerance intervals are weaker than the strict ones, so they are allowed.</p>
+<p><b>Spectral identity and surviving shapes.</b> The Hamiltonian indicator has raw eigenvalue [p<sub>m</sub>]J<sub>λ</sub> = ∏(2j−i) over the cells other than (0,0). Dividing by D<sub>m</sub> gives h<sub>λ</sub>. A cell (2,1) makes it vanish, so exactly the shapes (a,b,1<sup>k</sup>) survive. The enumeration in the checker reaches every such shape once: hooks are stored as (a,1,1<sup>k−1</sup>), and the column as (1,1,1<sup>m−2</sup>). The counts 1275 (low) and 1377 (high) at m = 103 were reproduced, as were h₀ = 0.087429, 0.087006 and 0.086590. The brute force below confirms the signed h<sub>λ</sub> for every λ ⊢ m ≤ 5.</p>
+<p><b>Raw and probability measures.</b> P<sub>ν</sub> = dim(2ν)·ω<sub>ν</sub> is D<sub>m−s</sub> times the orthogonal projector, so its raw eigenvalue on ν is D<sub>m−s</sub>. Under probability weights it satisfies π<sup>T</sup>P<sub>ν</sub>π = ‖Π<sub>ν</sub>u‖²<sub>U</sub> ≤ dim(2ν). Under U the eigenvalue of K<sub>s,ν</sub> is p<sub>s</sub>c<sub>λν</sub>/s!. The energy is E<sub>f⊗f</sub>K = Σ<sub>Q</sub>Pr(Q)²·(conditional term) ≤ dim(2ν)·max Pr(Q)·binom(m,s). Dividing gives the stated bound A<sub>s</sub>·m!/(m−s)!·dim(2ν)/c. The cap for s &gt; 50 nests the s-pin over a 50-pin, giving A<sub>s</sub> = (1+ε)D<sub>53</sub>/D<sub>103−s</sub>, which equals 105(1+ε) at s = 51.</p>
+<p><b>Grouping.</b> Within one kernel, Σ<sub>G</sub>|h||⟨f,g⟩| ≤ max<sub>G</sub>(|h|/e)·Σ e‖f<sub>λ</sub>‖‖g<sub>λ</sub>‖. Cauchy–Schwarz then bounds this by the maximum times √(E<sub>ff</sub>K·E<sub>gg</sub>K). This is valid because K is PSD and the assigned sets are disjoint. The same F<sub>s</sub> may occur both as a centred low-degree kernel and as an uncentred high-degree kernel. Each charge is a valid bound for its own disjoint set, so the sum is still valid. Low degree uses the identity that the centred F<sub>s</sub> energy equals Σ<sub>Q</sub>(Pr(Q)−p<sub>s</sub>)², because Σ<sub>Q</sub>Pr(Q) = binom(m,s) for every law. This is at most ε²·binom(m,s)p<sub>s</sub> and gives the charge |h|ε²/θ.</p>
+
+<h2>Independent eigenvalue verification</h2>
+<p><a href="HelfgottLiftedProjectorAudit.py">HelfgottLiftedProjectorAudit.py</a> builds K<sub>s,ν</sub> literally, for every s and every ν. It enumerates all perfect matchings on 2m labels with m = 3, 4, 5, up to 945 matchings. The isotypic projectors are eigenspaces of a random element of the Bose–Mesner algebra. Each eigenspace is labelled by its S<sub>2m</sub> character on every class, computed with a fresh Murnaghan–Nakayama routine. The residual projectors come from the same procedure on 2(m−s) labels.</p>
+<ul>
+<li>All 214 triples (s, ν, λ) with m = 3, 4, 5 have raw eigenvalue D<sub>m−s</sub>c<sub>λν</sub>/s!, with relative error at most 2·10<sup>−12</sup>. These include shapes outside the (a,b,1<sup>k</sup>) family. Each K is PSD and acts as a scalar on each isotypic component.</li>
+<li>E<sub>p⊗p</sub>K ≤ dim(2ν)Σ<sub>Q</sub>Pr(Q)² holds for 20 Dirichlet laws per kernel, both flat and nearly extreme.</li>
+<li>The fast (x,y,1<sup>z</sup>) recursion equals the generic Pieri sum on all 19,998 pairs with m ≤ 16.</li>
+<li>Two exact sum rules hold. The trace rule Σ<sub>λ</sub>dim(2λ)c<sub>λν</sub> = s!·binom(m,s)·dim(2ν)·D<sub>m</sub>/D<sub>m−s</sub> holds for all ν with m ≤ 8. The row rule Σ<sub>ν</sub>c<sub>λν</sub> = m!/(m−s)! comes from Σ<sub>ν</sub>P<sub>ν</sub> = D·I. It holds for all λ with m ≤ 9. It also holds over Q, for every s, at m = 103 for the binding shapes (39,1<sup>63</sup>), (40,1<sup>62</sup>), (52,51), the column, and the middle shapes (60,20,1<sup>23</sup>), (30,30,1<sup>43</sup>) and (45,10,1<sup>48</sup>), and at m = 105 for (40,1<sup>64</sup>), (53,52) and the column. That covers up to 24,301 subshapes per shape. It tests the chain weights and normalizations at the actual sizes.</li>
+</ul>
+<p>The row rule constrains only the sum over ν. A redistribution of weight among the ν would pass it, so it does not replace the small-order brute force or the lead's independent derivative recursion.</p>
+
+<h2>Exact reruns</h2>
+<div class="wrap"><table>
+<tr><th>N</th><th>ε</th><th>h₀</th><th>high charge</th><th>kernels</th><th>low charge</th><th>exact lower bound</th><th>safe display</th></tr>
+<tr><td>206</td><td>1/16</td><td>0.087429</td><td>0.0068205</td><td>65</td><td>3.43·10<sup>−6</sup></td><td>0.080604629404</td><td>0.0806</td></tr>
+<tr><td>206</td><td>0</td><td>0.087429</td><td>0.0064193</td><td>65</td><td>0</td><td>0.081009267580</td><td>0.0810</td></tr>
+<tr><td>208</td><td>1/16</td><td>0.087006</td><td>0.0159191</td><td>66</td><td>3.41·10<sup>−6</sup></td><td>0.071083653469</td><td>0.0710 (not 0.0711)</td></tr>
+<tr><td>210</td><td>1/16</td><td>0.086590</td><td>0.0491001</td><td>69</td><td>3.40·10<sup>−6</sup></td><td>0.037486434377</td><td>0.0374 (not 0.0375)</td></tr>
+</table></div>
+<p>Every run passed its own exact verification, and the original checker reproduced the same rows independently. The binding kernels are (39,1<sup>63</sup>) at 206 with charge 2.70·10<sup>−3</sup>, (39,1<sup>64</sup>) at 208 with 6.90·10<sup>−3</sup>, and (40,1<sup>64</sup>) at 210 with 2.05·10<sup>−2</sup>. Exact comparisons settle the rounding. The bound at 208 is at least 71/1000 but below 711/10000. The bound at 210 is at least 187/5000 but below 3/80. The bound at 206 is at least 403/5000. The exact bound is the rational h₀ − charges from <code>certificate()</code>, floored to 12 decimals. Each row also asserts <i>lower</i> ≥ the displayed value over Q. The note should therefore print 0.0710 and 0.0374, not 0.0711 and 0.0375. It should also drop the asterisks and state that 208 and 210 are exact.</p>
+
+<h2>Wording issues</h2>
+<ul>
+<li>"Fails from 212 onward" was evaluated only at 212 and 220, both in floating point. The charge does grow fast there (0.175, then 22.95), but 214–218 and orders above 220 were not run. Saying that the certificate fails at 212 and at 220 is accurate.</li>
+<li>"Settles the independent-law question on the window 206–210" is right for the positive direction. The archived witnesses at 212 and above are for the relative law, and first open even orders notes that they are not known to factor into two individual laws. The independent-law question therefore stays open from 212 upward. It is not "settled outside the window".</li>
+<li>"Width 103 ≥ 93 … larger than 0.9 N" means red-pair width. A Hamiltonian cycle has all N vertices, which exceeds 0.9N at every order, so the conclusion is right. The thresholds at 208 and 210 are g = 94 and 95.</li>
+<li>The "LP vertex" and "per-shape at m = 5" consistency claims, and the 10<sup>51</sup> atom-cap figure, were not re-audited.</li>
+</ul>
+
+<h2>Transfer to even blocks and odd orders</h2>
+<p><b>Graphs with a perfect matching.</b> A giant in the union is monotone in the edge sets. Precomposing a law with a fixed permutation preserves the relative tuple bounds. So if the two source graphs on N ∈ {206, 208, 210} vertices each contain a perfect matching, the same bound holds for a spanning component of the union. The two graphs need not be the same. This covers every partition into even blocks whose block graphs contain perfect matchings, for example even cliques. It does not cover even blocks without a perfect matching, such as K<sub>1,3</sub>.</p>
+<p><b>Odd orders through a dummy label.</b> Let N = 2m−1 and let the source contain a near-perfect matching that leaves u₀ uncovered. Add a dummy label d and the edge {d, σ(u₀)}. Under the uniform permutation the extended matching is uniform on perfect matchings of 2m labels. An s-pin containing {d, v} is a disjoint union of (2s−1)-tuple prescriptions, and the other s-pins are unions of 2s-tuple prescriptions. So every s ≤ 50 pin satisfies the same two-sided bound. These are the only properties the certificate uses. A Hamiltonian overlay on the 2m labels, with d deleted, is a Hamiltonian path in the union. The table therefore gives Pr(connected union) ≥ 0.0806, 0.0710 and 0.0374 at N = 205, 207 and 209.</p>
+<p><b>Two or more odd components.</b> This does not transfer. With two dummies the pin {d₁, d₂} has probability 0 against p₁ = 1/(N+1). That violates the lower bound used at low degree. A Hamiltonian cycle through both dummies also leaves two paths. The odd-block completion audit shows that completing to a matching cannot replace this for many odd blocks. Helfgott's setting with 101 odd components is therefore untouched.</p>
+<p>Checker: <a href="HelfgottLiftedProjectorAudit.py">HelfgottLiftedProjectorAudit.py</a> runs in about 30 s and imports the audited module only for the values it compares. The exact rows come from <code>Helfgott206GiantCross.certificate(m, eps)</code> with an added exact floor assertion. They take a few minutes per order in parallel.</p>
+</main>
+</html>

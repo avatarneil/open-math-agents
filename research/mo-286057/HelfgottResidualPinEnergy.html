@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same-law energy at 49 and 50 matching pins</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 55rem; margin: 3rem auto; padding: 0 1rem; font: 1.05rem/1.55 Georgia, serif; }
+h1, h2 { line-height: 1.18; }
+.eq { padding: .6rem .8rem; background: color-mix(in srgb, CanvasText 6%, Canvas); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .4rem .5rem; text-align: left; border-bottom: 1px solid GrayText; }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body><main>
+<h1>Same-law energy at 49 and 50 matching pins</h1>
+<p>At <i>N</i> = 212, conditioning on 49 pins leaves a one-edge marginal on 114 labels. Combining that marginal with six moments of commuting transpositions bounds the lifted energy for the residual hook (33,1<sup>24</sup>) by 0.05186 times its dimension and the uniform pin normalization. The previous multiplier was 1.0625. For the ambient hook (42,1<sup>64</sup>), this gives a Hamiltonian charge below 0.007939, compared with 0.018552 from the width-56 hook (32,1<sup>24</sup>) at 50 pins. The comparison is for one constituent. It does not sum a Hamiltonian certificate.</p>
+<p>Within the 50-pin layer, near saturation of the width-56 hook forces the other projector energies toward saturation through the same diagonal collision mass. A residual one-factorization realizes simultaneous exact saturation on all last-edge extensions of a fixed 49-pin under the available local native record conditions.</p>
+
+<h2>Energy normalization and the 49-pin inequality</h2>
+<p>Let <i>m</i> = <i>N</i>/2, <i>B</i> = 50, and μ be a single admissible matching law. Set <i>p</i><sub><i>s</i></sub> = (2(<i>m</i>−<i>s</i>)−1)!!/(2<i>m</i>−1)!!, <i>U</i><sub><i>s</i></sub> = binom(<i>m</i>,<i>s</i>)<i>p</i><sub><i>s</i></sub>, and <i>q</i><sub><i>Q</i></sub> = Pr<sub>μ</sub>(<i>Q</i> ⊂ <i>X</i>). Write ω<sub>ν</sub> for the normalized residual spherical function, with value 1 on the diagonal. The lifted energy divided by <i>U</i><sub><i>s</i></sub> dim(2ν) is</p>
+<div class="eq"><i>e</i><sub><i>s</i>,ν</sub> = (1/<i>U</i><sub><i>s</i></sub>) Σ<sub><i>Q</i></sub> <i>q</i><sub><i>Q</i></sub><sup>2</sup> E<sub>μ|<i>Q</i> ⊗ μ|<i>Q</i></sub> ω<sub>ν</sub>.</div>
+<p>The native tuple bounds give |<i>q</i><sub><i>Q</i></sub>/<i>p</i><sub><i>s</i></sub>−1| ≤ ε through <i>B</i> pins. The average ratio is 1 since each matching contains binom(<i>m</i>,<i>s</i>) pins. Thus <i>T</i><sub><i>s</i></sub> = Σ<sub><i>Q</i></sub> <i>q</i><sub><i>Q</i></sub><sup>2</sup>/<i>U</i><sub><i>s</i></sub> ≤ 1+ε², which tightens the previous multiplier even at 50 pins.</p>
+<p>At <i>s</i> = <i>B</i>−1 write <i>r</i> = <i>m</i>−<i>s</i> and let <i>H</i> be the shared-edge count of the residual pair. For each fixed residual matching <i>x</i>, summing the <i>B</i>-pin upper bound over its <i>r</i> edges gives E[<i>H</i>/<i>r</i> | <i>x</i>, <i>Q</i>] ≤ (1+ε)<i>p</i><sub><i>B</i></sub>/<i>q</i><sub><i>Q</i></sub>. If ω<sub>ν</sub> ≤ <i>a</i><sub>ν</sub>+<i>H</i>/<i>r</i> pointwise with <i>a</i><sub>ν</sub> ≥ 0, then</p>
+<div class="eq"><i>e</i><sub><i>B</i>−1,ν</sub> ≤ <i>a</i><sub>ν</sub>(1+ε²)+(1+ε)/(2<i>r</i>−1).</div>
+<p>The expectation uses the unconditioned <i>B</i>-pin cap before summing over <i>Q</i>. The factors <i>q</i><sub><i>Q</i></sub><sup>2</sup> cancel the conditional denominator to first order, so the second term uses Σ<sub><i>Q</i></sub><i>q</i><sub><i>Q</i></sub> exactly.</p>
+
+<h2>Pointwise bound by commuting transpositions</h2>
+<p>Take equivariant unit vectors <i>v</i><sub><i>x</i></sub> with inner products ω<sub>ν</sub>(<i>x</i>,<i>y</i>), obtained by normalizing the residual projector columns. Each transposition of the two endpoints of an edge of <i>y</i> fixes <i>v</i><sub><i>y</i></sub>. For any subset of those transpositions, take the sum <i>S</i> of their minus-eigenspace projections. The projections commute. The squared overlap |ω<sub>ν</sub>(<i>x</i>,<i>y</i>)|² is at most the mass at zero in the spectral distribution of <i>S</i> in <i>v</i><sub><i>x</i></sub>. For any real polynomial <i>F</i> with <i>F</i>(0) = 1, that mass is bounded by E[<i>F</i>(<i>S</i>)²].</p>
+<p>Use the <i>d</i> = <i>r</i>−<i>H</i> moving edges of <i>y</i>. For <i>d</i> &gt; 0, necessarily <i>d</i> ≥ 2. The mean of <i>S</i> on all moving edges is <i>d</i>(1−<i>u</i>)/2, where <i>u</i> is ω<sub>ν</sub> on one switch, i.e. the profile (2,1<sup><i>r</i>−2</sup>). Write <i>t</i> for the number of width-two overlay components and <i>b</i> = <i>d</i>−2<i>t</i>. Among unordered pairs of moving edges there are <i>t</i> pairs from a width-two component, <i>b</i> adjacent pairs on longer components, and binom(<i>d</i>,2)−<i>t</i>−<i>b</i> other pairs. Acting by both flips on <i>x</i> gives the identity, one width-three component, or two width-two components, respectively, in its overlay with <i>x</i>. Thus, with <i>v</i> and <i>w</i> the spherical values at (3) and (2,2) padded by ones, the variance is</p>
+<div class="eq"><i>V</i> = <i>d</i>(1−<i>u</i>²)/4 + [<i>t</i>(1−<i>u</i>²) + <i>b</i>(<i>v</i>−<i>u</i>²) + (binom(<i>d</i>,2)−<i>t</i>−<i>b</i>)(<i>w</i>−<i>u</i>²)]/2.</div>
+<p>Optimizing a linear <i>F</i> gives the squared bound <i>V</i>/(<i>V</i>+<i>d</i>²(1−<i>u</i>)²/4). For a second bound, choose one edge from each width-two component and an independent set in the cycle of moving edges of each longer component. A cycle of length ℓ ≥ 3 has an independent set of size floor(ℓ/2) ≥ ℓ/3. Together these provide at least <i>L</i> = <i>t</i>+ceil(<i>b</i>/3) pairwise nonadjacent moving edges. For these edges every <i>j</i>-fold flip creates <i>j</i> disjoint switches against <i>x</i>. Consequently for the sum <i>S</i> of their minus-eigenspace projections,</p>
+<div class="eq">E[(<i>S</i>)<sub>↓<i>k</i></sub>] = (<i>L</i>)<sub>↓<i>k</i></sub> 2<sup>−<i>k</i></sup> Σ<sub><i>j</i>=0…<i>k</i></sub> (−1)<sup><i>j</i></sup> binom(<i>k</i>,<i>j</i>) ω<sub>ν</sub>(2<sup><i>j</i></sup>,1<sup><i>r</i>−2<i>j</i></sup>).</div>
+<p>Use moments through <i>k</i> = 6 to bound the mass at zero by a cubic squared. The checker solves for the polynomial coefficients over the rationals. Singular moment matrices fall back to a lower degree. It takes the smaller of the two squared bounds, rounds its square root up to a multiple of 10<sup>−6</sup>, then maximizes the rounded bound minus <i>H</i>/<i>r</i> over feasible <i>d</i>, <i>t</i> and an allowed superset of their pairs. The diagonal satisfies the inequality directly. Small-profile spherical values are obtained by the normalized Jack one-box downward recursion with base widths at most 12. This recursion follows by comparing coefficients after differentiating with respect to <i>p</i><sub>1</sub>, and the checker compares it with the generic exact derivative on small shapes.</p>
+
+<h2>Exact budget multipliers at <i>N</i> = 212</h2>
+<div class="scroll"><table>
+<thead><tr><th>Pins</th><th>Residual ν</th><th><i>a</i><sub>ν</sub></th><th>Multiplier upper bound</th></tr></thead>
+<tbody>
+<tr><td>50</td><td>(32,1<sup>24</sup>)</td><td>—</td><td>257/256</td></tr>
+<tr><td>49</td><td>(33,1<sup>24</sup>)</td><td>42291/1000000</td><td>1500172931/28928000000</td></tr>
+<tr><td>49</td><td>(32,1<sup>25</sup>)</td><td>39299/1000000</td><td>1413282259/28928000000</td></tr>
+<tr><td>49</td><td>(32,2,1<sup>23</sup>)</td><td>40784/1000000</td><td>91025509/1808000000</td></tr>
+</tbody></table></div>
+<p>Each multiplier replaces <i>A</i><sub><i>s</i></sub> in the lifted projector energy bound directly. For λ = (42,1<sup>64</sup>), the Hamiltonian charge <i>|h</i><sub>λ</sub>| · multiplier · (<i>m</i>!/<i>r</i>!) · dim(2ν)/<i>c</i><sub>λν</sub> drops from 0.0185521413176 using the original 50-pin cap to 0.00793880968422 using (33,1<sup>24</sup>) with 49 pins. The checker verifies rational bounds on both charges. The argument and the checker functions apply to other residual widths by recomputing the spherical values and multipliers.</p>
+
+<h2>Simultaneous saturation at 50 pins</h2>
+<p>Let <i>J</i><sub><i>s</i></sub> = Σ<sub><i>x</i></sub> μ(<i>x</i>)²/<i>p</i><sub><i>s</i></sub>. Every projector in the same layer has the identical diagonal contribution <i>J</i><sub><i>s</i></sub> after dimension normalization. If |ω<sub>ν</sub>| ≤ γ<sub>ν</sub> on distinct residual pairs, then</p>
+<div class="eq">|<i>e</i><sub><i>s</i>,ν</sub>−<i>J</i><sub><i>s</i></sub>| ≤ γ<sub>ν</sub>(<i>T</i><sub><i>s</i></sub>−<i>J</i><sub><i>s</i></sub>).</div>
+<p>For the width-56 hook (32,1<sup>24</sup>), <i>u</i> = 173/770. On every distinct pair, use all <i>d</i> moving flips and 0 ≤ <i>S</i> ≤ <i>d</i> to get Pr(<i>S</i> &gt; 0) ≥ E[<i>S</i>]/<i>d</i> = (1−<i>u</i>)/2. Thus γ<sub>ν</sub> = 783/1000 suffices. If this hook energy lies within δ of <i>T</i><sub>50</sub>, then <i>T</i><sub>50</sub>−<i>J</i><sub>50</sub> ≤ 1000δ/217, and every other dimension-normalized 50-pin projector energy lies within 2000δ/217 of <i>T</i><sub>50</sub>. This coupling favors coexistence when the energy comes from self-collisions. For exact pins, equality for this hook is equivalent to a matching design with exactly one support completion per 50-pin, each with weight <i>p</i><sub>50</sub>. Indeed zero off-diagonal shared-pin mass forces each pin to have one support completion, and exactness fixes its mass. Such a global design is an open feasibility condition here.</p>
+<p>A local design realizes saturation across a complete family of overlapping pins. Fix a 49-pin <i>R</i> and draw a uniform factor of a one-factorization of the complete graph on the remaining 114 labels. Every residual edge occurs with probability 1/113. This meets the exact native induced matching records on the 98 core vertices and any two distinct residual vertices, since the residual record tests only whether those two are paired. Each 50-pin extending <i>R</i> has a deterministic conditional completion. Every width-56 residual projector attains its dimension cap in each such cell, simultaneously for all 6441 extensions of <i>R</i>. This local construction leaves the compatibility of different 49-pin cores unresolved.</p>
+
+<p>Reproduce with <code>python3 HelfgottResidualPinEnergy.py</code>. <a href="HelfgottResidualPinEnergy.py">Checker</a> · <a href="Helfgott206GiantCross.html">Lifted projector normalization</a> · <a href="HelfgottConditionalHullProduct.html">Native record reduction</a>.</p>
+</main></body>
+</html>
