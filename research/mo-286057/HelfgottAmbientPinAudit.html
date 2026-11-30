@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ambient pin audit</title>
+<style>
+:root{--fg:#243238;--bg:#fbfcfc;--acc:#096276;--box:#edf5f5;--bad:#fbecea;--badb:#a33a2b;--ok:#e9f4ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde6e8;--bg:#151b1d;--acc:#6cc3d6;--box:#1f2c2f;--bad:#3a2220;--badb:#ef8f80;--ok:#1d2f22}}
+:root[data-theme="dark"]{--fg:#dde6e8;--bg:#151b1d;--acc:#6cc3d6;--box:#1f2c2f;--bad:#3a2220;--badb:#ef8f80;--ok:#1d2f22}
+body{max-width:82ch;margin:2rem auto;padding:0 16px;font:1.04rem/1.6 system-ui;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}a{color:var(--acc)}
+.result,.eq{background:var(--box);padding:.65rem .9rem;overflow-wrap:anywhere}
+.gap{background:var(--bad);border-left:4px solid var(--badb);padding:.65rem .9rem}
+.ok{background:var(--ok);padding:.65rem .9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid #8aa;padding:.3rem .5rem;vertical-align:top;text-align:left}
+code{font-size:.92em}pre{overflow-x:auto;background:var(--box);padding:.6rem;font-size:.85rem}
+</style>
+</head>
+<body><main>
+<h1>Ambient pin audit</h1>
+<p class="result"><strong>Verdict: the objection is correct, and §2 of <a href="HelfgottFixedCellSeparationAudit.html">FixedCellSeparationAudit</a> is withdrawn.</strong> The bound "both signs have mass ≥ 1/(4Δ)" is true. Here Δ is the dimension of the <em>ambient, unsymmetrised</em> span V<sub>d</sub> of labelled pin indicators with at most d = ⌊k/2⌋ edges. Every W-symmetrised separator lies in V<sub>d</sub>. The bound needs only that V<sub>d</sub> is an S<sub>N</sub>-stable subspace. Its members need not be invariant. With Δ ≤ N<sup>2d</sup> and a rank-witness surgery failure of O(N<sup>−(2d+1)</sup>), the separation argument closes. <strong>For every s ≥ 2, k ≥ 2 and all large N with hs even, there is an exactly k-wise uniform W-shuffled law whose components all have at most C = O(k²s<sup>k/2+2</sup>) vertices.</strong> The local spanning lemma of the earlier audit's §6 is not needed. The proof uses the base note's Lemmas 1–3, which both audits accept.
+<a href="HelfgottFixedCells.lean">Base note</a> · <a href="HelfgottFixedCellSeparationAudit.html">Earlier audit</a> · <a href="HelfgottAdaptiveOrientationSupport.html">AdaptiveOrientationSupport</a> · <a href="HelfgottAmbientPinAudit.py">Checker</a></p>
+
+<p>Notation. N = hs half-edges in h cells of size s. U is the uniform perfect matching. d = ⌊k/2⌋, which is the base note's short-cycle length D. Δ := dim V<sub>d</sub>. I write Δ rather than D to avoid a clash with the base note.</p>
+
+<h2>1. The lemma, stated correctly</h2>
+<p class="eq"><strong>Lemma A (ambient anticoncentration).</strong> Let V<sub>d</sub> be the linear span, inside L²(U), of 1[e<sub>1</sub>,…,e<sub>j</sub> ∈ B] over all labelled partial matchings {e<sub>1</sub>,…,e<sub>j</sub>} with j ≤ d. The constant function is the case j = 0. Then
+Δ ≤ Σ<sub>j≤d</sub> (N)<sub>2j</sub>/(2<sup>j</sup>j!) ≤ N<sup>2d</sup>, and every nonzero g ∈ V<sub>d</sub> with E<sub>U</sub>g = 0 has
+P<sub>U</sub>(g &gt; 0) ≥ 1/(4Δ) and P<sub>U</sub>(g &lt; 0) ≥ 1/(4Δ).</p>
+<p><em>Proof.</em> For π ∈ S<sub>N</sub>, (T<sub>π</sub>g)(B) = g(π<sup>−1</sup>Bπ) sends a pin indicator to a pin indicator with the same number of edges. So V<sub>d</sub> is T-stable. U is S<sub>N</sub>-invariant, so T is unitary on L²(U), and the orthogonal projector Π onto V<sub>d</sub> commutes with every T<sub>π</sub>. Let φ<sub>1..Δ</sub> be an E<sub>U</sub>-orthonormal basis of V<sub>d</sub>, and let K(B,B′) = Σφ<sub>i</sub>(B)φ<sub>i</sub>(B′) be the kernel of Π. Then K(πB,πB′) = K(B,B′). S<sub>N</sub> is transitive on perfect matchings, so K(B,B) is a constant, and its U-mean is Σ‖φ<sub>i</sub>‖² = Δ. Hence K(B,B) = Δ. By reproduction and Cauchy–Schwarz, |g(B)| = |⟨g,K(B,·)⟩| ≤ ‖g‖<sub>2</sub>√Δ. Then ‖g‖<sub>2</sub>² ≤ ‖g‖<sub>∞</sub>‖g‖<sub>1</sub> gives ‖g‖<sub>1</sub> ≥ ‖g‖<sub>2</sub>/√Δ. Mean zero gives E g<sup>+</sup> = E g<sup>−</sup> = ‖g‖<sub>1</sub>/2. Cauchy–Schwarz gives E g<sup>+</sup> ≤ ‖g‖<sub>2</sub>P(g&gt;0)<sup>1/2</sup>. Combining, P(g&gt;0) ≥ 1/(4Δ), and the same holds for g<sup>−</sup>. Counting partial matchings gives the bound on Δ. ∎</p>
+<p>This is exactly the Christoffel argument of <a href="HelfgottAdaptiveOrientationSupport.html">AdaptiveOrientationSupport</a> §4, with d = ⌊k/2⌋ instead of 50. The checker (§1) confirms K(B,B) = Δ exactly for N ≤ 12 and d ≤ 3. It also confirms Δ = Σ<sub>λ⊢N/2, λ<sub>1</sub>≥N/2−d</sub> dim S<sup>2λ</sup>, the expected Gelfand-pair decomposition. The bound is sharp up to the factor 4: when V<sub>d</sub> is all functions, a point mass minus its mean has positive mass exactly 1/Δ (checker N = 6, d = 2; N = 8, d = 3).</p>
+
+<h2>2. The separator lies in V<sub>d</sub></h2>
+<p class="ok"><strong>Lemma B.</strong> For a two-structure pattern K = (σ,p) on t ≤ k points, ind<sub>K</sub> ∈ V<sub>d</sub>.
+<em>Proof.</em> ind<sub>K</sub>(B) = Σ<sub>z</sub> 1[B|<sub>z</sub> = p], summed over injective t-tuples z whose same-cell relation is σ. That index set does not depend on B. Let Z′ be the points of z that p leaves unmatched. Then 1[B|<sub>z</sub> = p] = 1[p ⊆ B]·Π<sub>u≠v∈Z′</sub>(1 − 1[uv ∈ B]). Expanding, the product terms with two pairs sharing a point vanish, so this equals Σ<sub>q</sub>(−1)<sup>|q|</sup>1[p∪q ⊆ B] over partial matchings q of Z′. Each pin has |p|+|q| ≤ ⌊t/2⌋ ≤ d edges. ∎</p>
+<p>So the separator g = λ·(f − μ) is a combination of constants and ind<sub>K</sub>, and it lies in V<sub>d</sub>. It is also W-invariant, but that is irrelevant to Lemma A. The checker (§2) builds all 165 features for s = 3, N = 12, t ≤ 4. Their residual off V<sub>2</sub> is 1e-13, and they are exactly W-invariant.</p>
+
+<h2>3. Resolving the earlier audit's §2</h2>
+<table>
+<tr><th>Earlier claim</th><th>Resolution</th></tr>
+<tr><td>(a) span{1, 1<sub>E</sub>} gives P(g&gt;0) = P(E) → 0 with dimension 2.</td><td>That space is not S<sub>N</sub>-stable. Its kernel diagonal runs from about 1 to |M| (checker §4: 1.001 to 945 at N = 10), so Lemma A does not apply. Its S<sub>N</sub>-closure is nearly all of L²(U). The counterexample refutes a lemma nobody stated.</td></tr>
+<tr><td>(b) "Wrong group: S<sub>N</sub>-invariant functions are constants, so the relevant dimension is m(s,k) = O(1)."</td><td>This conflates an invariant <em>subspace</em> with a space of invariant <em>functions</em>. Lemma A uses only that Π commutes with S<sub>N</sub>. Membership of g in the larger space V<sub>d</sub> suffices for ‖g‖<sub>∞</sub> ≤ √Δ‖g‖<sub>2</sub>. W-symmetrising g does not move it out of V<sub>d</sub>. No one claimed a dimension-m bound.</td></tr>
+<tr><td>(c) Triple-cell feature has P(g&gt;0) ≈ 0.34/N, so "1/(4m)" fails.</td><td>Correct but irrelevant. With k ≥ 6 we have d ≥ 3 and Δ ≍ N<sup>6</sup>/48. Then 0.34/N ≫ 1/(4Δ). At N = 30 the comparison is 1.1e-2 versus 2.8e-8. The example is consistent with Lemma A.</td></tr>
+<tr><td>(d) "The N<sup>−k</sup> scale has no proof; no dimension count proves it."</td><td>False. Lemma A is the proof. It needs only S<sub>N</sub>-stability and transitivity, not the fine structure of the features.</td></tr>
+</table>
+
+<h2>4. Exactness, proved independently</h2>
+<p>Fix s, k, put d = ⌊k/2⌋ and A = 2d, and let L = d + (A+1)(3d+1). Call B <strong>nice</strong> if both of the following hold:</p>
+<p>(N1) B has no <em>rank witness</em>, meaning a connected set of e ≤ L pairs spanning c cells with cycle rank e − c + 1 ≥ A + 2.<br>
+(N2) B has at most T<sub>N</sub> = h/(2(b(1+s) + r<sub>0</sub> + 1)) cycles of length ≤ d. Here r<sub>0</sub> = 10s<sup>d</sup>, and b is defined below.</p>
+<p class="ok"><strong>Tail.</strong> P<sub>U</sub>(not nice) ≤ c<sub>1</sub>(s,k)·N<sup>−(2d+1)</sup>.
+(N1) There are finitely many connected shapes with at most L edges. A shape with c cells and e pairs has at most h<sup>c</sup>s<sup>2e</sup> placements, and each placement occurs with probability at most (2/N)<sup>e</sup> once 4e ≤ N (<code>pairs_prob_le</code>). So the expected number of witnesses is O(N<sup>c−e</sup>) = O(N<sup>1−(A+2)</sup>) = O(N<sup>−(2d+1)</sup>).
+(N2) Let Z be the number of short cycles. E Z<sup>m</sup> is a finite sum over unions of m short cycles. Every component of such a union has rank ≥ 1, so c ≤ e, and each union shape contributes O(1). Hence E Z<sup>2d+1</sup> = O(1). Markov's inequality with T<sub>N</sub> ≍ N then gives O(N<sup>−(2d+1)</sup>). Neither step conditions on any pinned edges.</p>
+<p class="ok"><strong>Cap (greedy, as in the earlier audit's §5).</strong> Take a nice B and a component Q of R<sub>d</sub>(B). Its short cycles are connected under the relation "cell distance ≤ 2d + 1". Start W at one short cycle, so it has ≤ d pairs and rank 1. Repeatedly adjoin a short cycle Z with Z ⊄ W that lies within distance 2d + 1 of a cycle contained in W. If Z meets W, the arcs of Z outside W each add e edges and at most e − 1 cells. If Z misses W, add a shortest path to Z: it has |P| ≤ 2d + 1 edges and its interior avoids W ∪ Z, so the step adds |P| + |Z| edges and |P| − 1 + |Z| cells. Either way the rank rises by ≥ 1 and at most 3d + 1 pairs are added. After j steps, W has ≤ d + j(3d+1) pairs and rank ≥ j + 1. Reaching j = A + 1 would produce a witness, so the process stops within A steps. At that point every short cycle of Q lies in W, and W has ≤ d + A(3d+1) pairs. Every cell of Q is within distance d of W, so
+|Q| ≤ b := 2s<sup>d</sup>(d + 2d(3d+1) + 1) = O(k²s<sup>k/2</sup>).</p>
+<p class="ok"><strong>Surgery.</strong> Under (N2), the room condition Σ<sub>Q</sub>(|Q| + d<sub>Q</sub> + r<sub>0</sub> + 1) ≤ h/2 of Lemma 3 holds, since d<sub>Q</sub> ≤ sb and there are at most Z components. Lemma 3 then gives B<sub>1</sub> with R<sub>d</sub>(B<sub>1</sub>) = R<sub>d</sub>(B) literally. By Lemma 2, f(B<sub>1</sub>) = f(B), and every component of B<sub>1</sub> has at most b + sb + 2r<sub>0</sub> + 2 cells. Let 𝒞 be the set of matchings whose components have at most C = s(b(1+s) + 2r<sub>0</sub> + 2) = O(k²s<sup>k/2+2</sup>) vertices. Then f(B) ∈ f(𝒞) for every nice B.</p>
+<p class="eq"><strong>Theorem.</strong> For N ≥ N<sub>0</sub>(s,k) with hs even, μ = E<sub>U</sub>f lies in the relative interior of conv f(𝒞).
+<em>Proof.</em> Relative interior fails exactly when some λ has g = λ·(f − μ) ≤ 0 on all of 𝒞 but not ≡ 0 on 𝒞. Plain non-membership is the stricter case g &lt; 0 on 𝒞. Take such a λ. For nice B, g(B) = g(B<sub>1</sub>) ≤ 0, so {g &gt; 0} ⊆ {not nice}. Also g ∈ V<sub>d</sub> by Lemma B, E<sub>U</sub>g = 0, and g ≢ 0 as a function. By Lemma A,
+1/(4N<sup>2d</sup>) ≤ 1/(4Δ) ≤ P(g &gt; 0) ≤ c<sub>1</sub>N<sup>−(2d+1)</sup>,
+which is false once N &gt; 4c<sub>1</sub>. ∎</p>
+<p class="ok"><strong>Rational exact law.</strong> 𝒞 is finite, f is integer-valued and μ is rational. So {w ≥ 0 : Σw<sub>c</sub>f(c) = μ, Σw<sub>c</sub> = 1} is a nonempty rational polytope. A vertex has rational weights on at most m(s,k) + 1 points, where m(s,k) counts the patterns. Relative interior also gives a solution with every point of 𝒞 weighted positively, but membership is all the law needs. Average each support point over its W-orbit. W fixes P, so components are preserved and E f is unchanged, since f is W-invariant. Lemma 1 then lifts the result to an exactly k-wise uniform π, whose components P ∪ B have at most C vertices. The cap does not depend on N.</p>
+<p>Exponent bookkeeping. Any A ≥ 2d works, since Lemma A needs the tail o(N<sup>−2d</sup>). The suggested O(N<sup>−(2d+2)</sup>) corresponds to A = 2d + 1. Because A = 2d ≤ k, even the cruder 2<sup>A+1</sup> cycle-count cap would cost only an extra factor of about 2<sup>k</sup>. The earlier audit's doubly exponential worry assumed A ≍ k²s<sup>d+1</sup>, which the §6 route required and this route avoids. The greedy cap is still the sharper one, at C = O(k²s<sup>k/2+2</sup>).</p>
+
+<h2>5. Comparison with AdaptiveOrientationSupport</h2>
+<p>Both notes use the same lemma: the same space V<sub>d</sub>, the same transitivity, and the same Hölder/Cauchy step. Its uses differ:</p>
+<table>
+<tr><th></th><th>AdaptiveOrientationSupport §4</th><th>This note</th></tr>
+<tr><td>Where the moment vector must lie</td><td>conv of M = O(Δ² log Δ) random samples</td><td>conv f(𝒞), the capped matchings</td></tr>
+<tr><td>Why {g &gt; 0} is hit</td><td>ε-net with ε = 1/(4Δ); VC dimension ≤ Δ + 1</td><td>{g &gt; 0} has mass ≥ 1/(4Δ) but bad B have mass o(N<sup>−2d</sup>), so g &gt; 0 at some nice B, and surgery carries that to 𝒞</td></tr>
+<tr><td>Group used</td><td>S<sub>N</sub> on V<sub>d</sub>, with no symmetrisation</td><td>S<sub>N</sub> on V<sub>d</sub>; W only for the final orbit-averaging</td></tr>
+</table>
+<p>The two notes are consistent. The earlier audit's §2 contradicted a lemma that this checker and the AdaptiveOrientationSupport checker (N = 8, 10, d = 1, 2) both verify. Neither note needs a bound in terms of the number m of W-invariant features.</p>
+
+<h2>6. Ledger (replaces the earlier audit's §7 rows)</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Lemma A, both signs ≥ 1/(4Δ) on the ambient S<sub>N</sub>-stable V<sub>d</sub>, Δ ≤ N<sup>2d</sup></td><td>proved; checked exactly N ≤ 12</td></tr>
+<tr><td>Lemma B, ind<sub>K</sub> ∈ V<sub>⌊k/2⌋</sub></td><td>proved; checked s = 3, N = 12, k = 4</td></tr>
+<tr><td>Earlier §2(a)–(d)</td><td>withdrawn: (a), (b), (d) misread the hypothesis; (c) is consistent</td></tr>
+<tr><td>P(not nice) = O(N<sup>−(2d+1)</sup>) by rank witnesses and moments</td><td>proved, unconditional under U</td></tr>
+<tr><td>Greedy cap b = O(k²s<sup>k/2</sup>), C = O(k²s<sup>k/2+2</sup>)</td><td>proved</td></tr>
+<tr><td>μ ∈ relint conv f(𝒞); rational W-invariant exact law</td><td>proved for N ≥ N<sub>0</sub>(s,k), hs even</td></tr>
+<tr><td>Local spanning lemma (earlier §6)</td><td>not needed</td></tr>
+<tr><td>Lemmas 1–3 of the base note</td><td>assumed, as accepted by both audits</td></tr>
+</table>
+<p class="gap"><strong>Limits.</strong> N<sub>0</sub> is effective but not computed. The checker verifies the finite algebraic ingredients, Lemmas A and B. The tail and surgery steps are asymptotic and are checked only through the earlier audit's §3–§5 simulations. Lemma A also gives no bound in terms of m alone. Masses of individual W-invariant features can be Θ(1/N), as the triple-cell example shows.</p>
+
+<h2>7. Checker output</h2>
+<pre>[1] constant Christoffel function on the ambient pin space V_d
+    N= 8 d=3: |M|=  105  D=  105  rep-theory D=  105  bound=   659  K(B,B) in [105.000000, 105.000000]
+    N=10 d=2: |M|=  945  D=  351  rep-theory D=  351  bound=   676  K(B,B) in [351.000000, 351.000000]
+    N=12 d=2: |M|=10395  D=  946  rep-theory D=  946  bound=  1552  K(B,B) in [946.000000, 946.000000]
+    (all of N=6..12, d=1..3 pass)
+[2] W-invariant features ind_K (s=3, N=12, t&lt;=4) lie in the ambient V_2
+    165 features; max relative residual off V_2 = 1.09e-13; max W-defect = 0.0e+00; non-constant features = 164
+[3] both-signs mass of mean-zero g in V_d versus 1/(4D)
+    N= 6 d=2: D=   15  min sign mass=0.06667  1/(4D)=0.016667  ratio=4.0
+    N= 8 d=3: D=  105  min sign mass=0.00952  1/(4D)=0.002381  ratio=4.0
+    N=12 d=2: D=  946  min sign mass=0.21039  1/(4D)=0.000264  ratio=796.1
+[4] the audit's span{1,1_E} is not S_N-stable
+    N=10: 1_E residual off V_2 = 0.793; span{1,1_E} kernel diagonal in [1.001, 945.0] (not constant);
+    S_N-orbit of 1_E spans &gt;= 931 of 945 dimensions
+all checks passed</pre>
+<p>Run with <code>python3 HelfgottAmbientPinAudit.py</code> (numpy; about 6 s). This file is separate from, and does not edit, the earlier audit or the base note.</p>
+</main></body>
+</html>

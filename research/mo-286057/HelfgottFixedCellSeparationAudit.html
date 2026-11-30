@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixed-cell separation audit</title>
+<style>
+:root{--fg:#243238;--bg:#fbfcfc;--acc:#096276;--box:#edf5f5;--bad:#fbecea;--badb:#a33a2b;--ok:#e9f4ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde6e8;--bg:#151b1d;--acc:#6cc3d6;--box:#1f2c2f;--bad:#3a2220;--badb:#ef8f80;--ok:#1d2f22}}
+:root[data-theme="dark"]{--fg:#dde6e8;--bg:#151b1d;--acc:#6cc3d6;--box:#1f2c2f;--bad:#3a2220;--badb:#ef8f80;--ok:#1d2f22}
+body{max-width:82ch;margin:2rem auto;padding:0 16px;font:1.04rem/1.6 system-ui;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}a{color:var(--acc)}
+.result,.eq{background:var(--box);padding:.65rem .9rem;overflow-wrap:anywhere}
+.gap{background:var(--bad);border-left:4px solid var(--badb);padding:.65rem .9rem}
+.ok{background:var(--ok);padding:.65rem .9rem}
+table{border-collapse:collapse;width:100%;font-size:.95rem}td,th{border:1px solid #8aa;padding:.3rem .5rem;vertical-align:top;text-align:left}
+code{font-size:.92em}pre{overflow-x:auto;background:var(--box);padding:.6rem}
+</style>
+</head>
+<body><main>
+<h1>Fixed-cell separation audit</h1>
+<p class="result"><strong>Verdict: this is not yet a proof of exactness.</strong> The reduction to a finite moment problem is correct. So are the surgery, the parity bookkeeping, the rational-weights step and the rank-witness tail bound, after the small corrections below. The step that would give exactness fails as stated. That step says "any mean-zero pin polynomial in dimension D has mass at least 1/(4D) on both signs." This is false in general, and it uses the wrong group. In the true W-invariant feature space, a mean-zero feature has positive mass about 1/(3N), not a constant. Below is a repair route that replaces mass with a polynomial-grid depth argument. It still needs one combinatorial lemma, the local spanning lemma of §6. If that lemma holds, the cap is polynomial in k·s<sup>k</sup>, but only with the greedy cluster bound. The proposed 2<sup>A+1</sup> cycle-count bound would make the cap doubly exponential.
+<a href="HelfgottFixedCells.lean">Base note (Lemmas 1–3, Theorem 4)</a> · <a href="HelfgottFixedCellSeparationAudit.py">Checker</a></p>
+
+<h2>1. What reduces correctly</h2>
+<p class="ok"><strong>Finite moment problem.</strong> By Lemma 1 of the base note, for a W-invariant law Q (W = S<sub>s</sub>≀S<sub>h</sub>, the stabiliser of the cell partition P), the lifted π is <em>exactly</em> k-wise uniform iff E<sub>Q</sub>f = E<sub>U</sub>f =: μ. Here f = (ind<sub>K</sub>)<sub>K</sub> over two-structure patterns K on t ≤ k points. The number m(s,k) of such K is bounded independently of N. Each ind<sub>K</sub> is integer-valued and W-invariant. μ is rational, because U is uniform on a finite set.</p>
+<p class="ok"><strong>Rational finite weights.</strong> Let 𝒞 be the set of capped matchings, those for which every component of P ∪ B has at most C cells. If μ ∈ conv f(𝒞), then {w ≥ 0 : Σw<sub>c</sub>f(c) = μ, Σw<sub>c</sub> = 1} is a nonempty rational polytope. It has a rational vertex supported on at most m+1 points. Spreading each point uniformly over its W-orbit keeps E f, because f is W-invariant, and makes Q W-invariant. This step is sound. The convex hull does not need to be entered through its <em>relative interior</em>; membership is enough.</p>
+<p class="ok"><strong>Separation.</strong> If μ ∉ conv f(𝒞), there is λ with g := λ·(f − μ) &lt; 0 on all of 𝒞. Lemma 3 gives f(surgery(B)) = f(B) for nice B. So g &lt; 0 on every nice B, and E<sub>U</sub>g = 0. It therefore suffices to prove:</p>
+<p class="eq"><strong>(Depth)</strong> no λ gives E<sub>U</sub>g = 0 with g &lt; 0 on every nice B. Equivalently, every such g has P<sub>U</sub>(g &gt; 0, nice) &gt; 0.</p>
+<p>This statement is weaker than "both signs have mass at least 1/(4D)". Only the positive side of the separating direction matters, and only inside the nice set.</p>
+<p><strong>Wording fix.</strong> "All good samples have the identical feature vector after surgery" should read: f(surgery(B)) = f(B) for each nice B (Lemma 3). Different nice B have different f, because the short-cycle counts vary. A common vector would be false.</p>
+
+<h2>2. The anticoncentration lemma fails</h2>
+<div class="gap">
+<p><strong>(a) It is false in general.</strong> Take V = span{1, 1<sub>E</sub>}, of dimension 2, and g = 1<sub>E</sub> − P(E). Then E g = 0 but P(g&gt;0) = P(E), which can be made arbitrarily small. No bound of the form c/D holds for an arbitrary space of functions. Checker §1.</p>
+<p><strong>(b) It uses the wrong group and dimension.</strong> S<sub>N</sub> acts transitively on perfect matchings, so the space of S<sub>N</sub>-invariant functions of B is 1-dimensional (constants). The relevant group is W, and the W-invariant pin space has dimension m(s,k) = O<sub>s,k</sub>(1), not O(N<sup>k</sup>). The dimension O(N<sup>k</sup>) is that of the unsymmetrised degree-≤k/2 pin polynomials. Those do not enter the separation after W-symmetrisation.</p>
+<p><strong>(c) An in-span counterexample to the constant version.</strong> Take s = 3 and k ≥ 6. Let K be the pattern with two blocks of three points, every point of one block paired to a point of the other (three prescribed pairs). Then g = ind<sub>K</sub> − E ind<sub>K</sub> is a mean-zero W-invariant feature. It is positive iff two cells are joined by a triple edge, which has probability about 1/(3N). The checker measures N·P ≈ 0.44, 0.38, 0.36, 0.31 for N = 30, 60, 120, 240, and the first moment is about 0.34/N. So positive masses tend to 0 polynomially in N. Any true lower bound must look like N<sup>−r</sup>. With the true dimension m = O(1), 1/(4m) is a constant, and the lemma as stated is refuted.</p>
+<p><strong>(d) The N<sup>−k</sup> scale has no proof.</strong> Reading D as O(N<sup>k</sup>) gives the bound 1/(4D) ≍ N<sup>−k</sup>. This is consistent with (c), and with the most extreme single features: a one-cell pattern with k/2 loops has P ≍ N<sup>1−k/2</sup>. But (a) shows that no dimension count proves it. Linear combinations can, a priori, push the positive set into regions with many cycles. Proving the bound needs the structure of the features. That is what §6 supplies.</p>
+</div>
+
+<h2>3. The rank witness: correct, and unconditional</h2>
+<p class="ok"><strong>The cycle-space bound holds.</strong> A connected multigraph of cycle rank r has at most 2<sup>r</sup> − 1 cycles. Cycles, including loops and 2-cycles from parallel pairs, are distinct nonzero elements of the GF(2) cycle space. Checker §3 brute-forces this on random multigraphs, and equality occurs.</p>
+<p class="ok"><strong>Adjoining a cycle raises the rank by at least 1.</strong> Let W be connected and let Z be a cycle not contained in W.</p>
+<ul>
+<li>If Z meets W, the edges of Z outside W form arcs with both ends in W. Each arc adds e edges and e − 1 vertices.</li>
+<li>If Z misses W, adjoin a shortest path P of cell length at most 2D + 1 from W to Z. This adds |P| + |Z| edges and |P| − 1 + |Z| vertices.</li>
+</ul>
+<p>Each step adds at most 3D + 1 pairs. In an R<sub>D</sub>-component, cycles are adjacent when their cell distance is at most 2D + 1. Connectivity of the component then always offers an adjacent cycle not yet in W. While rank(W) ≤ A + 1, W contains at most 2<sup>A+1</sup> − 1 cycles. So a component with at least 2<sup>A+1</sup> short cycles produces a connected witness. It has e ≤ (A+1)(3D+1) + D pairs and c cells, with e − c + 1 ≥ A + 2. Its expected number is O<sub>s,k,A</sub>(N<sup>c−e</sup>) = O(N<sup>−(A+1)</sup>), with each pair costing at most 2/N (<code>pairs_prob_le</code>). This bound holds under the full uniform U. No conditioning on E ⊆ B is needed, because the convex-hull route does not use the relative bounds (a) and (b) of Theorem 4.</p>
+<p class="ok"><strong>Too many components.</strong> E(C)<sub>m</sub> = O<sub>s,k,m</sub>(1) for the total number C of short cycles. A union of m short cycles splits into components, each of rank at least 1, and each component costs O(N<sup>c−e</sup>) ≤ O(1). Markov's inequality on the (A+1)-st moment gives P(C ≥ cN) = O(N<sup>−(A+1)</sup>). Choose c small enough that Σ(|Q| + d<sub>Q</sub> + r<sub>0</sub> + 1) ≤ h/2 holds automatically.</p>
+<p><strong>Caveat.</strong> The theorem has to use the <em>greedy</em> form of §5. With the count form, the component cap 2<sup>A+1</sup>·V(s,k) is harmless only while A is about k. Once §6 forces A to grow, the count form blows up.</p>
+
+<h2>4. Multiple edges, loops, odd s</h2>
+<p class="ok">Loops (length 1) and parallel pairs (length 2) are short cycles, and §3 counts them. The incidence-graph language of Lemma 2 treats them correctly. Lemma 3's completion avoids cycles of length at most D through new pairs. For D ≥ 2 this excludes new loops and doubles. For D = 1 only new loops are excluded, which is all that matters.</p>
+<p class="ok"><strong>Odd s.</strong> Feasibility needs hs even, so h is even. A Q-chunk has (s−1)d<sub>Q</sub> + s·r<sub>Q</sub> free half-edges, which is even iff r<sub>Q</sub> is even, so take r<sub>0</sub> or r<sub>0</sub>+1. Also s|Q| = 2·(internal pairs) + d<sub>Q</sub>, so |Q| + d<sub>Q</sub> is even. The leftover fresh-cell count h − Σ(|Q| + d<sub>Q</sub> + r<sub>Q</sub>) is therefore even, and it splits into even chunks. Checker §5.</p>
+
+<h2>5. The cap: greedy gives a polynomial bound</h2>
+<p class="ok"><strong>Greedy independent cycles.</strong> Start W at one short cycle of the component. Repeatedly adjoin an adjacent short cycle <em>not contained in W</em>, by the step in §3, until every short cycle of the component lies in W. Each step raises the rank, so on the nice event (rank at most A+1) there are at most A steps. Then |pairs(W)| ≤ (A+1)(3D+1) + D. Every cell of the component lies within distance D of a short cycle, and every short cycle lies in W. So the component lies in Ball<sub>D</sub>(W), which gives</p>
+<p class="eq">b ≤ 2s<sup>D</sup>·((A+1)(3D+1) + D + 1) = O(A·k·s<sup>k/2</sup>)</p>
+<p>This is linear in A, instead of 2<sup>A+1</sup>·V. Checker §4 runs the greedy on 264 random clusters with s = 3 and D = 3. In each case the rank went up by at least 1 per step, each step added at most 3D + 1 pairs, and every cycle of the cluster ended up inside W.</p>
+<p>Lemma 3 then gives C = s(b(1+s) + 2r<sub>0</sub> + 2) with r<sub>0</sub> = 10s<sup>D</sup>. With A = O(k), C = O(k<sup>2</sup>s<sup>k/2+2</sup>). With the A required by §6, A = O(k<sup>2</sup>s<sup>D+1</sup>), C = O(k<sup>3</sup>s<sup>k+3</sup>). Both are polynomial in k·s<sup>k</sup>. The 2<sup>A+1</sup> route gives C ≈ 2<sup>k²s^{k/2}</sup>, which is not.</p>
+
+<h2>6. Repair route for (Depth), and the remaining lemma</h2>
+<p><strong>Structure.</strong> By Lemma 2, ind<sub>K</sub> is a polynomial of degree d ≤ k, with coefficients depending only on N, in the vector</p>
+<p class="eq">V(X) = (sub(J,X))<sub>J</sub>, where J ranges over connected cyclic types with at most k vertex nodes.</p>
+<p>Each such J lies inside one R<sub>D</sub>-component, so V is <em>additive over clusters</em>. Grouping the copies of each core by their radius-D view τ, a bounded configuration, gives</p>
+<p class="eq">V(X) = Σ<sub>(core,τ)</sub> n<sub>τ</sub>(X)·u<sub>τ</sub>, with 0 ≤ n<sub>τ</sub>(X) ≤ N·s<sup>O(k)</sup> for every X, including bad ones.</p>
+<p><strong>Grid argument.</strong> Let 𝒢 be the configurations made of at most d disjoint bounded clusters of chosen types and no other short cycles. Choose 𝒢 so that the vectors V(𝒢) contain an affine image of the simplex grid {Σn<sub>i</sub>w<sub>i</sub> : Σn<sub>i</sub> ≤ d}, where w<sub>1..r</sub> is a basis of L := span{u<sub>τ</sub>}. That grid is unisolvent for polynomials of degree at most d on L.</p>
+<p>Each grid configuration is nice and has probability at least c·N<sup>−d(ρ−1)</sup>, where ρ is the largest rank among the chosen clusters. If g ≤ 0 on nice configurations, then E[g; nice] ≤ −c·N<sup>−d(ρ−1)</sup>·max<sub>𝒢</sub>|g|. Lagrange interpolation gives |g| ≤ C<sub>d</sub>N<sup>O(d)</sup>·max<sub>𝒢</sub>|g| everywhere, so E[g<sup>+</sup>; bad] ≤ C·N<sup>O(d)−A</sup>·max<sub>𝒢</sub>|g|. Once A &gt; dρ + O(d), this contradicts E g = 0, unless g vanishes on 𝒢. In that case g ≡ 0, which contradicts g &lt; 0 on nice.</p>
+<p class="gap"><strong>The missing lemma: local spanning.</strong> The vectors V(X) over bounded clusters X must span L = span{u<sub>τ</sub>}, including the view vectors u<sub>τ</sub> that occur only inside giant clusters. Otherwise g is not controlled on the giant-cluster event. A first triangularity attempt fails. All J with the same core give the <em>same</em> tree-exterior cluster, so that system has rank one per core. The natural approach is to build each view τ as a bounded cluster (its D-ball with a tree exterior), induct on (view rank ↑, core size ↓), and subtract the other copies' views. Finishing that induction is the open step. Also, ρ can be as large as about k·s<sup>D+1</sup>, because views of giant clusters can be dense. Hence A = O(k<sup>2</sup>s<sup>D+1</sup>).</p>
+
+<h2>7. Ledger</h2>
+<table>
+<tr><th>Item</th><th>Status</th><th>Conditional on</th></tr>
+<tr><td>Lemma 1 reduction, W-symmetrised lift</td><td>correct (base note)</td><td>W-invariant Q</td></tr>
+<tr><td>Lemmas 2/3: f(surgery B) = f(B) for nice B</td><td>correct (base note)</td><td>nice = bounded clusters, few components</td></tr>
+<tr><td>Odd s parity, loops, multi-edges</td><td>correct</td><td>hs even</td></tr>
+<tr><td>P(bad) = O(N<sup>−(A+1)</sup>) via rank witnesses and moments</td><td>correct, unconditional under U</td><td>fixed A</td></tr>
+<tr><td>Greedy cap b = O(A·k·s<sup>k/2</sup>)</td><td>correct, and needed</td><td>—</td></tr>
+<tr><td>Separation ⇒ rational finite weights</td><td>correct</td><td>(Depth)</td></tr>
+<tr><td>"Both signs mass ≥ 1/(4D)", D = O(N<sup>k</sup>), S<sub>N</sub>-invariant</td><td><strong>false as stated / unproven</strong></td><td>—</td></tr>
+<tr><td>(Depth) via the polynomial grid</td><td>reduced to local spanning</td><td>local spanning lemma</td></tr>
+<tr><td>Exact law with fixed cap for all large feasible N</td><td><strong>open</strong></td><td>local spanning lemma</td></tr>
+</table>
+
+<h2>8. Checker output</h2>
+<pre>[1] span{1,1_E}, P(E)=0.01: mean(g)=0, P(g&gt;0)=0.01 vs 1/(4D)=0.125 -&gt; VIOLATES
+[2] s=3 h=10 N=30:  P(triple edge)~0.0146  N*P=0.44 N*first=0.41
+[2] s=3 h=80 N=240: P(triple edge)~0.0013  N*P=0.31 N*first=0.34
+[3] #cycles &lt;= 2^rank - 1 on random connected multigraphs (loops, multi-edges): ok; max ratio 1.00
+[4] greedy witness on 264 clusters (s=3, D=3): rank +&gt;=1 per step, &lt;= 3D+1 new pairs/step,
+    all cluster cycles end inside W.
+[5] odd s parity: ok</pre>
+<p>Run with <code>python3 HelfgottFixedCellSeparationAudit.py</code> (about 20 s). This proof differs from the direct local-design construction. It needs no design, but it inherits the local spanning lemma as its single open step.</p>
+</main></body></html>

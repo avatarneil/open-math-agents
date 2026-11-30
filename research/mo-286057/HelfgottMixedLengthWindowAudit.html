@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott mixed-length window audit</title>
+<style>
+body{margin:0 auto;padding:clamp(1rem,4vw,3rem);max-width:54rem;color:#212735;background:#fff;font:1.05rem/1.55 system-ui,sans-serif}
+h1,h2{line-height:1.2}h2{margin-top:2rem}a{color:#174e91}code{overflow-wrap:anywhere}dt{font-weight:650;margin-top:1rem}dd{margin-left:0}.formula{font-family:Georgia,serif;background:#edf3f8;padding:.7rem 1rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Audit of the mixed-length trace window</h1>
+<p>The mixed-length checker reproduces its stated endpoint. The replay proof there certifies positive probability of full connectivity, which also implies a component strictly larger than 90% of the labels. Retaining unused stem factors raises that connectivity endpoint by 563,858 orders with the same frozen window. Starting a second window at the original endpoint gives a larger connectivity extension. A direct trace bound gives a further extension for the strict 90% giant. <a href="HelfgottMixedLengthFoldedTrace.html">Mixed-length trace</a> · <a href="HelfgottSingleLapAudit.html">Single-lap audit</a></p>
+</header>
+<section>
+<h2>Unequal seams and an empty trim</h2>
+<p>For two surviving cores, maximal prefix stripping followed by maximal suffix stripping makes both core joins nonreversing. The cycle displacement of the seams is the first residual length modulo the lap length. In a single lap this displacement is strictly between zero and the lap length. Each outward tail avoids both cycle ports, so these two tails occupy distinct attached trees in the abstract quotient. Realized blocks can coincide. The relaxed port count gives each abstract vertex a separate size-biased sum and preserves port distinctness within that vertex. The split factors from the fixed-length audit therefore still multiply, with each seam’s parity set by its own tail. Repeated laps can have coincident seams. Separate outward sums on the realized graph still bound the coupled tail sum because every departure denominator is charged by occurrence.</p>
+<p>When one core is empty, the longer residual route is joined at the attachment of the two stripped tails. A nonempty internally nonreversing path cannot cancel entirely by successively removing its first and last edges, since its last two edges would then be an immediate reversal. The nonempty cyclic core determines an oriented lap. A positive stem goes from that lap to the join through its attached tree in the rank-one quotient. Fix the lap and sum the stem first. After fixing its terminal port, sum the two tails separately. This allows the tails to reuse stem edges away from the join or to share physical edges with each other. All denominators belong to their original departures. For a zero stem the positive tails can use cycle edges. Each start still excludes at least one port by nonreversal of the longer half. With a zero-length short half the identity contributes no departure and the only seam is the long half’s root.</p>
+<p>The same one-seam convention works in the higher-rank count. The closing corner at that root is accounted for by its root departure. At every abstract vertex the corner adjacency graph on the incident symbols is connected by construction, so there are at least degree minus one departure occurrences. A leaf requires a root departure. Both bounds thus extend to a zero-length half. The edge and walk counts remain within 100, and transfer at 17/16 applies to each complete prescription. <a href="HelfgottFourFullAudit.html">Higher-rank argument</a></p>
+</section>
+<section>
+<h2>Retaining stem factors</h2>
+<p>Let <i>a</i> and <i>b</i> be the stripped tail lengths and <i>h</i> the stem length. For <i>h</i> &gt; 0 the extra departure at its cycle attachment funds the first stem step. The outward port must avoid both cycle ports. The available mass is at most 1/2 at a fresh attachment and 201/202 at an old attachment, because it is at most (degree − 2)/(degree − 1). The attachment is old when <i>a</i> + <i>h</i> is even. Each internal stem vertex has two factors. After funding its outward continuation, keep the spare factor of at most 1/101 at every internal old vertex. Their number is floor[(<i>h</i> − 1 + (<i>a</i> mod 2))/2], by counting from the join.</p>
+<p>At an old join with two positive tails there are three internal departures. Two pay for the outward tail starts and the third saves 1/101. With one positive tail, the internal factor pays for the start and the spare root factor saves 1/102. With both tails empty, the root factor alone saves 1/102. At a fresh join the spare factor is bounded by one. When <i>h</i> = 0 and both tails are empty, converting the cyclic departure to a root departure saves a factor of at most 202/203. These bounds count repeated occurrences separately even when the two outward walks share physical edges.</p>
+<p>For repeated laps with two nonempty cores, the same junction factors from the fixed-length audit also apply to unequal seams. Use 202/203 for a zero tail and multiply a positive tail’s envelope by 1/2 or 201/202 according to its seam parity. The resulting corrections before tuple transfer are approximately 2.53909649 × 10<sup>−48</sup> for repeated laps with two cores and 5.07839577 × 10<sup>−48</sup> for empty-core pairs. <a href="HelfgottMixedLengthWindowAudit.py">Exact arithmetic and strict integer checks</a></p>
+</section>
+<section>
+<h2>Connectivity and a separate 90% test</h2>
+<p>For connectivity, condition on any startup with at most <i>m</i> = 33,000 short labels. The depth-eight replay and the two-group Rayleigh estimate give the mixed trace a lower bound <i>D</i> on disconnected outcomes with successful replay. The unconditional baseline is <i>B</i> and replay failure is at most δ. When the conditional connectivity probability vanishes, the mean trace is at least (1−δ)<i>D</i> + δ<i>B</i>. The same bound applies if one works with the refined incidence graph, whose connectivity implies connectivity of the original overlay. The checker freezes the monotone bounds for <i>B</i>, <i>D</i>, δ and the upper trace constant at the left endpoint of each interval. The diagonal term uses the right endpoint. The startup event has strictly positive probability throughout. <a href="HelfgottDeepShortNeighborhood.html">Replay and connectivity estimate</a></p>
+<p>For the strict giant, suppose every component has at most 0.9<i>N</i> labels. Take any component in [0.1<i>N</i>, 0.9<i>N</i>] if one exists. Otherwise accumulate components of size below 0.1<i>N</i> until their union reaches 0.1<i>N</i>. In either case both groups in the resulting partition have at least 0.1<i>N</i> labels. Their short fractions <i>q</i><sub>1</sub> and <i>q</i><sub>2</sub> sum to at most 10<i>m</i>/<i>N</i> since the groups partition the short labels. Each Rayleigh bound is positive on the checked window. Convexity of the square gives the pointwise lower bound</p>
+<p class="formula"><i>Z</i> ≥ (1 − 26<i>q</i><sub>1</sub>)² + (1 − 26<i>q</i><sub>2</sub>)² ≥ 2(1 − 130<i>m</i>/<i>N</i>)².</p>
+<p>This lower bound increases with <i>N</i> in the window and applies even on replay failures. A strict mean trace inequality therefore gives positive probability of a component larger than 0.9<i>N</i>, including when 0.9<i>N</i> is integral.</p>
+<dl>
+<dt>Original mixed-length endpoint, reproduced for connectivity</dt>
+<dd><code>12508521071214635570078160327303407117524619848468722</code></dd>
+<dt>Connectivity with sharper corrections on the original window</dt>
+<dd><code>12508521071214635570078160327303407117524619849032580</code></dd>
+<dt>Connectivity with sharper corrections on a second window</dt>
+<dd><code>12508521071397802774423336769618614040375720675120719</code></dd>
+<dt>Strict 90% giant with the direct lower bound on the second window</dt>
+<dd><code>12508521071399342358580305105766053749443044595838522</code></dd>
+</dl>
+<p>The second window starts at the original endpoint, which is already covered. The checker verifies strictness at the last integer for each frozen inequality and failure of that same inequality at its successor. These endpoints concern the specified certificates. <a href="HelfgottMixedLengthWindowAudit.py">Window checker</a></p>
+</section>
+</main>
+</body>
+</html>

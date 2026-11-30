@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive anchors and fibre-sparse supports</title>
+<style>body{max-width:76ch;margin:2.5rem auto;padding:0 1rem 3rem;font:1.05rem/1.55 Georgia,serif;color:#192b32;background:#fff}h1,h2{line-height:1.2}h2{margin-top:1.65em}.eq{padding:.65rem 1rem;background:#edf3f5}a{color:#125568}table{border-collapse:collapse}th,td{padding:.35rem .65rem;border-bottom:1px solid #aaa;text-align:left}@media print{body{margin:0}}</style></head>
+<body><main><h1>Adaptive anchors cannot beat pair testing on exact sparse supports</h1>
+<p>This note concerns two independent images A, B of matching laws μ, ν on N = 2m labels, in the matching case of <a href="https://mathoverflow.net/questions/286057">Helfgott's question</a> (b). Choose an anchor H, a perfect matching, after both supports are known. Reversing selected H-pairs moves A inside its <em>flip cube</em>. By the joining lemma of <a href="HelfgottOrientationOrbit.html">OrientationOrbit</a>, if the cube were fully supported, a giant in A∪B∪F would become a giant alternating cycle for some orientation.</p>
+<p>The results below measure the gap between that full cube and what an actual support provides:</p>
+<ol>
+<li>The flip cube is exactly a fibre of the H-fold map.</li>
+<li>An anchor chosen after the supports can put <em>any</em> two matchings into one fibre, but it adds no structure beyond that pair.</li>
+<li>Under any κ-bounded 100-tuple law every fibre has mass O(κ(4/N)<sup>50</sup>).</li>
+<li>There are exact strength-100 matching laws with polynomial support meeting <em>every</em> fibre of <em>every</em> anchor in at most two points.</li>
+</ol>
+<p>For such supports the supported relative orientations at every anchor number at most four, and each is an actual support pair. The anchor certificate therefore reduces exactly to testing support pairs, while the OrientationOrbit universal guarantee needs |U||V| ≥ 2<sup>m</sup>/g<sub>m</sub> ≈ 2<sup>0.9m</sup>/m. The same generic laws are <em>not</em> all-bad: two independent copies have a supported Hamiltonian pair with probability 1 − o(1) over the construction.</p>
+<p>Neither a universal two-image theorem nor an all-bad pair is obtained. The result is an inverse condition: an orientation argument that does better than pair testing needs supports with fibres of size at least three. Pin laws alone cannot force such fibres.</p>
+
+<h2>1. Flip cubes are fold fibres</h2>
+<p>Let H have pairs h<sub>1</sub>,…,h<sub>m</sub>. For x ∈ F<sub>2</sub><sup>m</sup> let σ<sub>x</sub> be the product of the transpositions h<sub>i</sub> with x<sub>i</sub> = 1, and put A<sup>x</sup> = σ<sub>x</sub>Aσ<sub>x</sub>. The <em>H-fold</em> of A is the 2-regular multigraph on the m pairs that has one edge for each A-edge, joining the pairs containing its endpoints. It has loops for A-edges equal to an H-pair and double edges for 4-cycles of A∪H.</p>
+<p class="eq">{A<sup>x</sup> : x ∈ F<sub>2</sub><sup>m</sup>} = {A′ : fold<sub>H</sub>(A′) = fold<sub>H</sub>(A)},   |cube| = 2<sup>m − c<sub>1</sub> − c<sub>2</sub></sup>,</p>
+<p>where c<sub>1</sub> and c<sub>2</sub> count the components of A∪H with one and two H-edges.</p>
+<p><em>Proof.</em> σ<sub>x</sub> preserves every H-pair, so it preserves the fold. Conversely, a matching with a given fold is determined by choosing, at each pair, which of its two labels carries which incident fold edge. That gives 2<sup>m</sup> choices, all realized by masks. The stabilizer consists of colour-preserving automorphisms of A∪H that fix every H-edge setwise. On a cycle with ℓ H-edges only the identity does so when ℓ ≥ 3. When ℓ ≤ 2 the reflection swapping both ends of every H-edge also does, which gives the exponent.</p>
+<p>In the orientation calculus of OrientationOrbit, A<sup>x</sup>∪B<sup>y</sup> ≅ A<sup>x+y</sup>∪B. Hence for folds P, Q with base points A<sub>0</sub>, B<sub>0</sub>, put U = {x : A<sub>0</sub><sup>x</sup> ∈ supp μ} and V = {y : B<sub>0</sub><sup>y</sup> ∈ supp ν}. The supported relative orientations are Z = U + V. A giant is supported inside fib(P)×fib(Q) if and only if Z ∩ G(A<sub>0</sub>,B<sub>0</sub>) ≠ ∅, where G is the set of giant masks. Each z ∈ Z comes from at least one support pair, and |Z| ≤ |U||V|. The anchor reindexes support pairs. It creates new candidates only to the extent that a fibre holds several support points.</p>
+
+<h2>2. Choosing the anchor after the supports</h2>
+<p><strong>Lemma (two-point anchors).</strong> For any perfect matchings A ≠ A′ there are an anchor H and a mask x with A′ = A<sup>x</sup>. The anchors realizing A′ correspond exactly to the involutions σ with σAσ = A′, together with a completion of the transpositions of σ to a perfect matching. Every such σ is a colour-swapping automorphism of the two-coloured graph A∪A′, and conversely. The minimum weight is</p>
+<p class="eq">min |x| = m − c(A∪A′),   with exactly ∏<sub>ℓ<sub>C</sub> ≥ 2</sub> ℓ<sub>C</sub> minimal σ,</p>
+<p>where the components C of A∪A′ have ℓ<sub>C</sub> edges of each colour.</p>
+<p><em>Proof.</em> σAσ = A′ says that σ maps A-edges to A′-edges. Being an involution, it also maps A′-edges to A-edges. So σ permutes the components of A∪A′, either fixing a component or swapping two of equal length. Write a component as v<sub>0</sub>…v<sub>2ℓ−1</sub> with (v<sub>2i</sub>,v<sub>2i+1</sub>) ∈ A. The colour-swapping involutions of one component are:</p>
+<ul>
+<li>the ℓ reflections v<sub>j</sub> ↦ v<sub>k−j</sub> with k even, each fixing exactly two labels;</li>
+<li>for odd ℓ, also the half-turn v<sub>j</sub> ↦ v<sub>j+ℓ</sub>, which has no fixed point.</li>
+</ul>
+<p>Two components of equal length can be swapped by any of 2ℓ colour-swapping isomorphisms. Fixed points therefore number at most 2c. Equality holds exactly when every component is fixed by a reflection, or by the identity on a doubled edge. Any set of disjoint transpositions extends to a perfect matching H, because the remaining labels are even in number.</p>
+<p><strong>A uniformly random anchor sees nothing.</strong> An anchor realizing (A, A′) must contain the m − f/2 transpositions of some such σ, where f ≤ 2c is the number of fixed points of σ. Let I(A,A′) be the number of colour-swapping involutions, so I ≤ c<sup>c</sup>(2m)<sup>c</sup>. Then</p>
+<p class="eq">Pr<sub>H uniform</sub>(A′ ∈ cube<sub>H</sub>(A)) ≤ I(A,A′)·(2c−1)!!/(2m−1)!!.</p>
+<p>For c = O(log m) this is exp(−m log m(1+o(1))). Fibre collisions are therefore an adaptive phenomenon only. The anchor must be built from the specific pair, and then it carries no information beyond that pair.</p>
+<p><strong>Inverse condition for three points.</strong> A<sub>0</sub>, A<sub>1</sub>, A<sub>2</sub> lie in one H-fibre for some H exactly when colour-swapping involutions σ<sub>1</sub> (A<sub>0</sub>→A<sub>1</sub>) and σ<sub>2</sub> (A<sub>0</sub>→A<sub>2</sub>) exist whose transposition sets T<sub>1</sub>, T<sub>2</sub> are <em>compatible</em>. Compatible means that every pair of T<sub>2</sub> either lies in T<sub>1</sub> or avoids all labels moved by T<sub>1</sub>. Then T<sub>1</sub>∪T<sub>2</sub> is a partial matching, and any completion is an anchor. For larger fibre sets the condition is the same compatibility for all pairs at once, which is equivalent to an elementary abelian group of commuting H-involutions acting on the support points. The joining lemma needs this structure on a whole subcube.</p>
+
+<h2>3. Pin laws bound the mass of every fibre</h2>
+<p><strong>Proposition.</strong> Let μ be a matching law whose 50-edge pin probabilities are at most κ times uniform, which includes the exact strength-100 case with κ = 1. Then for m ≥ 150, every anchor H and every fold P,</p>
+<p class="eq">μ(fib<sub>H</sub>(P)) ≤ κ·4<sup>50</sup> / ∏<sub>j=0</sub><sup>49</sup>(N − 2j − 1) = O(κ(4/N)<sup>50</sup>).</p>
+<p><em>Proof.</em> The fold is 2-regular, so each component of length L contains ⌈L/2⌉ ≥ L/3 vertex-disjoint fold edges, counting a loop as covering its one pair. Select 50 of them. Membership in the fibre requires, for each selected edge between distinct pairs, one of the four label edges joining them, and for each loop the H-pair itself. The chosen label edges are disjoint, so the event is a union of at most 4<sup>50</sup> pins of 50 edges.</p>
+<p>Thus μ⊗ν(fib(P)×fib(Q)) = O(κ<sub>μ</sub>κ<sub>ν</sub>(4/N)<sup>100</sup>) for every anchor and every pair of folds. This statement concerns mass. The next section shows that the support can also be thin.</p>
+
+<h2>4. Exact supports that are fibre-sparse for every anchor</h2>
+<p><strong>Theorem.</strong> Fix d (d = 50 for strength 100). For all large even N there is a matching law with every pin moment through d edges equal to its uniform value, and with support S of size N<sup>O(d)</sup>, such that</p>
+<p class="eq">|S ∩ cube<sub>H</sub>(A)| ≤ 2   for every anchor H and every A.</p>
+<p>The uniform-transporter lift of <a href="HelfgottNeutralReference.html">NeutralReference</a> makes this an exact 100-tuple permutation law.</p>
+<p><em>Anticoncentration.</em> Let V<sub>d</sub> be the span of the indicators of pins with at most d edges, of dimension D ≤ N<sup>2d</sup>. The symmetric group acts transitively on matchings and preserves V<sub>d</sub>. The Christoffel function Σφ<sub>i</sub>(M)² of an orthonormal basis is therefore constant, equal to D. This gives ‖f‖<sub>∞</sub> ≤ √D‖f‖<sub>2</sub> and, by Hölder, ‖f‖<sub>1</sub> ≥ ‖f‖<sub>2</sub>²/‖f‖<sub>∞</sub> ≥ ‖f‖<sub>2</sub>/√D. For f ∈ V<sub>d</sub> nonzero with uniform mean zero, E f<sub>+</sub> = ‖f‖<sub>1</sub>/2 ≤ ‖f‖<sub>2</sub>Pr(f&gt;0)<sup>1/2</sup>, so</p>
+<p class="eq">Pr<sub>unif</sub>(f &gt; 0) ≥ 1/(4D).</p>
+<p><em>Sampling.</em> Draw M = C D² log D independent uniform matchings. The sets {f &gt; 0}, for mean-zero f ∈ V<sub>d</sub>, are open halfspaces in feature space and have VC dimension at most D + 1. By the ε-net theorem with ε = 1/(4D), with high probability every such set contains a sample point. By Farkas, the uniform moment vector is then in the relative interior of the convex hull of the sample features. A constant f<sub>θ</sub> on the sample is excluded, since either θ or −θ would give a nonzero mean-zero function with no positive sample value. Hence there are weights that are strictly positive on every sample point and reproduce all pin moments through d edges exactly.</p>
+<p><em>No three in a fibre.</em> For a uniform pair, E z<sup>c</sup> = (z/2)<sub>m</sub>/(1/2)<sub>m</sub> (<a href="HelfgottNeutralReference.html">NeutralReference</a>). With z = e this gives Pr(c ≥ K log m) = O(m<sup>(e−1)/2 − K</sup>), so with K = O(d) every sample pair has c = O(log m). Fix distinct sample indices i, j, k and condition on A<sub>i</sub>, A<sub>j</sub>. If A<sub>k</sub> shares an anchor fibre with both, it lies in the cube of an anchor containing T(σ) for one of the I ≤ c<sup>c</sup>(2m)<sup>c</sup> involutions. There are at most (2c−1)!! completions and each cube has at most 2<sup>m</sup> points. Since A<sub>k</sub> is independent and uniform, the probability is at most</p>
+<p class="eq">c<sup>c</sup>(2m)<sup>c</sup>(2c−1)!!·2<sup>m</sup>/(2m−1)!! = exp(−m log m + O(m)).</p>
+<p>The union over M³ = N<sup>O(d)</sup> ordered triples, and over the event of a repeated sample point, still tends to 0. ∎</p>
+<p><strong>Corollary (collapse).</strong> Take μ, ν of this kind, possibly different. For every anchor H and folds P, Q, |U|, |V| ≤ 2, so |Z| ≤ 4, and every z ∈ Z is an actual support pair. The universal OrientationOrbit requirement |U||V| ≥ 2<sup>m</sup>/g<sub>m</sub> fails by a factor 2<sup>0.9m − O(log m)</sup> at every anchor. Cartesian recombination inside one fibre pair produces nothing outside S<sub>A</sub>×S<sub>B</sub>. The split joining lemma needs U + V to contain a full translate of F<sub>2</sub><sup>F</sup>. That is possible only for |F| ≤ 2, one flip on each side, and so it merges at most three components of A<sub>0</sub>∪B<sub>0</sub>.</p>
+<p><strong>These laws are not all-bad.</strong> Since all weights are positive, both supports are the full samples. The pairs (A<sub>i</sub>, B<sub>i</sub>) are independent uniform pairs, and each is Hamiltonian with probability 2<sup>m−1</sup>(m−1)!/(2m−1)!! ≍ m<sup>−1/2</sup>. As M ≫ √m, a supported Hamiltonian pair exists with probability 1 − o(1). So generic exact sparse supports contain giants, but only through direct pairs, not through anchor cubes.</p>
+
+<h2>5. What remains</h2>
+<ul>
+<li><strong>Keller-style parity gives no invariant.</strong> Reversing one H-pair is a 2-switch of A. It merges two components, splits one, or re-routes one, so the count changes by −1, 0 or +1, and all three occur. In the single-cycle case of OrientationOrbit, c + |z| ≡ m except at the all-disagreeing mask, but this does not extend.</li>
+<li><strong>A direct two-image theorem</strong> for arbitrary exact laws would have to use pair statistics of the actual supports, such as the deletion balls of <a href="HelfgottSupportDistanceDichotomy.html">SupportDistanceDichotomy</a>, not anchor cubes. Sections 1–4 show that fibre-based arguments reduce to that.</li>
+<li><strong>An all-bad pair</strong> would need structured supports. The generic exact supports of §4 contain Hamiltonian pairs, and the κ &lt; 2<sup>50</sup> lattice obstructions are not reproduced here.</li>
+</ul>
+
+<h2>Checker</h2>
+<p><a href="HelfgottAdaptiveOrientationSupport.py">HelfgottAdaptiveOrientationSupport.py</a> (numpy, scipy; about 25 s) checks:</p>
+<ol>
+<li>Flip cube = fold fibre, with size 2<sup>m−c<sub>1</sub>−c<sub>2</sub></sup>, for all matchings through N = 10.</li>
+<li>The structural colour-swap generator equals the brute-force list of involutions σ with σA<sub>0</sub>σ = A′ for every A′ through N = 10, including the minimal weight m − c and the ∏ℓ count.</li>
+<li>The Christoffel function is constant (= dim V<sub>d</sub>) for N = 8, 10 and d = 1, 2.</li>
+<li>An LP finds strictly positive exact weights on random samples: 6/6 trials at N = 10 for d = 1 with M ≥ 120, and for d = 2 with M ≥ 1500.</li>
+<li>The three-point compatibility test agrees with brute force over all anchors at N = 8. The frequency of random triples sharing a fibre falls from 206/3000 at N = 12 to 14/3000 at N = 16 and 0/3000 for N = 20, 28, 40.</li>
+<li>A single H-pair reversal changes the component count by values in {−1, 0, 1}, all of which occur.</li>
+</ol>
+</main></body></html>
