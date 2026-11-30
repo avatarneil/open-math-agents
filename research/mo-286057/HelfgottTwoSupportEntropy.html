@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When two families of matchings must contain a giant pair</title>
+<style>
+:root{color-scheme:light}body{margin:0;color:#222723;background:#fdfcf8;font:1.08rem/1.6 Georgia,serif}main{max-width:45rem;margin:3rem auto;padding:0 1.2rem}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin-bottom:.8rem}h2{font-size:1.4rem;margin:2rem 0 .45rem}p{margin:.6rem 0}a{color:#215e4a}.math{border-left:3px solid #668570;padding:.4rem .85rem;background:#f1f4eb;overflow-wrap:anywhere}small{font-family:system-ui,sans-serif} @media print{body{background:white}main{margin:0 auto}h2{break-after:avoid}}
+</style>
+<main>
+<header><h1>When two families of matchings must contain a giant pair</h1>
+<p>Take two families of perfect matchings on the same <i>N</i> labeled vertices. How large can both families be if every union of a matching from each family misses the 90% threshold?</p></header>
+<section><h2>The sharp exponential rate</h2>
+<p>Measure a family by its fraction of all perfect matchings. For even <i>N</i>, let <i>M</i><sub><i>N</i></sub>(<i>c</i>) be the largest product of the two fractions if every cross-pair has all components of size at most <i>cN</i>. For each fixed ½ &lt; <i>c</i> &lt; 1,</p>
+<p class="math">log <i>M</i><sub><i>N</i></sub>(<i>c</i>) = −<i>N H</i>(1−<i>c</i>) + O<sub><i>c</i></sub>(log <i>N</i>),<br>where <i>H</i>(<i>x</i>) = −<i>x</i> log <i>x</i> − (1−<i>x</i>) log(1−<i>x</i>).</p>
+<p>At 90% the rate is 0.3250829734, using natural logarithms. For example, if each family contains an <i>e</i><sup>−0.16<i>N</i></sup> fraction of all matchings, their product exceeds the threshold for all sufficiently large <i>N</i>. Independent draws that assign positive probability to every member of their respective families then have positive probability of producing a giant. The probabilities within each family may be arbitrarily unequal.</p>
+</section>
+<section><h2>How to avoid a giant</h2>
+<p>Choose a cut with even sides as close as possible to 10% and 90%, rounding the smaller side up. In both families keep every matching with no edge across the cut. Every union stays on the two sides. For <i>N</i> = 2<i>m</i> and a smaller side of 2<i>s</i> vertices, each family's density is binom(<i>m</i>, <i>s</i>)/binom(2<i>m</i>, 2<i>s</i>). Squaring gives the claimed exponential rate.</p>
+</section>
+<section><h2>Why larger families must meet</h2>
+<p>Fix a red matching. We construct a random blue matching that always forms one long alternating cycle with it. At the same time, the probability of including any particular set of up to <i>r</i> disjoint blue edges agrees exactly with uniform sampling. Here <i>r</i> = ⌈(1−<i>c</i>)<i>m</i>⌉−1. The construction draws a profile of short cycles and joins all remaining red pairs into a single cycle. The short profile uses at most <i>r</i> pairs, so the long cycle contains strictly more than <i>cN</i> vertices. <a href="HelfgottGiantDesign.html">Construction and exact edge probabilities</a>.</p>
+<p>These distributions form the rows of a symmetric matrix <i>K</i>. Exact local probabilities make <i>K</i> act like uniform averaging on functions that only inspect 2<i>r</i> labels. The representation theory of the symmetric group then forces each remaining eigenvalue to have large multiplicity. The sum of the squared eigenvalues is small because every row has bounded density relative to uniform. Together these facts bound the correlation of membership in the two families. If every cross-pair avoids a giant, that correlation must cancel the entire product of their densities. <a href="HelfgottTwoSupportEntropy.py">Full proof and exact spectral checks</a>.</p>
+<p>At the 90% cutoff the upper bound is within an O(√<i>N</i> log <i>N</i>) factor of the cut construction. This refinement uses the exact squared-entry sum for <i>K</i> and the dimension of the first surviving two-row representation. <a href="HelfgottSupportThresholdAudit.py">Independent audit and finite checks</a>.</p>
+</section>
+<section><h2>Other component sizes</h2>
+<p>The matching upper bound also holds for permutation supports acting on any graph whose components have even order. Pair vertices inside each component. Every connection through those auxiliary pairs lifts to a path in the original graph.</p>
+<p>For starting components all of the same fixed size <i>d</i> ≥ 3, a separate argument gives the sharp rate 2(1−1/<i>d</i>)<i>H</i>(0.1) at the 90% cutoff, up to <i>o</i>(<i>N</i>) in the logarithm. It counts arrays of cuts respected by several independently sampled partitions. For triples the rate is 0.4334439645. <a href="HelfgottOddEntropy.html">Counting proof for triples and larger blocks</a>.</p>
+</section>
+<section><h2>What remains open</h2>
+<p>Helfgott assumes that the images of each ordered 100-tuple are close to uniform. That condition permits permutation laws supported on only polynomially many outcomes. The density theorem above settles a class of independent laws on arbitrarily large vertex sets. Whether two such draws suffice under the tuple condition alone remains open here. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s original question</a>.</p>
+</section></main></html>
