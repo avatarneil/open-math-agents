@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the symmetric partition join criterion</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 76ch; margin: 2.5rem auto; padding: 0 1rem 2rem; font: 1.05rem/1.55 Georgia, serif; }
+h1, h2 { line-height: 1.2; }
+code { font-size: .92em; }
+@media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Audit of the symmetric partition join criterion</h1>
+<p>The exact even-order criterion and the width-four positive-probability theorem hold for arbitrary partitions without singleton blocks. The contraction proof works for bridges and for contractions that create loops. A rooted version gives an exact odd-order criterion and extends the positive-probability result under the corresponding symmetry.</p>
+</header>
+
+<section>
+<h2>Even-order criterion</h2>
+<p>For a perfect matching H on 2m labels, write ℓ(P) for the number of blocks of H∨P. For m≥1, there is a relabelling h preserving H with P<sup>h</sup>∨Q connected exactly when ℓ(P)+ℓ(Q)≤m+1.</p>
+<p><strong>Necessity.</strong> The incidence graph of the two partitions has one edge for each label. Identify all vertices on each side belonging to the same component of that side’s H-quotient. The two incidence edges from each reference pair now have identical ends. Replacing them with one edge preserves connectivity and gives a graph on ℓ(P)+ℓ(Q) vertices with m edges, which proves the bound.</p>
+<p><strong>Contraction and lift.</strong> Contracting a non-loop edge ab leaves its component count unchanged and gives the merged vertex degree deg(a)+deg(b)−2≥2. Each surviving edge retains its identity and two half-edges, including a parallel edge that becomes a loop. Expand both contracted vertices in the connected reduced incidence graph. The resulting graph has at most three components, each containing at least one of the four exposed vertices a,b,c,d, since identifying a with b and c with d recovers connectivity. With two components, if both orientations of the new pair failed to cross, all four exposed vertices would lie in one component, a contradiction. With three components, exactly one contains two exposed vertices. Those vertices must come from opposite sides, since otherwise one of the two identifications would leave the component count unchanged and the other could not connect all three. Taking the orientation that connects each of those two vertices to a different remaining component completes the lift. This argument applies when either contracted edge is a bridge. It also covers the possibility that the reduced gluing joins loops created by contraction.</p>
+<p><strong>Tight case.</strong> Every quotient component with one edge is a single loop. If F(P) counts those components, ℓ(P)≤(m+F(P))/2. Thus equality ℓ(P)+ℓ(Q)=m+1 requires F(P)+F(Q)≥2. When both quotients have a non-loop edge, delete a single-loop component from one and contract a non-loop edge in the other. This gives the same tight bound at m−1. On expansion, each component contains one of the two exposed vertices, and the reinserted loop vertex connects to both. Below equality the two-sided contraction applies and satisfies the bound at m−1.</p>
+<p><strong>All-loop case.</strong> If one side consists of loops, each edge on the other side is effectively subdivided by the vertex that receives it. The incidence graph is connected exactly when the receiving vertices and opposite-side components form a connected bipartite multigraph. The positive degrees on each side sum to m. In any disconnected realization with at most m+1 vertices, at least one component has a cycle, allowing a non-bridge edge there and any edge in a second component to exchange ends. The first component remains connected after deletion, and both ends of the second edge attach to it. This reduces the component count while preserving the degrees. Parallel edges can supply the cycle. The argument includes m=1 and completes the induction.</p>
+</section>
+
+<section>
+<h2>Width four and arbitrary source components</h2>
+<p>An H-pair is a block of the image partition exactly when it is the entire image of a source component of size two. A source component of greater size cannot contribute. If the source has k two-vertex components, any two distinct specified H-pairs can both be blocks only through one of 4k(k−1) ordered four-label prescriptions. The two source components and the two bijections are unique in each realization of this event, so the bound holds by summing over the prescriptions.</p>
+<p>In even order k≤m, so E[binom(F,2)]≤U·binom(m,2)/[(2m−1)(2m−3)]≤U/3 for m≥2. If U&lt;3, each image law has a supported partition with F≤1. For those two partitions, the quotient component count sum is at most 2⌊(m+1)/2⌋≤m+1. Stabilizer invariance puts the connecting relabelling of the first partition in its support, and independence gives positive mass to the resulting pair. The necessity direction of the support criterion follows by applying the deterministic necessity bound to any connected pair in the joint support. The same argument makes the role of the symmetry explicit as invariance of the partition law under relabelling.</p>
+</section>
+
+<section>
+<h2>Odd order with a distinguished point</h2>
+<p>On 2m+1 labels, let H consist of m pairs and a singleton {r}. The exact criterion under relabellings preserving H is ℓ(P)+ℓ(Q)≤m+2, where ℓ still counts blocks of H∨P. Padding both r-blocks with a dummy t makes {r,t} a new reference pair. The full padded stabilizer can move this pair. To justify the reduction, the gluing must match the two copies of the distinguished pair to each other.</p>
+<p><strong>Rooted quotient.</strong> Use the m ordinary pairs as edges and treat the r-block on each side as a distinguished vertex. Its degree is the r-block size minus one, hence at least one. Every other vertex has degree at least two. A join is an ordinary gluing plus the fixed incidence edge from r. On identifying quotient components in the incidence graph, that fixed edge gives one additional edge, so necessity follows from the bound of m+1 edges on ℓ(P)+ℓ(Q) vertices.</p>
+<p><strong>Rooted induction.</strong> The two contraction lifts keep the fixed edge in the reduced incidence graph and restore it to the original distinguished endpoints when splitting vertices. Contracting an ordinary non-loop edge at the root preserves degree at least one there. A component outside the root has at least two ordinary edges unless it consists of a single loop. The root component uses at least one ordinary edge. With F counting the ordinary H-pairs that are blocks, this gives ℓ≤1+⌊(m−1+F)/2⌋. At equality ℓ(P)+ℓ(Q)=m+2, one has F(P)+F(Q)≥2. Peel an ordinary single-loop component outside the root and contract a non-loop edge on the other side. In the case ℓ(P)+ℓ(Q)≤m+1, contract on both sides. The resulting instances satisfy the odd bound for m−1.</p>
+<p><strong>Rooted all-loop case.</strong> When one graph consists of loops, the realization graph has receiving vertices on that side and quotient components on the other side. Include the fixed edge between the distinguished vertices of this realization. Assign the ordinary edges arbitrarily to the available receiving slots. With m+1 edges and at most m+2 vertices, any disconnected realization has a cycle. One can choose a nonfixed edge on that cycle, even if the cycle uses the fixed edge. Every component contains an ordinary edge, since both distinguished endpoints have positive ordinary degree and all other vertices have positive degree as well. Exchange the chosen cycle edge with an ordinary edge in another component, lowering the count without moving the fixed edge. This gives the base case and completes sufficiency. The fixed edge could equally be represented by the two parallel incidence edges from r and t, so removing t preserves the join connectivity.</p>
+<p><strong>Odd-order probability.</strong> For m≥2, k≤m in the same four-label prescription count. Now E[binom(F,2)]≤U·binom(m,2)/[(2m+1)(2m−1)], whose coefficient is strictly less than 1/8. In particular the original U&lt;3 suffices, and U≤8 also works. Each image has a supported partition with F≤1, giving ℓ(P)+ℓ(Q)≤2+2⌊m/2⌋≤m+2. Invariance under the stabilizer fixing r and independence then give positive probability. At order three each source without isolated vertices is already connected.</p>
+</section>
+
+<section>
+<h2>Checker results and scope</h2>
+<p>The Python checker reproduced 4,487 successful constructions and all 602 orbit-pair checks across N=4,6,8. The C checker reproduced all 4,356 orbit-pair checks at N=10. Its 739,544 disconnected but jointly connected entries count stabilizer elements tested against orbit representatives. Repeated images of a representative appear with multiplicity. Of those entries, 144 had no improving flip, and every one of the 144 had an improving pair exchange that kept the join with H connected.</p>
+<p>The random generator starts each quotient component with a spanning cycle and then adds edges. Consequently its sampled graphs are bridgeless. The supplementary checker forces bridge contractions on both sides, contraction of a parallel edge into a loop, and bridge contraction during tight-case peeling. It also checked the odd criterion on all 3,378 pairs of orbit representatives across N=3,5,7,9.</p>
+<p><a href="HelfgottSymmetricGeneralJoins.html">Proof under review</a> · <a href="HelfgottSymmetricGeneralAudit.py">Supplementary checks</a></p>
+</section>
+</main>
+</body>
+</html>
