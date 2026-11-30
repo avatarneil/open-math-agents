@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weighted image schedule for MO 286057(b)</title>
+<style>
+  body { margin: 0 auto; padding: 2rem 1.15rem; max-width: 51rem; color: #203041; font: 1rem/1.55 system-ui, sans-serif; }
+  h1, h2 { color: #142840; line-height: 1.2; }
+  h2 { margin-top: 2rem; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem; border-bottom: 1px solid #c8d3df; }
+  .eq { padding: .6rem .8rem; border-inline-start: 3px solid #4a729a; background: #f2f6fa; overflow-wrap: anywhere; }
+  a { color: #174e86; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Weighted image schedule for MO 286057(b)</h1>
+<p>Five images give full connectivity with positive probability through 10<sup>16088</sup> vertices, and six through 10<sup>418275</sup>. An integer threshold formula covers every order. A larger constant in the intermediate bound extends the five- and six-image ranges further.</p>
+</header>
+
+<section>
+<h2>Hypotheses and certified ranges</h2>
+<p>Fix graphs without isolated vertices on the same <i>N</i> ≥ 2 labels. Keep the first fixed and independently relabel the others. For each relabeling, the probability of every prescribed injection of <i>t</i> labels is at most (17/16)/(<i>N</i>)<sub><i>t</i></sub> for <i>t</i> ≤ min(100,<i>N</i>). The falling factorial (<i>N</i>)<sub><i>t</i></sub> is the number of such injections. Each table entry is an inclusive sufficient upper order.</p>
+<table>
+<thead><tr><th scope="col">Images</th><th scope="col">Weighted schedule</th><th scope="col">Larger intermediate allowance</th></tr></thead>
+<tbody>
+<tr><th scope="row">3</th><td>5.83 × 10<sup>23</sup></td><td>5.83 × 10<sup>23</sup></td></tr>
+<tr><th scope="row">4</th><td>2.54 × 10<sup>619</sup></td><td>2.54 × 10<sup>619</sup></td></tr>
+<tr><th scope="row">5</th><td>1.37 × 10<sup>16088</sup></td><td>5.87 × 10<sup>16097</sup></td></tr>
+<tr><th scope="row">6</th><td>1.59 × 10<sup>418275</sup></td><td>1.64 × 10<sup>418535</sup></td></tr>
+</tbody>
+</table>
+<p>The four-image probability audit separately reaches 2.64 × 10<sup>619</sup> and gives quantitative lower bounds there. The table uses the common final-round allowance for the weighted recurrence. <a href="HelfgottFourFullAudit.html">Four-image probability audit</a></p>
+</section>
+
+<section>
+<h2>Choose the initial history by its weighted count</h2>
+<p>Set <i>N</i><sub>0</sub> = 583 × 10<sup>21</sup>, <i>M</i> = 669955523203566169623898, and <i>S</i> = 6699 × 10<sup>20</sup>. The three-image theorem covers all orders through <i>N</i><sub>0</sub>. For larger orders let <i>T</i> be its normalized off-diagonal trace. Its expectation is below 6/5 at <i>N</i><sub>0</sub> and thereafter, because the two <i>N</i>-dependent factors in the estimate, <i>N</i>/(<i>N</i>−606) and <i>N</i>/(<i>N</i>−606)<sup>2</sup>, are decreasing. Thus some supported history of the first three images has <i>T</i> ≤ 6/5. <a href="HelfgottThreeImageWords.html">Three-image theorem and trace estimate</a></p>
+<p>Write <i>L</i> for the number of old blocks and <i>Q</i> = Σ<sub>blocks</sub> <i>b</i>/(<i>b</i>−1) for their weighted count. Every block has size <i>b</i> ≥ 2. The block's off-diagonal trace is at least δ<sub><i>b</i></sub> = max(0, 1−<i>b</i>/<i>M</i>). Also <i>b</i>/(<i>b</i>−1) ≤ [<i>M</i>/(<i>M</i>−1)](<i>b</i>/<i>M</i> + 2δ<sub><i>b</i></sub>). For <i>b</i> ≤ <i>M</i> the difference between the right and left sides is (<i>b</i>−2)(<i>M</i>−<i>b</i>)/[(<i>M</i>−1)(<i>b</i>−1)]. For larger blocks the left side is at most <i>M</i>/(<i>M</i>−1). Summing over the chosen history gives</p>
+<p class="eq"><i>x</i> = <i>Q</i>/<i>N</i> ≤ <i>s</i>(<i>N</i>) = [<i>M</i>/(<i>M</i>−1)](1/<i>M</i> + 12/(5<i>N</i>)).</p>
+<p>When blocks merge, their new weight is at most the weight of each constituent block because <i>b</i>/(<i>b</i>−1) is decreasing. Consequently <i>Q</i> is nonincreasing, and <i>L</i> ≤ <i>Q</i> throughout.</p>
+</section>
+
+<section>
+<h2>Conditional bounds for each extra image</h2>
+<p>Apply the weighted four-image trace estimate to the union of the old graphs and the next independently relabeled graph. The tree term before the common transfer factor is <i>N</i>(<i>L</i>/<i>N</i>)<sup>2</sup>(<i>Q</i>/<i>N</i>)<sup>24</sup> ≤ <i>Nx</i><sup>26</sup>. For the repeated unicyclic terms use <i>L</i>/<i>N</i> ≤ <i>s</i>(<i>N</i><sub>0</sub>), and for the remaining cyclic terms and falling-factorial loss use <i>N</i> ≥ <i>N</i><sub>0</sub>. The exact checker bounds the constant and all cyclic terms after transfer by 1.07. The common transfer factor is below 1.063. With <i>C</i>′ the count after the next image, this gives</p>
+<p class="eq">E[<i>C</i>′ | old images] ≤ 1.07 + 1.063 <i>Nx</i><sup>26</sup>.</p>
+<p>The first three images use at most 100 equations <em>per random permutation</em> in the paired-word trace. In each later trace, two 50-step halves expose at most 100 distinct physical edges and the transfer prescribes at most 100 distinct matches for the new permutation. Conditioning on the full realized past leaves the next permutation's law unchanged by independence. The proof uses only the upper injection bound, and the random permutations may have different laws. Each conditional choice at or below the mean can be taken to have positive probability because the space of permutations is finite. A finite sequence of these choices has positive joint probability. <a href="HelfgottThreeImageWords.html">Paired-word exposure</a> · <a href="HelfgottFourFullRange.html">Incidence trace and transfer</a></p>
+<p>Put <i>a</i> = 1.07 and <i>b</i> = 1.063. Because <i>Q</i>′ ≤ 2<i>C</i>′, a supported choice at an intermediate round has <i>x</i>′ ≤ 2<i>a</i>/<i>N</i> + 2<i>b</i><i>x</i><sup>26</sup>. For positive <i>H</i> and <i>D</i>, this is at most max(<i>H</i>/<i>N</i>, <i>Dx</i><sup>26</sup>) if <i>D</i>(<i>H</i>−2<i>a</i>) ≥ 2<i>bH</i>. Indeed, after multiplication by <i>N</i>, compare the two affine pieces on either side of <i>Nx</i><sup>26</sup> = <i>H</i>/<i>D</i>. Both (<i>H</i>, <i>D</i>) = (4, 5) and (1000, 2131/1000) meet the inequality. In the final round, <i>Nx</i><sup>26</sup> ≤ 17/20 gives E[<i>C</i>′ | old images] ≤ 1.97355 &lt; 2, so some supported outcome is connected.</p>
+</section>
+
+<section>
+<h2>Exact integer thresholds and the transition</h2>
+<p>For <i>N</i> ≥ 10<sup>30</sup>, <i>s</i>(<i>N</i>) ≤ 1/<i>S</i>. For both choices of (<i>H</i>, <i>D</i>), <i>D H</i><sup>25</sup> ≤ <i>N</i><sub>0</sub><sup>25</sup>, so the branch <i>H</i>/<i>N</i> is stable under the maximum bound. After <i>j</i>−1 intermediate rounds, the exact bound is</p>
+<p class="eq"><i>x</i> ≤ max(<i>H</i>/<i>N</i>, <i>D</i><sup>(26<sup><i>j</i>−1</sup>−1)/25</sup> / <i>S</i><sup>26<sup><i>j</i>−1</sup></sup>).</p>
+<p>This formula also gives a bound when <i>j</i> = 1 by allowing the plateau even before the first extra round. For the plateau branch, <i>H</i><sup>26</sup>/<i>N</i><sup>25</sup> ≤ 17/20 since the same inequality holds at <i>N</i><sub>0</sub>. For the other branch, the final-round condition is equivalent, for integer <i>N</i>, to</p>
+<p class="eq"><i>N</i> ≤ <i>T</i><sub><i>j</i></sub> = ⌊(17/20) <i>S</i><sup>26<sup><i>j</i></sup></sup> / <i>D</i><sup>(26<sup><i>j</i></sup>−26)/25</sup>⌋.</p>
+<p>In particular, if <i>D</i> = <i>p</i>/<i>q</i> and <i>u</i> = (26<sup><i>j</i></sup>−26)/25, the test is 20<i>Np</i><sup><i>u</i></sup> ≤ 17<i>S</i><sup>26<sup><i>j</i></sup></sup><i>q</i><sup><i>u</i></sup>. The exponent <i>u</i> is an integer, and equality satisfies the final-round criterion. Comparing the two integers avoids rounding logs and works at the exact boundary. The unfloored thresholds increase without bound because <i>S</i><sup>25</sup> &gt; <i>D</i>.</p>
+<p>For <i>N</i><sub>0</sub> &lt; <i>N</i> &lt; 10<sup>30</sup>, the first extra round passes directly since <i>N s</i>(<i>N</i>)<sup>26</sup> ≤ 10<sup>30</sup><i>s</i>(<i>N</i><sub>0</sub>)<sup>26</sup> ≤ 17/20. The shared threshold <i>T</i><sub>1</sub> exceeds 10<sup>30</sup>, so there is no gap. For any integer <i>N</i> &gt; <i>N</i><sub>0</sub>, take 3 + <i>j</i> images for the least positive <i>j</i> passing the integer test. Extra images preserve connectivity. <a href="HelfgottWeightedImageSchedule.py">Exact Python checker</a> · <a href="HelfgottExplicitImageSchedule.html">Earlier unweighted schedule</a></p>
+</section>
+</main>
+</body>
+</html>

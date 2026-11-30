@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An explicit image schedule for every order</title>
+<style>
+body{max-width:78ch;margin:2.5rem auto;padding:0 1rem;font:1.05rem/1.6 system-ui;color:#20292d}
+h1,h2{line-height:1.2}h2{margin-top:2rem}a{color:#145963}
+.eq{background:#edf4f4;padding:.6rem .9rem;overflow-wrap:anywhere}
+th,td{text-align:left;padding:.3rem 1.5rem .3rem 0}
+</style>
+<main>
+<h1>An explicit image schedule for every order</h1>
+<p>Fix graphs without isolated vertices on the same <i>N</i> labels. Keep the first fixed and independently relabel the others. Assume each relabeling assigns probability at most (17/16)/(<i>N</i>)<sub><i>t</i></sub> to each prescribed injection on <i>t</i> distinct labels for <i>t</i> ≤ min(100, <i>N</i>). Write <i>r</i><sub>min</sub>(<i>N</i>) for the least number of images that guarantees a positive probability of connectivity for all these choices.</p>
+<table>
+<thead><tr><th scope="col">Sufficient images</th><th scope="col">Inclusive upper order</th></tr></thead>
+<tbody>
+<tr><td>3</td><td>5.83 × 10<sup>23</sup></td></tr>
+<tr><td>4</td><td>1.5 × 10<sup>612</sup></td></tr>
+<tr><td>5</td><td>5.2 × 10<sup>15901</sup></td></tr>
+<tr><td>6</td><td>5 × 10<sup>413429</sup></td></tr>
+</tbody>
+</table>
+<p>For arbitrary <i>N</i> &gt; <i>N</i><sub>0</sub> = 583 × 10<sup>21</sup>, put <i>S</i> = 6699 × 10<sup>20</sup>, <i>D</i> = 39,000,000 and <i>c</i> = 199/100. Then <i>r</i><sub>min</sub>(<i>N</i>) ≤ 3 + <i>j</i>, where <i>j</i> is the first positive integer such that</p>
+<p class="eq"><i>N</i> ≤ <i>T</i><sub><i>j</i></sub> =
+⌊<i>c S</i><sup>26<sup><i>j</i></sup></sup> /
+<i>D</i><sup>(26<sup><i>j</i></sup>−1)/25</sup>⌋.</p>
+<p>Equivalently, with α = <i>S</i>/<i>D</i><sup>1/25</sup> &gt; 1, one can take <i>j</i> = max(1, ⌈log<sub>26</sub>(log<sub>α</sub>(<i>N</i>/(<i>cD</i><sup>1/25</sup>)))⌉). The integer test above gives the exact boundary without rounding logarithms. The thresholds diverge, so this rule covers every integer order <i>N</i> ≥ 2. If order 1 is included with the usual convention that the singleton graph is connected, a single image suffices whenever the input is admissible.</p>
+
+<h2>Choosing a history by its component count</h2>
+<p>The three-image theorem covers <i>N</i> ≤ <i>N</i><sub>0</sub>. For <i>N</i> ≥ <i>N</i><sub>0</sub> its pooled-word bound gives a supported history with component density <i>x</i> = <i>L</i>/<i>N</i> at most <i>s</i>(<i>N</i>) = 1/<i>M</i> + 6/(5<i>N</i>), where <i>M</i> = 669955523203566169623898. A finite random variable has at least one outcome of positive probability at most its mean. This applies to the first three images together and to each additional image conditional on the exact history chosen so far. Future relabelings retain their original laws by independence. Adding edges makes the component count nonincreasing, so every chosen history continues to satisfy <i>x</i> ≤ <i>s</i>(<i>N</i><sub>0</sub>). Each finite sequence of such choices has positive probability. <a href="HelfgottThreeImageWords.html">Three-image theorem and pooled-word bound</a></p>
+<p>Use the finite conditional mean bound with the tree term <i>N</i>·2<sup>24</sup><i>x</i><sup>26</sup> inside the common factor κ<i>F</i>. On the histories above, bound the cyclic terms using <i>N</i> ≥ <i>N</i><sub>0</sub> and <i>x</i> ≤ <i>s</i>(<i>N</i><sub>0</sub>). The exact certificate bounds their sum, including the constant 1 and κ<i>F</i>, by <i>a</i> = 107/100. It also verifies κ<i>F</i>·2<sup>24</sup> &lt; <i>b</i> = 18,000,000. A supported next history therefore has density <i>x</i>′ satisfying <i>x</i>′ ≤ <i>a</i>/<i>N</i> + <i>b x</i><sup>26</sup>. <a href="HelfgottFourFullRange.html">Conditional count estimate</a> · <a href="HelfgottExplicitImageSchedule.py">Exact arithmetic certificate</a></p>
+
+<h2>Solving the recurrence</h2>
+<p>For any <i>x</i> ≥ 0, the last bound is at most max(<i>c</i>/<i>N</i>, <i>D x</i><sup>26</sup>). If <i>D x</i><sup>26</sup> ≤ <i>c</i>/<i>N</i>, use <i>a</i> + <i>bc</i>/<i>D</i> ≤ <i>c</i>. If <i>D x</i><sup>26</sup> ≥ <i>c</i>/<i>N</i>, use <i>aD</i>/<i>c</i> + <i>b</i> ≤ <i>D</i>. These inequalities are both equivalent to <i>D</i>(<i>c</i>−<i>a</i>) ≥ <i>bc</i>. At <i>x</i> = <i>c</i>/<i>N</i> the maximum equals <i>c</i>/<i>N</i>, since <i>D c</i><sup>25</sup> ≤ <i>N</i><sub>0</sub><sup>25</sup>. This also handles equality at either threshold.</p>
+<p>For <i>N</i> ≥ 10<sup>30</sup>, the initial density is at most 1/<i>S</i>. Iterating the maximum bound gives, after <i>j</i> additional images, density at most</p>
+<p class="eq">max(<i>c</i>/<i>N</i>, <i>D</i><sup>(26<sup><i>j</i></sup>−1)/25</sup> / <i>S</i><sup>26<sup><i>j</i></sup></sup>).</p>
+<p>The exponent of <i>D</i> comes from the geometric sum 1 + 26 + ⋯ + 26<sup><i>j</i>−1</sup>. For every integer <i>N</i> ≤ <i>T</i><sub><i>j</i></sub>, the displayed maximum is <i>c</i>/<i>N</i>. The resulting integer component count is at most <i>c</i> &lt; 2 and hence equals one. The thresholds grow with base 26 in the exponent because <i>S</i><sup>25</sup> &gt; <i>D</i>. This describes the sufficient schedule supplied by the recurrence.</p>
+<p>For <i>N</i><sub>0</sub> &lt; <i>N</i> &lt; 10<sup>30</sup>, the first added image gives conditional mean count at most <i>a</i> + <i>b</i>·10<sup>30</sup>·<i>s</i>(<i>N</i><sub>0</sub>)<sup>26</sup> &lt; <i>c</i>, so four images already suffice. The certificate checks that <i>T</i><sub>1</sub> exceeds 10<sup>30</sup>, and verifies the rounded-down entries of the table using integer arithmetic. Extra images preserve connectivity.</p>
+</main>
+</html>

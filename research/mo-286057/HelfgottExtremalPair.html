@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tuple prescriptions at a locally maximal matching overlay</title>
+<style>
+body{max-width:76ch;margin:2.5rem auto;padding:0 1.25rem;font:1.1rem/1.55 Georgia,serif;color:#172033}
+h1,h2{line-height:1.18} h2{margin-top:1.8em}
+.box{border-left:3px solid #1a6572;padding-left:1rem}
+a{color:#135d69} code{font-size:.87em}
+@media print{body{margin:0;max-width:none}}
+</style>
+<main>
+<h1>Tuple prescriptions at a locally maximal matching overlay</h1>
+<p>Two independent permutation laws can have exact 100-tuple probabilities and unequal matching-image supports, yet admit a supported pair where neither image can be replaced on its own to improve the largest component or any normalized convex sum of component sizes. Moreover, every pair of ordered tuple prescriptions of length at most 100 has a joint supported completion that strictly decreases the largest component from that pair. This gives a local obstruction for the perfect-matching case of Helfgott’s question. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">MathOverflow 286057(b)</a></p>
+
+<section>
+<h2>Exact laws with a fixed anchor</h2>
+<p>Write <var>N</var> = 2<var>m</var> and fix a source perfect matching. For any anchor matching <var>R</var> and integer <var>h</var> ≥ 101, there is an exact rational 100-tuple permutation law with matching-image support equal to all <var>X</var> for which every component of <var>R</var> ∪ <var>X</var> contains at most 2<var>h</var> vertices. In fact every transporter from the source to such an <var>X</var> has positive mass.</p>
+<p>Start with the profile of <var>R</var> overlaid with a uniform matching, measuring each part in red pairs. While a part <var>j</var> exceeds <var>h</var>, replace it by 51 and <var>j</var> − 51. These new parts both exceed 50, so the counts of all parts of sizes 1 through 50 are preserved pointwise. Sample an image uniformly among the matchings with the resulting profile and then a transporter uniformly in its fiber. Every allowed profile has positive mass because its original uniform mass was positive and the splitting leaves it unchanged.</p>
+<p>Here the moment-to-transporter step uses the existing matching-profile calculation. For any injection on at most 100 marked source vertices to marked targets, conditional on the image, a uniform transporter has probability zero unless the induced matching on the marks agrees, and otherwise has a probability depending only on the source marks. The anchor stabilizer acts transitively on matching images of a given alternating profile. After stabilizer averaging, the probability of an induced matching on the marks is an induced embedding count of the two-colored probe divided by the number of embeddings of its red part. The probe’s averaged count is determined by the binomial moments of the short component counts of weighted degree at most 50. The splitting preserves the short counts themselves, so this procedure reproduces the uniform injection probabilities. <a href="MatchingHomPolynomial.lean">Embedding calculation</a> · <a href="MatchingWeightedShuffle.lean">Transporter lifting</a> · <a href="HelfgottTwoImageWindow.py">Profile-splitting argument</a></p>
+</section>
+
+<section>
+<h2>Two supports and a locally maximal pair</h2>
+<p>Take <var>N</var> to be any multiple of 806 with at least two blocks. On each 806-vertex block label the vertices cyclically from 0 through 805. Match 2<var>i</var> with 2<var>i</var> + 1 in <var>A</var>, and 2<var>i</var> + 1 with 2<var>i</var> + 2 in <var>B</var>, using indices modulo 806. The overlay has one 806-vertex component per block.</p>
+<p>Let the first law be the fixed-anchor law with anchor <var>B</var> and <var>h</var> = 403, and the second the corresponding law with anchor <var>A</var>. Use the same source matching for both and take the draws independently. The pair (<var>A</var>, <var>B</var>) has positive probability. Every unilateral replacement has all components of size at most 806 by construction. For any convex <var>f</var> on [0, <var>N</var>] with <var>f</var>(0) = 0, every such overlay satisfies ∑<sub><var>D</var></sub> <var>f</var>(|<var>D</var>|) ≤ (<var>N</var>/806)<var>f</var>(806), by the secant inequality on [0, 806]. The planted pair attains equality.</p>
+<p>The matching supports are unequal. Switch one edge of <var>A</var> in each of two different blocks to two cross-block edges, obtaining <var>X</var>. The overlay <var>A</var> ∪ <var>X</var> has largest size four, while <var>B</var> ∪ <var>X</var> merges the two 806-vertex alternating cycles. Thus <var>X</var> belongs to the second matching-image support only.</p>
+</section>
+
+<section>
+<h2>Every pair of prescriptions has a downhill completion</h2>
+<p>Define the matching <var>C</var> on each cyclic block by the reflection <var>x</var> ↦ 1 − <var>x</var> modulo 806. This involution has no fixed points. It sends the edge {<var>x</var>, <var>x</var> + 1} to the edge starting at −<var>x</var>, preserving the parity of the starting index and therefore preserving both <var>A</var> and <var>B</var>. Its partner involution commutes with both partner involutions. Each component of <var>C</var> overlaid with either anchor has at most four vertices, since two commuting involutions generate a group of size at most four.</p>
+<p>Take an arbitrary tuple prescription for each color, with up to 100 pinned source vertices per color. For a source edge with both endpoints pinned, prescribe the image edge on their targets. For each pinned source vertex with unpinned mate, choose a distinct vertex outside the pinned targets for the mate. There are enough unused vertices because <var>N</var> ≥ 200. This forms a partial matching with at most 100 edges per color. Every completion of the partial matching is the image of some transporter that satisfies the pins. Map the touched source pairs as chosen and biject the remaining source pairs with the remaining image pairs.</p>
+<p>Starting from <var>C</var> separately in each color, insert the prescribed edges one at a time. When an edge <var>uv</var> is missing, replace the two current edges <var>uu′</var> and <var>vv′</var> by <var>uv</var> and <var>u′v′</var>. Disjointness of the prescriptions preserves all previously inserted edges. Denote the two outputs by <var>A′</var> and <var>B′</var>. Each has at most 200 edges outside <var>C</var>.</p>
+<p>Adding <var>q</var> edges to a graph of component size at most <var>s</var> gives components of size at most <var>s</var>(<var>q</var> + 1), by contracting the original components. Thus <var>B</var> ∪ <var>A′</var> and <var>A</var> ∪ <var>B′</var> have components of size at most 4 · 201 = 804, so both outputs and the chosen transporters belong to the required supports. Also <var>A′</var> ∪ <var>B′</var> is contained in <var>C</var> plus at most 400 edges, giving a largest component of at most 2 · 401 = 802. Independence gives positive probability to this joint completion. For strictly convex <var>f</var> with <var>f</var>(0) = 0 it strictly decreases the convex objective as well.</p>
+</section>
+
+<section>
+<h2>Polynomial-size supports</h2>
+<p>The exact laws above can also be replaced by laws with relative error at most 1/16 and polynomial-size supports. In each color designate one transporter from the reflection construction for each ordered tuple prescription up to length 100. There are at most ∑<sub>k=0</sub><sup>100</sup> (<var>N</var>)<sub>k</sub><sup>2</sup> = O(<var>N</var><sup>200</sup>) prescriptions, where (<var>N</var>)<sub>k</sub> is a falling factorial. Designate transporters for the planted pair and for the witness <var>X</var> in the second color as well. All designated permutations lie in the corresponding exact supports.</p>
+<p>Independently for each color, a sample of O((<var>N</var>)<sub>100</sub> log <var>N</var>) draws from the exact law has positive probability of approximating every cylinder to relative error at most 1/32. For each cylinder its expected sample count is at least the sample size divided by (<var>N</var>)<sub>100</sub>. A multiplicative Chernoff bound and a union bound over the O(<var>N</var><sup>200</sup>) cylinders suffice. Fix such an empirical law and mix in the uniform law on the designated permutations with weight η = 1/(64(<var>N</var>)<sub>100</sub>). A cylinder of uniform probability <var>p</var> ≥ 1/(<var>N</var>)<sub>100</sub> then has absolute error at most <var>p</var>/32 + η ≤ 3<var>p</var>/64. All local optimality and completion claims persist, with unequal supports of size O(<var>N</var><sup>200</sup>).</p>
+</section>
+
+<section>
+<h2>Scope of the obstruction</h2>
+<p>The exact supports have a Hamiltonian overlay. For the first image start from <var>B</var>, and for every two consecutive blocks switch one <var>B</var>-edge from each of those blocks to two cross-block edges. Use distinct <var>B</var>-edges for the predecessor and successor switches in each interior block. The switches are disjoint, so the modified <var>B</var> has overlay components of size at most four with its anchor <var>B</var> and belongs to the first support. Use <var>A</var> as the second image. Each switch merges two successive alternating components, giving one spanning cycle. These two transporters can also be designated in the sparsification above.</p>
+<p class="box">The bad completion exists for every pair of tuple cylinders, including pins chosen from any intervals or chords of the planted overlay. The construction proves only a maximum under unilateral updates. If one starts at a global maximum over the Cartesian product of the two supports, its extra optimality against simultaneous replacements must enter the argument. In particular this leaves open whether every pair of laws has a supported overlay with a component larger than 0.9<var>N</var>.</p>
+</section>
+</main>

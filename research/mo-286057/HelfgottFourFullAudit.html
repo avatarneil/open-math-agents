@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the fourth-image connectivity bound</title>
+<style>
+body{max-width:79ch;margin:2.5rem auto;padding:0 1rem;font:1.05rem/1.6 system-ui;color:#20292d}
+h1,h2{line-height:1.2}h2{margin-top:2rem}a{color:#145963}
+.eq{background:#edf4f4;padding:.6rem .9rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<h1>Audit of the fourth-image connectivity bound</h1>
+<p>Under the hypotheses of the four-image proof, the probability of full connectivity exceeds 93.247% for 5.83 × 10<sup>23</sup> ≤ <i>N</i> ≤ 10<sup>507</sup>, 58.339% through 10<sup>619</sup> from the same lower endpoint, and 5.223% through 2.5 × 10<sup>619</sup>. It also exceeds 0.265% through 2.64 × 10<sup>619</sup>. The earlier three-image result supplies positive probability at smaller orders. The argument uses the weighted tree term below and the existing cyclic bounds. <a href="HelfgottFourFullAudit.py">Independent exact checker</a> · <a href="HelfgottThreeImageWords.html">Three-image proof</a></p>
+
+<h2>Tree correction</h2>
+<p>Write <i>L</i> for the number of old blocks, <i>R</i> for the number of fresh blocks, and <i>W</i> for the sum of <i>b</i>/(<i>b</i>−1) over old block sizes <i>b</i>. In the tree pattern the 50-step halves traverse one simple path in opposite directions. Its endpoints are old and contribute <i>L</i> each. The 24 old internal vertices contribute <i>W</i> each. The 25 fresh internal vertices contribute at most 2<i>R</i> each, hence at most <i>N</i> each. The transfer factor, with κ and the falling-factorial loss extracted, is <i>N</i><sup>−50</sup>. The tree term is therefore at most</p>
+<p class="eq"><i>L</i><sup>2</sup><i>W</i><sup>24</sup>/<i>N</i><sup>25</sup> = <i>N</i>(<i>L</i>/<i>N</i>)<sup>2</sup>(<i>W</i>/<i>N</i>)<sup>24</sup>.</p>
+<p>With 2<i>R</i> ≤ <i>N</i> the coefficient is 1. The direct substitution <i>W</i> ≤ 2<i>L</i> yields 2<sup>24</sup><i>N</i>(<i>L</i>/<i>N</i>)<sup>26</sup>.</p>
+
+<h2>Off-diagonal trace and the weighted count</h2>
+<p>Let <i>T</i> denote the sum of off-diagonal ordered word-pair agreement counts divided by <i>M</i><sup>2</sup>. Here <i>M</i> = 669955523203566169623898 is the size of the pooled family of words. Every word preserves the old component partition. The contribution from a component of size <i>b</i> to the full squared Frobenius norm is at least 1 by Cauchy–Schwarz. Its diagonal contribution is <i>b</i>/<i>M</i>, so it contributes at least (1−<i>b</i>/<i>M</i>)<sub>+</sub> to <i>T</i>. In particular, the count of components smaller than <i>s</i> has expectation bounded above by (6/5)/(1−<i>s</i>/<i>M</i>) for <i>s</i> &lt; <i>M</i>.</p>
+<p>With δ<sub><i>b</i></sub> = (1−<i>b</i>/<i>M</i>)<sub>+</sub> and α = <i>M</i>/(<i>M</i>−1), one has</p>
+<p class="eq">1 ≤ <i>b</i>/<i>M</i> + δ<sub><i>b</i></sub>, &nbsp; <i>b</i>/(<i>b</i>−1) ≤ α(<i>b</i>/<i>M</i> + 2δ<sub><i>b</i></sub>).</p>
+<p>For 2 ≤ <i>b</i> ≤ <i>M</i>, the difference in the second inequality is (<i>b</i>−2)(<i>M</i>−<i>b</i>)/[(<i>M</i>−1)(<i>b</i>−1)]. For <i>b</i> ≥ <i>M</i>, the left side is at most α. Summing yields <i>L</i> ≤ <i>N</i>/<i>M</i> + <i>T</i> and <i>W</i> ≤ α(<i>N</i>/<i>M</i> + 2<i>T</i>). The pooled off-diagonal estimate is below 6/5 at the lower endpoint and decreases thereafter, since both <i>N</i>/(<i>N</i>−606) and <i>N</i>/(<i>N</i>−606)<sup>2</sup> decrease. Thus <i>T</i> ≤ <i>D</i> with probability at least 1−6/(5<i>D</i>).</p>
+
+<h2>Cyclic ranks</h2>
+<p>Let <i>k</i> = <i>e</i>−<i>v</i> for the connected abstract graph of an equality pattern. At degree <i>d</i> the corner adjacency graph on the incident edge symbols is connected by construction, so the number of departures <i>a</i> is at least <i>d</i>−1. At degree one every departure is at a half start. This places all leaves on the old side and bounds their number by two. At each degree at least two the local factor divided by <i>N</i> is bounded by (<i>d</i>−1)<sup><i>d</i>−1−<i>a</i></sup>. Comparing it with the abstract nonreversing walk costs a factor <i>d</i>/(<i>d</i>−1) at each half start, at most 4 in total, and leaves the branch weight (<i>d</i>−1)<sup><i>d</i>−1</sup>. The sum of probabilities of closed walks is at most the number of possible roots, at most 100 when <i>k</i> ≥ 0. A walk with distinguished physical edges specifies one equality pattern, and the starting parity fixes the bipartition.</p>
+<ul>
+<li>At <i>k</i> = 0 the all-distinct pattern costs at most 1 after extracting κ and the tuple loss. Every other unicyclic pattern has a saving at an old vertex. A leaf gives a local factor at most <i>L</i>. In a leafless cycle a repeated edge has an old endpoint with even total incidence multiplicity at least four, so this degree-two vertex has at least two departures and gives a local factor at most <i>W</i> ≤ 2<i>L</i>. This covers parallel two-edge cycles. There are at most 100 possible cycle lengths and the walk bound costs at most 400 per length. The branch type bound is <i>A</i><sub>0</sub> = 4472888310000, making the total repeating unicyclic term at most 2(<i>L</i>/<i>N</i>)(<i>A</i><sub>0</sub>+40000).</li>
+<li>At 1 ≤ <i>k</i> ≤ 5 there must be a branch vertex. Suppressing degree-two chains leaves <i>x</i> leaves, <i>t</i> branch vertices, branch surplus <i>w</i> = 2<i>k</i>+<i>x</i>, and <i>g</i> = <i>t</i>+<i>x</i>+<i>k</i> chains. Ordered positive surplus lists, pairings of labelled half-edges, and positive lengths with sum at most 100 give the factors binom(<i>w</i>−1,<i>t</i>−1), (2<i>g</i>−1)!!, and binom(100,<i>g</i>). This covers loops and parallel chains in the suppressed graph. The branch weight is at most (<i>w</i>+1)<sup><i>w</i>+1</sup> by convexity of (<i>u</i>+1) ln(<i>u</i>+1) and its zero value at the origin. Including the walk factor 400 gives <i>A</i><sub><i>k</i></sub>, with residue <i>N</i><sup>−<i>k</i></sup> from transfer. The checker independently enumerates each surplus composition and checks all five integers.</li>
+<li>At <i>k</i> ≥ 6 the factors are each at most <i>N</i>, so the sum is bounded by Bell(100)/<i>N</i><sup>6</sup>. The Bell number counts all equality patterns before any admissibility restrictions. The checker computes it via Stirling numbers.</li>
+</ul>
+<p>The common falling-factorial loss over an interval starting at <i>n</i> is at most (1−4950/<i>n</i>)<sup>−1</sup>, since at most 100 edges are exposed and ∏(1−<i>j</i>/<i>N</i>) ≥ 1−Σ<i>j</i>/<i>N</i>.</p>
+
+<h2>Interval certificate</h2>
+<p>On the event <i>T</i> ≤ <i>D</i>, the cyclic error bounds decrease with <i>N</i> and may be evaluated at the lower endpoint. The tree envelope after substituting the weighted bounds is a nonnegative linear combination of <i>N</i>, a constant and inverse powers of <i>N</i>. Convexity bounds it by the larger endpoint value. If <i>B</i> is the resulting conditional fourth-image trace upper bound, the connection probability is at least (1−6/(5<i>D</i>))(2−<i>B</i>) when <i>B</i> &lt; 2, since every disconnected outcome has at least two components. The checker uses <i>D</i> = 200000 up to 10<sup>30</sup> and <i>D</i> = 10<sup>8</sup> beyond. The bound at 5 × 10<sup>619</sup> exceeds the trace threshold of 2. Even setting <i>T</i> = 0 in the envelope leaves a tree term greater than 1.66 there. All certificate comparisons use exact rational arithmetic. <a href="HelfgottFourFullAudit.py">Run the checker with Python 3</a></p>
+</main></body>
+</html>
