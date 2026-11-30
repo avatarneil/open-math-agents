@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the middle-range three-image connectivity proof</title>
+<style>
+body { margin: 2rem auto; max-width: 48rem; padding: 0 1rem; font: 1.05rem/1.55 Georgia, serif; color: #172434; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 1.75rem; }
+a { color: #164b76; }
+</style>
+</head>
+<body><main>
+<header>
+<h1>Audit of the middle-range three-image connectivity proof</h1>
+<p>The proof and arithmetic establish positive probability of connectivity for every integer from 4,501 through 1,000,000,000 under the stated distortion and independence hypotheses. The largest certified upper bound on the score plus twice the exception probability is 1.961991764. <a href="HelfgottMiddleExpansion.html">Proof under review</a></p>
+</header>
+
+<section>
+<h2>Endpoint coincidence</h2>
+<p>Condition on the complete first-path transcript, including the cycle orientations and the neighbor that each sign selects. The first path’s simplicity is already determined by this transcript. Fix the second signed word. On a successful second path, consider the last cycle queried outside the first transcript. The second path cannot reuse its own cycles, so all subsequent steps use first-transcript cycles. The inverse signed steps from the endpoint recover this entire suffix. At its end, the label at which the inverse traversal stands belongs to the newly queried cycle and hence to no first-transcript cycle of that color. Thus the backward procedure determines the forced index and target using the first transcript and the second word alone. Conditional on the forward history immediately before this index, the probability of a fresh query drawing that target is at most 1/<i>D</i>′, including probability zero for an ineligible target. This conditioning takes place before testing the second path’s success.</p>
+<p>If the backward procedure reads the entire word, a fresh query on a successful path is impossible by the same argument. The known-cycle successes have at most 2<sup><i>a</i></sup> eligible color words. A simple incidence path is determined by its edge set and starting vertex. Taking its symmetric difference with a fixed path injects into the cycle space of dimension <i>a</i>. The path specifies its color word, and the probability of all its eligible signs given that word is at most one. This covers cycles of length two, whose signs agree.</p>
+</section>
+
+<section>
+<h2>Rank, rejection, and transfer</h2>
+<p>A fresh cycle first attaches to the current marked label. Each of its partner edges raises the rank by one exactly when the partner is already marked. In padded slot <i>j</i>, there are at most <i>j</i> marked labels including the excluded current label, so the conditional doubling factor is at most 1 + (<i>j</i> − 1)/<i>D</i>. Multiplying over 2<i>d</i> slots gives the stated exponential. The expectation can use an unrestricted first trajectory, with known queries padded by dummy slots. Multiplying by the first-path simplicity indicator can only decrease it.</p>
+<p>On a surviving path, the first failure is either a repeat of an earlier label or entry into an already used cycle of the next color. At step <i>j</i>, the requested draw can hit at most <i>j</i> − 1 earlier labels and at most one off-path member from each previously used next-color cycle. That color differs from the current color and occurs at most ⌊<i>j</i>/2⌋ times in the previous <i>j</i> − 1 queries. No next-color test is required on the final step.</p>
+<p>Each path makes at most ⌈<i>d</i>/2⌉ queries per color, and each fresh query fixes at most three values of the underlying relabeling. Before the final partner draw, exclusion of earlier cycles, the current label, and the first partner leaves at least <i>N</i> − 3⌈<i>d</i>/2⌉ + 1 available labels for one path, or <i>N</i> − 6⌈<i>d</i>/2⌉ + 1 for two paths. For the weak-law comparison, specify source identities in the exposure record via the inverse lookup and forward images. For fixed words and root these records define disjoint cylinders. At depth 32 each random color needs at most 96 equations, and independence gives one factor of 17/16 per random color. Simultaneous relabeling then permits the uniform calculation to randomize the first color as well.</p>
+</section>
+
+<section>
+<h2>Small components and exact arithmetic</h2>
+<p>The block antichain argument bounds the number of closed sets, even if most have different numbers of constituent blocks. The binomial coefficients for the actual block count are bounded by the corresponding coefficients for ⌊<i>N</i>/2⌋ blocks. These latter coefficients increase through ⌊<i>t</i>/2⌋ when <i>t</i> ≤ <i>N</i>/2. The two-color expectation bound is below 7.631, making 8/61 a valid Markov bound for more than 60 small components. The three-color probability for sizes through 100 uses independence and the factor <i>A</i><sub><i>t</i></sub>/<i>B</i><sub><i>t</i></sub> ≤ 1/(<i>N</i> − 1).</p>
+<p>For sizes 101 through <i>s</i>, the candidate count is valid conditional on the complete first two images. The third color remains independent. The adaptive closure test succeeds only after exposing 98 to 100 labels. Every inverse lookup is followed by at least one forward test, so success requires at least 49 forward tests. Before each such test on a surviving transcript, all previously assigned images lie inside the target set. If <i>u</i> images are already assigned, uniform sampling gives conditional success chance (<i>t</i> − <i>u</i>)/(<i>N</i> − <i>u</i>) ≤ <i>s</i>/<i>N</i>. The inverse lookups need no success factor. The complete successful cylinders fit the 100-equation bound.</p>
+<p>On the event that every component has size greater than <i>s</i>, the score is at least the component count by Cauchy–Schwarz. Since the score is nonnegative everywhere, almost-sure disconnection would force its expectation plus twice the small-component probability to be at least two.</p>
+<p>The audit checker recomputes all six rational upper bounds at the author’s chosen witness for each of the 253 blocks, checks each upward rounding, and verifies contiguous coverage. It reproduced the worst bound 1,961,991,764/1,000,000,000 on [986,208,288, 1,000,000,000] with cutoff 4,200 and depth 32. The adjoining scripts also ran successfully. The small range ends at 4,500, and the large script certifies its arithmetic threshold of two starting at 30,000,000 through 6 × 10<sup>22</sup>. The large-range probabilistic proof is outside this middle-proof audit. <a href="HelfgottMiddleAudit.py">Exact-rational audit checker</a></p>
+</section>
+</main></body>
+</html>
