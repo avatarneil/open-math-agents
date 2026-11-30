@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The odd cut extremum for Helfgott's tuple law</title>
+<style>
+body{max-width:78ch;margin:2.5rem auto;padding:0 1rem 2rem;color:#1c2924;font:1.06rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2} a{color:#145842} .eq{background:#eef4f0;padding:.65rem .85rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%} th,td{padding:.35rem .6rem;text-align:left;border-bottom:1px solid #cbd8d1}
+</style>
+</head>
+<body>
+<main>
+<h1>The odd cut extremum for Helfgott’s tuple law</h1>
+<p>In the two-sided limiting program for MO 286057(b), a balanced cut with one triple and pairs attains the sharp closure rate at ε = 1/16 and for all sufficiently small positive ε. Write B = 2<sup>50</sup>, D = 1 + ε and H = 1 − ε. In these regimes the exact value is</p>
+<p class="eq">BQ(ε) = [D − H(H/D)<sup>1/48</sup>]/2.</p>
+<p>At ε = 1/16, rational bounds give <strong>0.06372070409330 &lt; BQ &lt; 0.06372070409333</strong>. One triple is the maximizing triple count throughout 0 &lt; ε ≤ 1/16. The formula and the assertion that the maximizing cut is balanced are proved at the endpoint and near zero. The setting and the reduction to finitely many triple counts are from the <a href="HelfgottOddCutTail.html">odd cut-tail analysis</a> and its <a href="HelfgottOddCutTailAudit.html">independent audit</a>.</p>
+
+<h2>A marked mixed-moment bound</h2>
+<p>Use the limiting variables from the cut-tail program. The smaller side has fraction b ≤ 1/2, the normalized pair crossing count is T = x/[b(1−b)], and the smaller-side internal factor is L = (b−x)/b². Let E be any event determined by h specified marks and containing the flagged closure event C. Let u be its probability under independent Bernoulli(b) marks and m = ⌊(100−h)/2⌋ ≥ 2. The moment constraints give E[1<sub>E</sub>L<sup>m</sup>], E[1<sub>E</sub>T<sup>m</sup>] ≤ Du and E[1<sub>E</sub>L<sup>m−1</sup>T] ≥ Hu. On C we have T = 0 and L = 1/b. If q = P(C), Hölder on E ∖ C yields</p>
+<p class="eq">Hu ≤ (Du − qb<sup>−m</sup>)<sup>(m−1)/m</sup>(Du)<sup>1/m</sup>,<br>
+q ≤ b<sup>m</sup>u [D − H(H/D)<sup>1/(m−1)</sup>].</p>
+<p>This is also a linear combination of marked moments. Set a = (D/H)<sup>1/(m−1)</sup>. The pointwise Young inequality L<sup>m</sup> + T<sup>m</sup>/[(m−1)a<sup>m</sup>] ≥ mL<sup>m−1</sup>T/[(m−1)a] has residual b<sup>−m</sup> on C. The lower mixed moment comes from a cylinder with one crossing pair and m−1 smaller-side internal pairs. Summing it over the assignments in E uses the two-sided cap directly.</p>
+
+<h2>Comparing the triple counts and cut sizes</h2>
+<p>For k ≥ 3, mark every triple and let E require monochromaticity of each triple and the prescribed parity of the number lying on the smaller side. For parity e, its reference mass is Σ<sub>i ≡ e (mod 2)</sub> binom(k,i)b<sup>3i</sup>(1−b)<sup>3(k−i)</sup>. Each term of b<sup>m</sup>u increases on 0 &lt; b ≤ 1/2 because m &gt; 3k. Indeed, b<sup>A</sup>(1−b)<sup>C</sup> is strictly increasing there when A &gt; C. At b = 1/2 either parity has reference mass 2<sup>−2k−1</sup>. This test is invariant under permutations of the triples and within each triple. Reversing sides exchanges the parities because k is odd.</p>
+<p>For k = 1, closure forces the triple onto the odd side. Mark two of its labels and require both to be on that side. Then m = 49 and u is b² or (1−b)². Again b<sup>m</sup>u increases strictly up to 1/2. The table gives the resulting upper bounds after multiplication by B. The final column uses D − H(H/D)<sup>1/(m−1)</sup> ≤ 2εm/(m−1), from the tangent bound (1+v)<sup>−1/(m−1)</sup> ≥ 1−v/(m−1) with v = 2ε/H.</p>
+<table>
+<thead><tr><th>Triples</th><th>m</th><th>Maximal Bb<sup>m</sup>u</th><th>Upper bound on Bq</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>49</td><td>1/2</td><td>[D − H(H/D)<sup>1/48</sup>]/2</td></tr>
+<tr><td>3</td><td>45</td><td>1/4</td><td>(45/88)ε</td></tr>
+<tr><td>5</td><td>42</td><td>1/8</td><td>(21/82)ε</td></tr>
+<tr><td>7</td><td>39</td><td>1/16</td><td>(39/304)ε</td></tr>
+</tbody>
+</table>
+<p>Mixing the endpoint construction below with the limiting uniform law, with construction weight 16ε, gives Bq &gt; ε for every 0 &lt; ε ≤ 1/16. This strictly eliminates the other three counts on the whole interval. Wherever the one-triple upper bound is attained, strict monotonicity in b forces b = 1/2.</p>
+
+<h2>A one-triple law attaining the bound</h2>
+<p>Set b = 1/2 and label the odd side 1. On this cut the two internal factors both equal 2−T. Put a = (D/H)<sup>1/48</sup>, t = 2a/(1+a), y = 2−t, and t<sub>0</sub> = 1 + (21/1250)ε. Define</p>
+<p class="eq">r = H/(y<sup>48</sup>t), &nbsp; q = (D − Hy/t)/(2B),<br>
+r<sub>2</sub> = rt, &nbsp; r<sub>3</sub> = ry, &nbsp; r<sub>0</sub> = r<sub>1</sub> = [8(1−q)−3r<sub>2</sub>−r<sub>3</sub>]/4.</p>
+<p>Give mass q to the flagged pattern 111 at T = 0. For each complete pattern with ℓ ones, give it a separate unflagged atom of mass r<sub>ℓ</sub>/8 at T = t<sub>0</sub> if ℓ ≤ 1 and T = t otherwise. The masses sum to one. Let t<sub>ℓ</sub> denote the unflagged value for ℓ ones. Within-triple permutation symmetry reduces a cylinder to h marked labels, l ones among them, i internal pairs, and f crossing pairs. Its normalized moment is</p>
+<p class="eq">2<sup>−(3−h)</sup> Σ<sub>j=0</sub><sup>3−h</sup> binom(3−h,j)r<sub>l+j</sub>(2−t<sub>l+j</sub>)<sup>i</sup>t<sub>l+j</sub><sup>f</sup> + 1<sub>{l=h, f=0}</sub>q2<sup>h+i</sup>.</p>
+<p>The constraints for (h,l) = (2,2) see unflagged density (rt+ry)/2 = r. Their pure crossing, mixed with one crossing, and pure internal top-degree values are rt<sup>49</sup> = D, ry<sup>48</sup>t = H, and ry<sup>49</sup> + 2Bq = D. For (h,l) = (3,2), the pure crossing and pure internal top-degree values are rt·t<sup>48</sup> = D and rt·y<sup>48</sup> = H. For (3,3), the top-degree moment with one crossing and the pure internal top-degree moment are ry·y<sup>47</sup>t = H and ry·y<sup>48</sup> + 2Bq = D. These seven identities follow from (t/y)<sup>48</sup> = D/H and hold for every ε in the stated range.</p>
+<p>At ε = 1/16, the <a href="HelfgottOddTripleExtremum.py">rational verifier</a> brackets t between 1.00130378200035 and 1.00130378200037 by comparing Ht<sup>48</sup> and D(2−t)<sup>48</sup>. Monotone rational enclosures certify positivity of the densities, the stated bound on Bq, and H &lt; moment &lt; D for all 12,594 other symmetry-reduced cylinders. The seven equalities and these strict comparisons exhaust h+2(i+f) ≤ 100. The bracket is an exact rational certificate for the algebraic construction.</p>
+<p>Near ε = 0, every normalized moment starts at 1. At zero, t′ = 1/48, (Bq)′ = 49/48, r<sub>2</sub>′ = 0, r<sub>3</sub>′ = −1/24, and r<sub>0</sub>′ = r<sub>1</sub>′ = 1/96 − 2q′. The verifier substitutes these and t<sub>0</sub>′ = 21/1250 into the finite moment list and checks that every slope outside the seven identities lies strictly between −1 and 1. Differentiability and finiteness give a common positive ε interval on which all inequalities hold. The masses remain positive there for ε &gt; 0. In particular BQ(ε) = (49/48)ε + O(ε²) as ε decreases to zero.</p>
+</main>
+</body>
+</html>
