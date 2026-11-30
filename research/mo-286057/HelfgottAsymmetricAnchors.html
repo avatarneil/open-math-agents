@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Common bad neighborhoods of matching anchors</title>
+<style>
+body{font:1.05rem/1.55 Georgia,serif;max-width:48rem;margin:2.5rem auto;padding:0 1.2rem;color:#202b35}
+h1,h2{line-height:1.2} .bound{padding:.65rem 1rem;background:#edf3f7;overflow-wrap:anywhere} code{font-size:.9em}
+</style>
+<main>
+<h1>Common bad neighborhoods of matching anchors</h1>
+<p>For every collection of up to (1−δ) log₂ N prescribed matching anchors, there is a single partner law with Shannon deficit o(N) for which every two-image overlay fails to have a component larger than 0.9N. This holds for arbitrary anchors, including anchors with Hamiltonian pairwise overlays. It obstructs an argument that selects this many anchors from a sparse design and seeks a giant using the partner's entropy alone.</p>
+
+<h2>Finite theorem</h2>
+<p>Let N be even and at least 10. Fix perfect matchings Y₁,…,Yₚ of the N labels. Let F consist of the perfect matchings X for which every X∪Yᵢ has largest component at most 0.9N. Let E be any prescribed collection of s disjoint edges and U<sub>E</sub> the uniform law on matchings containing E. Assume 1 ≤ p and 2<sup>p−1</sup>+s ≤ N/8. With r = 2(2<sup>p</sup>−1+ps),</p>
+<p class="bound">U<sub>E</sub>(F) ≥ 1/[(r+1)N<sup>r</sup>].</p>
+<p>In fact every X containing E can be changed into a member of F containing E by deleting at most r original edges. The same bound follows with the actual sum of the numbers of cells visited below in place of its worst-case bound, if that sum is bounded uniformly for the chosen repairs.</p>
+
+<h2>Repair while preserving the earlier cuts</h2>
+<p>Call a set closed for a matching if each edge lies entirely inside it or entirely outside it. If X∪Yᵢ has no giant, select a common closed set of size between N/10 and 9N/10. A single component in that interval works. If each component has fewer than N/10 vertices, accumulate components to first reach N/10.</p>
+<p>At step i, refine the vertex partition by membership in the i−1 previous cuts. Then isolate each protected edge in E as its own two-vertex cell. These endpoints were already together because the previous cuts are closed for the current X. There are at most q = 2<sup>i−1</sup>+s nonempty cells, and every current X-edge is contained in a cell. Re-pairing within cells maintains all earlier cuts and all edges of E.</p>
+<p>If X∪Yᵢ has a giant of size L, it is an alternating cycle. Take the endpoints of ⌊L/4⌋ consecutive Yᵢ-edges on that cycle as a tentative cut C. The only two crossing X-edges lie at its ends. Mark each crossing by the cell containing its endpoints. If the marks coincide, every cell meets C in an even number of vertices. Otherwise, traverse the selected arc from end to end and record the successive cell labels. X-steps leave the label unchanged. Yᵢ-steps give a walk between the two marked labels. Erase loops to obtain a simple path with at most q−1 edges, retaining a representative Yᵢ-edge of the arc for each step.</p>
+<p>Remove from C both endpoints of each representative Yᵢ-edge. This toggles the parity of the cell intersection at the two ends of the path and leaves all other parities unchanged. The modified C is still closed for Yᵢ. It has at least 2⌊L/4⌋−2(q−1) ≥ L/2−2q &gt; N/5 vertices and at most N/2. In each cell, the crossing X-edges now number an even integer, because that number has the same parity as the size of the cell's intersection with C. Pair their inside endpoints among themselves and their outside endpoints among themselves. This makes C closed for the repaired X without changing the edges of E. At most 2+2(q−1) = 2q current X-edges are replaced, since each removed Yᵢ-edge changes crossing status for at most two X-edges. Summing 2q over all steps yields r.</p>
+
+<h2>Counting and implications</h2>
+<p>In the distance that counts deleted edges, a ball of radius r around any matching has at most Σ<sub>j≤min(r,N/2)</sub> binom(N/2,j)(2j−1)!! matchings. Each term is at most N<sup>j</sup>, by binom(2j,j) ≤ 4<sup>j</sup>. The balls around F∩{X⊇E} cover every matching in the cylinder X⊇E by the repair. Counting the cover gives the bound.</p>
+<p>For fixed s and p ≤ (1−δ) log₂ N, r log N = o(N). Taking E empty, uniform measure on F has deficit log(1/U(F)) = o(N). With nonempty E, every cylinder of bounded edge strength retains at least an exp(−o(N)) fraction of its uniform mass inside F, uniformly over cylinders. This last statement concerns support density within cylinders. It gives no relative tuple-uniformity estimate for the uniform law on F.</p>
+<p>For the full sparse-design question, the selected anchors must carry substantial mass or impose additional constraints on the unselected anchors. For instance, under relative 100-tuple uniformity each anchor has probability at most (1+ε)/[(N−1)(N−3)⋯(N−99)], since any 50 specified edges of an anchor determine one such inclusion event. So the collection above has vanishing mass under such a law. The repair shows that a logarithmic witness via exponentially small common bad neighborhoods is unavailable. It leaves both the positive giant theorem and the counterexample under the full asymmetric hypotheses unresolved.</p>
+<p><a href="HelfgottAsymmetricAnchors.py">Verification script</a></p>
+</main>

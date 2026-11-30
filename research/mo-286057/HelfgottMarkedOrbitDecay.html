@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marked decay for two matching anchors</title>
+<style>
+body{max-width:76ch;margin:2rem auto;padding:0 1rem;font:1.06rem/1.56 Georgia,serif;color:#202630}
+h1,h2{line-height:1.2}.eq{background:#eef4f6;padding:.6rem .8rem;overflow-wrap:anywhere}
+a{color:#185787}
+</style>
+</head>
+<body>
+<main>
+<h1>Marked decay for two matching anchors</h1>
+<p>Fix two perfect matchings R and S on N = 2m labels. If their overlay supplies linearly many disjoint pairs of adjacent red pairs, then the high-degree radial design rows at R and S have exponentially small correlation against any bounded test on a fixed set of marked labels. The estimate is pointwise in R and S and is independent of their mutual profile mass. In particular it covers an overlay made entirely of alternating four-cycles, whose uniform profile mass is exp(−Θ(m log m)).</p>
+
+<h2>Marked coefficient bound</h2>
+<p>Use the normalized inner product on uniform matchings. Let f<sub>R</sub> and f<sub>S</sub> be fixed by the respective anchor stabilizers, and suppose f<sub>R</sub> is supported in matching degrees k ≥ K, where the degree of the even-row Specht shape 2λ is m − λ₁. Let e be any bounded function invariant under relabelings fixing the marked set T pointwise. Let d be the number of R-pairs touching T and put s = m − d. For the alternating profile ρ, let B = Σ<sub>r∈ρ</sub>⌊r/2⌋, where r counts red pairs. If K &gt; d, then for any integer 0 ≤ t ≤ min(B − d, ⌈(K − d)/2⌉) one has</p>
+<div class="eq">|⟨e f<sub>R</sub>, f<sub>S</sub>⟩| ≤ ‖e‖∞ ‖f<sub>R</sub>‖₂ ‖f<sub>S</sub>‖₂
+· ∏<sub>j=0</sub><sup>t−1</sup> [1 − (K − d − 2j)/(2(s − 2j − 1))]<sup>1/2</sup>.</div>
+<p>The zero-test norm bound holds regardless of B or d. For positive K − d, take t = min(max(0,B − d), ⌈(K − d)/4⌉). The product is at most exp(−t(K − d)/(8m)). Hence B ≥ βm and K ≥ ηm for fixed positive β and η give exp(−Ω(m)) decay uniformly for |T| = o(m). The right row only needs to be invariant under flips of the selected S-edges.</p>
+
+<h2>Proof by disjoint blue-edge projections</h2>
+<p>In each alternating cycle choose ⌊r/2⌋ disjoint adjacent pairs of red pairs, using the cyclic order of red pairs. In a four-cycle choose either of the two blue edges linking the two red pairs. Each chosen group D otherwise has a blue edge joining its two red pairs as well. Discard every group containing a red pair incident to T. At most d groups disappear, and every surviving D is disjoint from T.</p>
+<p>Set z = e f<sub>R</sub>. The full symmetric group on the 2s labels in untouched red pairs fixes T. Multiplication by e commutes with its action, so it preserves isotypic types for this group, including when they occur with multiplicity. Restriction of f<sub>R</sub> by ordinary branching has first row at most 2(m − K), and the same holds for z. Also z is fixed by the red matching stabilizer H<sub>s</sub> on those labels.</p>
+<p>For each selected D let τ<sub>D</sub> flip the endpoints of its chosen blue edge, and let A<sub>D</sub> = (I + τ<sub>D</sub>)/2 be the corresponding orthogonal projector. The product of the A<sub>D</sub> fixes f<sub>S</sub>, since all the flips preserve S. Let P<sub>D</sub> be the projection onto invariants under S(D) ≅ S₄. On compressing A<sub>D</sub> to the local red H₂-fixed space, the result is Q<sub>D</sub> = (I + 3P<sub>D</sub>)/4. To see this, the only H₂-fixed types in S₄ are (4) and (2,2), each with one fixed line. The blue flip has compressed value 1 on the first and −1/2 on the second. The second value is the normalized inner product of two distinct centered deltas in the action on the three four-label matchings. The compression of A<sub>D</sub> therefore has values 1 and 1/4. The group factors for different D commute, so their local compressions can all be inserted in the quadratic form of z. Cauchy–Schwarz now gives</p>
+<div class="eq">|⟨z, f<sub>S</sub>⟩|² ≤ ‖f<sub>S</sub>‖₂² ‖(∏ A<sub>D</sub>)z‖₂²
+= ‖f<sub>S</sub>‖₂² ⟨z, (∏ Q<sub>D</sub>)z⟩.</div>
+<p>After j tests normalize (∏<sub>i≤j</sub> Q<sub>Dᵢ</sub><sup>1/2</sup>)z to w. On the remaining a = s − 2j untouched red pairs, w is H<sub>a</sub>-fixed and has first row at most 2(m − K). Indeed, branching can only shorten the first row, and the operators already applied commute with permutations of those remaining labels. Only even-row Spechts contribute H<sub>a</sub>-fixed vectors. On each such Specht, the average transposition has eigenvalue at most [2(m − K) − 1]/(2a − 1), by summing the cell contents and bounding the content sum by a times the first row length minus a. Since the a red flips fix w and all cross-pair flips have the same expectation u, averaging gives 1 − u ≥ (a − m + K)/(a − 1). For the next test, the expectation of Q<sub>D</sub> in state w equals (1 + u)/2 by the local compression. Multiplying the successive squared norm ratios and taking a square root proves the bound.</p>
+
+<h2>Application to exact two-anchor designs</h2>
+<p>Use the two-inserted-cycle rows K<sub>R</sub> and K<sub>S</sub> from the exact-anchor construction, with cutoff u = ⌊m/10⌋. They have polynomial supremum, exact strength u and support on matchings with largest alternating component at most 2⌈m/2⌉ vertices against their respective anchors. Write h<sub>A</sub> = K<sub>A</sub> − 1 for A = R,S. These rows are anchor-invariant and have no matching degrees below u+1. For a local test e on at most 2q marks, exact strength cancels the two linear terms in (K<sub>R</sub>K<sub>S</sub> − 1)e. The remaining term is ⟨e h<sub>R</sub>, h<sub>S</sub>⟩. With B ≥ βm the marked bound (K = u+1) gives absolute error exp(−Ω(m))‖e‖∞ uniformly in the anchors and marks for q = o(m).</p>
+<p>For exact reweighting set W = K<sub>R</sub>K<sub>S</sub>. Let V span local tests on at most q labels and D = dim V ≤ N<sup>O(q)</sup>. The local-test frame decomposes each f ∈ V as an average of local functions whose mean supremum norm is at most D‖f‖₂. Apply the marked bound to products of two such functions, which use at most 2q labels. The compression L of multiplication by W to V then satisfies ‖L − I‖ ≤ exp(−Ω(m))D². Point evaluation on V has norm √D, so ‖L<sup>−1</sup>1 − 1‖∞ ≤ √D‖L − I‖/(1 − ‖L − I‖) = o(1) for q = o(m/log m). The density W(L<sup>−1</sup>1) is positive wherever W is positive and has exactly uniform V moments. The uniform transporter lift gives exact q-tuple marginals. This uses the existing reweighting and lift with a replacement for the marked estimate. <a href="HelfgottExactAnchorAudit.html">Two-anchor construction and local-test frame</a> · <a href="HelfgottJointMacroscopicCycles.html">Two-inserted-cycle rows</a>.</p>
+<p>For the all-four-cycle example with m even, B = m/2. The profile mass is 4<sup>−m/2</sup>/[(m/2)! h(m)], with h(m) = 4<sup>−m</sup>binom(2m,m). The argument therefore applies even when the profile mass is superexponentially small. The conclusion here needs B ≥ βm. It does not give the uniform exponential estimate for overlays with only sublinearly many nonshared red pairs.</p>
+
+<p>Direct enumeration through m = 5 gave 856 exact rational checks of the squared marked bound. The checks used one anchor representative per overlay profile, pairs of zonal rows, and indicators of internal matching records on selected sets of up to four marked labels.</p>
+
+<h2>Audit of the unmarked proof</h2>
+<p>I found no flaw in the unmarked decay proof. The cell ratio bound follows from the row-major position of each noninitial cell. The Schur first-row inequality gives the required upper bound on the number of tested (2,2) factors. In the positive operator comparison, the product of the local test operators need only preserve the ambient full-cycle isotypic spaces and the smaller product of local H-fixed spaces. Inside those spaces the scalar lower bound dominates the absolute compression, which is a scalar times the projection onto the full-cycle fixed space. Commutation with that last projection is unnecessary. The sequential transposition estimate and the conversion from squared norm ratios to the original quadratic form also check out. The original checker passed 11,621 exact profile/shape/test-count comparisons through m = 10 and direct orbital-action checks through m = 5. <a href="HelfgottLongOrbitSpectrum.html">Unmarked theorem</a> · <a href="HelfgottLongOrbitSpectrum.py">Exact unmarked checker</a>.</p>
+<p>Marking can remove the full-cycle fixed-space hypothesis on the left, so the unmarked compression cannot be applied directly to that vector. The blue-edge projections use only invariance on the surviving two-pair groups. Multiplicity in the restricted Specht decomposition costs no factor because the first-row bound is isotypic and the average transposition is central.</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giant cycles for asymmetric matching laws</title>
+<style>
+body { max-width: 53rem; margin: 2rem auto; padding: 0 1.1rem; color: #202329; font: 1.08rem/1.55 Georgia, serif; }
+h1, h2 { line-height: 1.2; }
+.eq { padding: .55rem .8rem; background: #f3f5f7; overflow-wrap: anywhere; }
+@media print { body { margin: 0; } h2 { break-after: avoid; } }
+</style>
+<main>
+<h1>Giant cycles for asymmetric matching laws</h1>
+<p>Let N = 2m, let U be uniform on the perfect matchings of the N labels, and draw R ∼ μ and X ∼ ν independently. Suppose that for every prescribed set E of 50 disjoint edges, μ(R ⊇ E) ≤ A·U(R ⊇ E) for a constant A independent of N. Write G for an alternating component on strictly more than 0.9N vertices and b = dν/dU.</p>
+<p>If ν(b &gt; M<sub>N</sub>) = o(1) for some M<sub>N</sub> = o(N<sup>50</sup>), then Pr(G) → artanh √0.1 = 0.32745015…. In particular, this holds for a uniform partner family of relative size at least N<sup>−50+ε</sup> for any fixed ε &gt; 0, or of relative size N<sup>−50</sup> times any divergent factor. The size of the sparse law's support is unrestricted. The bounds below also quantify the effect of partner mass on much smaller sets.</p>
+
+<h2>From upper tuple bounds to anchor overlap</h2>
+<p>For a uniform permutation the probability of any specified injective ordered 100-tuple image is 1/(N)<sub>100</sub>, with falling factorial notation. If μ is the image of a fixed perfect matching under a permutation law giving each such prescription at most A/(N)<sub>100</sub>, fix an ordering of the 100 target endpoints of E. The event of containing E is the disjoint union of tuple-image prescriptions in which the ordered preimages of each target edge form an edge in the source matching. Under either permutation law the preimage tuple is unique. Summing the upper bounds gives the asserted matching inclusion bound. Exact and relative upper tuple designs therefore qualify.</p>
+<p>Let S ∼ μ be an independent copy of R. More generally, let s = ⌊k/2⌋ ≥ 1 for a fixed k-tuple upper bound. Marginalizing over injective extensions gives the upper bound at 2s labels when k is odd. Set H = |R ∩ S| and w = ⌊m/4⌋+1. Conditioning on each R gives</p>
+<p class="eq">E[binom(H,s) | R] ≤ A·binom(m,s) / ∏<sub>0≤j&lt;s</sub>(N−2j−1).<br>
+Pr(H ≥ w | R) ≤ A·binom(m,s) / [binom(w,s)·∏<sub>0≤j&lt;s</sub>(N−2j−1)] = O<sub>A,s</sub>(N<sup>−s</sup>).</p>
+<p>The ratio of the binomials is at most 8<sup>s</sup> for m ≥ 8s, and each odd factor in the denominator is at least N/2 there. Thus the bound is at most A(16/N)<sup>s</sup>. For H ≤ m/4, the nonsingleton parts of the overlay profile ρ of R,S have total width m−H. Each r ≥ 2 has ⌊r/2⌋ ≥ r/3, so B = ∑<sub>r∈ρ</sub>⌊r/2⌋ ≥ (m−H)/3 ≥ m/4. Since B is an integer, B ≥ ⌈d/4⌉ for every matching degree d ≤ m−1. The long-orbit estimate then gives |ω<sub>λ</sub>(ρ)| ≤ exp(−d²/(24m)) for degree d = m−λ₁ ≥ 1. <a href="HelfgottLongOrbitSpectrum.html">Orbital decay proof</a></p>
+
+<h2>Variance of an averaged radial kernel</h2>
+<p>Let K be a real symmetric radial kernel, acting by integration against U, with constant row mean z. Suppose every row integrates each prescribed-edge inclusion indicator of order at most t to z times its uniform mean. In the multiplicity-free matching representation, K acts by scalars κ<sub>λ</sub> on the even-row Specht constituents S<sup>2λ</sup> of dimension D<sub>λ</sub>. The scalars vanish for 1 ≤ m−λ₁ ≤ t. To see this, mark 2t labels. The orbits of the permutation group on the unmarked labels are determined by the internal partial matching on the marked labels. Indicators of its exact values are linear combinations of prescribed-edge indicators of order at most t by inclusion–exclusion. Thus K agrees with z times uniform averaging on this invariant subspace. Branching gives an invariant vector whenever the first row has length at least N−2t, and multiplicity one makes the action scalar throughout each such constituent. <a href="HelfgottTwoSupportEntropy.py">Matching spectral argument</a></p>
+<p>Put C = tr((K−zJ)²), where J averages against U. It equals ∑<sub>λ≠(m)</sub>D<sub>λ</sub>κ<sub>λ</sub>² = E<sub>U</sub>(K(R,X)−z)² for each R, by symmetry and transitivity. The orthogonal projector onto S<sup>2λ</sup>, as a kernel relative to U, equals D<sub>λ</sub>ω<sub>λ</sub>(ρ(R,S)). Indeed its diagonal is the constant D<sub>λ</sub> by the trace, and its normalized row at R is the unique stabilizer-invariant spherical function normalized to one at R. Equivalently, averaging the projector over the orbit at profile ρ multiplies it by ω<sub>λ</sub>(ρ). Hence</p>
+<p class="eq">⟨K(R,·)−z,K(S,·)−z⟩<sub>U</sub> = ∑<sub>λ≠(m)</sub>D<sub>λ</sub>κ<sub>λ</sub>²ω<sub>λ</sub>(ρ(R,S)).</p>
+<p>On H ≤ m/4 the absolute value is at most C exp(−(t+1)²/(24m)). On other pairs Cauchy–Schwarz bounds it by C. For f = E<sub>R∼μ</sub>K(R,·), taking expectation over the two independent anchors gives</p>
+<p class="eq">‖f−z‖<sub>L²(U)</sub>² ≤ C[exp(−(t+1)²/(24m)) + O<sub>A,s</sub>(N<sup>−s</sup>)].</p>
+<p>Take K = F from the bounded giant design, with t = ⌊m/20⌋, z = 1 and 0 ≤ F &lt; 9. Then C ≤ 8 and the first term is at most exp(−m/9600). For s = 50, write V = O<sub>A</sub>(N<sup>−50</sup>) for this variance bound. For each 0 &lt; ε &lt; 1 the exception set E<sub>ε</sub> = {f &lt; 1−ε} has U-mass at most V/ε². Since F ≤ 9·1<sub>G</sub>,</p>
+<p class="eq">Pr<sub>μ⊗ν</sub>(G) ≥ (1−ε)(1−ν(E<sub>ε</sub>))/9.</p>
+<p>Also E<sub>ν</sub>f ≥ 1−‖b−1‖<sub>2</sub>√V by Cauchy–Schwarz. These estimates use the bounded giant density alone. In particular a flat partner of U-density α has ‖b−1‖<sub>2</sub>² = α<sup>−1</sup>−1. <a href="HelfgottGiantDesign.html">Bounded giant design</a></p>
+
+<h2>Recovering the full giant probability</h2>
+<p>Set g = ⌈m/10⌉−1 and let h<sub>j</sub> = 4<sup>−j</sup> binom(2j,j). For each 0 ≤ u ≤ g let k<sub>u</sub> be the radial Markov density of the exact strength-u giant design, and put a<sub>u</sub> = h<sub>g−u</sub>/[2(m−u)h<sub>m−u</sub>]. If the largest component leaves r pairs outside, the summand a<sub>u</sub>k<sub>u</sub> equals h<sub>g−u</sub>h<sub>u−r</sub> for r ≤ u and zero otherwise. The identity ∑<sub>j=0</sub><sup>l</sup>h<sub>j</sub>h<sub>l−j</sub> = 1 gives ∑<sub>u=0</sub><sup>g</sup>a<sub>u</sub>k<sub>u</sub> = 1<sub>G</sub>. For K = ∑<sub>u=t</sub><sup>g</sup>a<sub>u</sub>k<sub>u</sub>, let z = ∑<sub>u=t</sub><sup>g</sup>a<sub>u</sub>. Its marginals through strength t agree with z times the uniform marginals. Since 0 ≤ K ≤ 1, its centered trace C is at most z(1−z) ≤ 1/4.</p>
+<p>The discarded part vanishes for r ≥ t. Otherwise, by monotonicity of h, it is at most</p>
+<p class="eq">δ = h<sub>g−t+1</sub>∑<sub>j=0</sub><sup>t−1</sup>h<sub>j</sub> = h<sub>g−t+1</sub>(2t−1)h<sub>t−1</sub> = O(√(t/(g−t+1))).</p>
+<p>Take t = ⌈√(24·51·m log N)⌉, which is eventually at most g and is o(m). The exponential term is at most N<sup>−51</sup> and δ = O((log N/m)<sup>1/4</sup>). Thus the averaged truncated indicator again has variance V = O<sub>A</sub>(N<sup>−50</sup>). By transitivity p<sub>m</sub> = Pr<sub>μ⊗U</sub>(G) = ∑<sub>u=0</sub><sup>g</sup>a<sub>u</sub>. This sum converges to ∫<sub>0</sub><sup>0.1</sup> dx/[2√((0.1−x)(1−x))] = artanh √0.1. Stirling's formula gives the Riemann sum away from the upper endpoint, and the last ηm terms have total O(√η + m<sup>−1/2</sup>) by the bounds h<sub>j</sub> ≍ (j+1)<sup>−1/2</sup>. <a href="HelfgottGiantProbability.html">Indicator decomposition and uniform limit</a></p>
+<p>Write v(X) = Pr<sub>R∼μ</sub>(G(R,X)). The pointwise difference (v−p<sub>m</sub>)−(f−z) has absolute value at most δ since both discarded averages belong to [0,δ]. For any M &gt; 0, Cauchy–Schwarz on the restricted density b·1[b ≤ M], whose squared norm is at most M, yields</p>
+<p class="eq">|Pr<sub>μ⊗ν</sub>(G)−p<sub>m</sub>| ≤ δ + √(MV) + max(p<sub>m</sub>,1−p<sub>m</sub>)·ν(b &gt; M).</p>
+<p>This gives the limit claimed above. A sufficient information condition is log b ≤ (50−ε) log N with ν-probability tending to one for fixed ε &gt; 0. The gap below 50 log N may also tend to infinity arbitrarily slowly. The variance estimate at a cap proportional to N<sup>50</sup> gives only a bounded error.</p>
+
+<h2>Relative entropy on the logarithmic scale</h2>
+<p>For any ε &gt; 0, let E = {|f−z| &gt; ε} for the truncated indicator. Then U(E) ≤ V/ε². Set q = ν(E). The good set has |v−p<sub>m</sub>| ≤ ε+δ, and v ∈ [0,1] everywhere. In particular</p>
+<p class="eq">p<sub>m</sub>−ε−δ−p<sub>m</sub>q ≤ Pr<sub>μ⊗ν</sub>(G) ≤ p<sub>m</sub>+ε+δ+(1−p<sub>m</sub>)q.</p>
+<p>For D = D(ν‖U), data processing to the event E gives D ≥ q log(1/U(E)) − h<sub>bin</sub>(q), where h<sub>bin</sub> is binary entropy in nats. If U(E) = 0 then q = 0. Choose ε = (log N)<sup>−2</sup> so that log(1/U(E)) ≥ 50 log N − 4 log log N − O<sub>A</sub>(1). If limsup D/log N ≤ d, then limsup q ≤ min(d/50,1). With p<sub>*</sub> = artanh √0.1, the limiting inferior is at least p<sub>*</sub>(1−min(d/50,1)), and the limiting superior is at most p<sub>*</sub>+(1−p<sub>*</sub>)min(d/50,1). Thus D = o(log N) suffices for convergence and D ≤ (50−ε)log N gives a positive limiting lower bound. For bounded D, first use h<sub>bin</sub>(q) ≤ log 2 to get q = O(1/log N), then use h<sub>bin</sub>(q) = o(1). The possible deviation from p<sub>m</sub> is at most p<sub>m</sub>D/(50log N)+o(1/log N) downwards and (1−p<sub>m</sub>)D/(50log N)+o(1/log N) upwards. For relabeling laws the image-law entropy is bounded by the relabeling entropy by data processing.</p>
+
+<h2>Verification</h2>
+<p>The companion Python check uses exact fractions for the overlap bound, convolution, trace, and row covariance identity. It also computes the finite uniform giant probability from the cycle count and compares it with the limiting constant. <a href="HelfgottAsymmetricVariance.py">Scalar checks</a></p>
+</main>
+</html>
