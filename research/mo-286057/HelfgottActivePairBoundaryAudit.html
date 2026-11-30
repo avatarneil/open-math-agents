@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott 286057(b) | Active-pair symmetry audit</title>
+<style>
+body { max-width: 51rem; margin: 2rem auto; padding: 0 1.1rem; color: #1e2731; font: 1.05rem/1.58 Georgia, serif; }
+h1,h2 { line-height: 1.2; } h2 { margin-top: 1.8em; }
+header { border-bottom: 2px solid #ccd5dc; }
+.formula { padding: .65em .9em; background: #eef3f6; overflow-wrap: anywhere; }
+@media print { body { max-width: none; margin: 0; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Active-pair symmetry in Helfgott 286057(b)</h1>
+<p>Independent audit of the two-matching argument</p>
+</header>
+<main>
+<p><strong>The local symmetry argument works at 3%.</strong> For independent weak permutation images of perfect matchings, closure of the first matching support under the reference-pair stabilizer on the active set suffices. A sharper width-two exploration certifies every fixed active fraction above approximately 2.89613%, for sufficiently large even order. The percentage is a sufficient bound from these estimates.</p>
+
+<section>
+<h2>Exact sewing criterion</h2>
+<p>Let <i>S</i> contain 2<i>s</i> labels and let <i>H</i> be the reference pairing on <i>S</i>. Split each active vertex into a red port incident to <i>A</i> and a blue port incident to <i>B</i>. Every exterior vertex still has degree two. Suppress the interior of each path between ports, retaining its exterior vertex count as a weight. The resulting edges form a perfect matching <i>L</i> on 4<i>s</i> ports. Components with no ports are exterior cycles. Parallel edges in the alternating union are counted with multiplicity.</p>
+<p>Add the two copies of <i>H</i> to <i>L</i>. The resulting boundary cycles partition all 2<i>s</i> reference sides, where a side is one reference edge in one color. A boundary cycle can visit both colors. For any bijection pairing red sides with blue sides, form a multigraph with a vertex for each boundary cycle and one edge for each paired red and blue side. Loops are permitted. Choosing an orientation on every paired side gives the port identifications of one permitted relabeling of <i>A</i>. Each circuit after sewing lies in one component of this multigraph.</p>
+<p>For a fixed side bijection, one can orient the gluings so each multigraph component becomes a single circuit. If the two glued edges from a given paired side lie in different circuits, switching their two blue endpoints merges those circuits. Iterate until no such switch remains. Then both endpoints of each reference side lie in one circuit, so following <i>L</i> and the reference sides puts every boundary cycle into a single circuit. The paired sides then force the circuit to be constant on each multigraph component.</p>
+<p>Write <i>c</i> for the number of boundary cycles and <i>k</i> for the number of multigraph components. If <i>k</i> &gt; max(1, <i>c</i> − <i>s</i>), the total cycle rank <i>s</i> − <i>c</i> + <i>k</i> is positive. Pick a nonbridge edge in a cyclic component and any edge in another component. Exchange their blue sides. Deleting the first edge leaves its component connected. Deleting the second creates at most two pieces, each containing an endpoint of that edge, and the exchanged edges attach both endpoints to the first component. This works for loops as well. Iteration and the edge-count lower bound give the exact minimum number of active circuits, max(1, <i>c</i> − <i>s</i>). In particular, all active paths can be sewn together exactly when <i>c</i> ≤ <i>s</i> + 1.</p>
+<p>Exhaustive enumeration checked the minimum circuit formula for all port matchings and all side bijections and flips at <i>s</i> = 1, 2, and 3. These cases contain 3, 105, and 10,395 port matchings, respectively.</p>
+<p>More generally, for any fixed side bijection, give its multigraph components the total exterior path weight plus two active labels for each paired side they contain. The maximum achievable component size for that bijection is the larger of the maximum such weight and the largest exterior cycle. Maximizing over side bijections gives an exact instance-level criterion for a strict 90% giant, including when the one-circuit criterion fails.</p>
+</section>
+
+<section>
+<h2>Uniform exploration and transfer</h2>
+<p>Write θ = |<i>S</i>|/<i>N</i>, <i>q</i> = 1 − θ, and κ = 17/16. Let <i>U</i> count labels on exterior cycles. Let φ<sub>j</sub> be the fraction of reference sides in boundary cycles with at most <i>j</i> sides. A uniformly chosen side gives the required root distribution for φ<sub>j</sub>. Starting from either endpoint of this side follows the same boundary cycle.</p>
+<p>Use a lazy matching query to expose each successive partner. At an exterior target continue in the other color. At an active target follow its reference side and continue in the same color. Initially reserve both labels of the root side. Record every fresh target label and also record the reference mate of each fresh active target. Stop and flag a collision whenever a query target has any recorded label, even if only its opposite-color port was previously encountered. Before a collision, a reference step from a fresh active target gives a fresh mate, since recorded active labels occur in complete pairs. The source port of each query therefore has an unexposed partner in its color. A return to the root or any previously seen reference side triggers a collision. The rule deliberately counts some harmless opposite-port hits as collisions.</p>
+<p>Under two independent uniform matchings, the next partner is uniform on the unpaired labels of its color other than the current source. The record and revealed sets have bounded sizes throughout the exploration. Thus each step has collision probability O(1/<i>N</i>) and fresh active and exterior probabilities θ + O(1/<i>N</i>) and <i>q</i> + O(1/<i>N</i>), uniformly over preceding transcripts. Summing the finitely many hit patterns gives the corresponding independent Bernoulli expression with an O(1/<i>N</i>) error.</p>
+<p>Each complete stopped transcript, including collision transcripts, specifies disjoint matching edges in each color. When each color takes at most 50 queries, the transcript can be lifted to a disjoint union of permutation preimage prescriptions on at most 100 distinct labels per permutation. Lower-width upper bounds follow by summing over all unused labels in width-100 prescriptions. Independence transfers the probability of any such transcript by at most κ² relative to the two uniform matching laws. Summing the disjoint stopped transcripts transfers the bounded proxy event. This uses an unconditional transcript bound, since the hypothesis gives no conditional upper bound after a partial reveal.</p>
+<ul>
+<li><strong>Exterior cycles.</strong> Choose a uniform label. It must start outside to lie on an exterior cycle. Take 100 alternating queries, stopping on an active hit or collision. An exterior cycle forces a collision or 100 exterior targets. The initial exterior probability gives E[<i>U</i>/<i>N</i>] ≤ κ²<i>q</i><sup>101</sup> + O(1/<i>N</i>).</li>
+<li><strong>Width one.</strong> Follow one excursion, stopping at its first active target, collision, or 100 queries. Width one forces a collision or 100 exterior targets. This gives E[φ<sub>1</sub>] ≤ κ²<i>q</i><sup>100</sup> + O(1/<i>N</i>).</li>
+<li><strong>Width at most two.</strong> Stop at a collision, the second fresh active target, or the query cutoff. A cycle of width at most two cannot have two collision-free fresh active targets, since each would add a distinct side beyond the root side. With two alternating runs, the color-count difference is at most two and has the parity of the total. At 99 queries this gives at most 50 in either color. It is safe to query step 100 if there was no active hit in the first 99 or if the first hit was at an even step. For the latter case, the first excursion used equal counts of each color. An odd first hit can leave both runs with a surplus in the same color at step 100.</li>
+</ul>
+<p>In the width-two exploration, the cutoff proxy accepts when the first 99 targets are exterior, when the only hit in the first 99 is at one of the 50 odd positions, or when it is at one of the 49 even positions and step 100 is exterior. Collision contributes O(1/<i>N</i>). Consequently,</p>
+<p class="formula">E[φ<sub>2</sub>] ≤ κ²[<i>q</i><sup>99</sup> + θ(50<i>q</i><sup>98</sup> + 49<i>q</i><sup>99</sup>)] + O(1/<i>N</i>).</p>
+<p>The proposed 98-query bound also holds. An unconditional 100-query cutoff over two excursions would exceed the tuple budget, for example if the two runs have lengths 1 and 99 and start in the same color.</p>
+</section>
+
+<section>
+<h2>From the estimates to support</h2>
+<p>A side in a width-<i>w</i> cycle contributes 1/<i>w</i> to the cycle count. Bounding the contribution for widths ≥ 3 by 1/3 gives <i>c</i>/(2<i>s</i>) ≤ 1/3 + φ<sub>1</sub>/2 + φ<sub>2</sub>/6. Thus 3φ<sub>1</sub> + φ<sub>2</sub> ≤ 1 and <i>U</i>/<i>N</i> &lt; 0.1 suffice. The sewn circuit then contains exactly <i>N</i> − <i>U</i> labels, since the 4<i>s</i> ports identify in pairs into 2<i>s</i> active labels.</p>
+<p>By Markov and the union bound, the failure probability of these sufficient conditions is at most</p>
+<p class="formula">κ²[10<i>q</i><sup>101</sup> + 3<i>q</i><sup>100</sup> + <i>q</i><sup>99</sup> + θ(50<i>q</i><sup>98</sup> + 49<i>q</i><sup>99</sup>)] + O(1/<i>N</i>).</p>
+<p>The displayed polynomial in θ crosses one at approximately 0.0289612761 and decreases above that crossing. It is approximately 0.904043 at θ = 0.03. The original 98-query estimate also gives a strict margin at 0.03. Rounding the active size to an even integer contributes O(1/<i>N</i>).</p>
+<p>A positive chance of these sufficient conditions yields a supported pair (<i>A</i>, <i>B</i>). Closure of the matching support puts the sewn image of <i>A</i> in that support. Independence then gives positive joint probability with the same <i>B</i>. Law invariance would additionally make uniform random relabeling preserve the joint law, yielding a probability lower bound of the sufficient-condition probability divided by 2<sup><i>s</i></sup><i>s</i>!. Support closure alone gives no such mass comparison. If support closure is absent, separately symmetrizing the first permutation law preserves its upper tuple bound but can add new matching images, so the conclusion would concern the modified law.</p>
+<p>The edge-count obstruction <i>c</i> &gt; <i>s</i> + 1 is sharp for sewing all active paths. The weighted criterion explains why that obstruction alone cannot give a necessary active fraction for a 90% giant. No matching lower threshold under the weak tuple and support hypotheses is established here.</p>
+</section>
+</main>
+</body>
+</html>
