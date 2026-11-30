@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed block sizes in Helfgott 286057(b)</title>
+<style>
+body{margin:0;background:#faf9f6;color:#202424;font:1.05rem/1.56 Georgia,serif}
+main{max-width:51rem;margin:auto;padding:2rem 1.25rem 3rem}
+h1,h2{line-height:1.18} h2{margin-top:2rem}
+.eq{padding:.45rem .75rem;background:#efefea;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{padding:.38rem .55rem;border-bottom:1px solid #cbd0cb;text-align:left}
+a{color:#245650} @media print{body{background:white}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Two weak images with component sizes at least three</h1></header>
+<p>On a common set of <i>N</i> labels, take two graphs with every component of size at least three. Relabel them independently, with ordered tuple relative error at most 1/16 through 100 labels in each law. Their union has the following uniform probability bounds. The two source graphs may have different component sizes. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s MathOverflow question</a></p>
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">Event</th><th scope="col">Probability lower bound</th></tr></thead>
+<tbody>
+<tr><td>3–300</td><td>Connected</td><td>0.799</td></tr>
+<tr><td>301–2,002</td><td>Connected</td><td>0.070</td></tr>
+<tr><td>2,003–10,000,000</td><td>A component of size strictly greater than 0.9<i>N</i></td><td>0.120</td></tr>
+</tbody>
+</table>
+
+<section>
+<h2>Relative law and block refinement</h2>
+<p>Write <i>M</i> = (<i>N</i>)<sub><i>r</i></sub> for the number of ordered distinct <i>r</i>-tuples. For any prescribed <i>r</i>-tuple map <i>x</i> → <i>y</i> under the relative permutation π<sub>A</sub><sup>−1</sup>π<sub>B</sub>, sum the products of the probabilities of π<sub>B</sub>(<i>x</i>) = <i>z</i> and π<sub>A</sub>(<i>y</i>) = <i>z</i> over <i>z</i>. Each centered tuple density has mean zero. The product leaves relative error at most (1/16)², so set <i>c</i> = 257/256. An adaptive transcript that specifies at most 100 distinct matching equations is a cylinder, including when a query reads an inverse image. Successful transcripts are disjoint for fixed query choices and auxiliary randomness. The weak law therefore increases the uniform expectation of any nonnegative transcript weight by at most <i>c</i>.</p>
+<p>Split each component into sets of size 3, 4 or 5, which is possible by repeatedly taking a triple until at most five labels remain. Join the two block partitions as a bipartite multigraph whose vertices are blocks and whose edges are matched pairs of stubs, one per common label. The number of edges in a component counts its labels. Each component of the multigraph lies inside a component of the original union, since two labels in the same refined block are connected in its source graph. We use a uniform matching of the two stub sets as the reference law.</p>
+</section>
+
+<section>
+<h2>Rooted cut count</h2>
+<p>From a label, discover its whole <i>A</i>-block. At the start of a query, let <i>a</i> be the number of labels whose <i>B</i>-block has been fully exposed and <i>b</i> the mass of the discovered <i>A</i>-blocks. The exposed <i>B</i>-labels are among the <i>b</i>. If <i>a</i> = <i>b</i>, the component is closed. Otherwise stop if fewer than three equations remain in the budget. If at least three remain, take an unexposed label in those <i>A</i>-blocks, match it to its <i>B</i>-stub and reveal its <i>B</i>-block of degree <i>e</i> in full. Stop before the partner draws if the block would take the transcript above 100 equations. Also stop when discovered mass exceeds cutoff <i>t</i>. At termination give the root weight 1/<i>b</i> if <i>b</i> ≤ <i>t</i> and zero otherwise. In each component of size at most <i>t</i> the sum over its roots is at least one.</p>
+<p>At the next partner draw, <i>j</i> labels of the new <i>B</i>-block are already matched, including the anchor. The uniform probability of drawing a label from a discovered <i>A</i>-block is (<i>b</i>−<i>a</i>−<i>j</i>)/(<i>N</i>−<i>a</i>−<i>j</i>). On a miss the mass rises by 3, 4 or 5. Backward induction upper bounds the continuation weight by maximizing over the possible new degrees on either side. A complete query advances the state from (<i>a</i>,<i>b</i>) to (<i>a</i>+<i>e</i>,<i>b′</i>). The maximum also includes stopping if <i>a</i>&gt;95, since a degree-five block might then exceed the budget. For <i>N</i> in [<i>u</i>,<i>v</i>], the maximum of the one-draw bound uses one of the two endpoint collision probabilities. In the checker, each continuation bound is rounded up to units of 10<sup>−12</sup>. Let <i>R</i> denote the resulting upper bound at the root, after maximizing over its three possible degrees. Then the probability of any component of size at most <i>t</i> is at most <i>cvR</i>. At orders up to 300 we set <i>t</i> = ⌊<i>N</i>/2⌋ and take <i>u</i> = <i>v</i> = <i>N</i>.</p>
+</section>
+
+<section>
+<h2>Simple paths reveal only their traversed edges</h2>
+<p>Fix a cyclic order on the stubs of each block. From a root edge, alternate the block color. A move in a block of degree <i>e</i> picks a uniformly random nonzero cyclic offset from its entering stub. Sample each move using an independent uniform number in [0,1), which selects an offset from 1 through <i>e</i>−1. With that number fixed the move is invertible, using the offset for the degree of the block in which it is reversed. Reveal only the matching equation of the selected outgoing stub. Keep a path if its entire block sequence, including both endpoints of the root edge, has distinct vertices. A path of length <i>k</i> in moves reads at most <i>k</i>+1 matching equations. Two paths from the same root of lengths at most <i>d</i> read at most 2<i>d</i>+1.</p>
+<p>Use a mixture of both starting colors and lengths 1 through <i>d</i>, with one empty path. Let <i>Q</i>(<i>x</i>,<i>y</i>) be the probability of a kept path from edge <i>x</i> to edge <i>y</i>. Let <i>L</i> be the sum of missing row masses. The squared Frobenius norm of <i>Q</i> sums, over roots, the probability that two independent kept paths have a common endpoint.</p>
+<p>For that probability under the uniform matching, condition on the first simple chain and fix the second path’s length, start color and offset numbers. Reverse the prescribed second moves from the first chain’s endpoint as long as their matching equations occur in the first chain. If reversal first calls for an unseen stub, that stub must be an endpoint of the edge reached at a specific forward step <i>j</i> of the second path. The stub called for by reversal is on the opposite side from the forward choice at step <i>j</i>. When <i>j</i> = 0, a match is impossible since the root edge is already exposed. For <i>j</i> &gt; 0, follow the second path forward until that step. Simplicity prevents revisiting any edge. If the required stub was matched by an earlier forward step, success is impossible. Otherwise the fresh matching at step <i>j</i> must draw that particular stub among at least <i>N</i>−2<i>d</i> available. If reversal succeeds entirely in the known chain, a successful second path must follow exactly the first chain from its root edge, including its length and starting color (or both must be empty). This accounts for all successful pairs.</p>
+</section>
+
+<section>
+<h2>Weights for different degree profiles</h2>
+<p>For side <i>X</i>, let μ<sub>X</sub> be the mean of 1/(<i>e</i>−1) over its stubs and α<sub>X</sub> the mean of <i>e</i>−2. The degree range gives 1/4 ≤ μ<sub>X</sub> ≤ 1/2 and α<sub>X</sub> ≤ 5−8μ<sub>X</sub>, by checking each degree. Cover the two means by a rectangle with bounds ℓ<sub>X</sub> ≤ μ<sub>X</sub> ≤ <i>h</i><sub>X</sub>. For <i>N</i> ∈ [<i>u</i>,<i>v</i>], use the following bounds for a path of length <i>k</i> starting with color <i>X</i>. Let <i>X</i><sub><i>j</i></sub> be its move color at step <i>j</i> and <i>Y</i><sub><i>j</i></sub> its opposite.</p>
+<div class="eq">
+<i>D</i><sub><i>X,k</i></sub> = ∏<sub><i>j</i>=1…<i>k</i></sub> [<i>h</i><sub><i>X</i><sub><i>j</i></sub></sub> · <i>u</i>/(<i>u</i>−<i>j</i>+1)]<br>
+<i>H</i><sub><i>X,k</i></sub> = Σ<sub><i>j</i>=1…<i>k</i></sub> [⌈<i>j</i>/2⌉(5−8ℓ<sub><i>Y</i><sub><i>j</i></sub></sub>) · <i>u</i>/(<i>u</i>−<i>j</i>+1) + 1<sub><i>j</i> odd</sub>]/(<i>u</i>−<i>j</i>).
+</div>
+<p>Conditional on the first kept path, following its specified offsets has probability ∏ 1/(<i>e</i>−1) for the second path of the same length and start color. In the uniform reference, the first entering stub at its starting side is uniform over all stubs when the root is uniform, and the entering stub for move <i>j</i> ≥ 2 is drawn from at least <i>N</i>−<i>j</i>+1 stubs. Any kept-path restriction can only lower the weighted sum. Iterating the conditional bounds from the last move gives <i>D</i><sub><i>X,k</i></sub> for the expected product on kept paths. This estimate uses a uniform root because the score sums over all roots.</p>
+<p>For loss at move <i>j</i>, a first failure occurs when its new partner hits a previously visited block. On the destination side there are ⌈<i>j</i>/2⌉ prior blocks. Each contributes its degree minus two in remaining stubs, with one additional stub for the initial endpoint on odd moves. At discovery, each prior block’s entering stub was drawn from at least <i>N</i>−<i>j</i>+1 possibilities, or it was an endpoint of the uniform root. The expected degree minus two, with the indicator of survival to the move, is at most <i>N</i>α<sub><i>Y</i><sub><i>j</i></sub></sub>/(<i>N</i>−<i>j</i>+1). Indeed survival can only decrease the nonnegative contribution at discovery. Divide the sum of remaining-stub bounds by <i>N</i>−<i>j</i> and sum over moves to obtain <i>H</i><sub><i>X,k</i></sub>.</p>
+<p>Give the empty path weight 1 and the other length-color choices weights 1/<i>D</i><sub><i>X,k</i></sub>, with normalization <i>W</i>. The known-chain pair contributes at most <i>N</i>/<i>W</i> to the expected squared norm, because the sum of squared mixture probabilities times their diagonal bounds equals 1/<i>W</i>. Together the two pair cases and the loss bound give</p>
+<div class="eq">
+E[‖<i>Q</i>‖<sub>F</sub>² + 2<i>L</i>/<i>s</i>]
+≤ <i>c</i>[<i>u</i>/(<i>u</i>−2<i>d</i>) + <i>v</i>/<i>W</i> + (2<i>v</i>/(<i>sW</i>)) Σ<sub><i>X,k</i></sub> <i>H</i><sub><i>X,k</i></sub>/<i>D</i><sub><i>X,k</i></sub>].
+</div>
+</section>
+
+<section>
+<h2>From scores to uniform probability bounds</h2>
+<p>A closed set of <i>b</i> labels and missing mass λ contributes at least (1−λ/<i>b</i>)² ≥ 1−2λ/<i>b</i> to the squared norm, by Cauchy–Schwarz on its <i>b</i>² entries. Thus the score is at least two when there is a closed bipartition with both side sizes at least <i>s</i>. For connectivity add twice the indicator of any component smaller than <i>s</i> to the score. Disconnection implies the augmented score is at least two, and the root calculation bounds the added expectation with <i>t</i> = <i>s</i>−1. For the giant criterion, if all components have size at most 0.9<i>N</i>, either one has size in [0.1<i>N</i>, 0.9<i>N</i>] or accumulating smaller components first crosses 0.1<i>N</i> before 0.2<i>N</i>. The resulting closed bipartition works with <i>s</i> = ⌈<i>u</i>/10⌉.</p>
+<p>The checker partitions [1/4, 1/2] into eight equal intervals per side and tests one depth for each profile rectangle and order interval. The rectangles may be taken up to exchanging the sides because the score uses both starting colors. The root estimate separately allows every degree profile with the same numerical bound. The small-order cut bound is below 0.201. The largest augmented score bound for 301–2,002 is below 1.859, and the largest giant score bound for 2,003–10,000,000 is below 1.759. The largest depth used is 35. Run <code>python3 -B HelfgottBranchBlockMiddle.py</code> for the interval checks. <a href="HelfgottBranchBlockMiddle.py">Exact checker</a></p>
+<p>The earlier triple certificates use a degree-three exploration or a signed-word calculation for two triple partitions. The profile-sensitive weights here use only the degree range and preserve the smaller tuple cost of exposing traversed edges. The separate general finite work at 221 and 222 allows degree-two blocks and addresses the profiles with pairs. <a href="HelfgottTripleMiddle.html">Triple middle interval</a> · <a href="HelfgottTripleSignedPaths.html">Triple signed paths</a> · <a href="HelfgottBranchWindow220.html">General orders 220–222</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marked matching certificates at orders 221–224</title>
+<style>
+:root{color-scheme:light dark}
+body{font:1.05rem/1.6 Georgia,serif;max-width:76ch;margin:2.5rem auto;padding:0 1rem 2rem}
+h1,h2{line-height:1.2}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.3rem .55rem;text-align:left;border-bottom:1px solid gray}
+.eq{border-left:3px solid #59877e;padding:.3rem .75rem}
+</style>
+</head>
+<body>
+<h1>Marked matching certificates at orders 221–224</h1>
+<p><strong>At 222 vertices with exactly two odd components, two independent relabelings produce a component on at least 212 vertices with probability above 4.0008 × 10<sup>−7</sup>.</strong> Each relabeling law has relative error at most 1/16 on ordered 100-tuples. For part (b), deleting one vertex in each of the two odd components reduces the order-222 case to two independent matchings of width 110, with prescribed-edge bounds through 49 edges and an agreement cost of 1/binom(222,2). The certificate uses cycles of width at least 106. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a></p>
+
+<table>
+<thead><tr><th>Order</th><th>Odd components</th><th>Certified size</th><th>Probability lower bound</th></tr></thead>
+<tbody>
+<tr><td>221</td><td>3</td><td>211</td><td>403,725,974/10<sup>15</sup></td></tr>
+<tr><td>222</td><td>2</td><td>212</td><td>400,088,803/10<sup>15</sup></td></tr>
+<tr><td>223</td><td>3</td><td>213</td><td>125,760,109/10<sup>15</sup></td></tr>
+<tr><td>224</td><td>2</td><td>214</td><td>124,637,251/10<sup>15</sup></td></tr>
+</tbody>
+</table>
+
+<h2>Graph transfer and probability</h2>
+<p>For a graph on <var>N</var> vertices without isolates, mark one vertex in each of its <var>q</var> odd components. Pair the unmarked vertices within every source component. Pair endpoints are in the same original source component and can be joined by paths there. For each <var>q</var>-set <var>Y</var> of output labels, restrict each law to the event that its mark images form <var>Y</var>. Let <var>f</var><sub>Y</sub> and <var>g</var><sub>Y</sub> be the resulting unnormalized matching densities on the complement of <var>Y</var>, multiplied by <var>L</var>=binom(<var>N</var>,<var>q</var>). A pin of <var>s</var> edges uses at most <var>q</var>+2<var>s</var> prescribed images. The marked energy proof therefore applies with <var>m</var>=(<var>N</var>−<var>q</var>)/2 and <var>B</var>=⌊(100−<var>q</var>)/2. Each mark mass averages to one and lies in [1−ε,1+ε]. In the averaged constant sector their product is at least 1−ε². The unconditioned expectation of the on-agreement kernel is the averaged bilinear form divided by <var>L</var>. <a href="HelfgottMarkedProjectorAudit.html">Marked energy derivation</a></p>
+<p>A cycle with <var>m</var>−<var>j</var> pairs lies in one original union component. Every mark missing from that union component has at least two unmarked labels of its original component outside the cycle, since an odd source component has at least three vertices. These pairs of missing labels are disjoint. Thus the original component has size at least <var>N</var>−2<var>j</var>−min(<var>q</var>,<var>j</var>). For (222,2), the certificate uses <var>j</var>≤4, giving at least 212 vertices. The same width-110 certificate applies at (221,3) by deleting two marks and pairing the one unmatched vertex in the remaining odd component with a dummy. The dummy is fixed by both laws. Removing it from the cycle, when present, leaves a real path. The graph-size argument gives <var>N</var>−2<var>j</var>−min(2,<var>j</var>) in either case because the dummy and only the two common marks were accounted for separately. A second certificate at width 111 gives (223,3) by the dummy transfer and (224,2) by the all-mark transfer.</p>
+
+<h2>Four- and five-pair spectra</h2>
+<p>Write <var>D</var> for the Jack content operator and ∂<sub>a</sub> for differentiation with respect to <var>p</var><sub>a</sub>. The cut-and-join expression gives [∂<sub>a</sub>,[∂<sub>b</sub>,<var>D</var>]]=(<var>a</var>+<var>b</var>)∂<sub>a+b</sub>. A path of <var>r</var> one-box deletions has probability equal to the product of the normalized one-box coefficients. For a removed content sequence <var>c</var>=(<var>c</var><sub>1</sub>,…,<var>c</var><sub>r</sub>), the multiplier for ∂<sub>r</sub> beyond the one-box path contribution is <var>F</var><sub>r</sub>(<var>c</var>)/<var>r</var>!, with <var>F</var><sub>1</sub>=1. Let <var>h</var> omit the last entry and <var>t</var> omit the first entry. Then</p>
+<div class="eq"><var>F</var><sub>r</sub>(<var>c</var>) = (Σ<var>h</var>)<var>F</var><sub>r−1</sub>(<var>h</var>) − (Σ<var>t</var>)<var>F</var><sub>r−1</sub>(<var>t</var>).</div>
+<p>The two terms come from the two orders in [∂<sub>1</sub>,[∂<sub>r−1</sub>,<var>D</var>]]. For complement partition ρ of size <var>j</var>, concatenate the path factors for its parts and divide by the factorials of their multiplicities. At the endpoint take the scaled Hamiltonian content product. The prefactor from the falling factorial of <var>m</var> and the ratio of Hamiltonian valencies is <var>m</var>/(2<sup><var>j</var></sup>(<var>m</var>−<var>j</var>)). The first zero content outside the origin is at row 2, column 1 in zero-based indexing. Only diagrams with at most <var>j</var> boxes outside the first two rows and the first column can become Hamiltonian-active after <var>j</var> deletions. Exact zonal Gram–Schmidt independently checks all four-pair spectra at width 9 and all four- and five-pair spectra at width 11. <a href="HelfgottThreeComplementGiant.html">Three-pair formulas</a></p>
+
+<h2>A limit of 49-edge moments against a fixed matching</h2>
+<p>Fix a reference matching on 220 labels and draw its partner uniformly. For any overlay profile with a cycle of width <var>l</var>≥100, replace that part by 50 and <var>l</var>−50 and sample a uniform partner of the new profile relative to the reference. Keep all other profile probabilities. This new law has exact uniform 49-edge pin moments and every profile has largest part at most 99. Indeed, after averaging a prescribed pin under the reference stabilizer, its indicator is a linear combination of orbit counts obtained from alternating paths and cycles. Identifying repeated vertices by inclusion–exclusion expresses these counts as polynomials in the overlay cycle counts through the pin width. All replaced parts and their replacements exceed 49, so the relabelled law preserves every pin mean through 49. This obstruction concerns a single law against a fixed reference. The independent product of two admissible laws has additional structure. <a href="HelfgottMatchingDominationAudit.html">Pin orbit calculation</a></p>
+
+<h2>Signed kernel and exact cover</h2>
+<p>The profile kernel takes both positive and negative values. Its largest value is one, and its positive values occur only on the qualifying long-cycle profiles. Thus it is pointwise bounded above by the giant indicator. Signed weights allow cancellation in the two-row band where each individual long-cycle profile has the same sign. <a href="HelfgottLongCycleBandCancellation.html">Two-row sign calculation</a></p>
+<p>The cover uses the smaller of two available energy bounds on each residual shape. The first is the paired-flip bound with up to 15 flips per color. The second, used one and two pins below the budget, comes from the affine shared-edge bound with the degree-seven one-side polynomial estimate. Both bounds are valid for the averaged marked densities. The checker propagates downward probabilities with downward integer rounding and rescales the supplied charges by the worst exact demand-to-cover ratio. It multiplies the positive constant eigenvalue by 1−ε² before subtracting the charge. <a href="HelfgottMarkedProjectorAudit.html">Marked paired-flip bound</a> · <a href="HelfgottThreeComplementGiant.html">Affine energy bound</a></p>
+<p>The averaged kernel expectation is at least 0.009814578 at width 110 and 0.003112940 at width 111. In each graph case the agreement divisor is binom(<var>N</var>,2). The search with nonnegative weights through four complement pairs and the narrower default width list returned no positive cover. The width-110 signed search used residual widths 60–66, 100 and 110, and the width-111 search used widths 61–67, 101 and 111. Run <code>python3 -B HelfgottTwoOdd222.py</code> for the rational certificate check or <code>python3 -B HelfgottTwoOdd222.py --check-spectrum</code> for the independent small-width spectrum check. <a href="HelfgottTwoOdd222.py">Exact checker</a> · <a href="HelfgottTwoOdd222.json">Certificate data</a></p>
+</body>
+</html>
