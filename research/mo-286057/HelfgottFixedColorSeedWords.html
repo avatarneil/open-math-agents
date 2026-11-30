@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three-image giants with one fixed color</title>
+<style>
+body{max-width:52rem;margin:2.5rem auto;padding:0 1rem 2rem;background:#fafaf7;color:#242b28;font:1.05rem/1.58 Georgia,serif}
+h1,h2{color:#174739;line-height:1.2}h2{margin-top:1.8rem}
+a{color:#185777}.eq{background:#edf3ee;padding:.65rem .85rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #bdcbc3}sup,sub{line-height:0}
+</style>
+</head>
+<body><main>
+<h1>Three-image giants with one fixed color</h1>
+<p>Suppose one isolate-free source has a connected component whose share tends to 2×10<sup>−21</sup>. Overlay it with two independent width-100 permutation images of isolate-free sources. With the upper cylinder cap 17/16 alone, the limiting inferior probability of a component strictly larger than 0.9N exceeds <strong>18.691%</strong>. For two-sided caps, a seed share of 10<sup>−21</sup> gives a floor above <strong>46.368%</strong>. The fixed source can be a third independently permuted copy with any permutation law. The results apply to a restricted source profile in Helfgott’s part (b). <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a> · <a href="HelfgottFixedColorSeedWords.py">Finite checks</a></p>
+
+<h2>Fix color 0 and use equal-length words</h2>
+<p>Give each source a fixed-point-free successor permutation that preserves all its connected components, for example a directed cycle through each component. Each step of the conjugate successor stays within a component of the realized union. Work in the coordinates of color 0 after fixing its image. The two other permutations keep their independent laws up to a fixed relabeling, which preserves the cylinder caps. Let S be a union of whole components of color 0 of share ρ<sub>N</sub>→ρ&gt;0. For the connected-seed result, S is just one component.</p>
+<p>Take all words of length 84, ending in 0, with no equal adjacent letters and exactly 25 uses of each of 1 and 2. Distinct words agree up to their first split. Read the common prefix once and view the remaining traversals as two branches. Each color is a matching on this abstract tree, since the incident colors at the fork are distinct. For either d∈{1,2}, at least one branch contains d. If both omitted d, the suffixes would alternate between the other two colors. Their common length and terminal 0 then force identical suffixes.</p>
+<p>To count the words, delete the zeros and let r be the number of runs in the resulting 50-letter binary string. For a fixed starting color, the run lengths form compositions of 25 into ⌈r/2⌉ and ⌊r/2⌋ parts. There are 50−r forced internal zeros within runs and one at the end. The r−1 boundaries between runs and the initial position can each take an optional zero. For z zeros, the count is</p>
+<p class="eq">M(z) = Σ<sub>r=2,…,50</sub> 2 C(24,⌈r/2⌉−1) C(24,⌊r/2⌋−1) C(r,z−51+r),</p>
+<p>with out-of-range binomials zero. The maximum is at z=34, with M=17,958,330,518,897,452,882,200. Either random permutation uses at most 100 pins for a pair of words. The 68 color-0 traversals before removing the common prefix need zero pins.</p>
+
+<h2>Record comparison and collisions</h2>
+<p>A full record gives the root, every successive label and the source endpoints read in each random color. Its two cylinders, together with the fixed color-0 map and root, force the record. For a realized collision, consolidate repeated prescriptions. The resulting record events are disjoint and the pin bounds still hold. Thus, replacing one uniform law by a capped law increases the mass of any set of records by at most U=17/16.</p>
+<p>Call a record good if the labels on the abstract tree are distinct. Under both random colors uniform and with any fixed color-0 successor, the probability of a bad record is O(1/N). To see this by counting, treat each abstract 0 edge as a two-vertex block with labels x and s<sub>0</sub>(x). All remaining vertices are singleton blocks. Assign the starts of the blocks independently and uniformly. No 0 block collides internally, and each collision across blocks has probability 1/N by bijectivity. If the tree has v vertices and e<sub>i</sub> edges of color i, there are N<sup>v−e₀</sup>(1+O(1/N)) good target assignments. For each such assignment, the source configurations in random color i have count N<sup>eᵢ</sup>(1+O(1/N)), by the same block argument. Multiplying by 1/N for the root and 1/(N)<sub>2eᵢ</sub> in each color gives good mass 1+O(1/N), since v=1+e<sub>0</sub>+e<sub>1</sub>+e<sub>2</sub>. The uniform reference good double-mark mass is ρ<sub>N</sub>²+O(1/N). Both terminal 0 edges are different blocks, whose starts independently lie in S with probability ρ<sub>N</sub> before rejecting target collisions. The cylinder comparison carries the O(1/N) bad-record bound to any hybrid or to both actual laws.</p>
+
+<h2>One uniform color refreshes a branch</h2>
+<p>Fix d∈{1,2} and give it the uniform law. The other random color keeps its actual capped law. To compute the good double-mark mass, first condition also on that other permutation, then explore the word on the opposite branch from a branch containing d, followed by the latter branch up to its last d edge. The first word sends a uniform root to a uniform terminal for each fixed realization of the maps. Its unconditional mark probability is exactly ρ<sub>N</sub>. Stop and discard any history with an early collision. By the preceding hybrid collision bound, this discards O(1/N) in the hybrid average.</p>
+<p>At the last d edge on the chosen branch, the departure label is fresh in d. Indeed the color-d edges on the abstract tree are a matching, and the history so far is injective. The conditional uniform permutation has only the pins read so far. The departure preimage is uniform among unused source labels. Its successor is a used source label with probability O(1/N) and cannot equal the departure preimage. Otherwise its image is uniform among unused target labels after the departure assignment. The suffix after this edge has no d and acts by a fixed bijection. Its preimage of S has exactly |S| labels, so the conditional terminal mark probability is ρ<sub>N</sub>+O(1/N), uniformly over these histories and the fixed maps. Discarding later collisions costs another O(1/N) in the hybrid average. Thus each hybrid has good double-mark mass ρ<sub>N</sub>²+O(1/N). The collision estimate in this argument is averaged over the capped color, even though the final uniform draw estimate holds with that color fixed.</p>
+<p>The projected labels need not be uniform. Along a 101 subword, the two color-1 positions linked by the intervening 0 edge obey a fixed successor relation. A uniform injective color-1 tuple would obey that relation with probability 1/(N−1). The refresh argument gives cancellation after summation despite this constraint.</p>
+<p>This proves first-order cancellation for this dictionary. In the uniform reference measure on good doubly marked full records, let f<sub>i</sub> be the ratio of the actual color-i cylinder probability to the uniform one. Dividing the hybrid estimates by the reference good double-mark mass gives E[f<sub>i</sub>]=1+O(1/(Nρ<sub>N</sub>²)) for each i. This argument accounts for the deterministic constraints on projected labels by exposing the color that can refresh one branch.</p>
+<ul>
+<li>For upper-only caps, f<sub>1</sub>f<sub>2</sub>≤U f<sub>1</sub>. The actual double-mark mass, including collisions, is at most Uρ<sub>N</sub>²+O(1/N).</li>
+<li>For two-sided caps with ε=1/16, expand f<sub>1</sub>f<sub>2</sub> around 1. Both linear terms give O(1/N) in mass, and the quadratic term is bounded above pointwise by ε². This yields (1+ε²)ρ<sub>N</sub>²+O(1/N).</li>
+</ul>
+
+<h2>From terminal marks to a strict giant</h2>
+<p>Let Y be the fraction of words from a uniform root that end in S, divided by ρ<sub>N</sub>. Every word is a permutation on each overlay component, giving E[Y]=1. The equal-word contribution to E[Y²] is exactly 1/(Mρ<sub>N</sub>). With B=U for upper-only caps and B=1+ε² for two-sided caps, the distinct-word estimate gives</p>
+<p class="eq">E[(Y−1)²] ≤ B−1+(1/ρ<sub>N</sub>−B)/M+O(1/(Nρ<sub>N</sub>²)).</p>
+<p>If S is connected and its overlay component has share u, conditioning on the realized union and the root’s component gives variance at least 1/u−1. On giant failure this is at least 1/9, including at equality. The success floor is therefore 1−9[B−1+(1/ρ−B)/M]. It is positive for ρ&gt;1/[M(1/9−B+1)+B]. The cutoff is about 1.146×10<sup>−21</sup> with upper-only caps, or 5.194×10<sup>−22</sup> with two-sided caps.</p>
+<p>For disconnected S, let v<sub>j</sub> be each overlay component’s share of S and u<sub>j</sub> its share of all vertices. Set D=1−Σv<sub>j</sub>² and V=Σv<sub>j</sub>²/u<sub>j</sub>−1. On giant failure, 10D+9V≥1, while Jensen bounds E[V] by the word variance. Hence any donor bridge estimate E[D]≤δ+o(1) subtracts 10δ from the connected-seed floor. <a href="HelfgottThreeColorWordAudit.html">Stationary cut and bridge estimates</a></p>
+<p>For donors of sizes in [b,2b] and fixed positive total shares on each of two shores, the length-32 bridge applies when b=o(N) and b<sup>33</sup>/N→∞. In the upper-only case, use the same uniform disjoint-record asymptotics and capped overlap bound. The two width-32 bridge densities f,g have mean one and integrated excess above 1+a of o(1), where a=U<sup>1/3</sup>−1. The diffuse-sampler replication proof uses just the upper cap. Truncating at 1+a and integrating the product of the two nonnegative gaps gives E[fg]≥1−a²−o(1). For the third moment at width 96, the density product integrates to at most U because one density is bounded by U and the other has mean one. Hölder yields δ≤1−[(1−a²)³/U]<sup>1/2</sup>&lt;0.030464. For two-sided caps, the width-96 upper factor is 1+ε² by centering, giving δ&lt;0.002572. The bridge uses caps on both its shores. The word bound itself holds for every realization of color 0. <a href="HelfgottStationaryHorizonAudit.html">Disjoint-record bridge proof</a></p>
+
+<table>
+<thead><tr><th scope="col">Caps</th><th scope="col">Seed profile</th><th scope="col">Share</th><th scope="col">Success floor exceeds</th></tr></thead>
+<tbody>
+<tr><td>Upper only</td><td>Single component</td><td>10<sup>−19</sup></td><td>43.248%</td></tr>
+<tr><td>Upper only</td><td>Single component</td><td>2×10<sup>−21</sup></td><td>18.691%</td></tr>
+<tr><td>Two-sided</td><td>Single component</td><td>10<sup>−21</sup></td><td>46.368%</td></tr>
+<tr><td>Upper only</td><td>Length-32 two-shore bridge</td><td>10<sup>−19</sup></td><td>12.784%</td></tr>
+<tr><td>Two-sided</td><td>Length-32 two-shore bridge</td><td>10<sup>−21</sup></td><td>43.796%</td></tr>
+</tbody>
+</table>
+<p>The floors are asymptotic at fixed share. For variable-length words the refresh argument requires an additional condition on the two branches. For instance 10 and 010 are reduced, end in 0, and are prefix-free as a pair, yet neither branch contains color 2. Equal length supplies the needed condition for the entire dictionary.</p>
+</main></body>
+</html>
