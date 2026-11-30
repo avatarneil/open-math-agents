@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-sided mean bound for the connectivity trace</title>
+<style>
+body{max-width:51rem;margin:2.5rem auto;padding:0 1rem 2rem;color:#202826;font:1.06rem/1.56 Georgia,serif}
+h1,h2{line-height:1.2}h2{margin-top:1.8em}
+.eq{padding:.65rem .85rem;background:#f0f5ef;overflow-wrap:anywhere}
+a{color:#155b4b}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #cdd8d2}
+@media print{body{margin:0}.eq,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>One-sided mean bound for the connectivity trace</h1>
+<p><strong>The old union’s mean alone controls the repeated cyclic contribution.</strong> The seam and equality-pattern factors in the original proof hold. Its cyclic estimate can be strengthened from O((L + R + 1)/N) to O((L + 1)/N), where L is the old block count and R is the fresh block count. A perfect matching is allowed in every fresh round. In fact, the fresh partition can be arbitrary with minimum block size two. <a href="HelfgottMeanCellConnectivity.html">Original trace argument</a></p>
+
+<h2>Exact factors at the seams</h2>
+<p>Write the ordered edge word for tr(K²) as e<sub>0</sub>, …, e<sub>99</sub>, with positions numbered from zero. The half starts are 0 and 50, both on the old side. The only allowed adjacent edge equalities are across positions 49→50 and 99→0. Identify the two endpoints of every occurrence of the same physical edge by color. Use the resulting equivalence classes as abstract vertices. This allows additional block coincidences when the abstract vertices are assigned to actual blocks.</p>
+<p>For an abstract vertex of degree d with a departures, of which h are half starts, the relaxed local factor is</p>
+<p class="eq">Σ<sub>blocks</sub> (b)<sub>d</sub> / [b<sup>h</sup>(b − 1)<sup>a − h</sup>].</p>
+<p>The exact side sum uses one injection of the distinct abstract edge symbols into the labels on that side. Every vertex requires the labels incident to it to lie in a single block. Dropping cross-vertex label distinctness gives the displayed product of local sums. For each pair of side injections, the relabeling probability is exactly 1/(N)<sub>e</sub> for a uniform permutation and at most κ/(N)<sub>e</sub> under the stated transfer hypothesis. A repeat in either half or across halves uses the same abstract edge symbol and a single prescribed image. Each departure still contributes its own denominator. If both seams coincide at one abstract vertex, use h = 2 there.</p>
+<p>Reversing a half-word preserves its internal degree-minus-one factors. Detailed balance makes K similar to a real symmetric matrix, and each incidence component contributes an eigenvalue 1. Thus C ≤ tr(K²). In the all-distinct pattern each local factor is at most N. In the tree pattern each half is a simple path, and uniqueness of paths forces the second half to reverse the first. Each endpoint has d = a = h = 1 and local factor L, while each internal vertex has d = a = 2 and h = 0. Its summand is b/(b − 1), at most 2. This gives the original factors 2<sup>49</sup>L<sup>26</sup>R<sup>25</sup>/(N)<sub>50</sub> before multiplication by κ.</p>
+
+<h2>Why the old side supplies the saving</h2>
+<p>For a cyclic quotient let c be the core degree of an abstract vertex, with c = 0 off the 2-core. Let m<sub>f</sub> be the number of times the closed word uses abstract edge f and put q = d − a. The closed walk gives 2a = Σ<sub>f incident</sub>m<sub>f</sub>. Every pruned edge is a bridge and has m<sub>f</sub> ≥ 2. Hence q ≤ 0 off the core. At a core vertex,</p>
+<p class="eq">q ≤ c/2 − ½ Σ<sub>core edges f incident</sub>(m<sub>f</sub> − 1).</p>
+<p>Up to a constant depending only on the word length, each local factor is bounded by Σ b<sup>q</sup>. Extract a factor N at each vertex, use N<sup>(q−1)<sub>+</sub></sup> for positive residual powers, and set u = Σ(q − 1)<sub>+</sub>. Every core vertex contributes at most c/2 − 1 to u. Pruning the attached trees preserves e − v, so u ≤ e − v. If the inequality is strict, e − v − u is an integer at least 1, and the normalized pattern is O(1/N).</p>
+<p>Suppose u = e − v. A fresh-side vertex of degree one would force an immediate reversal at an odd position, which lies inside a half. So every quotient leaf is old-side. If anything was pruned, one of the attached trees has such a leaf, where q ≤ 0. If nothing was pruned, choose a repeated edge and inspect its old endpoint. For c ≥ 3, repetition makes (q − 1)<sub>+</sub> strictly less than c/2 − 1, contradicting equality in the sum. For c = 2, repetition gives q &lt; 1, so the integer q is at most zero. In both cases admitting equality, some old-side factor is at most L in place of N.</p>
+<p>The repeated cyclic terms are therefore O((L + 1)/N) in total. For example, under uniform matching, the two-edge pattern alternating through all 100 steps contributes exactly Σ<sub>old blocks</sub>1/[b(b − 1)<sup>47</sup>]/(N − 1). Both halves repeat the same two edges and both starts occur at the same old vertex. The fresh block is a pair throughout. This term can be of order L/N when nearly all old blocks are pairs and one large block makes the old mean diverge.</p>
+
+<h2>Full connectivity with fresh matchings</h2>
+<p>Keep the minimum block size two, independent draws, and the same 100-point transfer bound with fixed κ &lt; 2. The improved conditional estimate for the component count C after one more image is, with an absolute constant A,</p>
+<p class="eq">E[C | old union] ≤ κ[1 + A(L + 1)/N + A L<sup>26</sup>R<sup>25</sup>/N<sup>50</sup>].</p>
+<p>Since R ≤ N/2, for Y<sub>j</sub> = C<sub>j</sub>/N this gives E[Y<sub>j+1</sub> | past] ≤ O(1/N) + O(Y<sub>j</sub><sup>26</sup>). If the initial mean is at least s → ∞, then Y<sub>1</sub> ≤ 1/s deterministically. Take w<sub>j</sub> = (26<sup>j−1</sup> + j)/2 and let J be the first index with s<sup>w<sub>J</sub></sup> ≥ √N. The ceilings max(N<sup>−1/2</sup>, s<sup>−w<sub>j</sub></sup>) hold up to J with probability 1 − o(1). Indeed, at each j &lt; J the conditional Markov failure bound is O(N<sup>−1/2</sup> + s<sup>−(25j−1)/2</sup>), since 26w<sub>j</sub> − w<sub>j+1</sub> = (25j − 1)/2. The sum is O(J/√N + s<sup>−12</sup>/(1 − s<sup>−25/2</sup>)) = o(1).</p>
+<p>At C<sub>J</sub> ≤ √N, the tree term in the next round is O(N<sup>−12</sup>), and the conditional mean count is at most κ + O(N<sup>−1/2</sup>). Applying Markov to C − 1 gives full connectivity with probability at least 2 − κ − o(1) after log<sub>26</sub>(log N/log s) + O(1) total images. The first image can be fixed. With t additional independent rounds on reaching the ceiling, the conditional probability of staying disconnected is at most (κ − 1 + O(N<sup>−1/2</sup>))<sup>t</sup>, by monotonicity of the count. For κ = 1, one round after the ceiling suffices with probability 1 − o(1).</p>
+
+<h2>Exact finite check</h2>
+<p>With six labels and old block sizes (2,4), the script enumerates all 720 permutations and the two half-walks in each realized incidence graph. It independently counts valid injections on each side. The two exact rational expectations agree pattern by pattern, and the product of local sums bounds each one. The test exercises reversal at both seams, strict relaxation from dropping cross-vertex distinctness, and repeats inside both halves. <a href="HelfgottMeanTraceAudit.py">Reproduce with Python 3</a></p>
+<table>
+<thead><tr><th scope="col">Fresh sizes</th><th scope="col">Half length</th><th scope="col">Patterns</th><th scope="col">All distinct</th><th scope="col">Tree</th><th scope="col">Repeated cyclic</th></tr></thead>
+<tbody>
+<tr><td>(2,2,2)</td><td>2</td><td>3</td><td>1/2</td><td>13/20</td><td>1/4</td></tr>
+<tr><td>(2,2,2)</td><td>4</td><td>25</td><td>0</td><td>11/45</td><td>43/45</td></tr>
+<tr><td>(3,3)</td><td>4</td><td>206</td><td>0</td><td>11/240</td><td>479/480</td></tr>
+</tbody>
+</table>
+<p>For the half-length-four matching case, the pattern (0,1,0,1,0,1,0,1) alone contributes 7/60. Its old factor is 1/(2·1) + 1/(4·3) = 7/12, its fresh factor is 6, and the permutation denominator is (6)<sub>2</sub> = 30.</p>
+</main>
+</body>
+</html>

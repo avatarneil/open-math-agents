@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A giant from large components on one side</title>
+<style>
+body{max-width:52rem;margin:3rem auto;padding:0 1.25rem;font:1.07rem/1.58 Georgia,serif;color:#1c2726}
+h1,h2{line-height:1.2}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.55rem;border-bottom:1px solid #b9c7c5;vertical-align:top}
+.formula{padding:.55rem .9rem;background:#edf3f2;overflow-wrap:anywhere}a{color:#175a55}
+@media print{body{margin:0;max-width:none}}
+</style>
+<main>
+<h1>A giant from large components on one side</h1>
+<p>Two independent relabelings suffice with positive probability when <strong>4.75% of the vertices of A</strong> lie in components of order at least 300√N, for every N ≥ 10<sup>9</sup>. The individual relabelings need only the upper 17/16 bound on ordered tuple cylinders through width 100. Both graphs have no isolated vertices. B may be a perfect matching.</p>
+<table>
+<thead><tr><th>Relabeling law through width 100</th><th>Required fraction in A</th><th>Probability of a component &gt; 0.9N</th></tr></thead>
+<tbody>
+<tr><td>A fixed, relative law between 15/16 and 17/16 of uniform</td><td>6.7%</td><td>&gt; 1/150</td></tr>
+<tr><td>Independent relabelings, each at most 17/16 of uniform</td><td>4.75%</td><td>&gt; 1/150</td></tr>
+</tbody>
+</table>
+<p>The proof applies to any a/√N → ∞, with the same sufficient fractions for all sufficiently large N. The bounds use one fixed A component as an anchor and one fresh B edge to certify attachment from the first large component encountered. Each leaf spends its own remaining tuple budget on bridge moments.</p>
+
+<h2>Relative law</h2>
+<p>Let π send B labels to A labels. Assume all injective width-t prescriptions C, for t ≤ 100, satisfy L·P<sub>u</sub>(C) ≤ P(C) ≤ U·P<sub>u</sub>(C), with P<sub>u</sub> uniform. For two independent images by p (on A) and q (on B), work in A coordinates, so π = p<sup>−1</sup>q. For any fixed ordered t-tuples x on B and y on A, the event πx = y is qx = py. On the uniform space of possible image tuples, write the two marginal densities as 1+F and 1+G. Each centered density has mean zero and lies in [−1,ε]. Independence gives relative density 1+E[FG]. The product (ε−F)(ε−G) is nonnegative, so E[FG] ≥ −ε². Also (1+F)(ε−F) ≥ 0 gives E[F²] ≤ ε, and likewise for G. Cauchy–Schwarz gives E[FG] ≤ ε. Thus individual upper bounds alone give L = 255/256 and U = 17/16 at ε = 1/16. For a fixed A and a two-sided law for B, use its given L and U directly. The fixed-A conclusion here requires the lower bound as well.</p>
+
+<h2>The walk and its first large component</h2>
+<p>Mark all A labels in components of size at least a and write ρ for their proportion. Fix one marked component H in advance. Choose a fixed-point-free permutation σ<sub>A</sub> preserving A components. Partition each B component into pairs and triples and let σ<sub>B</sub> cycle each block. Choose one ordered pair (y,σ<sub>B</sub>(y)) per block. There are at least N/3 such pairs and their endpoints are disjoint. Moving between any two labels in one of these blocks is a connectivity assertion in B, witnessed by a path in the original graph.</p>
+<p>Start at a uniform A label, independent of π. Test its mark. From an unmarked current label x, expose y = π<sup>−1</sup>(x), then z = π(σ<sub>B</sub>(y)), and move to σ<sub>A</sub>(z). Stop on the first marked label, on any query that would reuse an exposed label on the queried side, or after h = 48 moves. Also discard a move if σ<sub>A</sub>(z) is already exposed on the A side. All moves preserve connectivity in A ∪ πB. A first-hit leaf after s moves is an exact cylinder of width 2s, for each fixed starting label. In particular the mark test at z and at σ<sub>A</sub>(z) has the same outcome.</p>
+<p>Under a uniform π, couple the mark tests to independent Bernoulli(ρ) tests. The starting test is exact. Given a clean transcript with t = 2(s−1) assignments and a fresh current label, y is uniform among N−t choices. The chance σ<sub>B</sub>(y) is exposed is at most t/(N−t), since σ<sub>B</sub> is bijective without fixed points. If it is fresh, z is uniform among N−t−1 choices. The chance σ<sub>A</sub>(z) is exposed is at most (t+1)/(N−t−1). Deleting t+1 labels changes the fresh mark probability by at most (t+1)/(N−t−1). Couple the mark of z before discarding a move with a collision. The probability of a collision or discrepancy anywhere is at most E = 6h²/(N−2h), by summing the three bounds. The distribution of the first-hit time, including a no-hit value, can therefore be coupled to the truncated geometric law with disagreement probability at most E.</p>
+
+<h2>Bridging a first-hit leaf</h2>
+<p>Fix a first-hit cylinder C of width 2s with marked component D. If D = H the root is attached already. Otherwise discard every selected B pair touching an exposed endpoint, leaving n ≥ N/3−96 pairs. Let X count ordered pairs whose respective images lie in the unused parts of D and H, of sizes b and c. Under the uniform law conditioned on C, the residual permutation is uniform on R = N−2s labels. Its mean is μ = nbc/(R)<sub>2</sub>. For 1 ≤ j ≤ r = 50−s, disjointness gives the factorial moment</p>
+<p class="formula">E<sub>u</sub>[(X)<sub>j</sub> | C] = (n)<sub>j</sub>(b)<sub>j</sub>(c)<sub>j</sub>/(R)<sub>2j</sub> ≤ Kμ<sup>j</sup>, where K = (N/(N−195))<sup>100</sup>.</p>
+<p>Indeed (R)<sub>2</sub><sup>j</sup>/(R)<sub>2j</sub> ≤ (R/(R−2r+1))<sup>2j</sup> ≤ K. Expanding powers into factorials gives E<sub>u</sub>[X<sup>r</sup> | C] ≤ Kμ<sup>r</sup>(1+1/μ)<sup>r(r−1)/2</sup>. To see this, for every partition of r items into j blocks take the edges from the least item of each block to the other items in that block. This injects the partitions into sets of r−j edges among the binom(r,2) available edges. The resulting upper bound sums by the binomial theorem.</p>
+<p>The terms of these moment expansions are nonnegative sums of cylinder indicators. The first moment costs 2s+2 slots and the rth costs at most 2s+2r = 100. With u = P<sub>u</sub>(C), the actual joint moments satisfy E[1<sub>C</sub>X] ≥ Luμ and E[1<sub>C</sub>X<sup>r</sup>] ≤ UuKμ<sup>r</sup>(1+1/μ)<sup>r(r−1)/2</sup>. Hölder on C ∩ {X &gt; 0} gives</p>
+<p class="formula">P(C ∩ {X &gt; 0}) ≥ u · L(L/U)<sup>1/(r−1)</sup> K<sup>−1/(r−1)</sup>(1+1/μ)<sup>−r/2</sup>.</p>
+<p>This calculation compares joint cylinder masses and does not require the conditional law given C to have its original relative error. A counted B pair attaches D to H through an actual connection in B.</p>
+
+<h2>Finite bound and constants</h2>
+<p>For a &gt; 96 and N &gt; 288, put μ<sub>0</sub> = (N/3−96)(a−96)²/[N(N−1)] and T = K<sup>−1</sup>(1+1/μ<sub>0</sub>)<sup>−25</sup>. Then μ ≥ μ<sub>0</sub>. By the convex tangent inequality for x<sup>−1/(r−1)</sup> at x = 1, every first-hit cylinder at time s contributes at least its uniform mass times T w<sub>s</sub>, where</p>
+<p class="formula">w<sub>s</sub> = L[1 − (U/L−1)/(49−s)], 0 ≤ s ≤ 48.</p>
+<p>This includes a hit directly in H because T w<sub>s</sub> ≤ L. In the cases in the table, these weights are nonnegative, at most one, and decrease with s. Summing the disjoint first-hit cylinders and applying the coupling shows that the expected fraction of A labels in the component of H is at least</p>
+<p class="formula">T [ρ Σ<sub>s=0</sub><sup>48</sup> (1−ρ)<sup>s</sup>w<sub>s</sub> − 6·48²/(N−96)].</p>
+<p>The geometric sum with these weights increases with ρ, since increasing ρ advances the first hit under a common coupling of independent uniform draws. For N ≥ 10<sup>9</sup> and a ≥ 300√N, μ<sub>0</sub> ≥ 29000, since a−96 ≥ 299√N and (1/3−96/10<sup>9</sup>)·299² &gt; 29000. Bernoulli's inequality gives T ≥ (1−19500/10<sup>9</sup>)(1−25/29000). Substitution yields lower bounds 0.90088 and 0.90071, respectively, rounded down. If the component of H has fraction at most 0.9 off the success event, and at most 1 always, the success probability is at least ten times the excess of its expected fraction over 0.9. The rational checker verifies the rounded bounds and the stated probability.</p>
+<p>At 3% the 49-test uniform first-hit probability is about 77.52%. Even 50 independent tests would give only about 78.19%. Thus the first-hit mass alone cannot reach the 90% target at 3%. This calculation leaves open whether another certificate can use the same tuple budget to reach 3%.</p>
+<p><a href="HelfgottOneSideSeed.py">Exact arithmetic checker</a></p>
+</main>
+</html>

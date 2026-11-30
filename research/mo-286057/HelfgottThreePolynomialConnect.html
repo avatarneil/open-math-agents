@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three independent images give polynomial connectivity</title>
+<style>
+body{max-width:76ch;margin:2.5rem auto;padding:0 1.15rem 2rem;background:#fcfbf7;color:#202924;font:1.06rem/1.55 Georgia,serif}
+h1,h2{line-height:1.18;color:#16483b}h2{margin-top:1.8rem}a{color:#155975}.eq{padding:.65rem .85rem;background:#edf2ed;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){body{background:#181e1b;color:#e4e8ed}h1,h2,a{color:#abdbca}.eq{background:#27332e}}
+@media print{body{margin:0;max-width:none}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Three independent images give polynomial connectivity</h1>
+<p>For every fixed α &gt; 1/1351, let three source graphs on <i>N</i> labels have minimum component order at least <i>N</i><sup>α</sup>. Draw their relabelings independently. Suppose each of the second and third laws assigns every prescribed injection of order <i>k</i> ≤ 100 probability at most κ/(<i>N</i>)<sub><i>k</i></sub>, where (<i>N</i>)<sub><i>k</i></sub> is a falling factorial and 1 ≤ κ &lt; 2 is fixed. Then the union is connected with probability at least 2 − κ − <i>o</i>(1), uniformly in the graphs and laws. In particular, κ = 17/16 gives probability at least 15/16 − <i>o</i>(1). The first image can also be fixed.</p>
+<p>The trace from PolynomialCleanup bounds the <em>number</em> of components of the first two images, including every small component. When the third image arrives, use those entire components as the left blocks. Their count controls the single tree term, and the original minimum order still controls all repeated cyclic terms. <a href="HelfgottPolynomialCleanup.html">PolynomialCleanup</a> · <a href="HelfgottPolynomialCleanupAudit.py">Prior trace audit</a></p>
+
+<h2>1. A count bound for a fixed partition and a fresh image</h2>
+<p>Let <i>A</i> be a fixed partition into <i>L</i> blocks, and <i>B</i> the source partition of a fresh image with <i>R</i> blocks. Both have minimum block size at least <i>m</i>, with <i>m</i> → ∞. Join the partitions by making an incidence multigraph whose left nodes are <i>A</i>-blocks, whose right nodes are image blocks, and whose physical edges are the <i>N</i> labels. The components of the incidence graph correspond to the components of the partition join. Denote their count by <i>C</i>.</p>
+<p>From a left node, choose a uniformly random incident physical edge at each step for 50 steps, killing the walk if it uses any edge twice. The resulting transition matrix <i>K</i> on left nodes is substochastic. If <i>D</i> is the diagonal matrix of left degrees, then <i>P</i> = <i>D</i><sup>1/2</sup><i>KD</i><sup>−1/2</sup> is symmetric by reversal. Let <i>T</i> = tr(<i>P</i><sup>2</sup>). For any start, the survival probability is at least 1 − 1225/<i>m</i>, since at step <i>j</i> there are at most <i>j</i> − 1 forbidden edges among at least <i>m</i> choices. Within each incidence component, the vector proportional to the square roots of the left degrees has Rayleigh quotient at least 1 − 1225/<i>m</i>. The squared Frobenius norm of the corresponding block of <i>P</i> is at least the square of that quotient for <i>m</i> &gt; 1225. Summing gives</p>
+<p class="eq"><i>T</i> ≥ <i>C</i>(1 − 1225/<i>m</i>)<sup>2</sup>.</p>
+<p>Expand <i>T</i> over closed 100-step walks, with edge simplicity required in each half. An equality pattern of physical edges forces a connected bipartite multigraph on the identified walk nodes. Write <i>e</i> for its number of edges and <i>v</i> for its number of nodes. A pattern node of degree <i>d</i> with <i>a</i> departures contributes a factor Σ<sub>blocks</sub> <i>b</i><sup><i>d</i>−<i>a</i></sup>, with <i>b</i> the block size on that side. Indeed, assign one target label and one source label to each distinct edge. There are at most <i>b</i><sup><i>d</i></sup> label choices at the node and the walk weight includes <i>b</i><sup>−<i>a</i></sup>. Different pattern nodes can use the same actual block. Keep only distinct source labels and distinct target labels in applying the tuple bound κ/(<i>N</i>)<sub><i>e</i></sub>, then drop these distinctness constraints for the upper count.</p>
+<ul>
+<li>The all-distinct pattern contributes at most κ<i>N</i><sup>100</sup>/(<i>N</i>)<sub>100</sub>. Every node has <i>d</i> − <i>a</i> = 1.</li>
+<li>In a tree pattern the first half is a simple path and the second half reverses it. This is a single pattern with <i>e</i> = 50, 26 left nodes and 25 right nodes. Each node has <i>d</i> = <i>a</i>, so the term is at most κ<i>L</i><sup>26</sup><i>R</i><sup>25</sup>/(<i>N</i>)<sub>50</sub>.</li>
+<li>For a repeated-edge pattern with a cycle, put <i>u</i> = Σ max(<i>d</i> − <i>a</i> − 1, 0) and <i>w</i> = Σ max(<i>a</i> + 1 − <i>d</i>, 0). Bound each block sum after extracting its size-biased factor <i>N</i>. Positive powers cost at most <i>N</i><sup><i>u</i></sup> in total and negative powers contribute at most <i>m</i><sup>−<i>w</i></sup>. Prune the multigraph to its 2-core. Every pruned edge is traversed at least twice. Twice the departure count at any node equals its incident traversal count. Off the core this gives <i>d</i> − <i>a</i> ≤ 0. On the core it gives <i>d</i> − <i>a</i> ≤ half the core degree. The core has minimum degree two, so <i>u</i> ≤ <i>e</i> − <i>v</i>. The resulting power <i>v</i> − <i>e</i> + <i>u</i> of <i>N</i> is nonpositive. When it vanishes, <i>w</i> = 100 − <i>e</i> ≥ 1 by summing the exponents. Thus each such contribution is <i>O</i>(1/<i>m</i> + 1/<i>N</i>). The number of patterns is bounded independently of <i>N</i>.</li>
+</ul>
+<p>With the deterministic lower bound on <i>T</i> this gives the uniform count inequality</p>
+<p class="eq"><strong>E<i>C</i> ≤ κ(1 + <i>O</i>(1/<i>m</i>))(1 + <i>L</i><sup>26</sup><i>R</i><sup>25</sup>/<i>N</i><sup>50</sup>).</strong></p>
+
+<h2>2. Apply the count inequality twice</h2>
+<p>Condition on the first image and put <i>m</i> = <i>N</i><sup>α</sup>. The first two partitions each have at most <i>N</i>/<i>m</i> blocks, so the number <i>C</i><sub>2</sub> of components after image two has expectation at most (κ + <i>o</i>(1))(1 + <i>N</i>/<i>m</i><sup>51</sup>). Put <i>b</i> = max(0, 1 − 51α). For any fixed η &gt; 0, Markov gives <i>C</i><sub>2</sub> ≤ <i>N</i><sup><i>b</i>+η</sup> with probability 1 − <i>O</i>(<i>N</i><sup>−η</sup>).</p>
+<p>Condition on such a pair and use its actual components as the <i>L</i> = <i>C</i><sub>2</sub> left blocks. Every block still has size at least <i>m</i>, and the third law retains its tuple bound by independence. With <i>R</i> ≤ <i>N</i>/<i>m</i>, the third tree term has the bound</p>
+<p class="eq"><i>L</i><sup>26</sup><i>R</i><sup>25</sup>/<i>N</i><sup>50</sup> ≤ <i>N</i><sup>26<i>b</i>+26η−25−25α</sup>.</p>
+<p>For α &lt; 1/51 the exponent at η = 0 is 1 − 1351α. For α ≥ 1/51 it is −25 − 25α. In either case choose η &gt; 0 small enough that the exponent stays negative. The conditional expected final count is then at most κ + <i>o</i>(1), uniformly over these pairs. Every outcome has at least one component, so the conditional probability of disconnection is at most E(<i>C</i><sub>3</sub> − 1) ≤ κ − 1 + <i>o</i>(1). Add the probability of the excluded pairs to obtain the theorem. For exact laws this gives connectivity with probability tending to one.</p>
+
+<h2>3. Extension and endpoint</h2>
+<p>For a fixed number <i>r</i> ≥ 2 of independent images, the same result holds for α &gt; 1/(2·26<sup><i>r</i>−1</sup>−1). Start with the deterministic bound <i>C</i><sub>1</sub> ≤ <i>N</i><sup>1−α</sup>. For any fixed η &gt; 0, inductively use the high-probability exponent <i>b</i><sub><i>j</i></sub> = max(0, 26<i>b</i><sub><i>j</i>−1</sub> − 25 − 25α) + η at intermediate stages. The count inequality and Markov give failure probability <i>O</i>(<i>N</i><sup>−η</sup>) per stage. At η = 0 the exponents are max(0, 1 − (2·26<sup><i>j</i>−1</sup>−1)α). Under the strict inequality on α, the final tree exponent is negative at η = 0 and remains negative for sufficiently small positive η by continuity. The same final count argument applies.</p>
+<p>For three images at α = 1/1351, a minimum order of <i>cN</i><sup>1/1351</sup> gives positive probability of connectivity whenever <i>c</i><sup>1351</sup> &gt; κ<sup>27</sup>/(2 − κ). Choose a supported pair with count at most its expected bound (κ + <i>o</i>(1))<i>N</i>/<i>m</i><sup>51</sup>. Its conditional expected final count is at most κ + κ<sup>27</sup><i>c</i><sup>−1351</sup> + <i>o</i>(1) &lt; 2 for large <i>N</i>. At κ = 17/16 the sufficient cutoff on <i>c</i> is about 1.00126016. The argument leaves the unit-prefactor endpoint and smaller exponents open.</p>
+</main>
+</body>
+</html>

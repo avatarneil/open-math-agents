@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidence bounds for general-graph connectivity</title>
+<style>
+body { font: 1.05rem/1.55 system-ui, sans-serif; color: #192832; background: #f7f9fa; margin: 0; }
+main { max-width: 78ch; margin: auto; padding: 2rem 1rem 4rem; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+.summary { border-left: 4px solid #26655f; background: #eaf4f2; padding: .6rem 1rem; }
+.eq { padding-left: 1rem; overflow-wrap: anywhere; }
+a { color: #195952; }
+@media print { body { background: white; } main { padding: 0; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Confidence bounds for general-graph connectivity</h1>
+<div class="summary">
+<p>With exact 100-tuple laws, a fixed additive constant beyond ⌈log<sub>26</sub> ln N⌉ images suffices for failure probability O((1 + ln ln N)/√N), uniformly over no-isolate sources.</p>
+<p>With the upper-only factor κ &lt; 2, the same baseline plus an additive allowance a gives an exponential tail in a, up to an error tending to zero. Whether a fixed additive constant gives failure o(1) under upper-only laws remains open in this audit.</p>
+</div>
+<p>Fix the first image. Each later relabeling independently satisfies the indicated tuple bound. The proofs also apply when that bound holds conditional on the entire past, including the choice of the next source. The sources may have different component partitions. These estimates use the one-sided trace calculation in the <a href="HelfgottMeanTraceAudit.html">mean trace audit</a> and its <a href="HelfgottMeanCellConnectivity.html">incidence kernel construction</a>.</p>
+
+<h2>Bootstrap from any no-isolate source</h2>
+<p>Let C be the current count and I the number of old blocks that remain separate from all other old blocks after the next image. Every other new block contains at least two old blocks, giving C′ ≤ (C + I)/2. Choose a permutation τ cycling within each fresh source component. The conjugate σ τ σ<sup>−1</sup> sends each fixed old label x to a distinct mate in the same fresh block. For a fixed distinct pair x,y, the event that y is the mate of x is a disjoint union over source labels u of the two-tuple assignments σ(u)=x, σ(τ(u))=y. Its probability is at most κ/(N−1).</p>
+<p>Using one fixed representative in each old block S, sum κ(|S|−1)/(N−1) over the blocks. This gives E[I | past] ≤ κ(N−C)/(N−1) ≤ κ. Starting at C<sub>1</sub> ≤ N/2, after b fresh images, C<sub>1+b</sub> ≤ N/2<sup>b+1</sup> + Z where Z is the geometrically weighted sum of those I values with total weight at most one. Thus E[Z] ≤ κ and, at s=2<sup>b</sup>, the bootstrap failure Pr(C<sub>1+b</sub> &gt; N/s) is at most 2κs/N. For fixed b the bound tends to zero.</p>
+
+<h2>Exact laws give a fixed additive constant</h2>
+<p>Condition on the old and fresh source partitions. In the trace tr(K²), write T for the tree term and U for all other terms. The trace audit gives E[T] ≤ B N(C/N)<sup>26</sup> and E[U] ≤ 1 + B(C+1)/N, with a single absolute B ≥ 1. A tree term is precisely a half-walk with a simple abstract 50-edge path followed by its reversal. Equivalently it is a valid half-walk with distinct physical labels, followed by reversal. Additional coincidences of actual block vertices are allowed.</p>
+<p>Under a uniform permutation, swapping the images of two source labels changes T by at most 200. To see this, the two changed incidence edges have the same endpoint degrees before and after the swap at each respective vertex. All path weights that avoid both changed edges are identical before and after. In either configuration, bound the weight of each remaining trace summand by its forward half-walk probability, dropping its reverse probability. Replace a unit of starting mass at each left vertex by its degree. The resulting total mass N starts uniformly across the first directed edges, and stays uniform across directed edges at each step, since every possible outgoing edge at a vertex of degree d has d−1 incoming predecessors each contributing 1/(d−1). At each of the 50 steps each changed edge then carries mass one. The affected weights therefore sum to at most 100 in each configuration.</p>
+<p>Reveal a uniform permutation one image at a time. Conditional completions for two possible images at a given reveal are coupled by one swap, hence the conditional means have range at most 200. Summing the variances of the martingale differences gives Var(T) ≤ 200²N. The exact 100-tuple law transfers both E[T] and E[T²] from the uniform law. Each summand of T uses at most 50 prescribed images, and a product of two summands uses at most 100. Expand using fixed assignments on both sides so the coefficients depend only on the given partitions. Inconsistent assignments in the product contribute zero under either law. The conditional variance bound therefore holds under every exact law.</p>
+<p>Choose D ≥ 2B and a fixed b large enough that y<sub>0</sub>=2<sup>−b</sup> &lt; D<sup>−1/25</sup>. After the bootstrap use y<sub>j+1</sub>=D y<sub>j</sub><sup>26</sup>, stopping at the first J with y<sub>J</sub> ≤ N<sup>−1/4</sup>. At each j &lt; J, given C/N ≤ y<sub>j</sub>, set the next target count to M = N max(y<sub>j+1</sub>, N<sup>−1/4</sup>). Then E[T] ≤ M/2. By Chebyshev, Pr(T &gt; 3M/4) ≤ O(N/M²) ≤ O(N<sup>−1/2</sup>). By Markov, Pr(U &gt; M/4) ≤ O(1/M). Since C′ ≤ T+U, the conditional failure per step is O(N<sup>−1/2</sup>).</p>
+<p>The explicit recurrence gives y<sub>j</sub> = D<sup>−1/25</sup>(D<sup>1/25</sup>y<sub>0</sub>)<sup>26<sup>j</sup></sup>. Thus J ≤ ⌈log<sub>26</sub> ln N⌉ + O(1). When C ≤ N<sup>3/4</sup>, the next conditional mean is at most 1 + O(N<sup>−1/4</sup>) using the one-sided trace bound. This proves a fixed additive image budget with probability tending to one. For the stronger error stated above, take one more round: the first cleanup reaches C ≤ √N except with conditional probability O(N<sup>−3/4</sup>), by Markov on C′−1. From C ≤ √N the second cleanup fails with probability O(N<sup>−1/2</sup>). Adding the bootstrap and iteration errors gives O((1+ln ln N)/√N).</p>
+
+<h2>Upper-only laws give an additive tail</h2>
+<p>For b ≥ 1 use s=2<sup>b</sup> and start with C ≤ N/s. Starting the trace iteration at j=1, use w<sub>j</sub>=(26<sup>j−1</sup>+j)/2 and targets C/N ≤ max(N<sup>−1/2</sup>, s<sup>−w<sub>j</sub></sup>). For each step before the ceiling √N is first reached, the conditional failure probability is O(N<sup>−1/2</sup> + s<sup>−(25j−1)/2</sup>). This follows directly from E[C′/N] ≤ O(1/N) + O((C/N)<sup>26</sup>) and 26w<sub>j</sub>−w<sub>j+1</sub>=(25j−1)/2. There are at most ⌈log<sub>26</sub> ln N⌉ + 1 trace steps before reaching the ceiling, since 2w<sub>j</sub> ≥ 26<sup>j−1</sup> and ln s ≥ ln 2.</p>
+<p>Once at C ≤ √N, the conditional failure chance per image is at most κ−1+O(N<sup>−1/2</sup>), even after earlier failures, because the count is monotone. Choose any fixed ρ with κ−1 &lt; ρ &lt; 1. For sufficiently large N the failure after ⌈log<sub>26</sub> ln N⌉ + 2 + b + t total images is bounded by</p>
+<p class="eq">O(2<sup>b</sup>/N + 2<sup>−12b</sup> + (1+ln ln N)/√N) + ρ<sup>t</sup>.</p>
+<p>For integer a ≥ 2 set b=min(⌊a/2⌋,⌊log<sub>2</sub>N/2⌋) and t=a−b. The failure bound at additive allowance 2+a is O<sub>κ</sub>(exp(−c<sub>κ</sub>a) + (1+ln ln N)/√N) for some c<sub>κ</sub> &gt; 0. For fixed δ&gt;0 this gives the proposed O<sub>δ,κ</sub>(1) additional images, with the asymptotic error uniform in the sources.</p>
+
+<h2>One-round obstruction under upper-only laws</h2>
+<p>Let N be divisible by four, fix a balanced target cut, and use a perfect matching source. Take the mixture of a uniform permutation and, with fixed positive weight p, a uniform permutation conditioned on every source pair landing entirely in one half. To check the cylinder cap for k≤100, first extend the specified assignments to the full pairs of the touched vertices, of which there are at most 100. Under the conditioned law, after revealing whole pairs, the first endpoint of the next pair is uniform among unused labels. Indeed, assignment of the next pair to a particular half has probability proportional to the number of remaining pairs in that half. The second endpoint is uniform among the remaining labels in the chosen half. Its pointwise conditional ratio to the unrestricted second endpoint is at most 4 for N≥800. The full-pair cylinder ratios are therefore at most 4<sup>100</sup>, and summing over extensions gives the same bound for the original cylinder. Taking p=(κ−1)/(4<sup>100</sup>−1) gives the upper cap for κ&gt;1.</p>
+<p>If the old partition is precisely the two halves, the next image leaves it disconnected with probability at least p. This rules out a uniform o(1) failure estimate for one cleanup image from an arbitrary state with C=2. It does not give a lower bound bounded away from zero at the full growing image budget.</p>
+</main>
+</body>
+</html>

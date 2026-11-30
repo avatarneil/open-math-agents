@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of the two-moving-seed giant bound</title>
+<style>
+body{max-width:54rem;margin:2.5rem auto;padding:0 1rem;font:1.04rem/1.59 Georgia,serif;color:#202628}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{background:#edf4f1;padding:.55rem .8rem;overflow:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #ced6d2;vertical-align:top}
+a{color:#205c60}
+</style>
+</head>
+<body><main>
+<h1>Audit of the two-moving-seed giant bound</h1>
+<p>For two independent images, each with upper tuple factor 17/16 through width 100, the original 2.38% claim holds. A sharper bound gives positive success probability at <b>2.329%</b> and probability above <b>0.0011 at 2.33%</b> for every N ≥ 10⁶. For fixed density, the new sufficient cutoff is approximately <b>2.31332%</b> as N grows.</p>
+<p>Each image consists of a connected seed of s labels and m disjoint pairs, where N = s + 2m. The two permutation laws may differ. Success means a component strictly larger than 0.9N. Write ρ = s/N, r = 1−ρ, λ = s²/N, U = 17/16, and L = 2U−U² = 255/256. Upper tuple factor U means that each prescribed image of t distinct input labels into t distinct output labels has probability at most U/(N)<sub>t</sub>, for t ≤ 100. Here (a)<sub>t</sub> is the falling factorial.</p>
+
+<h2>Upper-only transfer</h2>
+<p>Let P and Q be independent. For fixed ordered distinct tuples a and b of width t, the event P⁻¹Q(a) = b is Q(a) = P(b). Let p and q be the respective distributions of P(b) and Q(a) on the M = (N)<sub>t</sub> possible output tuples. The relative probability is Σ pq. Since each distribution has total mass 1 and each mass is at most U/M, this sum is at most U/M. Summing (U/M−p)(U/M−q) ≥ 0 also gives Σ pq ≥ L/M. Both bounds apply at every width through 100. With two-sided input error ε, centered tuple masses instead give relative error at most ε² in both directions. Upper-only input gives the same lower factor at ε = U−1, while its upper factor can remain U. For example, take both draws uniform conditional on the image of a specified label lying in the same set of size 16N/17, with N divisible by 17. Full density is bounded by U, and the relative probability that this label is fixed is U/N.</p>
+<p>Fixing P preserves the upper bound on P⁻¹Q by independence and deterministic relabeling. The product-derived lower bound uses averaging over both draws. For a single law with upper factor U, the conditioning example above gives cylinders of probability zero. In particular, an upper-only hypothesis cannot be treated as an automatic two-sided error bound for a fixed first image.</p>
+
+<h2>Original constants</h2>
+<p>Remove the internal seed edges and retain pair colors, including parallel edges. Let X be the seed intersection size and Y the fraction of labels on pure alternating cycles. Every path has seed endpoints and each isolated label lies in both seeds. Thus X &gt; 0 and Y &lt; 0.1 suffice for success.</p>
+<p>A long-cycle witness consists of k+1 distinct oriented red pairs with k specified blue joins. Each vertex on a cycle of width greater than k gives exactly one witness. For a short cycle of width j ≤ k, use j oriented red pairs and all j blue closures, counted once per vertex. An e-edge blue prescription has uniform probability 2<sup>e</sup>(m)<sub>e</sub>/(N)<sub>2e</sub>. Pinning a fixed red seed label to the blue seed introduces a factor s/N and changes the denominator to (N−1)<sub>2e</sub>, since the pin is disjoint from all witness labels. Each prescription is a disjoint union of permutation cylinders and retains factor U. The pin costs one slot, so k = 49 fits the weighted moment and k = 50 fits the unweighted moment.</p>
+<div class="eq">
+B<sub>k</sub>(n) = [2<sup>2k+1</sup>(m)<sub>k+1</sub>(m)<sub>k</sub>/(n)<sub>2k</sub> + Σ<sub>j=1</sub><sup>k</sup> 2<sup>2j</sup>(m)<sub>j</sub>²/(n)<sub>2j</sub>]/N.<br>
+E[Y] ≤ U B<sub>50</sub>(N), E[XY] ≤ Uλ B<sub>49</sub>(N−1).<br>
+B<sub>k</sub>(n) ≤ F<sub>k</sub> = (r<sup>2k+1</sup>+k/N)/(1−2k/N)<sup>2k</sup> for n ∈ {N−1,N}.
+</div>
+<p>Independence gives E[X] ≥ Lλ by the width-one relative lower bound. Equivalently, if aᵢ and bᵢ are ambient seed inclusion probabilities, then E[X] = Σ aᵢbᵢ, Σ aᵢ = Σ bᵢ = s, and each coordinate is capped by Uρ. Since X(0.1−Y) ≤ 0.1s · 1<sub>success</sub>, the lower bound is 10ρ(0.1L−UF<sub>49</sub>). For a fixed first image, Jensen applied to the chance that 100 distinct red seed labels miss the blue seed gives E[X] ≥ λℓ, where ℓ = (1−99/s)(1−U<sup>1/100</sup>r)/ρ. Indeed the miss probability is at least E[(1−X/(s−99))<sub>+</sub><sup>100</sup>] and at most Ur<sup>100</sup>. For a width-100 exact second law, E[X] = λ and Var(X) ≤ λ via the first two factorial moments.</p>
+<table>
+<thead><tr><th scope="col">Hypothesis</th><th scope="col">Density</th><th scope="col">Lower bound at N = 10⁶</th></tr></thead>
+<tbody>
+<tr><td>Independent upper-only pair</td><td>2.38%</td><td>0.0001755348… from 10ρ(0.1L−UF<sub>49</sub>)</td></tr>
+<tr><td>Upper-only second law, conditional on a fixed first image</td><td>2.4%</td><td>0.0000550963… from 10ρ(0.1ℓ−UF<sub>49</sub>) using U<sup>1/100</sup> ≤ 1.00061</td></tr>
+<tr><td>Exact second law, conditional on a fixed first image</td><td>2.27%</td><td>0.0040701813… from 1−10F<sub>50</sub>−1/λ</td></tr>
+</tbody>
+</table>
+<p>The positive bounds increase with N and ρ on the respective ranges. The original independent upper-only asymptotic cutoff from the weighted count is 1−(0.1L/U)<sup>1/99</sup> ≈ 2.362675%. The exact-law cutoff from the unweighted count is 1−0.1<sup>1/101</sup> ≈ 2.253996%.</p>
+
+<h2>Sharper sufficient bound for the independent pair</h2>
+<p>First control the average seed overlap using the marginal bounds through width 100. For any ambient subset T, let Z be the number of seed labels mapped into T under one draw. Averaging over 100 distinct source seed labels gives E[(Z)<sub>100</sub>/(s)<sub>100</sub>] ≤ U(|T|)<sub>100</sub>/(N)<sub>100</sub> ≤ U(|T|/N)<sup>100</sup>. For s ≥ 100, the ratio on the left is at least ((Z−99)<sub>+</sub>/s)<sup>100</sup>. Jensen gives E[Z] ≤ 99 + sc|T|/N with c = 1.00061 ≥ U<sup>1/100</sup>.</p>
+<p>Choose T to be the labels with inclusion probability above ρ. For each of the two centered vectors a−ρ and b−ρ, the total positive mass and the absolute total negative mass are each at most 99+s(c−1). Each positive coordinate is at most (U−1)ρ. Splitting negative products according to which vector has the positive factor yields</p>
+<div class="eq">
+E[X] = λ + Σ(aᵢ−ρ)(bᵢ−ρ) ≥ Dλ, D = 1−2(U−1)(99/s+c−1).
+</div>
+<p>Next bound the chance of overlap using moments of X. Under the uniform relative law, E[(X)<sub>j</sub>] = (s)<sub>j</sub>²/(N)<sub>j</sub> ≤ λ<sup>j</sup>, since (s−i)/(N−i) ≤ s/N and s−i ≤ s. The upper relative factor carries this to E[(X)<sub>j</sub>] ≤ Uλ<sup>j</sup>. For 2 ≤ t ≤ 100, expand X<sup>t</sup> with the nonnegative Stirling numbers of the second kind S(t,j), then apply Hölder on {X &gt; 0}. For D &gt; 0 this gives</p>
+<div class="eq">
+M<sub>t</sub>(λ) = Σ<sub>j=1</sub><sup>t</sup> S(t,j)λ<sup>j−t</sup>, E[X<sup>t</sup>] ≤ Uλ<sup>t</sup>M<sub>t</sub>(λ).<br>
+Pr(X &gt; 0) ≥ [D<sup>t</sup>/(UM<sub>t</sub>(λ))]<sup>1/(t−1)</sup>.
+</div>
+<p>This permits the full 100 slots in the cycle estimate. In B<sub>50</sub>(N), pair denominator factors as (N−2i)(N−2i−1). The corresponding ratio (N−s−2i)²/[(N−2i)(N−2i−1)] for used pairs is at most h = r²(1+1/(N−99)), since (N−s−2i)/(N−2i) ≤ r. In the long term the unpaired factor is (N−s−100)/N ≤ r when the term is nonzero. Consequently</p>
+<div class="eq">
+B<sub>50</sub>(N) ≤ H = rh<sup>50</sup> + (Σ<sub>j=1</sub><sup>50</sup> h<sup>j</sup>)/N.<br>
+Pr(success) ≥ [D<sup>t</sup>/(UM<sub>t</sub>(λ))]<sup>1/(t−1)</sup> − 10UH.
+</div>
+<p>The final step is Markov and a union bound, which require no independence between overlap and cycles. The right side increases with N and ρ where D is positive. Taking t = 9 and N = 10⁶ gives a bound above 0.00014 at 2.329% and above 0.0011 at 2.33%. Taking t = 100 at fixed density as N grows gives H → r<sup>101</sup>, M<sub>100</sub> → 1, and D → D<sub>∞</sub> = 1−2(U−1)(c−1). The limiting lower bound is positive above 1−(0.1[D<sub>∞</sub><sup>100</sup>/U]<sup>1/99</sup>/U)<sup>1/101</sup> ≈ 2.313317%. This is a sufficient cutoff. The finite comparisons and positivity at fixed 2.3134% in the limit have rational certificates. <a href="HelfgottTwoMovingSeedsAudit.py">Arithmetic checker</a>.</p>
+
+<h2>Relative laws and product laws</h2>
+<p>The original unconditional bound applies directly to a relative law with upper factor U through width 99 and E[X] ≥ Lλ. The new cycle and moment upper bounds also apply directly to relative laws, using width 100 for the cycle estimate. The sharper lower overlap bound Dλ comes from two independent upper-only marginals. If a relative law is merely given with upper factor U through 100, and s ≥ 100, the same argument can use Jensen’s conditional lower bound ℓλ in place of Dλ wherever ℓ is positive. The numeric product-law guarantees use D.</p>
+<p>Exact marginals of P and Q by themselves impose no restriction on the relative law under dependence. For any law of R, draw P uniformly and independently of R and set Q = PR. This gives exact marginals and the chosen relative law. Conversely, an obstruction formulated for R must admit a factorization as the law of P⁻¹Q for independent admissible P and Q to refute the product claim.</p>
+<p>The single-seed folding obstruction constructs a matching law tailored to one fixed seed-and-pairs anchor. In addition to the different second graph there, a law tailored to the observed first image defines a conditional construction. An independent obstruction here would need admissible first and second laws whose support pairs all fail. No matching obstruction for that product problem is established here. <a href="HelfgottSingleSeedThreshold.html">Single-seed threshold</a> · <a href="HelfgottTwoMovingSeeds.html">Original moving-seed proof</a>.</p>
+</main></body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two moving seeds and the mass on alternating cycles</title>
+<style>
+body{max-width:53rem;margin:2.5rem auto;padding:0 1rem;color:#202628;font:1.04rem/1.6 Georgia,serif}
+h1,h2{line-height:1.2}h2{margin-top:2rem}.eq{background:#eff4f1;padding:.45rem .8rem;overflow:auto}
+table{border-collapse:collapse}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #ccd5d0}
+a{color:#205c60}
+</style>
+<main>
+<h1>Two moving seeds and the mass on alternating cycles</h1>
+<p>Let a graph on N labels have one connected component of size s and m = (N−s)/2 disjoint pairs. Take two independent images of this graph, each with upper tuple factor U = 17/16 through width 100. The target is a component strictly larger than 0.9N. Write ρ = s/N and r = 1−ρ.</p>
+<table>
+<thead><tr><th>Tuple hypothesis</th><th>Guarantee for N ≥ 10⁶</th></tr></thead>
+<tbody>
+<tr><td>Both upper bounds</td><td>At ρ ≥ 2.38%, success probability exceeds 0.00017.</td></tr>
+<tr><td>Upper bound on the second image, independent of the first</td><td>At ρ ≥ 2.4%, success probability exceeds 0.00005 conditional on every first outcome. The first law can be arbitrary.</td></tr>
+<tr><td>One exact law, independent of the other</td><td>At ρ ≥ 2.27%, success probability exceeds 0.004 conditional on every outcome of the other image.</td></tr>
+</tbody>
+</table>
+<p>The exact single-seed threshold against a matching is about 4.4145%. A second seed cuts this sufficient density nearly in half. The per-outcome conclusions also rule out a common admissible partner that defeats a family of first outcomes at the stated densities.</p>
+
+<h2>Count cycles outside both seeds</h2>
+<p>Temporarily remove all edges internal to the two seeds. Keep the two colors on the pair edges, including parallel edges. Every component is an alternating path, an isolated label, or a pure alternating cycle. The endpoints of each path are seed labels, and each isolated label belongs to both seeds. Let X be the intersection size and Y the fraction of labels on pure cycles. If X &gt; 0 the seeds belong to one component, which contains every label off the pure cycles. In particular, X &gt; 0 and Y &lt; 0.1 imply success.</p>
+<p>Fix a first image. An ordered list of k+1 distinct oriented red pairs, joined consecutively by k blue pair edges, counts each starting label on a cycle of width j &gt; k exactly once. Short cycles of width j ≤ k are counted by lists of j oriented red pairs with blue closures. There are 2j such descriptions per width-j cycle, so their total count equals their label mass. Path contributions to the first count can only increase the bound. Use (a)<sub>b</sub> for the falling factorial, zero for b &gt; a when a is a nonnegative integer.</p>
+<p>In uniform blue, e specified disjoint blue pair edges occur with probability 2<sup>e</sup>(m)<sub>e</sub>/(N)<sub>2e</sub>. After specifying a particular red seed label to be blue-marked, the denominator changes to (N−1)<sub>2e</sub>. This is because the seed pin uses a source label outside all blue pairs. For nonuniform blue, each edge prescription and each pinned prescription is a disjoint union of ordinary permutation cylinders, of widths 2e and 2e+1, respectively. Summing over all red seed labels gives the bound on the X-weighted count. Equivalently the calculation can be made in first-image coordinates with a bound on the relative permutation.</p>
+<div class="eq">
+B<sub>k</sub>(n) =
+[2<sup>2k+1</sup>(m)<sub>k+1</sub>(m)<sub>k</sub>/(n)<sub>2k</sub>
++ Σ<sub>j=1…k</sub> 2<sup>2j</sup>(m)<sub>j</sub>²/(n)<sub>2j</sub>]/N.<br>
+E[Y] ≤ U B<sub>50</sub>(N), &nbsp;
+E[XY] ≤ Uλ B<sub>49</sub>(N−1), &nbsp; λ = s²/N.
+</div>
+<p>The first inequality uses all 100 slots on edges. The second reserves one slot for the seed pin. For either value n ∈ {N−1,N}, an upper bound is (r<sup>2k+1</sup>+k/N)/(1−2k/N)<sup>2k</sup> when N &gt; 2k. Bound each numerator factor 2(m−i) by rN and each denominator factor below by N−2k.</p>
+
+<h2>Two weak laws</h2>
+<p>For each ambient label, its probability of belonging to either seed is at most Uρ. Writing the two vectors of seed probabilities as a and b gives Σa = Σb = s and E[X] = Σaᵢbᵢ by independence. Summing (Uρ−aᵢ)(Uρ−bᵢ) ≥ 0 yields E[X] ≥ Lλ with L = 1−(U−1)² = 255/256. Condition on the entire red outcome for the blue cycle upper bound, then average. Pointwise, X(0.1−Y) ≤ 0.1s · 1<sub>success</sub>. Thus</p>
+<div class="eq">P(success) ≥ 10ρ [0.1L − U B<sub>49</sub>(N−1)].</div>
+<p>For fixed density this proves success above 1−(0.1L/U)<sup>1/99</sup> ≈ 2.36268% for sufficiently large N. The unconditional argument uses only the upper relative bound through width 99 and the lower bound at width one. Both follow from the independent upper-law assumptions.</p>
+
+<h2>One fixed blue law, every red outcome</h2>
+<p>For a fixed red seed of size s ≥ 100, sample 100 distinct labels uniformly from it. Conditional on the blue seed, the chance all sampled labels miss is (s−X)<sub>100</sub>/(s)<sub>100</sub>. This is at least max(0, 1−X/(s−99))<sup>100</sup>, by bounding the 100 factors when X ≤ s−99 and using zero otherwise. For each sampled tuple the miss probability under the upper blue law is at most U(N−s)<sub>100</sub>/(N)<sub>100</sub> ≤ Ur<sup>100</sup>. Jensen gives</p>
+<div class="eq">
+E[X | red] ≥ λ ℓ, &nbsp;
+ℓ = (1−99/s)(1−U<sup>1/100</sup>r)/ρ.<br>
+P(success | red) ≥ 10ρ [0.1ℓ − U B<sub>49</sub>(N−1)].
+</div>
+<p>This bound applies to every red image with the same blue law. In a dependent coupling even full uniformity of both image permutations and of their relative permutation cannot guarantee any such per-outcome statement. To see this, let G be the symmetric group of order M &gt; 2 and write R = P<sup>−1</sup>Q. Put mass 1/M on (P,Q,R) = (1,1,1) and spread the remaining mass uniformly over the triples with all three coordinates different from 1 and Q = PR. For each nonidentity value of any coordinate there are M−2 such triples. All three marginals are uniform, but conditional on P = 1 the overlay repeats the original graph, and fails whenever the original graph has no giant.</p>
+
+<h2>An exact blue law</h2>
+<p>Given any fixed red image, E[X] = λ and E[(X)<sub>2</sub>] = (s)<sub>2</sub>²/(N)<sub>2</sub> ≤ λ². Hence Var X ≤ λ and P(X = 0) ≤ 1/λ for s &gt; 0. Markov for Y and a union bound give</p>
+<div class="eq">P(success | red) ≥ 1 − 10 B<sub>50</sub>(N) − 1/λ.</div>
+<p>For fixed density this gives the asymptotic sufficient threshold 1−0.1<sup>1/101</sup> ≈ 2.254%. The cycle estimate uses both moving marks, while exact overlap concentration lets the full 100 slots go to the cycle count.</p>
+<p>At vanishing densities the same exact overlap moments give P(X &gt; 0 | red) ≥ λ/(1+λ), by Cauchy–Schwarz. Thus s/√N → ∞ already suffices to merge the two seeds with probability tending to one. The cycle estimate tends to one when ρ → 0, so this merger alone gives no 90% conclusion in that regime.</p>
+
+<h2>Verification and scope</h2>
+<p>The table follows by checking each bound at its minimum N and ρ. The upper bound on B decreases with either variable. For the weak conditional bound use U<sup>1/100</sup> ≤ 1.00061 and observe that both factors of ℓ increase with N and ρ in the stated range. The <a href="HelfgottTwoMovingSeeds.py">checker</a> verifies the rational comparisons and the two colored counts on small permutations.</p>
+<p>The 3% theorem in <a href="HelfgottAlternatingGiant.lean">AlternatingGiant</a> accommodates multiple large components using discovery and attachment. Here every path attaches to a seed by definition, so the only attachment needed is one seed intersection. <a href="HelfgottOneSideSeed.html">OneSideSeed</a> and <a href="HelfgottSingleSeedThreshold.html">SingleSeedThreshold</a> benchmark a single seed against a matching. Shortening alternating chains gives an obstruction for relative permutation laws. The <a href="HelfgottExactAnchorPair.html">exact two-anchor construction</a> and its <a href="HelfgottExactAnchorAudit.html">audit</a> treat prescribed matching anchors. The conditional result here establishes a uniform success guarantee over all first images at 2.4%. The bounds leave vanishing densities and the existence of a genuine independent failing product at lower fixed density open.</p>
+</main>

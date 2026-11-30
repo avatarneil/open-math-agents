@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The upper 100-tuple cutoff in Helfgott (b)</title>
+<style>
+body{max-width:51rem;margin:2.5rem auto;padding:0 1rem 2rem;color:#202826;font:1.06rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2} h2{margin-top:1.8em} a{color:#155b4b}
+.eq,.summary{padding:.65rem .85rem;background:#f0f5ef;overflow-wrap:anywhere}
+@media print{body{margin:0}.eq,.summary{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>The upper 100-tuple cutoff in Helfgott (b)</h1>
+<div class="summary">
+<p>For fixed κ &lt; 2<sup>50</sup>, ⌈log<sub>26</sub> ln N⌉ + O<sub>κ,δ</sub>(1) images give connectivity with probability at least 1−δ for every fixed δ &gt; 0 and all sufficiently large N. For κ &gt; 2<sup>50</sup>, perfect matchings can stay disconnected forever. At κ = 2<sup>50</sup>, connectivity can have probability O((ln ln N)/N) at the stated budget. For each sufficiently large finite N, a budget of the same order still gives a positive probability uniformly over admissible sources and relabeling laws, with a lower bound that depends on N.</p>
+</div>
+<p>Every source has no isolated vertices. The first image may be fixed. Each subsequent relabeling satisfies the upper bound κ/(N)<sub>k</sub> on each consistent k-image assignment for k ≤ 100, where (n)<sub>k</sub> is a falling factorial. The bound can be imposed conditional on the past and on the current source. A cap stated for k = 100 implies the bounds for smaller k by summing extensions when N ≥ 100.</p>
+
+<h2>Reach a bounded number of components</h2>
+<p>The startup and trace iteration work for every fixed κ. The mate argument during startup gives E[C′ | past] ≤ (C+κ)/2. After a fixed b startup rounds, C ≤ N/2<sup>b</sup> except with probability at most 2κ·2<sup>b</sup>/N. The trace bound E[C′/N | past] ≤ O<sub>κ</sub>(1/N+(C/N)<sup>26</sup>) and the moving ceilings from the confidence audit reach C ≤ √N within ⌈log<sub>26</sub> ln N⌉+O(1) trace rounds. The failure probability is O<sub>κ</sub>(2<sup>−12b</sup>+(1+ln ln N)/√N) for fixed b. One further trace round then gives conditional mean at most κ+O<sub>κ</sub>(N<sup>−1/2</sup>) on the event of reaching that ceiling. Choose b and then K to make the probability of failing to reach C ≤ K as small as desired. The last mean estimate is used on the good event of the iteration. <a href="HelfgottMeanTraceAudit.html">Mean trace bound</a> · <a href="HelfgottUniformConfidenceAudit.html">Startup and moving ceilings</a></p>
+
+<h2>Test a fixed cut with at most 100 assignments</h2>
+<p>Let S be the smaller side of a proper cut, with size s ≤ N/2. Fix a source permutation τ cycling within each component. For an unrevealed pivot x in S, reveal a = σ<sup>−1</sup>(x) and then σ(τ(a)), the mate of x. A mate outside S opens the cut. If s ≤ 98, use one pivot. Under a uniform relabeling its mate is uniform among N−1 other labels, giving probability (s−1)/(N−1) of staying in S.</p>
+<p>If s ≥ 99, choose 50 pivots successively, each outside the revealed targets. Before test j+1 there are at most 2j ≤ 98 exposed assignments. Under a uniform relabeling, a is uniform among the unused source labels, so τ(a) hits a previously revealed source with probability at most 98/(N−98). Otherwise its image is uniform among the residual targets after assigning x. At every transcript the conditional pass probability is at most s/N+O(1/N), uniformly in s. The probability of passing all tests is therefore at most (s/N)<sup>50</sup>+O(1/N).</p>
+<p>Fix the pivot rule in advance given the cut. Each terminal transcript is a cylinder on at most 100 assignments, including when a mate is already known. Distinct transcripts are disjoint. The tuple cap transfers the full pass event with one factor κ. Thus the conditional probability a cut stays closed in one image is at most κ(2<sup>−50</sup>+O(1/N)).</p>
+<p>After truncating to C ≤ K, any cut that can witness disconnection is a union of the current components. There are at most 2<sup>K</sup> such cuts. For κ &lt; 2<sup>50</sup>, choose a constant p between κ·2<sup>−50</sup> and 1. The conditional failure after t more images is at most 2<sup>K</sup>p<sup>t</sup>. Taking the truncation error and this bound each at most δ/2 proves the confidence claim.</p>
+
+<h2>Balanced matching obstruction</h2>
+<p>Take N = 4M, a fixed balanced target cut, and a perfect matching as every source. Let Q be uniform over permutations mapping every source pair entirely into a half. It can be sampled by choosing M of the 2M source pairs uniformly for the left half and then bijecting labels uniformly within each half. Fix the first image to respect the cut.</p>
+<p>For a k-tuple cylinder, let a be the number of fully specified pairs and let r = k−a be the number of touched pairs. If a fully specified pair straddles the cut, its Q probability is zero. Otherwise let h of the touched pairs be prescribed to the left and let ℓ of the k specified labels be prescribed to the left. The ratio to the uniform law U is exactly</p>
+<p class="eq">[(M)<sub>h</sub>(M)<sub>r−h</sub>/(2M)<sub>r</sub>] · [(4M)<sub>k</sub>/((2M)<sub>ℓ</sub>(2M)<sub>k−ℓ</sub>)] = 2<sup>a</sup>(1+O(1/N)).</p>
+<p>The error is uniform because k ≤ 100. Since a ≤ 50, the maximum ratio R<sub>N</sub> is at most 2<sup>50</sup>+O(1/N). Any consistent cylinder prescribing 50 complete pairs gives the matching asymptotic lower bound. For fixed κ &gt; 2<sup>50</sup>, Q is already admissible for all sufficiently large multiples of four.</p>
+<p>At κ = 2<sup>50</sup>, mix Q with uniform U using uniform weight ε = max(0,(R<sub>N</sub>−κ)/(R<sub>N</sub>−1)). For large N the denominator is positive and ε = O(1/N). The mixture satisfies every tuple bound. Independent draws keep the cut closed whenever all fresh draws come from Q, so with m total images connectivity has probability at most (m−1)ε. In particular the equality case admits no positive lower bound independent of N at m = ⌈log<sub>26</sub> ln N⌉+O(1).</p>
+
+<h2>At equality every finite cut can still open</h2>
+<p>The pivot bound gives a strict gap below 2<sup>−50</sup> outside a strip N/2−D &lt; s ≤ N/2 for a sufficiently large fixed D. More precisely the uniform test pass probability there is at most 2<sup>−50</sup>−c/N for a constant c &gt; 0 and sufficiently large N. For s/N ≤ 0.49 the leading term has a constant gap, and on [0.49, 0.5] the derivative of x<sup>50</sup> is bounded below by a positive constant. The one-pivot bound handles s ≤ 98.</p>
+<p>Inside the strip, choose 50 fixed disjoint pairs of source vertices, each pair within one source component. A block of size b ≥ 2 provides ⌊b/2⌋ ≥ b/3 pairs, so there are enough for N ≥ 150. A closed cut requires every pair to land together on one side. That event is a union of 100-image cylinders. Under U its exact probability is</p>
+<p class="eq">Σ<sub>j=0</sub><sup>50</sup> binom(50,j)(s)<sub>2j</sub>(N−s)<sub>100−2j</sub>/(N)<sub>100</sub>.</p>
+<p>Write s = N/2+d with |d| ≤ D and t = 2j. Each falling-factorial ratio in this sum is 2<sup>−100</sup> times</p>
+<p class="eq">1 + [50 − 2(t−50)<sup>2</sup> + 4d(t−50)]/N + O<sub>D</sub>(N<sup>−2</sup>).</p>
+<p>With j binomial with parameters 50 and 1/2, t−50 has mean zero and variance 50. The uniform event probability is 2<sup>−50</sup>(1−50/N+O<sub>D</sub>(N<sup>−2</sup>)). Hence the tuple bound at equality gives a conditional opening probability at least c′/N for every proper cut, for an absolute c′ &gt; 0 and sufficiently large N. This also implies R<sub>N</sub> &gt; 2<sup>50</sup> in the balanced matching construction, since Q puts probability one on this particular 100-image event.</p>
+<p>Truncate to C ≤ K with probability at least 1/2 using the startup and trace steps. In each subsequent disconnected state choose a cut given by one current component. If the cut opens, the component count falls by at least one. Counting a round as successful automatically once connected, the probability of K−1 consecutive successful rounds is at least (c′/N)<sup>K−1</sup> by conditional multiplication. This gives the finite lower bound ½(c′/N)<sup>K−1</sup> at the same additive-constant image budget. The construction above shows why a lower bound that stays positive as N grows is impossible.</p>
+</main>
+</body>
+</html>
