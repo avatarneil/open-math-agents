@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed pair and triple supports</title>
+<style>
+:root{--ink:#172033;--accent:#1a6572;--link:#135d69;--panel:#f1f5f7;--bg:#ffffff;--rule:#d5dde2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#dfe6ee;--accent:#5fb3c0;--link:#7cc6d2;--panel:#1c2630;--bg:#11171d;--rule:#2c3944}}
+:root[data-theme="dark"]{--ink:#dfe6ee;--accent:#5fb3c0;--link:#7cc6d2;--panel:#1c2630;--bg:#11171d;--rule:#2c3944}
+body{max-width:48rem;margin:2.5rem auto;padding:0 1rem;font:1.08rem/1.55 Georgia,serif;color:var(--ink);background:var(--bg)}
+h1,h2{line-height:1.2} h2{margin-top:1.6em}
+.result{border-left:3px solid var(--accent);padding-left:1rem}
+.formula{padding:.4rem .8rem;background:var(--panel);overflow-x:auto}
+table{border-collapse:collapse;font-size:.95rem;width:100%}
+td,th{border-bottom:1px solid var(--rule);padding:.25rem .4rem;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.wrap{overflow-x:auto}
+a{color:var(--link)}
+</style>
+<main>
+<h1>Mixed pair and triple supports</h1>
+<p>Let <var>G</var> be a graph on <var>N</var> labels with no isolated vertices. Let α and β be the uniform orbit densities of two supports such that, for every cross-pair of images, all components of the union have size at most 0.9<var>N</var>. Write <var>h</var> = <var>H</var>(0.1) in nats. Let <var>w</var> be the fraction of labels lying in components with exactly two vertices. Perfect matchings (<var>w</var> = 1) have rate <var>h</var> by the <a href="HelfgottTwoSupportEntropy.html">spectral design</a>. Every component of size at least three gives the larger rate 4<var>h</var>/3 by the <a href="HelfgottOddEntropy.html">cut array</a>. That array covered mixtures only up to <var>w</var> ≤ <var>h</var>/(12 log 2) ≈ 3.91%. No radial or stabilizer invariance is assumed anywhere below.</p>
+<p class="result">For every fixed <var>t</var> ≥ 3 and every <var>w</var> ∈ [0,1], αβ ≤ exp[−<var>R<sub>t</sub></var>(<var>w</var>)<var>N</var> + O<sub><var>t</var></sub>(log <var>N</var>)], where<br>
+<var>R<sub>t</sub></var>(<var>w</var>) = 2[<var>ah</var> − <var>M<sub>a</sub></var>(<var>w</var>)],&nbsp; <var>a</var> = 1 − 1/(2<var>t</var>),&nbsp; <var>M<sub>a</sub></var>(<var>w</var>) = max{<var>awH</var>(<var>x</var>) + ⅓(1−<var>w</var>)<var>H</var>(<var>y</var>) : <var>wx</var> + (1−<var>w</var>)<var>y</var> = 0.1}.<br>
+The matching exponent αβ ≤ exp[−<var>hN</var> + o(<var>N</var>)] therefore holds for every isolate-free graph with <var>w</var> ≤ <var>w</var>* ≈ 0.159210. Here <var>w</var>* solves <var>M</var><sub>1</sub>(<var>w</var>) = <var>h</var>/2. With the fixed choice <var>t</var> = 50 it holds for <var>w</var> ≤ 0.15. At <var>w</var> = 0 the bound recovers the sharp triple rate (4/3 − 1/<var>t</var>)<var>h</var> exactly. It improves the previous mixed bound for every 0 &lt; <var>w</var> &lt; 1.</p>
+<p>The regime <var>w</var>* &lt; <var>w</var> &lt; 1, mostly pairs with a positive density of odd blocks, remains open. No mixed family beating <var>h</var> was found. Every fixed-cut construction loses to <var>h</var> for <var>w</var> &lt; 1, and the deletion repair fails for a specific identified reason. Both are explained below.</p>
+
+<section>
+<h2>Reduction and the exact star exponent</h2>
+<p>Project both supports to component partitions, as in the odd-entropy argument. No refinement is needed: keep every block of size at least three intact and call it <em>large</em>. For block sizes <var>s</var> ≥ 3 with label fractions <var>w<sub>s</sub></var>, ∑<sub><var>s</var></sub>(<var>w<sub>s</sub></var>/<var>s</var>)<var>H</var>(<var>q<sub>s</sub></var>) ≤ ⅓(1−<var>w</var>)<var>H</var>(pooled <var>q</var>), by 1/<var>s</var> ≤ ⅓ and concavity. So every bound below for triples applies verbatim to the pooled large blocks. Thus <var>w</var> is the fraction of labels in two-vertex components, and 1 − <var>w</var> is the fraction in large ones.</p>
+<p>Use the <var>K<sub>t,t</sub></var> array: <var>t</var> independent partitions per side, a cut for each cross-pair with smaller side in [0.1<var>N</var>, 0.5<var>N</var>], and membership bits <var>X<sub>e</sub></var> at a uniform label. For the star of a partition <var>v</var>, let <var>X</var> = <var>X<sub>v</sub></var> be its <var>t</var> bits with cell law <var>p</var>. The chance that a uniform image respects these cells is a sum of products of multinomials for the pair counts and large-block counts per cell, divided by the multinomial of the cell sizes. Up to (<var>N</var>+1)<sup>O(2<sup><var>t</var></sup>)</sup> it equals exp(−<var>N</var>Φ<sub><var>v</var></sub>). The exponent is</p>
+<p class="formula">Φ<sub><var>v</var></sub> = <var>H</var>(<var>X</var>) − max<sub>(<var>T</var>,<var>X</var>)</sub> [ ½<var>w H</var>(<var>X</var>|<var>T</var>=2) + ⅓(1−<var>w</var>) <var>H</var>(<var>X</var>|<var>T</var>=3) ],</p>
+<p>The maximum is over couplings of <var>X</var> with a type <var>T</var> ∈ {2,3}, where P(<var>T</var>=2) = <var>w</var>. These are the empirical laws of the cell of a label and the kind of block containing it. Fix a maximizing coupling. Since <var>H</var>(<var>X</var>) = <var>I</var>(<var>T</var>;<var>X</var>) + <var>wH</var>(<var>X</var>|<var>T</var>=2) + (1−<var>w</var>)<var>H</var>(<var>X</var>|<var>T</var>=3),</p>
+<p class="formula">Φ<sub><var>v</var></sub> − ½<var>H</var>(<var>X</var>) = ½<var>I</var>(<var>T</var>;<var>X</var>) + ⅙(1−<var>w</var>)<var>H</var>(<var>X</var>|<var>T</var>=3).</p>
+<p>The previous mixed bound instead evaluated the generating function at <var>x<sub>j</sub></var> = <var>p<sub>j</sub></var><sup>1/3</sup>. It charged each pair the worst case of log ∑<var>p<sub>j</sub></var><sup>2/3</sup> ≤ (<var>t</var>/3) log 2. That charge grows with <var>t</var> and caps the mixed range at 3.91%. The exact exponent has no such charge.</p>
+</section>
+
+<section>
+<h2>Localizing the array inequality to stars</h2>
+<p>Keep the odd-entropy notation <var>C</var> = <var>L</var> − <var>J</var> and <var>C<sub>v</sub></var> = <var>L<sub>v</sub></var> − <var>J<sub>v</sub></var>, with <var>L<sub>v</sub></var> = ∑<sub><var>e</var>∋<var>v</var></sub><var>h<sub>e</sub></var>. Its supermodularity argument gives ∑<sub><var>v</var></sub><var>C<sub>v</sub></var> ≤ 2<var>tC</var>/(<var>t</var>+1). Since every edge lies in two stars, ½∑<var>J<sub>v</sub></var> − <var>J</var> = <var>C</var> − ½∑<var>C<sub>v</sub></var> ≥ <var>C</var>/(<var>t</var>+1) ≥ ∑<var>C<sub>v</sub></var>/(2<var>t</var>). Hence the array exponent splits over stars:</p>
+<p class="formula">∑<sub><var>v</var></sub>Φ<sub><var>v</var></sub> − <var>J</var> ≥ ∑<sub><var>v</var></sub> Ψ<sub><var>v</var></sub>,&nbsp;&nbsp; Ψ<sub><var>v</var></sub> = ½<var>I</var>(<var>T</var>;<var>X</var>) + ⅙(1−<var>w</var>)<var>H</var>(<var>X</var>|<var>T</var>=3) + [∑<sub><var>e</var></sub><var>H</var>(<var>X<sub>e</sub></var>) − <var>H</var>(<var>X</var>)]/(2<var>t</var>).</p>
+<p>There are 2<var>t</var> stars and the target is <var>th</var>, so it suffices to show Ψ<sub><var>v</var></sub> ≥ <var>R<sub>t</sub></var>(<var>w</var>)/2 for each star. The rate then follows from the counting in the odd-entropy argument, (αβ)<sup><var>t</var></sup> ≤ exp[−<var>N</var>∑Ψ<sub><var>v</var></sub> + O<sub><var>t</var></sub>(log <var>N</var>)].</p>
+</section>
+
+<section>
+<h2>From a star to a single bit</h2>
+<p>Expand <var>H</var>(<var>X</var>) as above and use subadditivity only on the pair part, <var>H</var>(<var>X</var>|<var>T</var>=2) ≤ ∑<sub><var>e</var></sub><var>H</var>(<var>X<sub>e</sub></var>|<var>T</var>=2):</p>
+<p class="formula">Ψ<sub><var>v</var></sub> ≥ (½ − 1/(2<var>t</var>))<var>I</var>(<var>T</var>;<var>X</var>) + (1−<var>w</var>)(⅙ − 1/(2<var>t</var>))<var>H</var>(<var>X</var>|<var>T</var>=3) + (1/(2<var>t</var>))∑<sub><var>e</var></sub>[<var>H</var>(<var>X<sub>e</sub></var>) − <var>wH</var>(<var>X<sub>e</sub></var>|<var>T</var>=2)].</p>
+<p>For <var>t</var> ≥ 3 both leading coefficients are nonnegative. Also <var>I</var>(<var>T</var>;<var>X</var>) ≥ <var>I</var>(<var>T</var>;<var>X<sub>e</sub></var>) and <var>H</var>(<var>X</var>|<var>T</var>=3) ≥ <var>H</var>(<var>X<sub>e</sub></var>|<var>T</var>=3) for every <var>e</var>. In addition, <var>H</var>(<var>X<sub>e</sub></var>) − <var>wH</var>(<var>X<sub>e</sub></var>|<var>T</var>=2) = <var>I</var>(<var>T</var>;<var>X<sub>e</sub></var>) + (1−<var>w</var>)<var>H</var>(<var>X<sub>e</sub></var>|<var>T</var>=3). Average the first two terms over the <var>t</var> edges of the star:</p>
+<p class="formula">Ψ<sub><var>v</var></sub> ≥ avg<sub><var>e</var></sub> [ <var>a I</var>(<var>T</var>;<var>X<sub>e</sub></var>) + (<var>a</var> − ⅓)(1−<var>w</var>)<var>H</var>(<var>X<sub>e</sub></var>|<var>T</var>=3) ],&nbsp;&nbsp; <var>a</var> = 1 − 1/(2<var>t</var>).</p>
+<p>Write π = P(<var>X<sub>e</sub></var>=1) ∈ [0.1, 0.5], <var>x</var> = P(<var>X<sub>e</sub></var>=1 | <var>T</var>=2) and <var>y</var> = P(<var>X<sub>e</sub></var>=1 | <var>T</var>=3). The bracket is <var>F</var> = <var>aH</var>(π) − <var>awH</var>(<var>x</var>) − ⅓(1−<var>w</var>)<var>H</var>(<var>y</var>), subject to <var>wx</var> + (1−<var>w</var>)<var>y</var> = π. The coefficient of <var>H</var>(<var>y</var>) is ⅓ for every <var>t</var>, because <var>a</var> − (<var>a</var> − ⅓) = ⅓.</p>
+</section>
+
+<section>
+<h2>The one-bit minimum</h2>
+<p><em>Location in π.</em> For fixed π the inner maximum is a strictly concave problem. Its unique interior optimum satisfies <var>a</var>·logit <var>x</var> = ⅓·logit <var>y</var> with multiplier λ = <var>aH</var>′(<var>x</var>). For π &lt; ½ this forces <var>y</var> &lt; π &lt; <var>x</var> &lt; ½, since 3<var>a</var> &gt; 1 and π is a convex combination of <var>x</var> and <var>y</var>. By the envelope theorem, d<var>F</var>/dπ = <var>a</var>[<var>H</var>′(π) − <var>H</var>′(<var>x</var>)] &gt; 0. The minimum over π ∈ [0.1, 0.5] is therefore at the smallest admissible cut, π = 0.1, and min <var>F</var> = <var>ah</var> − <var>M<sub>a</sub></var>(<var>w</var>).</p>
+<p><em>Monotonicity in w.</em> Put ψ(<var>z</var>) = <var>H</var>(<var>z</var>) − <var>zH</var>′(<var>z</var>) = −log(1−<var>z</var>), which is increasing. The envelope theorem gives d<var>M<sub>a</sub></var>/d<var>w</var> = <var>a</var>ψ(<var>x</var>) − ⅓ψ(<var>y</var>) &gt; 0, because <var>x</var> &gt; <var>y</var> and <var>a</var> &gt; ⅓. Hence <var>R<sub>t</sub></var>(<var>w</var>) decreases in <var>w</var>, and it is enough to check the largest claimed <var>w</var>.</p>
+<p><em>Certificate.</em> The function <var>φ</var>(<var>x</var>) = <var>awH</var>(<var>x</var>) + ⅓(1−<var>w</var>)<var>H</var>((0.1−<var>wx</var>)/(1−<var>w</var>)) is concave. Its tangent lines at two points bracketing the root of <var>φ</var>′ therefore bound its maximum by the height of their intersection. At <var>w</var> = 0.15 and <var>t</var> = 50 this gives <var>M<sub>a</sub></var> ≤ 0.1586701. The target is (<var>a</var> − ½)<var>h</var> = 0.1592907, a margin of 6.2·10<sup>−4</sup>. Since <var>R<sub>t</sub></var> ≥ <var>h</var> for every fixed <var>t</var> at <var>w</var> ≤ <var>w</var>* in the limit, a diagonal choice of <var>t</var> gives rate <var>h</var> on the closed range [0, <var>w</var>*]. <a href="HelfgottMixedOrbitEntropy.py">Checker</a>: it runs the certificate, checks the π-location and the <var>w</var> = 0 identity, and computes thresholds. It also tests the star-to-bit chain on 3,000 random joint laws with <var>t</var> ≤ 5; the smallest slack was +0.0027.</p>
+<div class="wrap"><table>
+<tr><th><var>w</var></th><th>previous array / <var>h</var></th><th>new <var>R</var><sub>∞</sub> / <var>h</var></th><th>fixed-cut construction / <var>h</var></th></tr>
+<tr><td>0</td><td>1.328</td><td>1.333</td><td>1.333</td></tr>
+<tr><td>0.0391</td><td>1.000</td><td>1.248</td><td>1.317</td></tr>
+<tr><td>0.08</td><td>0.856</td><td>1.161</td><td>1.300</td></tr>
+<tr><td>0.15</td><td>0.680</td><td>1.018</td><td>1.272</td></tr>
+<tr><td>0.1592</td><td>0.661</td><td>1.000</td><td>1.268</td></tr>
+<tr><td>0.3</td><td>0.360</td><td>0.741</td><td>1.214</td></tr>
+<tr><td>0.5</td><td>0</td><td>0.447</td><td>1.144</td></tr>
+<tr><td>0.9</td><td>0</td><td>0.068</td><td>1.026</td></tr>
+</table></div>
+<p>The rate thresholds for <var>R<sub>t</sub></var> ≥ <var>h</var> are 0.0911 at <var>t</var> = 6, 0.1206 at <var>t</var> = 10, 0.1520 at <var>t</var> = 50, and 0.1592 in the limit. Even <var>t</var> = 6 more than doubles the earlier range.</p>
+</section>
+
+<section>
+<h2>Why no mixed family beats <var>h</var> by a cut</h2>
+<p>If both supports respect a common fixed cut with smaller side <var>sN</var>, each density is exp[−<var>N</var>(<var>H</var>(<var>s</var>) − <var>g<sub>s</sub></var>(<var>w</var>)) + O(log <var>N</var>)]. Here <var>g<sub>s</sub></var> is the same maximum with pair coefficient ½<var>w</var> in place of <var>aw</var>. The π-location argument with <var>a</var> = ½ puts the best cut at <var>s</var> = 0.1. The <var>w</var>-monotonicity argument shows that <var>g</var> = <var>g</var><sub>0.1</sub> increases strictly to <var>h</var>/2 at <var>w</var> = 1. So the construction rate 2(<var>h</var> − <var>g</var>(<var>w</var>)) exceeds <var>h</var> for every <var>w</var> &lt; 1, as in the last column. Asking either side to respect more cuts only lowers its density. Different fixed cuts on the two sides certify nothing, because a union respects a cut only when both images do. This proves only that no counterexample exists among cut-type families. It does not prove the open regime.</p>
+<p>The cut upper bound and the construction differ only in the pair coefficient: <var>aw</var> for the proved bound, ½<var>w</var> for the construction. The factor of two is lost in one step, the subadditivity applied to the pair-conditional entropy. Near <var>w</var> = 1 no <var>K<sub>t,t</sub></var> union bound can recover it. For pure matchings, independent arrays already make ∑Φ<sub><var>v</var></sub> − <var>J</var> = 0, which is why matchings need the design argument.</p>
+</section>
+
+<section>
+<h2>Repairs for sparse odd blocks</h2>
+<p><em>Deletion.</em> Suppose there are <var>c</var> large blocks, all triples, and let <var>D</var> be a <var>c</var>-set. Removing a transversal <var>D</var> of the triples maps each partition to a perfect matching on the other <var>N</var> − <var>c</var> labels. Counting pairs (partition, transversal) gives exactly α ≤ avg<sub><var>D</var></sub> α<sub><var>D</var></sub>, where α<sub><var>D</var></sub> is the matching density of the residual support. The number of partitions with a given transversal is (<var>N</var>−<var>c</var>−1)!!·(<var>b</var>+<var>c</var>)!/<var>b</var>!, and the normalizations cancel. Residual unions lie inside original components. So whenever both supports delete the <em>same</em> <var>D</var>, the matching theorem applies at threshold 0.9<var>N</var>/(<var>N</var>−<var>c</var>). The step that fails is pairing different deletions. If the left triples avoid a set that the right triples occupy, no common transversal exists. Deleting both sets then leaves partial matchings, and no exact design for partial matchings is available.</p>
+<p><em>Marking.</em> Re-attaching marked labels to one another would coarsen the partition. A coarsening can merge two union components across the separating cut, so it does not preserve the no-giant hypothesis without knowing the cut, which depends on the cross-pair.</p>
+<p><em>Design.</em> The matching design builds a blue law that has exact local marginals and is supported on outcomes containing a long alternating cycle. With triples, the union is no longer a disjoint union of alternating cycles. A branching analogue of the profile inversion is what the regime <var>w</var>* &lt; <var>w</var> &lt; 1 needs. Writing one down, even approximately, with an error below exp(−<var>hN</var>/2) on local statistics, is the remaining problem.</p>
+</section>
+</main>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of Helfgott’s transversal design construction</title>
+<style>
+body { margin: 0; color: #202830; background: #fff; font: 1.08rem/1.6 Georgia, serif; }
+main { max-width: 52rem; padding: 2rem 1.25rem 3rem; margin: auto; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+.eq, aside { padding: .65rem 1rem; background: #eef4f8; overflow-wrap: anywhere; }
+a { color: #245577; }
+@media print { main { max-width: none; padding: 0; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Audit of Helfgott’s transversal design construction</h1>
+<p><strong>The construction gives exact weighted subset designs and exact tuple-uniform permutation laws.</strong> The cross-intersection bound rules out identical marks at <var>q</var> = <var>t</var>+1 and one-swap marks at <var>q</var> = <var>t</var>+2. Both thresholds are sharp for compatibility under the tuple hypothesis. These conclusions concern a coupling step used to study graph unions in part (b). The graph component sizes under the independent product law still require a separate argument. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a>.</p>
+</header>
+
+<section>
+<h2>Local correction</h2>
+<p>Fix <var>b</var> ≥ <var>t</var> and let the cell <var>C</var> have size <var>s</var> = <var>b</var>+<var>t</var>. For a row <var>S</var> of size <var>t</var> and a block <var>B</var> of size <var>b</var> inside <var>C</var>, put <var>D</var> = <var>C</var>∖<var>B</var>. One rational right-inverse column for the row <var>S</var> is</p>
+<p class="eq"><var>h</var><sub><var>S</var></sub>(<var>B</var>) = ∑<sub><var>J</var> ⊆ <var>S</var>∩<var>D</var></sub> (−1)<sup>|<var>J</var>|</sup> / binom(<var>b</var>−|<var>J</var>|, <var>t</var>−|<var>J</var>|).</p>
+<p>To sum this over blocks containing another row <var>T</var>, count complements <var>D</var> that contain <var>J</var> and avoid <var>T</var>. The count is zero if <var>J</var> hits <var>T</var>, and otherwise equals the denominator. The resulting alternating sum over subsets of <var>S</var>∖<var>T</var> is 1 for <var>S</var>=<var>T</var> and 0 otherwise. In particular |<var>h</var><sub><var>S</var></sub>(<var>B</var>)| ≤ 2<sup><var>t</var></sup>.</p>
+<p>Let <var>M</var> be the number of cell occurrences, <var>d</var><sub><var>S</var></sub> the number containing <var>S</var>, and <var>p</var><sub><var>t</var></sub> = binom(<var>s</var>, <var>t</var>)/binom(<var>N</var>, <var>t</var>). Each occurrence initially puts mass 1/[<var>M</var> binom(<var>s</var>, <var>b</var>)] on each of its blocks. Write <var>a</var> = binom(<var>b</var>, <var>t</var>)/binom(<var>s</var>, <var>t</var>). The target row mass is <var>ap</var><sub><var>t</var></sub> and the initial row mass is <var>ad</var><sub><var>S</var></sub>/<var>M</var>. If |<var>d</var><sub><var>S</var></sub>/(<var>Mp</var><sub><var>t</var></sub>)−1| ≤ η, the per-occurrence residual has absolute value at most <var>a</var>η/[<var>M</var>(1−η)]. Apply the right inverse within each occurrence to those per-row residuals.</p>
+<p>The total absolute correction at one block in one occurrence is at most binom(<var>b</var>, <var>t</var>)2<sup><var>t</var></sup>η/[<var>M</var>(1−η)]. Choose η so that this is strictly below the initial atom mass. Each corrected atom is then positive. Summing the exact row masses counts each block atom binom(<var>b</var>, <var>t</var>) times, so the corrected mass is 1. Repeated cells and repeated blocks can be merged by adding masses. This proves an exact rational weighted design, equivalently a uniform design on a block multiset after clearing denominators. A simple design with equal weights on distinct blocks would require an additional argument.</p>
+</section>
+
+<section>
+<h2>Sampling and the cross-intersection bound</h2>
+<p>Take <var>M</var> = ⌈<var>K N</var><sup><var>t</var></sup> log <var>N</var>⌉ with <var>K</var> large depending on <var>b</var>, <var>t</var>, and the chosen η. In iid uniform cells, every row count has mean of order <var>K</var> log <var>N</var>. Chernoff bounds and a union bound over rows give simultaneous relative accuracy η with positive probability. The upper bound on the <var>t</var>-row counts also supplies all lower codegree bounds. For a fixed <var>j</var>-set <var>J</var>, sum <var>d</var><sub><var>S</var></sub> over <var>t</var>-sets <var>S</var> containing <var>J</var> and divide by binom(<var>s</var>−<var>j</var>, <var>t</var>−<var>j</var>). This gives <var>d</var><sub><var>J</var></sub> = O(<var>N</var><sup><var>t</var>−<var>j</var></sup> log <var>N</var>), including <var>j</var> = 0.</p>
+<p>Fix a <var>t</var>-row <var>T</var> and draw a uniform candidate cell <var>C</var> conditioned on containing <var>T</var>. For each red cell <var>R</var> with |<var>R</var>∩<var>T</var>| = <var>j</var>, the event |<var>C</var>∩<var>R</var>| ≥ <var>t</var>+1 requires <var>t</var>+1−<var>j</var> extra labels from <var>R</var>∖<var>T</var>. The sum over their possible choices is O(<var>N</var><sup>−(<var>t</var>+1−<var>j</var>)</sup>). There are at most ∑<sub><var>J</var> ⊆ <var>T</var>, |<var>J</var>|=<var>j</var></sub> <var>d</var><sub><var>J</var></sub> red cell occurrences of that type. Multiplying and summing over <var>j</var> gives a rejection probability O(log <var>N</var>/<var>N</var>), uniformly in <var>T</var>. The same bound holds unconditionally by averaging over a uniform <var>t</var>-subset of a uniform candidate cell.</p>
+<p>Let <var>A</var> be acceptance. The accepted row density divided by its uniform value is P(<var>A</var> ∣ <var>T</var> ⊆ <var>C</var>)/P(<var>A</var>). Sample the next color iid from the accepted law, requiring this ratio to lie within η/4 of 1 and its empirical row counts to be within relative η/4 of their own means. With <var>K</var> large enough the latter event has positive probability by the same Chernoff bound. Together they imply the required relative accuracy η for 0 &lt; η &lt; 1. For <var>k</var> previous colors the rejection bound is O(<var>k</var> log <var>N</var>/<var>N</var>) with a constant uniform over all histories satisfying the count bounds. Thus a sufficiently small constant times <var>N</var>/log <var>N</var> colors can be chosen successively. Each accepted cell intersects each earlier-color cell in at most <var>t</var> labels, and its blocks inherit this bound.</p>
+</section>
+
+<section>
+<h2>Transporting triples and pairs</h2>
+<p>Take the source exceptional set <var>B</var><sub>0</sub> of size <var>b</var> = 3<var>q</var>, partition it into <var>q</var> triples, and pair its complement. The parity requirement is <var>N</var>−<var>b</var> even. Draw <var>B</var> from one color’s corrected law and choose a uniform bijection sending <var>B</var><sub>0</sub> to <var>B</var>. For a prescribed ordered mapping of <var>m</var> ≤ <var>t</var> distinct labels, let <var>A</var> be the <var>u</var> target labels whose sources belong to <var>B</var><sub>0</sub> and <var>E</var> the other <var>v</var> target labels. Exact <var>t</var>-inclusion implies every lower-order inclusion by summing over extensions. Inclusion-exclusion over <var>E</var> then gives the uniform-block value</p>
+<p class="eq">P(<var>A</var> ⊆ <var>B</var>, <var>E</var>∩<var>B</var> = ∅) = (<var>b</var>)<sub><var>u</var></sub>(<var>N</var>−<var>b</var>)<sub><var>v</var></sub> / (<var>N</var>)<sub><var>m</var></sub>.</p>
+<p>Conditional on membership of that pattern, the target tuple probability is 1/[ (<var>b</var>)<sub><var>u</var></sub>(<var>N</var>−<var>b</var>)<sub><var>v</var></sub> ], by the independent uniform bijections on the two parts. The resulting tuple probability is exactly 1/(<var>N</var>)<sub><var>m</var></sub>. Here (<var>x</var>)<sub><var>j</var></sub> denotes the falling factorial. The parity restriction belongs only to the graph application. Weighted subset designs exist for all sufficiently large <var>N</var>.</p>
+</section>
+
+<section>
+<h2>Sharp coupling thresholds</h2>
+<p>Every mark set is a <var>q</var>-set contained in its color’s exceptional block. Across colors it shares at most <var>t</var> labels with the other mark set, regardless of the chosen transversals. Use <var>b</var> = 3(<var>t</var>+1) to block shared marks and <var>b</var> = 3(<var>t</var>+2) to block one-swap compatibility. The design proof applies separately at both values of <var>b</var>.</p>
+<aside><strong>Independent draws and identical laws.</strong> Distinct colors give independent draws with zero compatible mass when the stated obstruction applies. If the draws are required to have the same law, the equal mixture of <var>k</var> colors is still exact. Two independent mixture draws have compatibility probability at most 1/<var>k</var>, since compatibility requires the same color. Their mark marginals are identical, so a coupling can still share the marks with probability one.</aside>
+<p>For the converse, use the native equivariant marking kernel, obtained by choosing source marks before applying the permutation. For each color, sample a random mark set <var>D</var> and choose a uniform <var>t</var>-subset <var>T</var> of <var>D</var> when <var>q</var> ≥ <var>t</var>. The law of <var>T</var> is uniform under an exact <var>t</var>-tuple law. Indeed, the corresponding uniformly chosen source submark set is independent of the permutation, and every fixed source <var>t</var>-set has a uniform image. At <var>q</var> = <var>t</var>+1 choose the same uniform <var>T</var> in both colors and then sample each full mark set from its own conditional law given <var>T</var>. Each mark marginal is preserved, and the sets differ by at most one swap. For <var>q</var> ≤ <var>t</var>, the full mark laws are uniform and the marks can be shared outright. The conditional draws can also retain the full partitions and matching choices if needed.</p>
+<p>Under two-sided relative tuple errors ε<sub>R</sub> and ε<sub>B</sub>, the submark marginals satisfy those same pointwise relative bounds against uniform. Couple their common mass and apply the same conditional extension. For equal errors ε this yields compatible mass at least 1−ε. For unequal errors the triangle inequality for total variation gives compatible mass at least 1−(ε<sub>R</sub>+ε<sub>B</sub>)/2. Under two-sided errors alone the common-mass argument guarantees this subcoupling, with any additional full-coupling claim requiring a separate argument.</p>
+</section>
+</main>
+</body>
+</html>

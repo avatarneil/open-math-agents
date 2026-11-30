@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A uniform giant for two transverse triple-and-pair partitions</title>
+<style>
+body{margin:0;background:#faf9f6;color:#20252a;font:17px/1.6 Georgia,serif}
+main{max-width:52rem;margin:auto;padding:2rem 1.2rem 4rem}
+h1,h2{line-height:1.2;color:#173c46}
+h2{margin-top:2rem}
+a{color:#176077}
+.statement{padding:.6rem 1rem;background:#edf4f4;border-left:4px solid #30727f}
+.eq{overflow-x:auto;padding:.45rem .8rem;background:#f0efea}
+@media print{body{background:white}main{padding:0}.eq,.statement{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>A uniform giant for two transverse triple-and-pair partitions</h1></header>
+<section class="statement" aria-label="Result">
+<p>Fix any red and blue exceptional sets of sizes 3<i>q</i><sub>r</sub> and 3<i>q</i><sub>b</sub> on <i>N</i> labels. In each color, sample a uniform triple partition of its exceptional set and an independent uniform matching of its complement. Use independent samples across colors and assume both complements have even size.</p>
+<p><strong>For any fixed α &lt; 0.1, if min(3<i>q</i><sub>r</sub>, 3<i>q</i><sub>b</sub>) ≤ α<i>N</i>, the union has a component strictly larger than 0.9<i>N</i> with probability bounded below by a positive constant depending only on α, for all sufficiently large <i>N</i>.</strong> The bound holds conditional on every fixed pair of exceptional sets and even on the entire block partition of the color with more triples. In particular it covers both <i>q</i> = 102 and <i>q</i> = <i>o</i>(<i>N</i>) at any overlap.</p>
+</section>
+
+<section><h2>Contract the revealed blocks</h2>
+<p>Call the color with fewer triples red. Write <i>R</i> for its exceptional set, <i>M</i> = |<i>R</i>| = 3<i>q</i> and <i>L</i> = <i>N</i> − <i>M</i>. Reveal all blue blocks and then the red triples. Each pair or triple is internally connected, so we can work with its vertex set regardless of the edges used inside it.</p>
+<p>Contract every connected component of the revealed graph. Each original label outside <i>R</i> supplies one half-edge at its contracted vertex. The red matching is still a uniform pairing of the <i>L</i> half-edges. A component containing <i>e</i> exposed matching edges already contains at least 2<i>e</i> distinct original labels. We will only need to control <i>X</i>, the number of contracted vertices with exactly one half-edge.</p>
+</section>
+
+<section><h2>At most 1,500 leaves in expectation</h2>
+<p>Condition throughout on an arbitrary blue partition into pairs and triples. Each degree-one contracted vertex contains exactly one blue block <i>B</i> meeting the complement of <i>R</i>, and that block contains exactly one label there. Put <i>r</i> = |<i>B</i> ∩ <i>R</i>| ∈ {1,2}. The other blue blocks in this component lie entirely in <i>R</i>. Its total number <i>t</i> of labels in <i>R</i> is a positive multiple of three, since these labels form a union of red triples. At most one component can have <i>t</i> &gt; <i>M</i>/2. If <i>M</i> = 0 then <i>X</i> = 0.</p>
+<p>For 3 ≤ <i>t</i> ≤ <i>M</i>/2, a specified set of <i>t</i> red exceptional labels is a union of red triples with probability <span style="white-space:nowrap">binom(<i>M</i>/3, <i>t</i>/3) / binom(<i>M</i>, <i>t</i>)</span>. This follows by symmetry because each red partition has exactly binom(<i>M</i>/3, <i>t</i>/3) such unions. If there are <i>a</i> blue pairs and <i>b</i> blue triples lying wholly in <i>R</i>, the number of possible sets for a fixed <i>B</i> is the coefficient of <i>x</i><sup><i>t</i>−<i>r</i></sup> in (1+<i>x</i><sup>2</sup>)<sup><i>a</i></sup>(1+<i>x</i><sup>3</sup>)<sup><i>b</i></sup>. Counting all such closed sets gives an upper bound even if some are disconnected.</p>
+<p>Write <i>p</i> = <i>t</i>/<i>M</i> and let <i>H</i>(<i>p</i>) be binary entropy in nats. Evaluate the generating function at <i>x</i> = √(<i>p</i>/(1−<i>p</i>)) ≤ 1. The inequalities 1+<i>x</i><sup>3</sup> ≤ (1+<i>x</i><sup>2</sup>)<sup>3/2</sup> and 2<i>a</i>+3<i>b</i> ≤ <i>M</i> give the following coefficient bound.</p>
+<div class="eq"><i>x</i><sup><i>r</i>−<i>t</i></sup>(1+<i>x</i><sup>2</sup>)<sup><i>M</i>/2</sup> ≤ <i>x</i> exp[<i>M H</i>(<i>p</i>)/2].</div>
+<p>The binomial entropy upper bound gives binom(<i>M</i>/3,<i>t</i>/3) ≤ exp[<i>M H</i>(<i>p</i>)/3]. Stirling's bounds give binom(<i>M</i>,<i>t</i>) ≥ exp[<i>M H</i>(<i>p</i>)]/(3√<i>t</i>) since √(2π) exp(1/6) &lt; 3. There are at most <i>M</i> choices of <i>B</i>, each using at least one distinct label of <i>R</i>. Thus the expected count at <i>t</i> is at most</p>
+<div class="eq">
+3<i>M</i>√<i>t</i> √(<i>t</i>/(<i>M</i>−<i>t</i>)) exp[−<i>M H</i>(<i>p</i>)/6]
+≤ 3√2 <i>t</i><sup>3/2</sup> 2<sup>−(<i>t</i>−3)/6</sup>.
+</div>
+<p>For the last step, <i>H</i>(<i>p</i>) ≥ <i>p</i> log(1/<i>p</i>) gives exp[−<i>M H</i>(<i>p</i>)/6] ≤ (<i>t</i>/<i>M</i>)<sup><i>t</i>/6</sup>. The factor (<i>t</i>/<i>M</i>)<sup>1/2</sup> cancels √<i>M</i> in the prefactor and <i>t</i>/<i>M</i> ≤ 1/2 controls the rest. Summing over <i>t</i> = 3<i>k</i> using <i>k</i><sup>3/2</sup> ≤ <i>k</i><sup>2</sup> gives</p>
+<div class="eq">E[<i>X</i> | blue] ≤ 1 + 3√2 · 3<sup>3/2</sup>(1+<i>z</i>)/(1−<i>z</i>)<sup>3</sup> &lt; 1500, &nbsp; <i>z</i> = 2<sup>−1/2</sup>.</div>
+<p>Also <i>X</i> ≤ <i>M</i> deterministically because each leaf contains a label of <i>R</i> and the leaves are disjoint.</p>
+</section>
+
+<section><h2>Explore one component</h2>
+<p>Start at any contracted vertex with a half-edge. At each step pair an active half-edge to a uniform unpaired partner and activate the remaining half-edges of any newly discovered vertex. After <i>j</i> pairings, exactly <i>L</i>−2<i>j</i>−1 partners are available. With at least three active half-edges, one pairing cannot end the exploration. With two active half-edges, only pairing them together can end it. With one active half-edge, it ends only if the partner is at a previously undiscovered leaf. Therefore, if <i>X</i> ≤ <i>K</i>, the conditional extinction probability at this step is at most max(1,<i>K</i>)/(<i>L</i>−2<i>j</i>−1).</p>
+<p>Set <i>h</i> = ⌊0.45<i>N</i>⌋+1 and <i>K</i> = max(1,min(<i>M</i>,3000)). The event <i>X</i> ≤ <i>K</i> has conditional probability at least 1/2 by the expectation bound, or probability 1 when <i>M</i> ≤ 3000. When <i>L</i>−2<i>h</i>+1 &gt; <i>K</i>, a lower bound for the probability of a strict 90% giant is</p>
+<div class="eq">½ ∏<sub><i>j</i>=0</sub><sup><i>h</i>−1</sup> [1 − <i>K</i>/(<i>L</i>−2<i>j</i>−1)].</div>
+<p>The prefactor can be replaced by 1 when <i>M</i> ≤ 3000. Survival through <i>h</i> pairings gives at least 2<i>h</i> &gt; 0.9<i>N</i> original labels. For δ = 0.1−α &gt; 0 the smallest denominator is at least δ<i>N</i>−1. For <i>N</i> ≥ 4<i>K</i>/δ, each subtracted fraction is at most 1/2. Using log(1−<i>u</i>) ≥ −2<i>u</i> and <i>h</i> ≤ <i>N</i>/2 gives the simpler bound ½ exp(−2<i>K</i>/δ). In particular, <i>q</i> ≤ <i>N</i>/60 for either color gives the uniform bound ½ exp(−120000) for <i>N</i> ≥ 240000. The product is substantially stronger than this simplified estimate.</p>
+</section>
+
+<section><h2>At least 31.6% asymptotically for 102 triples</h2>
+<p>Every contracted leaf must contain a blue pair wholly inside <i>R</i>. Otherwise its red exceptional label count is <i>r</i> plus a multiple of three from its wholly internal blue triples. This cannot be divisible by three since <i>r</i> ∈ {1,2}. Because leaves are disjoint, the number of leaves is at most the number of such blue pairs.</p>
+<p>Let <i>a</i><sub>0</sub> be the number of red-only exceptional labels and <i>m</i><sub>b</sub> the size of the blue matching ground set. For <i>m</i><sub>b</sub> ≥ 2, the probability that the blue matching has any pair wholly inside <i>R</i> is at most binom(<i>a</i><sub>0</sub>,2)/(<i>m</i><sub>b</sub>−1) by a union bound. Thus, provided <i>L</i>−2<i>h</i>+1 &gt; 1, a finite lower bound for the strict 90% giant is</p>
+<div class="eq">max[0, 1 − binom(<i>a</i><sub>0</sub>,2)/(<i>m</i><sub>b</sub>−1)] · ∏<sub><i>j</i>=0</sub><sup><i>h</i>−1</sup> [1 − 1/(<i>L</i>−2<i>j</i>−1)].</div>
+<p>An exact prefactor is available when <i>m</i><sub>b</sub> ≥ 2<i>a</i><sub>0</sub>. Expose partners of the red-only labels one at a time. After <i>i</i> successful exposures, <i>m</i><sub>b</sub>−<i>a</i><sub>0</sub>−<i>i</i> of the <i>m</i><sub>b</sub>−2<i>i</i>−1 available partners are outside that set. Multiplying these ratios for 0 ≤ <i>i</i> &lt; <i>a</i><sub>0</sub> gives the exact probability of avoiding an internal blue pair.</p>
+<p>For equal fixed <i>q</i> = 102 the prefactor tends to 1 uniformly over every overlap. The same holds for either choice of triple counts when <i>M</i> = <i>o</i>(√<i>N</i>) and <i>m</i><sub>b</sub> is bounded below by a positive fraction of <i>N</i>. In these cases <i>L</i>/<i>N</i> → 1 and the product tends to √0.1. Indeed, the sum of the reciprocal denominators tends to ½ log 10 by a Riemann sum, and the sum of the squared reciprocals tends to zero.</p>
+</section>
+
+<section><h2>Relation to prior work</h2>
+<p>The pure-pair calculation on the original problem thread gives exact cycle probabilities for two independent uniform matchings. Here the exploration product reduces to the survival probability for a single rooted cycle when both colors have only pairs. The bound for transverse exception sets instead comes from estimating degree-one vertices created by contraction. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott's question and the matching calculation</a>.</p>
+<p>Conditionally, the contraction is the standard hierarchical configuration model with the revealed connected pieces as communities. Configuration-model results on the connectivity window and almost-2-regular graphs describe stronger asymptotic conclusions in their respective degree regimes. The finite exploration estimate here uses only the number of leaves and counts original labels through exposed matching edges, so it applies across varying contracted degree sequences, including the all-degree-two case. <a href="https://arxiv.org/abs/1512.08397">Van der Hofstad, van Leeuwaarden and Stegehuis</a>, <a href="https://arxiv.org/abs/1603.03254">Federico and van der Hofstad</a>, <a href="https://arxiv.org/abs/2001.05905">Federico</a>.</p>
+<p>The conditional result averages over arbitrary exceptional-set laws with the stipulated uniform block sampling given the sets. The proof uses that conditional sampling directly. Helfgott's full part (b) assumes only bounded-tuple control of the relabelings.</p>
+</section>
+</main>
+</body>
+</html>

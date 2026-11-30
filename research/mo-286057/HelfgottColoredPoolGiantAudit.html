@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audit of colored pool designs and their independent giants</title>
+<style>
+body{margin:0;color:#203138;background:#fafaf7;font:1.05rem/1.55 Georgia,serif}
+main{max-width:51rem;margin:auto;padding:2rem 1rem 3rem}
+h1,h2{font-family:system-ui,sans-serif;line-height:1.2}
+h2{margin-top:1.7rem}a{color:#145a72}
+.summary,.eq{background:#eaf2f2;padding:.65rem .9rem;overflow-wrap:anywhere}
+@media print{body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body><main>
+<h1>Audit of colored pool designs and their independent giants</h1>
+<p class="summary">The fixed-size monochromatic-face construction gives positive rational exact designs with bounded density, and its independent uniform-transporter images have strict 90% giant probability at least √0.1 − o(1). For growing equal pools with bounded cross overlap and size O(√N), the same conditional sampling gives a component of size N − o(N) with probability tending to one, uniformly over the pool locations.</p>
+
+<section>
+<h2>Local correction, concentration, and permutation lift</h2>
+<p>On an s = b + t cell, put i = |R ∩ S| for two t-rows. A b-block containing R with |B ∩ S| = j uses j−i labels of S outside R, then b−t+i−j labels outside R ∪ S. The displayed triangular matrix has diagonal binom(b−t+i,b−t) &gt; 0. Back substitution from i = t gives a rational right inverse and a finite coefficient bound H. If d<sub>S</sub> denotes row multiplicity and d̄ the mean, the residual divided by d<sub>S</sub> has magnitude at most aη/[d̄(1−η)], with a = binom(b,t)/binom(N,t). Summing over the binom(s,t) rows in one occurrence gives the stated correction bound. Rational η can be chosen small enough for every occurrence atom to retain at least half its original mass. Summing the corrected rows counts each atom binom(b,t) times and forces total mass one.</p>
+<p>For a fixed row, recoloring a face with v labels outside the row changes the qualifying-cell fraction by at most (s−t)<sub>v</sub>/(N−t)<sub>v</sub>, interpreted as zero when v &gt; s−t. There are binom(t,t+1−v)binom(N−t,v) such faces. Since v ≥ 1, the sum of squared changes is O(1/N) at fixed b and t. For fixed color count, p = ℓ<sup>−binom(s,t+1)</sup> is constant, so absolute tolerance pη/4 gives exponential concentration even after the polynomial union bound. The mean qualifying fraction lies within the same tolerance, so the relative error against that mean is at most (η/2)/(1−η/4) ≤ η for 0 &lt; η ≤ 1. Each block belongs to at most binom(N−b,s−b) qualifying cells. Double counting block–cell pairs yields the stated density upper bound 3/[2p(1−η/4)]. Separation follows because any common (t+1)-face would need both colors. <a href="HelfgottSeparatedTripleDesigns.html">Dense construction</a></p>
+<p>For disjoint target sets I and J of sizes i and j with i+j ≤ t, inclusion–exclusion expresses P(I ⊆ B, J ∩ B = ∅) using inclusion moments through t. Given compatibility, the tuple probability is 1/[(b)<sub>i</sub>(N−b)<sub>j</sub>] for feasible source counts. These are exactly the same quantities as for a uniform pool. Uniform bijections on the two parts act independently and give a uniform triple partition and uniform complement matching, independently within each transporter and across independent draws. The permutation density equals the pool density pointwise. The graph orbit density does too when the pool is recoverable from the graph. The fixed-size coloring controls the weights themselves. The growing-size entropy construction uses sparse corrected witnesses and adds positive mass to larger supports, so its support exponent and its KL estimate address different quantities. <a href="HelfgottSeparatedPoolEntropy.html">Separated pool entropy</a></p>
+</section>
+
+<section>
+<h2>Finite and asymptotic lower bounds</h2>
+<p>The expected-leaf inequality in the transverse argument works for growing M = 3q. At u ≤ M/2 the prefactor is bounded by 3√(2M)u. Multiplying by (u/M)<sup>u/6</sup> and separating the factor (u/M)<sup>1/2</sup> gives 3√2 u<sup>3/2</sup>2<sup>−(u−3)/6</sup>. Summing over u = 3k with k<sup>3/2</sup> ≤ k² gives the stated constant, approximately 1498.79 including the possible large leaf. The exploration stops only through a closure with two active half-edges or when the sole active half-edge reaches a leaf. With no leaves, the step hazard is at most 1/(L−2j−1). Conditioning on no internal blue pair guarantees no leaves, since the exceptional count in a leaf is r plus a multiple of three unless a wholly internal blue pair occurs, with r ∈ {1,2}.</p>
+<p>For equal b = 3q = o(√N), the probability of any internal blue pair is at most binom(b,2)/(N−b−1) = o(1), uniformly over the pools. The reciprocal denominator sum tends to (log 10)/2 and its squared-term sum tends to zero. This proves the lower limit √0.1 for q = 102 and throughout that growing range. The same calculation applies to the pools in the slow-growing entropy construction. The lower limit is asymptotic. For a finite comparison, two independent uniform perfect matchings on N = 20 have strict 90% giant probability 18!!/19!! = 65536/230945 &lt; √0.1, since the only qualifying circuit spans all 20 labels. <a href="HelfgottTransverseTripleGiant.html">Transverse giant argument and finite product</a></p>
+</section>
+
+<section>
+<h2>Growing separated pools give an almost spanning component</h2>
+<p>Fix pools of equal size b → ∞ with b = O(√N) and overlap O(1). Reveal all blue blocks and then the red triples, contracting their connected components. In the red pool R, let K count wholly internal blue blocks. Its internal pairs have mean at most binom(b,2)/(N−b−1), and its internal triples number at most |R ∩ B|/3. Thus K is bounded in probability uniformly. Conditional on the blue partition and K ≤ C for fixed C, a contracted leaf must consist of a crossing blue block with just one label outside R and a subset of the K internal blue blocks. There are at most b·2<sup>C</sup> such choices. Each viable candidate has a positive multiple u of three red labels, with 3 ≤ u ≤ 3C+2. For its red labels to be a union of red triples has probability binom(b/3,u/3)/binom(b,u) = O<sub>C</sub>(b<sup>−2</sup>). The union bound gives o(1) for fixed C. Letting C grow after taking the limit gives no leaves with probability tending to one.</p>
+<p>Every red triple that avoids the overlap and the endpoints of internal blue pairs produces a distinct degree-three contracted vertex. Its three blue partners outside R are distinct, and each of its blue pairs contains just one red label. At most |R ∩ B| + 2K red triples fail this test. Consequently the total number D of half-edges at vertices of degree at least three tends to infinity in probability. Conditional on the revealed partition and no leaves, follow the uniform red pairing through chains of degree-two vertices. The resulting matching on these D half-edges is uniform by symmetry. Degree-zero communities contain only labels of R.</p>
+<p>To see that the resulting graph is connected with high probability, a disconnected graph must have a closed vertex subset of even total degree d with 4 ≤ d ≤ D/2. Put p = d/D and let H be binary entropy. The number of such subsets is at most exp[D H(p)/3]. Evaluate the generating product ∏<sub>v</sub>(1+x<sup>deg(v)</sup>) at x = (p/(1−p))<sup>1/3</sup> and use 1+x<sup>k</sup> ≤ (1+x³)<sup>k/3</sup> for k ≥ 3. A specified subset is closed with probability binom(D/2,d/2)/binom(D,d) ≤ C<sub>0</sub>exp[−D H(p)/2], by Stirling bounds with an absolute constant C<sub>0</sub>. The union bound is at most C<sub>0</sub>∑<sub>4≤d≤D/2</sub>(d/D)<sup>d/6</sup>, which tends to zero by domination by the summable sequence 2<sup>−d/6</sup>.</p>
+<p>A specified degree-two vertex belongs to a component made entirely of degree-two vertices with probability exactly 1/(D+1). During a walk along its paired chain, closing to the starting vertex competes with D kernel half-edges at every step in that fixed ratio. Hence the expected number of outside-R labels on those components is at most (N−b)/(D+1). Markov's inequality and b = o(N) give only o(N) original labels outside the connected component containing the kernel, in probability. This proves the claim uniformly over pool locations and therefore after sampling the actual separated pool laws independently. It applies throughout the feasible growing range of separated exact pools at fixed t, since their intersection-moment bound implies b = O(√N).</p>
+</section>
+
+<section>
+<h2>Scope for part (b)</h2>
+<p>The support obstruction rules out a particular compatible-deletion coupling. The giant bounds use independent conditional uniformity inside the transporter fibers, which supplies the uniform red triples and the uniform pairing after exposure. Bounded-tuple control on arbitrary relabelings does not supply these conditional laws. The unsmoothed arbitrary case remains open in this audit.</p>
+</section>
+</main></body>
+</html>
