@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What pinned completions can recover from a weak tuple law</title>
+<style>
+body {max-width: 76ch; margin: 2rem auto; padding: 0 1rem; font: 1.06rem/1.55 Georgia,serif; color: #20252b}
+h1,h2 {line-height: 1.2}
+section {margin: 1.8rem 0}
+.eq {background: #f1f4f6; padding: .55rem .85rem; overflow-wrap: anywhere}
+a {color: #135b71}
+@media print {body {margin: 0; max-width: none}}
+</style>
+<main>
+<header>
+<h1>What pinned completions can recover from a weak tuple law</h1>
+<p>Uniform completion can erase the entire support of an exact 100-tuple law up to a superpolynomially small overlap. Two disjoint matching supports can also have the same exact tuple data and the same distribution of up to 50 retained edges. These examples rule out a density comparison and a support-preserving positive extension that sees only tuple data and the retained edges. They leave open the existence of a good original pair in the perfect-matching case. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott 286057(b)</a></p>
+</header>
+
+<section>
+<h2>Disintegrate only the partner</h2>
+<p>Let N = 2m and let μ and ν be independent matching-image laws of weak 100-tuple permutations. Let U be the uniform law on all perfect matchings. The anchor μ has the stipulated upper bounds on inclusion probabilities of up to 50 disjoint edges. Let v(X) = Pr<sub>R∼μ</sub>(R ∪ X has a component on strictly more than 0.9N vertices), and B = {X : v(X) &lt; θ} for a fixed positive θ in the range of the cylinder bound. Write S for the support of ν, C(E) for the cylinder of matchings containing E, and U<sub>E</sub> for its uniform law. Fix a pin count e and draw E as a uniform e-subset of X ∼ ν. Write b = binom(m,e). The pin probability is p(E) = ν(C(E))/b. For p(E) &gt; 0 the original conditional law is ν<sub>E</sub> = ν(· | C(E)). Conditioning on a typical event T determined by X gives the same identities with ν replaced by ν(· | T). The anchor law stays independent and unchanged when the pins and T depend only on X.</p>
+<p>The two positive extension kernels give joint laws p(E)ν<sub>E</sub>(X) and p(E)U<sub>E</sub>(X), respectively. The first has X-marginal ν and gives a reversible pin-and-redraw chain on S, since the conditional old and new X are independent draws from ν<sub>E</sub>. The second gives a seeded completion law Λ = ∑ p(E)U<sub>E</sub> with Λ(B) ≤ δ = O(N<sup>−50</sup>) for e ≤ β<sub>0</sub>m and fixed β<sub>0</sub> &lt; 0.1, when θ is below the corresponding limiting lower-tail cutoff. The latter construction also works for arbitrary pin selection from X. In that case the actual conditional law in a fiber can depend on the selection rule. <a href="HelfgottExceptionalFamilies.html">Uniform cylinder estimate</a></p>
+<p>For any such pin selection, a support overlap bound suffices. If U<sub>E</sub>(S) &gt; U<sub>E</sub>(B) in a positive-probability fiber, then that fiber contains a supported X with v(X) ≥ θ. The same argument works with S replaced by any typical subset T of S. A convenient stronger condition is Λ(T) &gt; δ. If ∑ p(E)‖ν<sub>E</sub> − U<sub>E</sub>‖<sub>TV</sub> &lt; 1 − δ, the joint comparison also gives ν(B) &lt; 1. Both sufficient conditions require information about the completions that the low-order data need not supply.</p>
+</section>
+
+<section>
+<h2>Small support defeats comparison in every cylinder</h2>
+<p>By Carathéodory, the uniform ordered 100-tuple probability vector has an exact representing permutation law on at most L = (N)<sub>100</sub><sup>2</sup> + 1 permutations. Indeed, it is the barycenter of the tuple indicator vectors of all permutations. Project to the matching image of a fixed source matching. The resulting ν has support size at most L and exact e-edge probabilities 1/D<sub>e</sub> for e ≤ 50, where D<sub>e</sub> = (N−1)(N−3)···(N−2e+1). For an e-edge prescription, sum the uniform tuple probabilities over the distinct preimages that form e source edges. The lower tuple probabilities follow by summing extensions of prescriptions of length 100.</p>
+<p>For every e ≤ β<sub>0</sub>m, every E, and every subset T of S,</p>
+<p class="eq">U<sub>E</sub>(T) ≤ U<sub>E</sub>(S) ≤ L / (N−2e−1)!! ≤ exp(−Ω(N log N)).</p>
+<p>This follows by counting all completions of E. The bound survives arbitrary adaptive selection of E, conditioning on a typical subset of the original support, mixing the seeded completion laws, and conditioning those laws on events whose probability is at least inverse polynomial. For example, any law supported on S that is dominated by cΛ must have c ≥ 1/Λ(S). Conditional on any feasible pins, the total variation distance of the original posterior from the uniform completion is at least 1 − L/(N−2e−1)!!. These bounds defeat an inference from the numerical O(N<sup>−50</sup>) exceptional mass alone. A set as small as S is consistent with that numerical bound in every cylinder. Whether a weak law can be supported on the actual set B remains open.</p>
+<p>For e ≤ 50 the exact law goes further. The pin law p equals the uniform pin law and Λ is exactly U by double counting. Thus perfectly uniform seed frequencies can coexist with near-disjoint original and uniform-completed matching laws. If ν(T) ≥ 1 − τ then the seed distribution from ν conditioned on T differs from the uniform seed law in total variation by at most τ, by contraction under sampling pins. The completed marginal also differs from U by at most τ. Yet the same exponentially small support bound applies to T.</p>
+</section>
+
+<section>
+<h2>The low-order pin data admit incompatible positive extensions</h2>
+<p>Take the preceding exact law with support S. For a uniform relabeling g, the expected size of S ∩ gS is |S|²/(N−1)!! by transitivity on matchings. For sufficiently large N this is less than one, so there is a relabeled support S′ disjoint from S. Left-composing the original permutation law by g gives the exact same ordered tuple probability vector. For e ≤ 50 every E has positive and identical pin mass under the two laws. Any kernel fed just that vector and E must return the same conditional distribution for the two inputs. To extend both original laws it would have to put all its mass on both S ∩ C(E) and S′ ∩ C(E), which are disjoint. This also excludes a data-only positive selector of a single supported completion. The anchor can be chosen identical and independent in both experiments. A kernel given the actual support or original X has more input, so the argument does not apply to those kernels.</p>
+<p>With actual support information the posterior exists, but it can be a point mass after comparatively few pins. Fix a relative tolerance ε &gt; 0 and draw L′ = ⌈C ε<sup>−2</sup>(N)<sub>100</sub> log N⌉ independent uniform permutations. By Chernoff and the union bound over (N)<sub>100</sub><sup>2</sup> prescriptions, the equally weighted empirical law meets the weak tuple bounds with probability tending to one for sufficiently large C. For two independent uniform matching images, conditional on the first, the probability of at least k shared edges is at most binom(m,k)/D<sub>k</sub> ≤ 1/k! for k ≤ m/2, since each denominator factor exceeds m. Take k = ⌈250 log N / log log N⌉. The probability that any two sampled images share k edges is at most (L′)²/(2k!) = o(1), since log(k!) = (250 + o(1)) log N. Thus there are weak 100-tuple laws for which every k-edge subset of an original draw identifies it uniquely. The support-preserving redraw with at least k pins is the identity, including after arbitrary selection of those pins. For large N, k sits within the range where uniform completion has the cylinder guarantee.</p>
+</section>
+
+<section>
+<h2>A low-order certificate that would suffice</h2>
+<p>For a given anchor law μ and a target θ, let a<sub>F</sub> be upper bounds on the original partner's matching-cylinder masses for |F| ≤ 50. For example a<sub>F</sub> = (1+ε)/D<sub>|F|</sub>. Suppose one can find a scalar λ and nonnegative weights w<sub>F</sub> satisfying</p>
+<p class="eq">λ + ∑<sub>F⊆X</sub> w<sub>F</sub> ≥ 1<sub>B</sub>(X) for every matching X, and λ + ∑<sub>F</sub> w<sub>F</sub>a<sub>F</sub> &lt; 1.</p>
+<p>Taking expectations shows ν(B) &lt; 1, so there is a good supported original pair. The empty pin set can be absorbed into λ. This form is complete for the relaxed one-sided upper edge constraints. The finite primal linear program maximizes ν(B) over probability vectors ν with ν(C(F)) ≤ a<sub>F</sub>. Its dual minimizes the displayed bound under the pointwise inequalities. If the primal is feasible, strong duality makes a bound strictly below one equivalent to existence of this certificate. For exact ordered tuple marginals one may instead use signed weights on the permutation tuple indicators. Equivalently, a law supported on bad images exists exactly when the uniform tuple vector lies in the convex hull of the tuple indicator vectors of permutations with images in B.</p>
+<p>The expectation of the certificate uses only low-order data of the partner. Its pointwise inequalities still require a structural statement about the anchor-dependent B. Cylinder counting alone cannot supply that statement. In fact, the preceding sparse exact support S can replace B in the cylinder inequalities without violating any of their asymptotic numerical bounds, and its exact law gives primal value one for that surrogate set. The remaining issue is to exploit the definition of B through the actual overlay score.</p>
+</section>
+
+<footer>
+<p>The companion checker enumerates all 105 matchings on eight labels and verifies the exact one-edge analogue with two disjoint 1-factorizations. Each law has uniform one-edge pins and uniform completions, while each original-law posterior is a point mass. Run <code>python3 -I HelfgottMatchingExtensionOperators.py</code>. <a href="HelfgottMatchingExtensionOperators.py">Exact checker</a></p>
+</footer>
+</main>
