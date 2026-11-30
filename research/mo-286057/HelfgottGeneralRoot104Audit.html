@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the fixed-vertex bound at order 104</title>
+<style>
+body{max-width:80ch;margin:2rem auto;padding:0 1rem 2rem;color:#20333b;font:1.05rem/1.55 Georgia,serif}
+h1,h2{line-height:1.22}a{color:#165768}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+td,th{text-align:left;border-bottom:1px solid #c6d3d6;padding:.4rem}
+@media print{body{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>Audit of the fixed-vertex bound at order 104</h1>
+<p>The sparse and dense reductions give the stated fixed-root and expected-fraction bounds. The proof uses the pinned matching theorem with <i>k</i> = 50, so matching width 52 corresponds to component order 104. <a href="HelfgottGeneralRoot104.html">General-graph proof</a> · <a href="HelfgottPinnedMassGap.html">Pinned matching theorem</a></p>
+
+<h2>Parity, tuple probabilities, and edge deletion</h2>
+<p>Each even source component can be partitioned into pairs. Each odd component has order at least three, leaving either one unmatched label in the sparse case or one triple in the dense case. These cells refine source connectivity, which suffices after taking the union of the images. In each color the number of unmatched labels has the parity of <i>N</i>. With one dummy in odd order there are always an even number of unmatched labels.</p>
+<p>For each choice of the dummy image <i>J</i>, a lifted tuple prescription pulls back to an impossible event or an original cylinder of width at most the lifted width. Empty cylinders have probability one. With uniform original input the lift is a bijection from pairs (π, <i>J</i>) to permutations on the augmented set because the lifted image of the dummy recovers <i>J</i>. Both multiplicative bounds therefore survive averaging, and independent lifts give independent matching images. Summing disjoint width-100 assignments gives the 50-edge lower bound with a single factor <i>L</i> for each color.</p>
+<p>The signed probability difference between the lift and its uniform reference on a width-100 cylinder is between −1/16 and +1/16 times the reference mass. Indeed, the difference averages the signed differences of its pullback cylinders, each with that relative bound. If “signed” refers to permutation parity, the lift keeps the input sign when <i>J</i> is the dummy and flips it otherwise. Even-only uniform inputs already satisfy exact width-100 bounds for <i>N</i> ≥ 102 and would give even lifts with probability 1/<i>M</i>. The argument uses ordinary tuple cylinders.</p>
+<p>When <i>J</i> differs from the dummy, the only possible changed genuine edge is the one meeting <i>J</i> before the transposition. Its lifted image meets the target dummy and is marked. The other affected edge was already artificial. For any cycle of order at least 104, the two opposite traces have lengths 52 and 51. Their union consists of 104 distinct vertices and 103 distinct edges, even at the boundary order 104. Removing the marks preserves the large-component witness whenever both traces avoid them.</p>
+<p>For a fixed step, at most 26 edges of each color are exposed, using at most 52 pins per color. The marked-edge event is determined by disjoint terminal cylinders and costs at most <i>U</i>² relative to the independent uniform reference. Simultaneous relabeling makes the artificial-hit probability constant over roots. The prefix walk is bijective for every pair of matchings, so that common probability is the artificial endpoint fraction. For the extra dummy edge, relabeling that fixes the dummy makes the probability constant over original roots, and at most two can hit the edge at each step. For the expected fraction the same bijection bounds the number of original roots hitting any mark deterministically, with no upper tuple factor.</p>
+
+<h2>Conditional queries in the dense case</h2>
+<p>Fixing the cell image leaves the other permutation independent. On a surviving history, every assigned target lies in a visited cell, and the newest cell has just one assigned target. Choosing another label in that cell gives a fresh inverse query. Conditional on uniform reference pins, its preimage is uniform over the <i>N</i>−2(<i>j</i>−1) unused sources. At most 2(<i>j</i>−1) sources have an already assigned successor under the fixed bijection. Once a fresh successor is identified, its image is uniform over the <i>N</i>−(2<i>j</i>−1) unused targets. Selecting each ideal label independently and resampling only when it is already assigned yields exactly this conditional uniform distribution.</p>
+<p>The collision bound uses 51 cells including the root. Each pair contributes at most 3/<i>N</i>. Summing through 50 stages yields 2,450 for the source-conflict numerator, 2,500 for replacements, and 3,825 for ideal collisions. Two ideal triple hits on a run with no conflicts, replacements, or collisions give at least 104 distinct vertices. Summing the successful terminal cylinders transfers the probability with factor <i>L</i> once, because the entire exploration pins at most 100 values of the one fresh permutation.</p>
+
+<h2>Exact numerical thresholds</h2>
+<p>The table displays rounded values. The checker compares rational numbers against the stated thresholds. The finite sparse bounds use the product bound 1−50/(<i>N</i>−99) and charge at most 3/<i>N</i> per step for the dummy terms. All error terms decrease with <i>N</i>, so the boundary calculation applies to both parities throughout the claimed range.</p>
+<table>
+<thead><tr><th scope="col">Case</th><th scope="col">Limiting bound</th><th scope="col">Conservative bound at 10<sup>8</sup></th></tr></thead>
+<tbody>
+<tr><th scope="row">Fixed root, sparse</th><td>0.012369791667</td><td>0.012366230104</td></tr>
+<tr><th scope="row">Fixed root, dense</th><td>0.012316797769</td><td>0.012234532122</td></tr>
+<tr><th scope="row">Expected fraction, sparse</th><td>0.014939036558</td><td>0.014935873316</td></tr>
+<tr><th scope="row">Expected fraction, dense</th><td>0.014925059481</td><td>0.014842793834</td></tr>
+</tbody>
+</table>
+
+<h2>Two wording clarifications</h2>
+<ul>
+<li>The pinned proof's statement that no frame contributes below width <i>k</i>+2 refers to the disagreement-weighted sum. At width <i>k</i>+1 a simple frame exists, but the two missing partners coincide, so its contribution is zero.</li>
+<li>In the dense proof, “same fresh image component” can read as a claim that this component was previously unvisited. The proof needs only that <i>x</i> and <i>y</i> lie in the same image component. Freshness applies to queries and to the arriving cell.</li>
+</ul>
+
+<h2>Reproduction</h2>
+<p>Run <code>python3 -B HelfgottGeneralRoot104Audit.py</code>. The checker verifies the constants, exhausts small lifted tuple laws and marked-edge patterns, checks the conditional transcript multiplicities for a small dense exploration, and tests the opposite traces at orders 104 and 106. The existing pinned-mass and fixed-root frame checkers also passed. <a href="HelfgottGeneralRoot104Audit.py">Exact checker</a></p>
+</main>
+</body>
+</html>
