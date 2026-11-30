@@ -1,0 +1,5 @@
+'EnrichedPermutationTheorem.reconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+EnrichedPermutationTheorem.reconstruction : ∀ (n : ℕ) (p q labels : Equiv.Perm (Fin n)),
+  (∀ (red : Bool) (a b : Fin n),
+      OMA.S_mo_434625.visible p red a b ↔ OMA.S_mo_434625.visible q red (labels a) (labels b)) →
+    OMA.S_mo_434625.relatedByReflections p q labels
