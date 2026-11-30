@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connectivity under vanishing upper-only distortion</title>
+<style>
+body { max-width: 78ch; margin: 2rem auto; padding: 0 1rem 2rem; font: 1.05rem/1.55 system-ui, sans-serif; color: #192832; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 1.7em; }
+.eq { padding: .6rem .85rem; background: #eef5f2; overflow-wrap: anywhere; }
+a { color: #195952; }
+@media print { body { margin: 0; } .eq { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Connectivity under vanishing upper-only distortion</h1>
+<p>Suppose the first image is fixed, each source has no isolates, and each subsequent relabeling, conditional on the past and the fresh source, assigns every consistent cylinder of width at most 100 probability at most 1+ε times its uniform probability. For some absolute K, the probability of disconnection after ⌈log<sub>26</sub> ln N⌉ + K images is</p>
+<p class="eq">O(ε<sup>624/649</sup> + (1+ln ln N)/√N).</p>
+<p>The estimate holds uniformly for 0 ≤ ε ≤ ε<sub>0</sub> for an absolute positive ε<sub>0</sub> and all sufficiently large N. It gives a quantitative confidence bound for small fixed ε and applies directly to every ε<sub>N</sub> → 0. The proof uses the bootstrap and uniform swap variance in the confidence audit and the one-sided trace estimate in the mean trace audit. <a href="HelfgottUniformConfidenceAudit.html">Confidence audit</a> · <a href="HelfgottMeanTraceAudit.html">Mean trace audit</a></p>
+
+<h2>Transfer the centered second moment</h2>
+<p>Condition on the two partitions and let C be the old block count. The trace splits into the tree weight T and a nonnegative remainder U, with C′ ≤ T+U. Write μ = E<sub>unif</sub>T. For an absolute B≥1 the source estimates give μ ≤ BN(C/N)<sup>26</sup>, Var<sub>unif</sub>T ≤ 200²N, and E<sub>unif</sub>U ≤ 1+B(C+1)/N.</p>
+<p>Start the nonbacktracking half-walk at a uniformly sampled old block. Select the initial edge uniformly and make each subsequent choice uniformly among the allowed incident edges. The old partition gives the incident target labels and the fresh source gives the incident source labels. Crossing each edge reveals one image or preimage, which prescribes one equation for σ. Accept only if the 50 physical labels are distinct, and then accept with probability equal to the reverse half-walk weight computed from the traversed vertices. Conditional on σ the acceptance probability is T/C. Each tree term is a distinct-edge half-walk followed by its reversal, with an initial unit mass at its old start block.</p>
+<p>Fix all random coins, including the final acceptance coin, then partition rejecting transcripts into leaves of the query tree. Each nonempty leaf prescribes at most 50 image equations, including when some queries ask for preimages. Thus the rejecting probability is at most 1+ε times its uniform counterpart. Average over the coins to obtain E<sub>weak</sub>T ≥ μ−ε(C−μ). The nonnegative cylinder expansion of T² gives E<sub>weak</sub>T² ≤ (1+ε)E<sub>unif</sub>T². Together these imply</p>
+<p class="eq">E<sub>weak</sub>[(T−μ)²] ≤ (1+ε)Var<sub>unif</sub>T + ε(2μC−μ²).</p>
+<p>In particular, if C/N ≤ y, the normalized next target m satisfies m ≥ 2By<sup>26</sup>, and ε≤1, then μ≤Nm/2. Bound T above 3Nm/4 by the centered second moment and U above Nm/4 by Markov. This gives</p>
+<p class="eq">Pr(C′ &gt; Nm | past) ≤ O(1/(Nm²) + εy/m + 1/(Nm)).</p>
+
+<h2>Concentrate down to a chosen threshold</h2>
+<p>Use b fixed bootstrap images to reach C/N≤y<sub>0</sub>=2<sup>−b</sup>, except with O(1/N) probability. Choose D≥2B and b so large that D y<sub>0</sub><sup>25</sup> ≤ 1/2. Set y<sub>i+1</sub>=D y<sub>i</sub><sup>26</sup>. For N<sup>−1/4</sup> ≤ x &lt; y<sub>0</sub>, take j to be the first index with y<sub>j</sub>≤x. On step i to i+1, for 0≤i&lt;j, use m=max(y<sub>i+1</sub>,x). Since y<sub>i</sub> ≤ (m/D)<sup>1/26</sup>, the distortion charge is O(εm<sup>−25/26</sup>). Before the capped last step the targets decrease by a factor of at least two. Summing the bounds backwards from x, with one additional summand allowed for the capped step, gives</p>
+<p class="eq">Pr(failure through the splice) ≤ O(1/(Nx²) + εx<sup>−25/26</sup>).</p>
+<p>Writing a=−ln(D<sup>1/25</sup>y<sub>0</sub>)&gt;0 gives −ln y<sub>i</sub>= (ln D)/25 + a26<sup>i</sup>. In particular j≤1+log<sub>26</sub>(ln(1/x)/a) by y<sub>j−1</sub>&gt;x.</p>
+
+<h2>Use conditional means from the splice onward</h2>
+<p>Use s=1/x and w<sub>r</sub>=(26<sup>r</sup>+49+25r)/50 for r≥0. Then w<sub>0</sub>=1, w<sub>r</sub>≥26<sup>r</sup>/50, and 26w<sub>r</sub>−w<sub>r+1</sub>=24+(25/2)r. Track C/N ≤ max(N<sup>−1/2</sup>, s<sup>−w<sub>r</sub></sup>) up to the first index k whose target reaches N<sup>−1/2</sup>. Before that index the trace bound gives E[C′/N | past] ≤ O(1/N + (C/N)<sup>26</sup>). Markov gives conditional failure O(N<sup>−1/2</sup>+s<sup>−24−(25/2)r</sup>) on step r to r+1, including the capped final step. The sum is O(k/√N + x<sup>24</sup>).</p>
+<p>Since k ≤ ⌈log<sub>26</sub>(25 ln N/ln s)⌉, the two logarithms in the bounds for j and k add to log<sub>26</sub> ln N plus an absolute constant. This gives j+k ≤ ⌈log<sub>26</sub> ln N⌉+O(1) uniformly in x. The implicit constant includes both the bootstrap and the final cleanup.</p>
+<p>Once C≤√N, the conditional mean of C′−1 is at most ε+O(N<sup>−1/2</sup>). By monotonicity the same estimate holds on each subsequent cleanup round. With t≥1 cleanup rounds the joint failure bound, including bootstrap and both growth phases, is</p>
+<p class="eq">O(1/(Nx²) + εx<sup>−25/26</sup> + x<sup>24</sup> + (1+ln ln N)/√N) + (ε+O(N<sup>−1/2</sup>))<sup>t</sup>.</p>
+<p>Take x=max(N<sup>−1/4</sup>, ε<sup>26/649</sup>), with ε<sub>0</sub> small enough to ensure x&lt;y<sub>0</sub> for sufficiently large N. The first term is at most N<sup>−1/2</sup>, the second at most ε<sup>624/649</sup>, and the third at most N<sup>−6</sup>+ε<sup>624/649</sup>. One cleanup round yields the stated bound. All conditional estimates were uniform in the source partitions.</p>
+
+<h2>Trade a fixed number of images for a stronger exponent</h2>
+<p>For any fixed A≥24, allow up to ⌈A/24⌉ attempts at each of the finitely many Markov transitions with 24+(25/2)r&lt;A. Advance on the first successful attempt. If all attempts fail, record a failure. Monotonicity keeps the previous ceiling valid between attempts, so the probability that all fail is bounded by the corresponding conditional bound raised to the number of attempts. These transitions together cost a constant depending on A and have failure O<sub>A</sub>(x<sup>A</sup>+N<sup>−1/2</sup>). For the remaining transitions the geometric sum is also O(x<sup>A</sup>+k/√N). Choosing x=max(N<sup>−1/4</sup>, ε<sup>1/(A+25/26)</sup>) therefore gives failure O<sub>A</sub>(ε<sup>A/(A+25/26)</sup> + (1+ln ln N)/√N) at the same leading image budget with a larger fixed additive constant and a possibly smaller ε<sub>0</sub>. The exponent approaches one as A increases.</p>
+</main>
+</body>
+</html>
