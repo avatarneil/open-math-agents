@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott clean-history schedule audit</title>
+<style>
+body{max-width:78ch;margin:2rem auto;padding:0 1rem;color:#25313a;font:1rem/1.6 system-ui}
+h1,h2{line-height:1.2}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:.45rem;border-bottom:1px solid #c8d3db}
+.eq{padding:.6rem .85rem;background:#edf4f6;overflow-wrap:anywhere}
+a{color:#075976}
+@media print{body{margin:0}}
+</style>
+</head>
+<body><main>
+<h1>Helfgott clean-history schedule audit</h1>
+<p>Under the 100-label upper injection bound with factor 17/16, independent relabelings of isolate-free graphs give full connectivity with positive probability at every integer order from 2 through the applicable endpoint below. Repeated laps allow both tail junction factors. The four-image row uses the stronger direct pointwise estimate. <a href="HelfgottCleanScheduleAudit.py">Exact arithmetic checker</a></p>
+<table>
+<thead><tr><th scope="col">Total images</th><th scope="col">Inclusive endpoint</th><th scope="col">Certificate</th></tr></thead>
+<tbody>
+<tr><th scope="row">3</th><td>1.20 × 10<sup>52</sup></td><td>Clean trace comparison</td></tr>
+<tr><th scope="row">4</th><td>1.22 × 10<sup>1355</sup></td><td>Anchored pointwise trace</td></tr>
+<tr><th scope="row">5</th><td>7.08 × 10<sup>35232</sup></td><td>Clean-history recurrence</td></tr>
+<tr><th scope="row">6</th><td>1.12 × 10<sup>916055</sup></td><td>Clean-history recurrence</td></tr>
+</tbody>
+</table>
+
+<h2>Trace on the clean event</h2>
+<p>Write N₀ = 583 × 10<sup>21</sup>, s = 102, P = s²(s−1)<sup>24</sup>, M = 33,000 and A = 10<sup>19</sup>. The startup search gives a supported two-image history with at most M short labels for N ≥ N₀. The short-mass audit gives a local failure bound B/(N−7). The checker verifies B ≤ A(N₀−7)/N₀, so failure has probability at most A/N throughout. On success the second-generation pieces assign at least 102·101 distinct good labels per short label, all within the same actual component. Each component has at least s labels and short fraction q ≤ q* = 1/10,303. <a href="HelfgottShortMassWashoutAudit.html">Startup and local collision bound</a></p>
+<p>In a component of size b, start the unrestricted half-walk from its stationary degree distribution. Each of the 26 old visits has short probability q, so surviving mass is at least 1−26q. The killed reversible kernel vanishes on rows and columns for short pieces. For its symmetric conjugate, the vector of square roots of the good-piece sizes has squared norm b(1−q). At the corresponding unit vector the Rayleigh quotient is at least (1−26q)/(1−q). Its square lower-bounds the squared Frobenius norm, which is the paired-half trace on this component. Let f(q) denote that square. It decreases on [0,q*], and a weighted average of component short fractions is at most M/N. Clean disconnection thus requires trace at least f(M/N)+f(q*).</p>
+
+<h2>Junction factors with repeated laps</h2>
+<p>For distinct halves with a unicyclic quotient, remove the maximal common prefix and suffix of lengths a and b. The residual closed walk has length d = 100−2(a+b), and traverses an oriented cycle of even length p dividing d. At a seam with a positive tail, the two full-walk factors at that junction are both 1/(deg−1). Divide by the single cyclic departure factor there. The remaining factor is the first reverse-tail transition, which has at most deg−2 eligible edges because it excludes both core edges. Its total mass is at most 1/2 for odd tails, whose junction is fresh, and 201/202 for positive even tails, whose junction is good old. The outer old root cost is at most 1/s and the remaining old factors cost at most (s−1)<sup>−⌊(length−1)/2⌋</sup>. For a zero tail the root factor replaces the cyclic factor, with ratio (deg−1)/deg ≤ 202/203.</p>
+<p>Make the factor substitution in the product over all d cyclic departure <em>occurrences</em> before pulling out the first lap. The two seams are separated by d/2 steps and use distinct occurrences even if both lie at one vertex. If they coincide modulo p, one occurrence lies outside the first lap. Its cyclic factor is still present in the full product, and the bound (s−1)<sup>−(d−p)/2</sup> still applies to the old departure factors outside the first lap. The seam correction retains the full cyclic product as its baseline in both cases. On a fixed graph, relaxing tail choices to be independent gives the product of the two respective bounds even when their edges overlap. This uses no independence of matched edges after the first lap.</p>
+<p>The sum over (a,b,p) of those products times the repeated-lap bound is U ≈ 1.01985319758. The pointwise identical-half term is N/P. The transferred expectation for the distinct part is at most W(N) = (17/16)F(N)[U+R(N)], in the notation of the anchored audit. Consequently clean connectivity has positive probability whenever</p>
+<p class="eq">N/P + W(N) &lt; (1−A/N)[f(M/N)+f(q*)].</p>
+<p>For the rounded three-image endpoint, charge N/P at the right end of each interval and all other terms at the left. On [N₀, 10<sup>30</sup>] the resulting margin is greater than 0.9065. On [10<sup>30</sup>, 1.20 × 10<sup>52</sup>] it is greater than 0.00317. The pooled-word theorem covers orders through N₀. The sharper cutoff in the original note is also valid. W is convex, since F and R have nonnegative reciprocal-power expansions. With k = 25M and u = N−M, the term f(M/N) = (1−k/u)² has first derivative at most 2k/u² and second derivative at most −2k/u³ on this domain. After multiplication by 1−A/N, the positive cross term is at most 4Ak/(N²u²), which is smaller than k/u³. The remaining second-derivative term from the multiplier is negative. The margin is therefore concave and stays positive between its two positive endpoints. The checker verifies the sign change at the successor of the original cutoff. <a href="HelfgottThreeConnectedCutoff.html">Original cutoff</a> · <a href="HelfgottAnchoredWindowAudit.html">Distinct and identical trace bounds</a> · <a href="HelfgottThreeImageWords.html">Pooled-word theorem</a></p>
+
+<h2>Later images and complete interval coverage</h2>
+<p>On a clean outcome the total deficit Σ[1−f(q)] is at most D₀ = 26Mq*. Indeed, 1−f(q) ≤ 52q and at most M/2 components contain short labels because each short piece has size at least two. Conditional on cleanliness the expected distinct score is at most V = W(N)/(1−A/N), since the score is nonnegative. The conditional mean count is at most N/P+V+D₀. For sizes b &lt; t = ⌊P/2⌋, the identical score is at most (t−1)/P per component. Summing the distinct score plus the deficit over these components bounds their conditional mean count by (V+D₀)/(1−(t−1)/P).</p>
+<p>For Q = Σ b/(b−1), charge at most 1+1/(t−1) per component and at most 1/(s−1) extra per component of size below t. The resulting density bound decreases with N and at 10<sup>100</sup> is at most 1/S₀ for S₀ = P−10<sup>7</sup>. Choose a supported clean history at or below that mean. Later merges preserve minimum size s and decrease Q. Thus the recurrence stays in the density range of the weighted estimate E[C′ | past] ≤ 1.07 + 1.063Nx<sup>26</sup>, where x = Q/N. The next law is independent of each supported past. <a href="HelfgottWeightedImageSchedule.html">Weighted conditional estimate</a></p>
+<p>Since Q′ ≤ (102/101)C′, an intermediate supported choice gives x′ ≤ max(H/N, Dx<sup>26</sup>) with H = 1000 and D = 43/40. The checker compares the affine and maximum bounds at their crossing, verifies that the plateau is stable, and verifies the final-round condition H<sup>26</sup>/N<sup>25</sup> ≤ 17/20. With j extra images including the final round, the increasing-order branch passes when N is at most ⌊(17/20)S₀<sup>26<sup>j</sup></sup>/D<sup>(26ʲ−26)/25</sup>⌋. At that bound the final expected component count is at most 1.97355, so some supported outcome is connected.</p>
+<p>The j = 1 recurrence gives about 1.18 × 10<sup>1355</sup>. The anchored audit's direct pointwise fourth-image boundary is about 1.22853776 × 10<sup>1355</sup> and certifies the four-image row. Its earlier fourth-image comparison covers [N₀, 10<sup>30</sup>] and [10<sup>30</sup>, 10<sup>100</sup>], and the pooled-word theorem covers smaller orders. Adding images preserves connectivity, so that coverage also gives the small-order part of the five- and six-image rows. The clean recurrence begins at 10<sup>100</sup> for both rows. <a href="HelfgottAnchoredWindowAudit.html">Four-image interval coverage</a></p>
+</main></body>
+</html>

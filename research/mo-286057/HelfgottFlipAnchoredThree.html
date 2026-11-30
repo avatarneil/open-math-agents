@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A packet criterion for an anchored three-matching giant</title>
+<style>
+body{font:17px/1.55 Georgia,serif;color:#202026;max-width:54rem;margin:2rem auto;padding:0 1rem}
+h1,h2{line-height:1.2} .math{display:block;padding:.65rem 1rem;background:#f2f4f6;overflow:auto}
+</style>
+<main>
+<h1>A packet criterion for an anchored three-matching giant</h1>
+<p>Four-port packets turn candidate separator cuts into partial assignments of independent ternary variables. A local-lemma bound can rule out many such cuts with a small prescribed-edge budget. The unused moments bound the chance that any other cut survives, with a correction that depends only on its overlap with the local-lemma constraints. This gives a sufficient condition for Helfgott’s anchored three-matching problem under the bounded-tuple hypothesis.</p>
+
+<h2>Model and reduction</h2>
+<p>Write <var>N</var> for the number of ports, <var>H</var> for the fixed perfect matching, and <var>B</var>, <var>C</var> for the independent images. Strength <var>k</var> with error ε implies that the chance of any prescribed partial matching of <var>j</var> ≤ <var>h</var> = ⌊<var>k</var>/2⌋ edges lies within a factor 1 ± ε of its uniform probability. Sum the tuple probabilities over the disjoint assignments of oriented source edges to the target edges. Fix any positive-probability value of <var>B</var>. The law of <var>C</var> retains these bounds.</p>
+<p>Contract each <var>H</var>-pair. The components of the projected <var>B</var> ∪ <var>C</var> are the components of <var>H</var> ∪ <var>B</var> ∪ <var>C</var> with their sizes halved. Within one projected component, any <var>H</var>-pair whose ports lie in different alternating cycles of <var>B</var> ∪ <var>C</var> can be flipped in <var>C</var> to merge those cycles. Repeat until there is a single alternating cycle above each projected component. This is the descent in <a href="HelfgottBlockSwitch.lean">HelfgottBlockSwitch.lean</a> applied component by component. A flip-closed support therefore transfers a positive anchored giant to a positive two-image giant. Alternatively, one can add a uniformly random independent flip vector to <var>C</var> before drawing the two-image union. This symmetrization preserves admissibility, since it mixes left translates of the permutation law. The flips leave the projected components unchanged.</p>
+<p>It suffices to eliminate every union <var>S</var> of components of <var>H</var> ∪ <var>B</var> with 0.1<var>N</var> ≤ |<var>S</var>| ≤ 0.5<var>N</var> as a <var>C</var>-closed cut. A component larger than half but at most 0.9<var>N</var> has a complement in this interval. If every component is at most half, either one is in the interval or accumulating components smaller than 0.1<var>N</var> first crosses 0.1<var>N</var> below 0.2<var>N</var>.</p>
+
+<h2>Criterion</h2>
+<p>Choose <var>t</var> disjoint four-port packets with 2<var>t</var> ≤ <var>h</var>. Require each packet to be matched internally by <var>C</var>. Its three possible pairings give a word in {0,1,2}<sup><var>t</var></sup>. In the uniform reference law conditioned on this requirement, the word is uniform product and the remaining <var>M</var> = <var>N</var> − 4<var>t</var> ports carry an independent uniform matching.</p>
+<p>A cut splitting a packet 1/3 or 3/1 is eliminated. A cut splitting a packet 2/2 pins that packet to the unique pairing that stays on both sides. A monochromatic packet imposes no constraint. Thus each remaining cut <var>S</var> has an event <var>A</var><sub>S</sub> with probability <var>p</var><sub>S</sub> = 3<sup>−<var>r</var><sub>S</sub></sup>, where <var>r</var><sub>S</sub> is its number of pinned packets.</p>
+<p>Choose a family <var>F</var> of distinct signatures to forbid. One forbidden signature handles all cuts sharing it. For each <var>i</var> ∈ <var>F</var>, let Γ(<var>i</var>) consist of other signatures in <var>F</var> sharing any pinned packet with it. Suppose there exist 0 ≤ <var>x</var><sub>i</sub> &lt; 1 satisfying</p>
+<div class="math">p<sub>i</sub> ≤ x<sub>i</sub> ∏<sub>j ∈ Γ(i)</sub>(1 − x<sub>j</sub>).</div>
+<p>For every remaining candidate cut <var>S</var>, let Γ<sub>F</sub>(<var>S</var>) denote the forbidden signatures sharing any pinned packet, and let <var>a</var><sub>S</sub> be the smaller residual side size. An odd residual side makes closure impossible, and its term is zero. For an even side, set <var>d</var><sub>S</sub> = min(<var>h</var> − 2<var>t</var>, <var>a</var><sub>S</sub>/2) and define</p>
+<div class="math">
+R<sub>S</sub> = ∏<sub>0 ≤ i &lt; d<sub>S</sub></sub> (a<sub>S</sub> − 2i − 1)/(M − 2i − 1),
+&nbsp; U<sub>S</sub> = min(1, p<sub>S</sub> / ∏<sub>j ∈ Γ<sub>F</sub>(S)</sub>(1 − x<sub>j</sub>)).
+</div>
+<p>Use an empty product of one. With κ = (1 + ε)/(1 − ε), the sufficient condition is</p>
+<div class="math">κ ∑<sub>remaining S</sub> R<sub>S</sub> U<sub>S</sub> &lt; 1.</div>
+<p>This yields the following lower bound on the probability of an anchored giant conditional on the chosen <var>B</var>:</p>
+<div class="math">
+[3<sup>t</sup> / ∏<sub>0 ≤ i &lt; 2t</sub>(N − 2i − 1)] · (1 − ε) · ∏<sub>j ∈ F</sub>(1 − x<sub>j</sub>)
+· [1 − κ ∑<sub>remaining S</sub> R<sub>S</sub> U<sub>S</sub>].
+</div>
+
+<h2>Proof of the bound</h2>
+<p>In the product word law let <var>G</var> be avoidance of <var>F</var>. The local-lemma induction gives Pr(<var>A</var><sub>i</sub> | avoiding <var>T</var>) ≤ <var>x</var><sub>i</sub> for every <var>T</var> ⊆ <var>F</var> excluding <var>i</var>. For the induction split <var>T</var> into neighbors and nonneighbors of <var>i</var>. The numerator after conditioning on avoidance of the nonneighbors is at most <var>p</var><sub>i</sub> by disjoint-variable independence. The denominator, avoidance of the neighbors given avoidance of the nonneighbors, is at least the product of 1 − <var>x</var><sub>j</sub> over those neighbors by the chain rule and induction. If there are no neighbors, use independence directly. Consequently Pr(<var>G</var>) ≥ ∏(1 − <var>x</var><sub>j</sub>). The same numerator and denominator calculation for an outside signature gives Pr(<var>A</var><sub>S</sub> | <var>G</var>) ≤ <var>U</var><sub>S</sub>.</p>
+<p>Each word fixes 2<var>t</var> matching edges and has the same unconditional uniform mass <var>b</var> = 1/∏(N − 2i − 1) over 0 ≤ <var>i</var> &lt; 2<var>t</var>. Its true mass is at least (1 − ε)<var>b</var>. For a compatible word, let <var>X</var> be the number of <var>C</var>-edges internal to the smaller residual side. Cut closure forces <var>X</var> = <var>a</var><sub>S</sub>/2. Multiply the indicator of this word by the number of <var>d</var><sub>S</sub>-edge subsets of those internal edges, then divide by the number of <var>d</var><sub>S</sub>-subsets of <var>a</var><sub>S</sub>/2 edges. This is a pointwise upper bound for the indicator of word plus cut closure. Its expansion uses at most 2<var>t</var> + <var>d</var><sub>S</sub> edges per term, so its expectation is at most (1 + ε) times its uniform expectation. In the uniform law the expectation is <var>b R</var><sub>S</sub>, by counting the partial matchings on the smaller side and dividing by the number of edge subsets. Thus a union bound over remaining cuts, summed only over words in <var>G</var>, costs at most (1 + ε)<var>b</var>·3<sup>t</sup>·Pr(<var>G</var>)∑<var>R</var><sub>S</sub><var>U</var><sub>S</sub>. Subtract this from the lower bound (1 − ε)<var>b</var>·3<sup>t</sup>·Pr(<var>G</var>) and apply the product bound on Pr(<var>G</var>).</p>
+
+<h2>Example and scope</h2>
+<p>Arrange twelve groups around a cycle with two shared packets between each pair of neighbors. Use distinct packets for the twelve overlaps. Each group contains four packets and the total is 24. Forbid seven distinct fully pinned words on each group. There are 84 signatures with individual probabilities 1/81, so their union bound is 84/81 &gt; 1. Each signature has at most 20 neighbors. The local-lemma inequality holds at <var>x</var> = 1/21 because (1/21)(20/21)<sup>20</sup> &gt; 1/81. Each signature can represent arbitrarily many cuts sharing its restriction to the packets.</p>
+<p>At strength 100 these packets leave two residual moments. If <var>M</var> ≥ 6, every cut with a nonempty smaller residual side has <var>R</var><sub>S</sub> &lt; 1/4. For size two use 1/(<var>M</var> − 1), and for larger even sizes both factors are strictly less than 1/2. Thus up to three such residual cuts are permitted for κ ≤ 4/3, even using the crude bound <var>U</var><sub>S</sub> ≤ 1. Cuts with an empty residual side have <var>R</var><sub>S</sub> = 1 and still need a signature bound.</p>
+<p>This example tests the signature calculation. The theorem requires control of every candidate separator after choosing <var>B</var>, including cuts with no pinned packets. There is no general argument here that arbitrary admissible laws admit a good <var>B</var> and packet selection. The resulting sufficient condition concerns the anchored problem, which is a sufficient route to part (b) by conditioning on the first image. <a href="https://mathoverflow.net/questions/286057">Helfgott’s original question</a>.</p>
+</main>
+</html>

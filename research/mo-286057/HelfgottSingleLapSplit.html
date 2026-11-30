@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First-split normalization of the third-image trace</title>
+<style>
+body{max-width:80ch;margin:2rem auto;padding:0 1rem;color:#23333b;font:1.04rem/1.6 system-ui}
+h1,h2{line-height:1.2}a{color:#075978}.eq{background:#eef4f7;padding:.7rem .9rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.35rem .55rem;border-bottom:1px solid #bccacc}
+@media print {body{margin:0;max-width:none}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>First-split normalization of the third-image trace</h1>
+<p>The relaxed single-lap contribution is at most one before tuple transfer. The remaining distinct rank-one contribution is below 2.5 × 10<sup>−48</sup> at the audited piece sizes. With the same startup and short-neighborhood bounds, the three-image full-connectivity certificate now gives probability greater than 0.03994 through 1.18 × 10<sup>52</sup> on the final interval, up from 0.00158. Positive probability extends through 1.2384674327935 × 10<sup>52</sup>. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">MO 286057(b)</a> · <a href="HelfgottSingleLapSplit.py">Exact arithmetic checker</a></p>
+</header>
+
+<section>
+<h2>Which rank-one pairs have independent tails?</h2>
+<p>Use the killed 50-edge half-walks of the anchored audit. The old pieces have sizes 102 through 203 when good, and the fresh pieces have size two or three. Conditional on the first two images, the random third relabeling matches old and fresh ports. The ordered trace pair uses the first half forward and the second in reverse. Form its minimal quotient by identifying closed-word corners forced equal by repeated physical edge symbols. Parallel edges are allowed. Charge identical halves pointwise as in the audit. <a href="HelfgottAnchoredWindowAudit.html">Anchored-window audit</a></p>
+<p>For distinct halves, remove the maximal common prefix and suffix, of lengths <var>a</var> and <var>b</var>. Their remaining lengths are equal and positive. Their cyclic concatenation has no immediate reversal, including at either seam. In a rank-one quotient this core is a positive number of laps around the unique cycle. For one lap, the seams are distinct and antipodal, even for a cycle of two parallel edges.</p>
+<p>Read either removed tail outwards from its seam. Its first edge excludes both core edges there by nonreversal in the two halves. It therefore enters a tree attached to the unique cycle. The rest is nonreversing, so the tail is simple and cannot return to the core or use a core edge. Two such trees at distinct cycle vertices are disjoint. Thus no single-lap pair needs an abstract overlap or core-reuse correction. In a realized graph, distinct abstract vertices can use the same block with disjoint ports, and that possibility remains in the relaxed embedding sum.</p>
+</section>
+
+<section>
+<h2>Local port factors are first-split probabilities</h2>
+<p>Fix <var>a</var>, <var>b</var> with <var>a</var>+<var>b</var> ≤ 49. A single-lap pattern has cycle length 100−2(<var>a</var>+<var>b</var>), with seams fixed half a cycle apart. Once the cycle is oriented from the first seam in the first half's direction, and the two tails are ordered outward, the positions of all edge symbols are determined. Each ordered assignment of ports to the pattern specifies the two halves. This includes the two orientations through their ordered ports.</p>
+<p>With <var>e</var> distinct edges, the uniform bijection gives each injective port prescription probability 1/(<var>N</var>)<sub><var>e</var></sub>, where the denominator is a falling factorial. Factor out <var>N</var><sup><var>e</var></sup>/(<var>N</var>)<sub><var>e</var></sub> ≤ <var>F</var>(<var>N</var>) and drop the requirement of distinct ports across abstract vertices on each side. Keep distinct ports at each individual vertex. The orderings assigned to the incident edge symbols give (<var>D</var>)<sub><var>r</var></sub> choices at a block of degree <var>D</var> for a vertex of abstract degree <var>r</var>. Allocate the normalization <var>N</var><sup>−<var>e</var></sup> as one factor 1/<var>N</var> per abstract vertex, since a connected rank-one graph has as many vertices as edges. Thus the degree multiplier <var>D</var>/<var>N</var> at each vertex is the empirical size-biased law on its own side. Independence here is a consequence of factorization of the relaxed sum.</p>
+<table>
+<thead><tr><th>Abstract vertex</th><th>Ordered ports</th><th>Walk denominators</th><th>Factor after extracting <var>D</var></th></tr></thead>
+<tbody>
+<tr><td>Cycle vertex away from seams</td><td><var>D</var>(<var>D</var>−1)</td><td><var>D</var>−1</td><td>1</td></tr>
+<tr><td>Seam with zero tail, on the old side</td><td><var>D</var>(<var>D</var>−1)</td><td><var>D</var></td><td>1−1/<var>D</var></td></tr>
+<tr><td>Seam with positive tail</td><td><var>D</var>(<var>D</var>−1)(<var>D</var>−2)</td><td>(<var>D</var>−1)<sup>2</sup></td><td>1−1/(<var>D</var>−1)</td></tr>
+<tr><td>Internal tail vertex</td><td><var>D</var>(<var>D</var>−1)</td><td>(<var>D</var>−1)<sup>2</sup></td><td>1/(<var>D</var>−1)</td></tr>
+<tr><td>Outer endpoint of positive tail, on the old side</td><td><var>D</var></td><td><var>D</var></td><td>1/<var>D</var></td></tr>
+</tbody>
+</table>
+<p>Each old vertex also carries the indicator that its piece is good. The single root denominator at an outer endpoint arises because one walk starts there in the trace product and the other ends there.</p>
+<p>Now read a tail from its old outer endpoint toward the seam. Generate degrees on a common path independently from the size-biased laws, alternating sides. Given the degrees, let two walks make independent uniform choices. At the root their chance of matching is 1/<var>D</var>. At each subsequent common vertex it is 1/(<var>D</var>−1), since both exclude the arriving edge. Write <var>c</var><sub><var>k</var></sub> for the probability that the first split is just after <var>k</var> matching edges, with every old vertex through the split good. This is exactly the tail factor in the table, including the zero-tail factor. Equivalently, if <var>S</var><sub><var>k</var></sub> is the probability that the pair matches its first <var>k</var> edges and that the old degrees before the <var>k</var>th arrival are good, then <var>S</var><sub><var>k</var></sub>−<var>S</var><sub><var>k</var>+1</sub> pays for the split plus killing at that arrival. Use <var>S</var><sub>0</sub>=1. The split events alone give Σ<sub><var>k</var>≥0</sub> <var>c</var><sub><var>k</var></sub> ≤ 1. Without killing this sum is one, since each old internal vertex has matching probability at most 1/101 when all old pieces are good.</p>
+<p>Dropping good-piece indicators on the cycle away from the seams only increases the bound. The two tail factors use disjoint abstract vertices including their respective seams. The resulting contribution at fixed lengths is at most <var>c</var><sub><var>a</var></sub><var>c</var><sub><var>b</var></sub>. Parity is built in by starting each tail at its old endpoint. The degree laws are the same for every pair of lengths, although changing the lengths changes the cycle. Hence</p>
+<p class="eq">Σ<sub><var>a</var>,<var>b</var>≥0, <var>a</var>+<var>b</var>≤49</sub> <var>c</var><sub><var>a</var></sub><var>c</var><sub><var>b</var></sub> ≤ (Σ<sub><var>k</var>≥0</sub> <var>c</var><sub><var>k</var></sub>)² ≤ 1.</p>
+</section>
+
+<section>
+<h2>Repeated laps and coincident seams</h2>
+<p>For core length <var>d</var> and lap length <var>p</var>, the second seam occurs at offset <var>d</var>/2 modulo <var>p</var>. The seams coincide exactly for even winding. In that case, the outward tails can share a tree path, including a common endpoint or one tail contained in the other. The product of independent size-biased tail factors is justified only for the disjoint single-lap patterns. The repeated-lap estimate instead fixes the realized oriented first lap and sums each outward tail separately on that same graph. At a coincident seam each tail uses its own junction occurrence. Allowing the Cartesian product of admissible tail choices bounds the sum with any required interactions. A tail still cannot use a core edge in the rank-one quotient because its first edge enters an attached tree.</p>
+<p>For the fixed-lap bound, set <var>v</var><sub>0</sub> = 202/203. For <var>k</var> ≥ 1, set <var>v</var><sub><var>k</var></sub> = <var>j</var><sub><var>k</var></sub>/[102·101<sup>⌊(<var>k</var>−1)/2⌋</sup>], with <var>j</var><sub><var>k</var></sub> = 1/2 for odd <var>k</var> and 201/202 for even <var>k</var>. To see this bound, divide each junction's full-walk factors by its cyclic factor. The resulting outward nonreversing tail has initial mass at most (<var>D</var>−2)/(<var>D</var>−1) and later transition mass at most one per step. Its unused factors cost 1/102 at the old endpoint and at most 1/101 per internal old vertex. A zero tail has ratio (<var>D</var>−1)/<var>D</var>. Each extra lap costs at most 101<sup>−<var>p</var>/2</sup>. The uniform expectation for the oriented first lap is at most <var>F</var>(<var>N</var>). The tuple cap κ = 17/16 transfers the full distinct-pair expectation once because the complete pair uses at most 100 assignments. <a href="HelfgottThreeConnectedCutoff.html">Fixed-lap tail bounds</a></p>
+<p class="eq"><var>C</var><sub>repeat</sub> = Σ<sub><var>p</var> even, 2 ≤ <var>p</var> ≤ 50</sub> Σ<sub>2<var>p</var> ≤ <var>d</var> ≤ 100, <var>p</var> | <var>d</var></sub> 101<sup>−(<var>d</var>−<var>p</var>)/2</sup> Σ<sub><var>a</var>+<var>b</var>=(100−<var>d</var>)/2</sub> <var>v</var><sub><var>a</var></sub><var>v</var><sub><var>b</var></sub> &lt; 2.5 × 10<sup>−48</sup>.</p>
+<p>The rational sum is approximately 2.47512 × 10<sup>−48</sup>. The final conditional upper bound is E <var>Z</var> ≤ <var>N</var>/<var>P</var> + κ <var>F</var>(<var>N</var>)[1+<var>C</var><sub>repeat</sub>+<var>R</var>(<var>N</var>)], with <var>P</var> = 102²·101<sup>24</sup> and the existing higher-rank term <var>R</var>. No cancellation between trace terms is needed.</p>
+</section>
+
+<section>
+<h2>Three-image finite confidence</h2>
+<p>The two-generation certificate with 33,000 short labels and local failure probability at most 10<sup>19</sup>/<var>N</var> moves from 1.2041978037642 × 10<sup>52</sup> to 1.2320636808923 × 10<sup>52</sup>. Its strict trace margin at 1.18 × 10<sup>52</sup> rises from 0.0183173 to 0.0394113. The previous concavity argument applies with the new trace constant. <a href="HelfgottThreeConnectedCutoff.html">Two-generation comparison</a></p>
+<p>For unconditional confidence, retain the deeper replay calculation, its pointwise trace baseline on all outcomes, and the same startup cap of 330,000. The table compares certified lower bounds over entire intervals. Below 5.83 × 10<sup>23</sup>, the earlier certificates give probability greater than 7 × 10<sup>−6</sup>. <a href="HelfgottDeepShortNeighborhood.html">Startup, replay and earlier intervals</a></p>
+<table>
+<thead><tr><th>Order interval</th><th>Depth</th><th>Prior bound exceeds</th><th>New bound exceeds</th></tr></thead>
+<tbody>
+<tr><td>5.83 × 10<sup>23</sup> to 10<sup>40</sup></td><td>3</td><td>0.8012</td><td>0.8395</td></tr>
+<tr><td>10<sup>40</sup> to 10<sup>50</sup></td><td>5</td><td>0.8008</td><td>0.8392</td></tr>
+<tr><td>10<sup>50</sup> to 1.18 × 10<sup>52</sup></td><td>8</td><td>0.00158</td><td>0.03994</td></tr>
+<tr><td>10<sup>50</sup> to 1.20 × 10<sup>52</sup></td><td>8</td><td>—</td><td>0.02627</td></tr>
+</tbody>
+</table>
+<p>For positivity, the depth-eight calculation with cap 33,000 moves from 1.1823235218757 × 10<sup>52</sup> to the strict integer endpoint <strong>12384674327935282742651643888419214967846158266441071</strong>. The bounds apply to the union of arbitrary isolate-free source graphs under independent relabelings with the stated upper tuple cap, with one source optionally fixed.</p>
+</section>
+</main></body>
+</html>

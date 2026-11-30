@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott (b) startup collision audit</title>
+<style>
+body { max-width: 78ch; margin: 2.5rem auto; padding: 0 1rem; color: #202e37; font: 1rem/1.6 system-ui, sans-serif; }
+h1, h2 { line-height: 1.2; }
+a { color: #075978; }
+.eq, .summary { background: #edf4f7; padding: .65rem .9rem; overflow-wrap: anywhere; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { text-align: left; margin-bottom: .4rem; }
+td, th { text-align: left; padding: .4rem .55rem; border-bottom: 1px solid #b9c9cf; }
+@media print { body { margin: 0 auto; } table { break-inside: avoid; } }
+</style>
+</head>
+<body><main>
+<h1>Helfgott (b) startup collision audit</h1>
+<p class="summary">The proposed startup bound is valid under the 100-tuple upper law. With the supplied third-image trace estimate it gives three-image connectivity with probability above 90% through 2.1 × 10<sup>50</sup> on the audited intervals, and positive probability through 1.20 × 10<sup>52</sup>. A different query order lowers the startup expectation bound from approximately 318.75 to 159.375.</p>
+
+<h2>Startup with at most 100 assignments</h2>
+<p>Fix the first refined partition and view the relabeling of the second as a bijection of the N stubs on each side. Each cell has degree two or three. For a fixed label, root the exploration at its first-side cell. Query an unmatched stub of a discovered vertex, stopping upon exhaustion or at 100 queries. A collision means the mate belongs to a discovered cell. Every transcript specifies distinct forward assignments even when some queries use the inverse. The deterministic query rule and stopping rule make terminal transcripts disjoint. Their union therefore transfers from the uniform law with one factor κ = 17/16. The transfer applies to the observable collision events used below, which cover the event that the label belongs to a short component.</p>
+<p>In a component with e edges, v vertices and t triples, the degree sum gives e = v + t/2. Its total collision count on exhaustion is e−v+1 = 1+t/2. If e ≤ 101 and t = 0, the component is an even cycle and e ≤ 100. If t ≥ 2, at least one collision occurs by query 100, since the search can leave at most one edge unexposed. If t ≥ 4, at least two collisions occur by query 100 for the same reason. Thus each short component either shows two collisions within the budget or shows a first collision with at most two triples discovered. This argument works from every root, including roots off all cycles.</p>
+<p>At each of the first 100 queries there are at most 100 discovered vertices, so 303 bounds the number of candidate target stubs at such vertices. The uniform conditional probability of collision is at most p = 303/(N−99). For any specified pair of query times, use this conditional bound at the later query, then at the earlier one, to obtain probability at most p². Queries beyond exhaustion have collision probability zero.</p>
+<p>Before the first collision the number of open stubs is 2 plus the number of discovered triples. The root has this count initially, and each discovery changes it by the new degree minus two. With at most two triples discovered, the count is at most four, including the source stub. The first-collision hazard at such a query is at most 3/(N−99). Summing over times, applying the tuple upper bound, and summing over the N root labels bounds the expected short mass M.</p>
+<p class="eq">E M ≤ κN [300/(N−99) + 4950(303/(N−99))²] = μ(N).</p>
+<p>The expression decreases for N ≥ N₀ = 583 × 10<sup>21</sup> and is below 318.750001 there.</p>
+
+<h2>Trunk and final-edge test</h2>
+<p>Take a 97-edge trunk with vertices numbered 0 through 97, attach a two-parallel-edge cycle at each end, and root at vertex 48. The two endpoints of the trunk are the only triples. This is a bipartite 101-edge component with cycle rank two, and its root lies on neither cycle. Breadth-first search, processing the trunk edges in numerical order before the added cycle edges, collides at queries 98 and 101. The first 100 queries suffice for the first-collision alternative. In fact the last query in any exhaustive exploration of these components must collide. Discovering a new vertex on the final query would leave an open stub by minimum degree two.</p>
+
+<h2>Sharper bound within the tuple budget</h2>
+<p>At each step choose an open source stub on the side with more open stubs, breaking ties and ordering the stubs deterministically. The conditional uniform hazard of a first collision with at most two discovered triples is bounded by the smaller open-stub count divided by N−99. Stop counting this hazard after a collision, after discovering a third triple, or at exhaustion. Its numerator is at most two and can equal two only with counts (2,2). A fresh degree-two discovery from (2,2) changes the counts to (1,3) or (3,1), since it uses the source stub and adds one open stub on the target side. A triple discovery from that state ends eligibility. Thus numerator-two queries cannot be consecutive before the hazard stops. Over 100 queries, the numerator sum is at most 100 + 50 = 150 on every transcript, counting zero at ineligible queries. The probability of an eligible first collision is the expected sum of its conditional hazards, hence at most 150/(N−99). The two-collision estimate and transcript transfer are unchanged.</p>
+<p class="eq">E M ≤ κN [150/(N−99) + 4950(303/(N−99))²] &lt; 159.375001 for N ≥ N₀.</p>
+<p>Under full uniformity, a 101-query exploration permits an additional improvement. A component with triples then requires two collisions, and before any query the total open stubs are at most 103, including the source. For a first collision before any triple has appeared, the discovered tree is a path, with one target available only at even queries. A triple-free component closes by query 100. This gives the uniform probability envelope 50/(N−99) + 5050(102/(N−100))². Its leading constant after multiplication by κN is 53.125. Transferring the two-collision term by the cylinder argument would require a 101-tuple upper law, so the audited weak-law intervals use only the 100-query bounds.</p>
+
+<h2>Connectivity probability across the intervals</h2>
+<p>Write A for the clean third-image event and D for disconnection. For each supported startup history with M ≤ B, independence preserves the third relabeling law. The two-generation estimate gives P(A) ≥ 1−δ(N,B), where L = 101B and δ(N,B) = κ·8(B+8·203)[L+binom(L,2)]/(N−7). Put q<sub>*</sub> = 1/10,303 and f(q) = [(1−26q)/(1−q)]². The smallest component short fraction is at most B/N by weighted averaging, while every component on A has short fraction at most q<sub>*</sub>. The normalized score Z is nonnegative and therefore satisfies E Z ≥ f(B/N)P(A) + f(q<sub>*</sub>)P(A∩D), all conditional on the fixed startup history. Subtract P(A∩D) from P(A) to obtain the bound for clean connectivity.</p>
+<p class="eq">P(A∩Dᶜ) ≥ (1−δ(N,B))[1+f(B/N)/f(q<sub>*</sub>)] − E Z/f(q<sub>*</sub>).</p>
+<p>Use the audited upper bound E Z ≤ N/P + κF(N)[U+R(N)], with P = 102²·101<sup>24</sup>, F(N) = N/(N−4950) and the improved unicyclic sum U. On an interval [a,b], bound N/P by b/P and the decreasing F, R, and δ at a. The function f(B/N) increases on these intervals, so use a there as well. Finally multiply the positive conditional bound by 1−μ(a)/B, from Markov's inequality. This certifies a probability over both independent relabelings. <a href="HelfgottShortMassWashoutAudit.html">Two-generation collision estimate</a> · <a href="HelfgottThreeConnectedCutoff.html">Normalized score and trace envelope</a></p>
+
+<div class="table-wrap">
+<table>
+<caption>Uniform lower bounds over each interval, rounded down</caption>
+<thead><tr><th scope="col">Order interval</th><th scope="col">B</th><th scope="col">Given startup</th><th scope="col">Unconditional</th><th scope="col">Sharper startup, unconditional</th></tr></thead>
+<tbody>
+<tr><td>[583 × 10<sup>21</sup>, 10<sup>30</sup>]</td><td>125,000</td><td>0.910666</td><td>0.908344</td><td>0.909505</td></tr>
+<tr><td>[10<sup>30</sup>, 10<sup>40</sup>]</td><td>1,000,000</td><td>0.915998</td><td>0.915706</td><td>0.915852</td></tr>
+<tr><td>[10<sup>40</sup>, 2.1 × 10<sup>50</sup>]</td><td>100,000,000</td><td>0.900024</td><td>0.900021</td><td>0.900023</td></tr>
+<tr><td>[2.1 × 10<sup>50</sup>, 1.20 × 10<sup>52</sup>]</td><td>100,000,000</td><td>0.00319314</td><td>0.00319313</td><td>0.00319314</td></tr>
+</tbody>
+</table>
+</div>
+<p>The numerical certificate uses exact rational arithmetic and includes the breadth-first search example. <a href="HelfgottStartupCollisionAudit.py">Audit checker</a></p>
+</main></body>
+</html>

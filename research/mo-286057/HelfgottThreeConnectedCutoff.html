@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three-image connectivity from clean short-piece neighborhoods</title>
+<style>
+body { max-width: 76ch; margin: 2.5rem auto; padding: 0 1rem; color: #26313a; font: 1.07rem/1.6 system-ui; }
+h1, h2 { line-height: 1.18; }
+a { color: #075978; }
+.eq { background: #eef4f7; padding: .65rem .9rem; overflow-wrap: anywhere; }
+</style>
+</head>
+<body><main>
+<h1>Three-image connectivity from clean short-piece neighborhoods</h1>
+<p>Assume the two-image history has at most 33,000 short labels and the third image has probability at most 10<sup>19</sup>/N of violating the local cleanliness condition. Under these assumptions, three images give full connectivity with positive probability through <strong>12041978037642310595766906798611707125272288399277920</strong> labels. At 1.18 × 10<sup>52</sup>, the sharpened trace inequality has margin greater than 0.01831. The supplied component score and the original unicyclic bound reach approximately 1.1690 × 10<sup>52</sup>. The upper bounds on short mass and the local bad event are inputs to this calculation. The pooled-word theorem covers orders up to 583 × 10<sup>21</sup>. <a href="HelfgottThreeImageWords.html">Earlier connectivity range</a> · <a href="HelfgottThreeConnectedCutoff.py">Exact arithmetic checker</a></p>
+
+<h2>Score on a disconnected outcome</h2>
+<p>Put s = 102, P = s²(s−1)<sup>24</sup>, M = 33,000 and q<sub>*</sub> = 1/(1+s(s−1)). Split good old blocks into pieces of sizes s through 2s−1. Let Z be the score for pairs of surviving half-walks, so a half-walk contributes only if all 26 old visits are to good pieces. In an actual component of size b with short-label fraction q, stationarity bounds the surviving mass from size-biased roots by at least b(1−26q), with root weights measured in labels. The symmetric conjugate of the killed kernel is supported on good pieces. Test its Rayleigh quotient using the square roots of their sizes, normalized by the square root of b(1−q). The component's score is at least f(q) = [(1−26q)/(1−q)]² on the clean event.</p>
+<p>Every component on that event has q ≤ q<sub>*</sub>. At least one has q ≤ M/N, since the fractions average with weights b/N. If disconnected, its score and the score of any other component therefore give Z ≥ f(M/N)+f(q<sub>*</sub>). This uses only the portion of the unkilled trace in which both halves avoid short pieces. The paths that meet short pieces can be discarded.</p>
+
+<h2>Common-tail improvement</h2>
+<p>The pointwise identical-half bound is N/P. For the unicyclic distinct pairs, use the oriented first lap and backwards tail sum from the anchored-window audit. A positive-length tail at a junction of degree d starts with at most d−2 eligible edges, each of weight 1/(d−1). An odd-length tail has a fresh junction of degree two or three, giving a factor at most 1/2. A positive even-length tail has a good old junction of degree at most 203, giving at most 201/202. A zero-length tail replaces a cyclic departure by a root factor at an old junction, giving at most 202/203. These factors multiply the audited tail weights before averaging the lap. The improved sum U is approximately 1.01985319758. Higher-rank bounds carry over by discarding terms with short visits. <a href="HelfgottAnchoredWindowAudit.html">Anchored-window audit</a></p>
+<p class="eq">N/P + (17/16) F(N)[U+R(N)] &lt; [1−10<sup>19</sup>/N][f(M/N)+f(q<sub>*</sub>)]</p>
+<p>This inequality suffices for positive probability of a clean connected outcome. The difference of the right and left sides is concave for N ≥ 583 × 10<sup>21</sup>. On the left, the reciprocal powers and F(N) have a positive expansion in reciprocal powers of N. On the right, write f(M/N) = (1−25M/(N−M))². Its first derivative is at most 50M/(N−M)², and its second derivative is at most −50M/(N−M)³ on this domain. With A = 10<sup>19</sup>, the negative second-derivative term after multiplication by 1−A/N dominates the positive cross term, since 1−A/N ≥ 1/2 and 100A/N &lt; 25. The checker verifies strict positivity at the lower endpoint and at the reported cutoff, and failure at the successor.</p>
+
+<h2>Conditional recurrence after the third image</h2>
+<p>On the clean event all actual components have at least s labels. Any component with a short piece has at least two short labels, so at most M/2 components can have a score deficit relative to one. Each deficit is at most 52q<sub>*</sub> by the survival bound. Put D<sub>0</sub> = 26Mq<sub>*</sub>. Conditional on the clean event, the expected distinct score is at most (17/16)F(N)[U+R(N)]/(1−A/N). Call this bound V. The mean count is at most N/P+V+D<sub>0</sub>. A component of size below t has identical score at most (t−1)/P, so the mean count below t is at most (V+D<sub>0</sub>)/[1−(t−1)/P].</p>
+<p>With t = ⌊P/2⌋, charge a weight of 1+1/(t−1) per component and at most 1/(s−1) more per component below t. At N ≥ 10<sup>100</sup> the resulting expected weighted density is at most 1/S for S = P−10<sup>7</sup>. Select a supported history attaining that bound on the clean event. Every later merge preserves the minimum size s, so the next weighted count Q′ satisfies Q′ ≤ (102/101)C′. In the existing conditional estimate E[C′ | past] ≤ 1.07 + 1.063Nx<sup>26</sup>, this replaces the factor 2 in the intermediate density update by 102/101. Conditioning on a supported history leaves the next relabeling law independent. <a href="HelfgottWeightedImageSchedule.html">Weighted schedule</a></p>
+<p>With H = 1000 and D = 43/40, the density update is at most max(H/N,Dx<sup>26</sup>). With j positive and j extra images after the three-image history, the existing final allowance certifies N ≤ ⌊(17/20)S<sup>26ʲ</sup>/D<sup>(26ʲ−26)/25</sup>⌋. For five and six total images, the base-ten logarithms of the resulting thresholds are approximately 35232.8502 and 916055.0531. Earlier four-image bounds fill the interval below 10<sup>100</sup>. The direct four-image anchored bound is stronger at four images than the threshold from the common final allowance. <a href="HelfgottAnchoredWindowAudit.html">Direct four-image bound</a></p>
+</main></body>
+</html>
