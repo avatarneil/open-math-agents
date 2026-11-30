@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finite entrance load and 50-edge bridges</title>
+<style>
+body{max-width:52rem;margin:2rem auto;padding:0 1rem;font:1.05rem/1.55 Georgia,serif;color:#202b35}
+h1,h2{line-height:1.2}h2{margin-top:1.8rem}.eq{background:#eef3f7;padding:.5rem .8rem;overflow-wrap:anywhere}
+table{border-collapse:collapse}th,td{text-align:left;padding:.35rem .6rem;border-bottom:1px solid #b8c5ce}
+a{color:#245477}@media print{body{margin:0}h2{break-after:avoid}}
+</style>
+</head>
+<body><main>
+<h1>Finite entrance load and 50-edge bridges</h1>
+<p>The finite-load giant certificate and the short-depth obstruction both check out. Reversing the entrance count extends the asymmetric equal-cell construction to 50-edge bridges, with a strict giant floor of <strong>16.06% under upper-only caps and 90.65% under two-sided caps</strong> at five-edge load 1024. At load 16 the two-sided floor is 30.39%. These bounds hold for every pair of independent capped laws on the specified sources, so they imply a giant witness in every such Cartesian support. <a href="HelfgottLongEntranceGiant.html">Long entrance certificate</a> · <a href="HelfgottSparseContactObstruction.html">Sparse contact obstruction</a> · <a href="HelfgottSymmetricThinAudit.html">Symmetric reversal</a></p>
+
+<h2>Finite-load checks</h2>
+<ul>
+<li><strong>Entrance diagonal.</strong> Define λ<sub>C</sub> as the count of valid ordered records divided by the falling factorial (N)<sub>h</sub>. Its stated asymptotic is uniform in the root. A full overlap fixes the simple incidence path and its starting cell, hence the record. For the normalized count X, the diagonal is exactly E[X]/λ<sub>C</sub> under the actual law, even at constant load. Only under the uniform law does it equal 1/λ<sub>C</sub>. Every proper compatible overlap vanishes uniformly. A run with no pinned endpoint has an N<sup>−1</sup> factor when neither endpoint is pinned. Otherwise the exponent of N is nonpositive and at least one factor 1/d or 1/s is present.</li>
+<li><strong>Bridge normalization.</strong> The product of the turn counts and the two endpoint pool sizes is the unrestricted bridge count. Dividing by m<sub>B</sub> cancels that count, including the dependence on the terminal piece B, once for each independent bridge. The surviving falling-factorial ratios tend to one. Excluding B=F costs O(b/s). Rejecting repeated cells within a path and repeated ports across paths costs o(1) locally on each shore. Sharing a cell across paths through distinct ports is allowed. The same normalization works for the standalone bridge with N in the falling factorial in place of N−h.</li>
+<li><strong>Bridge overlap.</strong> For a proper pattern with c runs and A pinned endpoints, A≤c and the number of singly pinned interior turns is 2c−A. With R<sub>2</sub> doubly pinned seed turns, the upper bound factors into (nη²)<sup>A−c</sup> and (ηb)<sup>−A−R₂</sup>. At least one exponent is negative for a proper nonempty overlap. Both bases diverge because μ=(ηb)<sup>k</sup>b/s→∞ and b/s→0. Full overlap costs O(1/μ). Independence supplies the cylinder ratio ∫fg and the upper cap transfers the overlap errors without changing their order.</li>
+<li><strong>Transfer and concentration.</strong> Replication acts on whole shore records, so conditional dependence among the coordinates of a single record is allowed. The largest coordinate atom tends uniformly to zero, which makes cross-replica collisions negligible. The covariance step uses V=H<sub>2h</sub>−L<sub>h</sub>²+H<sub>h</sub>/λ<sub>*</sub>. For p&gt;D/L<sub>h</sub>, the derivative of (L<sub>h</sub>p−D)/√[p(1−p)] has the sign of p(L<sub>h</sub>−D)+(1−p)D. A strict cut therefore bounds root failure uniformly in the limit. Markov counts an outside fraction of exactly 0.1 as failure. The independent rational checker verified every printed positive floor and the blank upper-only cuts in the original and standalone tables. <a href="HelfgottFiniteEntranceAudit.py">Independent checker</a></li>
+<li><strong>Width.</strong> The joint argument uses max(2h,h+2ℓ) for bridge length ℓ. For odd h≥1 and even ℓ, a 50-edge bridge exceeds the budget. At h=5 the joint maximum is 46. The standalone argument uses max(2h,2ℓ), so h=5 and ℓ=50 fit.</li>
+</ul>
+
+<h2>Reverse traffic in the asymmetric profile</h2>
+<p>For a fixed seed piece B distinct from the reference F, apply the standalone 50-edge bridge moments. There are 25 old turns and 24 seed turns. The normalized first moment is at least L<sub>50</sub>−o(1) and the second at most H<sub>100</sub>+o(1), uniformly in B. Thus B misses F with probability at most δ+o(1), where δ=1−L<sub>50</sub>²/H<sub>100</sub>. Port-weighted averaging gives E[s<sub>bad</sub>/s]≤δ+o(1), with s<sub>bad</sub> the number of seed ports outside the reference component.</p>
+<p>Starting at a bad seed port, each reversed matching step is forced. Each of the j−1 old turns offers at most d−1 choices in the equal-d-cell profile, and each exterior pair turn offers one. Every entrance from a missed root reverses to one of these paths. Sample an old port uniformly and use its cell as the root. Weighting roots by their port mass and dividing the entrance count by its exact uniform mean gives</p>
+<p class="eq">E[X · 1<sub>root misses F</sub>] ≤ (1+o(1)) E[s<sub>bad</sub>(d−1)<sup>j−1</sup>d/(Nλ)] ≤ δ+o(1), since λ∼sd<sup>j</sup>/N.</p>
+<p>This gives the same covariance inequality with D=δ and the finite-load diagonal still in V. The 50-edge rows below take j=3 and k=25. The profile construction extends with b asymptotic to n<sup>1/26</sup>/η, rounded down to even, so b/s→0 and μ∼η<sup>−2</sup>→∞. At fixed positive load, η∼Λ/d². The three-edge reach is O(Λ/d) as a fraction of all labels.</p>
+<table>
+<caption>Strict floors for five-edge entrances and standalone 50-edge bridges</caption>
+<thead><tr><th scope="col">Load limit</th><th scope="col">Upper only</th><th scope="col">Two-sided</th></tr></thead>
+<tbody>
+<tr><td>16</td><td>—</td><td>30.39%</td></tr>
+<tr><td>1024</td><td>16.06%</td><td>90.65%</td></tr>
+<tr><td>∞</td><td>17.96%</td><td>92.50%</td></tr>
+</tbody>
+</table>
+<p>Loads of at least 90.012 and 10.181 pass the strict test at p=0.1 for the upper-only and two-sided cases, respectively, giving a positive floor by continuity. A dash indicates that this cut fails. For unequal old cells, port-weighting still cancels the root-size factor in λ<sub>C</sub>, but the same maximum-degree proof gives D≤δ times (1+o(1))[(d<sub>max</sub>−1)N²/(WP)]<sup>j−1</sup> as an upper bound for the missed entrance weight. For example, equal label masses in d- and 2d-cells with P∼N give factor (4/3)<sup>j−1</sup>. The coefficient-one floor applies to the equal-cell, almost-all-pairs profile. The random-root average adds at most o(1) for ineligible labels.</p>
+
+<h2>Short-depth bounds and true support</h2>
+<p>For any outcome, at most s old cells see the seed directly. Each exterior pair lets a breadth-first exploration move by one old-cell step, and degree is at most d. The geometric bound for depth 2j−1 follows by counting old labels within j−1 such steps. The isolated old remainder costs fewer than d labels in the rounded construction. A possible second-shore triple is outside the designated pair turns. Both observations matter when interpreting the deterministic bound as a statement about the specified entrances.</p>
+<p>Under uniform matching, the conditional seed-hit hazard is at most s/(N−2Q) up to Q forward queries, including when the search also exposes reverse matches of mates. At finite load Λ, Q∼d<sup>j</sup> and Q/N→0 since s→∞. The miss probability is at least e<sup>−Λ</sup>+o(1). For Λ&lt;log 10 this gives positive limiting probability of missing more than 10% at the named depth. The argument gives a one-sided bound on short-depth contact and permits arbitrarily long connections in the full union.</p>
+<p>The uniform matching-completion example gives full connectivity with high probability even when every fixed-depth contact fraction vanishes. The cut mixture gives an actual full-union failure event of probability at least w². It also includes the uniform permutation with positive mixture weight, so its support contains connected outcomes through the matching completion argument. An all-fail Cartesian support at vanishing or bounded 25th entrance scale remains open in these notes. The long-entrance positive giant theorem, including its finite-load instances and the standalone extension above, makes a full-component claim on the constructed profiles.</p>
+<p>The checker enumerates all 40,320 relative matchings on eight ports. It finds uniform three-edge mean 4/7 and normalized diagonal 7/4, and confirms that reverse traffic is bounded by one path per terminal port in the pair-cell example. The same finite support contains connected outcomes with an old root that has no direct seed contact, and disconnected outcomes. The strict probability floors are asymptotic and the eight-port check tests the identities and the distinction between contact and connectivity.</p>
+</main></body>
+</html>

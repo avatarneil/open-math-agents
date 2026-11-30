@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stationary horizon audit for Helfgott 286057(b)</title>
+<style>
+body { max-width: 58rem; margin: 2rem auto; padding: 0 1rem; color: #20303a; font: 1.05rem/1.55 Georgia, serif; }
+h1,h2 { line-height: 1.2; }
+.summary,.eq { padding: .7rem 1rem; background: #eff5f6; }
+.summary { border-left: .25rem solid #32706d; }
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th,td { padding: .4rem .6rem; border-bottom: 1px solid #b8c7cd; text-align: left; }
+caption { text-align: left; margin-bottom: .5rem; }
+a { color: #23605f; }
+@media print { body { margin: 0; } h2 { break-after: avoid; } }
+</style>
+</head>
+<body><main>
+<h1>Stationary horizon audit</h1>
+<p class="summary">Two independent relabelings with the two-sided width-100 caps give a component strictly above 90% with limiting inferior probability greater than <strong>83.333%</strong> at 0.5% donors and 30% bulk triples. At 0.1% donors and 40% bulk triples the floor is <strong>88.831%</strong>. Both use the same donor size scale as the killed-path audit. With larger donors and a shorter bridge the floors rise to <strong>86.221%</strong> and <strong>91.568%</strong>.</p>
+<p>The result applies to the specified pairs, triples and fixed positive donor fractions. The original question asks for a guarantee across all graphs without isolated vertices. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a> · <a href="HelfgottStationaryHorizonAudit.py">Exact checker</a> · <a href="HelfgottBoundedEntranceAudit.html">Killed-path audit</a></p>
+
+<h2>Stationarity on the realized overlay</h2>
+<p>Use the bipartite incidence graph of the source components. Its edges are matched source ports, one edge per output label. True components have the same label masses as the union of the relabeled graphs. On each shore, partition each donor of size in [b,2b] into artificial pairs and triples, with its fraction of labels in triples within O(1/b) of the ordinary fraction θ on that shore. Every integer size at least two admits a partition into pairs and triples, and the attainable triple label counts have spacing at most six. Mark every donor port. The artificial cells can link any of their own ports for the purpose of the walk, since they lie within one true connected source component. Keep the original donor components for the bridge argument.</p>
+<p>Fix the realized matching. Take a root cell on the first shore with probability proportional to its size and choose a uniform outgoing port there. Cross the matching, then at each interior arrival choose a uniform departure other than the arrival port. The matching is a bijection and the turn matrix in a cell of size d has 1/(d−1) off the diagonal and zero on the diagonal. Both maps preserve uniform port mass, so the last arrival at every even horizon is uniform on the first shore. This holds even for walks with repeated cells. Every visited label lies in the true component of the root.</p>
+<p>Choose an even horizon t from 2 through 50 with probability p<sub>t</sub>. Let Y be the conditional probability of ending at a marked port given the root cell and overlay, divided by the first shore’s donor fraction ρ. Conditional on the overlay the root average of Y equals one exactly. Use the realized donor fraction in this normalization for rounded profiles.</p>
+
+<h2>Prefix strata and tuple width</h2>
+<p>Under a uniform matching, expose the two walks together while they agree and along separate branches after a split. They have independent horizon and port choices given the matching and root cell. A new partner is uniform among unused ports. The chance of any unexpected revisit to a refined cell is O(1/N) because the horizons are fixed and each refined cell has at most three ports. For the capped laws, each complete path record fixes at most 100 distinct matches, and the fixed-cylinder ratio is at most 17/16. Summing with the same path-choice weights controls the exceptional contribution under either law, even when the record traverses an edge repeatedly. Normalizing by the fixed ρ² preserves the o(1) error.</p>
+<p>Put c<sub>0</sub>=1. The first agreement has probability q<sub>0</sub>=1/2−θ/6 in the limit. Conditional on reaching a new cell, later agreements have probability q=1−θ/2 for identical profiles, so c<sub>i</sub>=q<sub>0</sub>q<sup>i−1</sup> for i≥1. With asymmetric profiles use each visited shore’s θ in the turn factors. The donor refinement makes the mark independent of the degree of a uniformly sampled port in the limiting law. At finitely many distinct reached cells the same sampling law applies independently up to o(1), by removing the bounded number of previously used ports. Agreement and split can bias the degree of a terminal cell, so independence from degree is needed even when both terminal cells are distinct.</p>
+<table>
+<thead><tr><th>Stratum for fixed horizons t,u</th><th>Uniform mass</th><th>Width</th><th>Normalized double mark factor</th></tr></thead>
+<tbody>
+<tr><td>Split after i&lt;min(t,u) common edges</td><td>c<sub>i</sub>−c<sub>i+1</sub></td><td>t+u−i</td><td>1</td></tr>
+<tr><td>Shorter prefix used in full, t≠u</td><td>c<sub>min(t,u)</sub></td><td>max(t,u)</td><td>1</td></tr>
+<tr><td>Coincident paths, t=u</td><td>c<sub>t</sub></td><td>t</td><td>1/ρ</td></tr>
+</tbody>
+</table>
+<p>When the shorter ray stops at the common cell, its terminal is the shared arrival port. The longer ray makes one ordinary turn there. The cell kernel selects a marked arrival and a distinct departure with weight 1/(d−1). There is no split between two continuing choices at this cell. The later terminal is in a different cell on the tree. Equal horizons and full agreement use one marked arrival, which gives ρ before normalization.</p>
+<p class="eq">Under uniform matching, E[Y²] = 1 + (1/ρ−1) Σ<sub>t</sub> p<sub>t</sub>²c<sub>t</sub> + o(1).</p>
+
+<h2>Transfer to the two capped laws</h2>
+<p>For each stratum, index both shore tuples by the distinct matching edges of the abstract tree. Before imposing those matches, the root contributes a size-weighted cell and its one or two outgoing ports with the prescribed agreement or split weight. Each other cell contributes a uniform arrival port, with its local departure choices and any terminal mark restriction. Each of these factors belongs to a single shore. Enforce distinct refined cells on each shore by separate rejection. Thus the weighted sum, normalized to a probability measure on records, factors across shores. Each coordinate has maximum atom O(1/N) in each positive limiting stratum, since size weighting followed by local port selection gives that bound and the bounded local tilts and rejection retain positive total mass. A stratum with vanishing mass can be discarded by the fixed-cylinder cap. This construction includes the joint arrival/departure record at a shorter terminal and retains the correct number of coordinates on each shore.</p>
+<p>Write a<sub>h</sub>=(17/16)<sup>1/⌊100/h⌋</sup>−1, L<sub>h</sub>=1−a<sub>h</sub>² and H<sub>h</sub>=1+κa<sub>h</sub>. Use κ=1/16 with both caps and κ=1 with just the upper cap. The relative cylinder ratio for independent shore samples is ∫fg, where f and g are their relabeled tuple densities under uniform tuple measure. Both have mean one and lie in [1−κ,17/16]. For a test set of uniform measure z, replicate the source sample r=⌊100/h⌋ times on one shore. Input collisions cost o(1) by diffuseness. Given the permutation the tests are independent, so Jensen and the width-rh cap bound the rth power of the one-record mean test probability by (17/16)z<sup>r</sup>+o(1), uniformly in the test set. The upper-excess set then gives ∫(f−1−a<sub>h</sub>)<sub>+</sub>=o(1), and the same holds for g. Integrating (1+a<sub>h</sub>−f)(1+a<sub>h</sub>−g) and (f−1+κ)(1+a<sub>h</sub>−g) bounds ∫fg between L<sub>h</sub>−o(1) and H<sub>h</sub>+o(1).</p>
+<p>Multiply each entry in the prefix table by its H at the displayed width and sum with the weights p<sub>t</sub>p<sub>u</sub>. The checker writes the resulting bound for E[Y²]−1 as A+B(1/ρ−1)+o(1). A sums the excess H−1 against the width distribution with all mark factors set to one, and B=Σp<sub>t</sub>²c<sub>t</sub>H<sub>t</sub>. It uses p<sub>t</sub> proportional to 1/c<sub>t</sub>, the minimizer of the uniform diagonal term by Cauchy–Schwarz. These weights give a certificate with the caps as well.</p>
+
+<h2>Donor mass in the true components</h2>
+<p>For a fixed pair of distinct donors on the root shore, count length-h cell-simple bridges in the original incidence graph with all turns in donors. For h even, the uniform count mean μ is of order ρ<sup>h−1</sup>b<sup>h+1</sup>/N for fixed ρ and comparable donor sizes. Require b/N→0 and b<sup>h+1</sup>/N→∞. Disjoint path records dominate each of the first r=⌊100/h⌋ normalized moments. In an extension over finitely many fixed paths, a prescribed nonempty proper subset of the new path’s edges has c shared runs, A touched endpoints and I doubly pinned turns. Each pinned endpoint costs O(1/b). Turns pinned once and twice cost O(1/N) and O(1/(Nb)), respectively. Each repeated edge saves one matching factor of order N. The resulting cost is O(N<sup>A−c</sup>/b<sup>A+I</sup>), which vanishes since c≥A and equality for a nonempty subset forces A≥1. A fully pinned path has cost O(1/μ), also when its edges came from multiple earlier records. The disjoint moment samplers split across shores and have maximum atom O(1/b), including at the endpoints. The estimates are uniform over the chosen pair. <a href="HelfgottFragmentedSeedCapture.html">Prior bridge moment argument</a></p>
+<p>For bridge count X, the transfer bounds E[X]/μ from below by L<sub>h</sub>−o(1) and E[X<sup>r</sup>]/μ<sup>r</sup> from above by H<sub>rh</sub>+o(1). Hölder bounds the failure probability above by δ+o(1), where δ=1−(L<sub>h</sub><sup>r</sup>/H<sub>rh</sub>)<sup>1/(r−1)</sup>. Draw two independent marked ports on the root shore and write v<sub>j</sub> for the fraction of those ports in true component j. Ports from the same donor are connected deterministically. Averaging the pair bound gives E[D]≤δ+o(1) for D=1−Σv<sub>j</sub>². Width 50 uses two moments and the scale b≫N<sup>1/51</sup>. Width 32 uses three moments and b≫N<sup>1/33</sup>. The walks may still use 50 crossings because their moments and the bridge moments are bounded separately.</p>
+
+<h2>From stationary moments to a strict giant</h2>
+<p>Let u<sub>j</sub> be the fraction of labels in true component j. Stationarity and confinement imply Σ<sub>root in j</sub> Pr(root)Y=v<sub>j</sub> in each overlay. Conditional Jensen gives χ²=Σ(v<sub>j</sub>−u<sub>j</sub>)²/u<sub>j</sub> ≤ E[(Y−1)² | overlay]. Grouping any union of components and its complement gives χ²≥(v−u)²/[u(1−u)] for their aggregate donor and label masses v and u. Also D≥2v(1−v) by bounding the sum of squares separately on the two groups.</p>
+<p>If every component has at most 90% of labels, choose a component of mass in [0.1,0.9] if available. Otherwise accumulate components of mass below 0.1 until first reaching 0.1. The union has u in the required interval, which is preserved by taking its complement. Take that complement if needed to get v≤1/2. For 0≤v≤0.1 the chi-square bound is smallest at u=0.1. Indeed (u−v)²/[u(1−u)] is increasing for u≥v. For 0.1≤v≤1/2 the bound D≥0.18 suffices. Hence on failure, for τ≥0.9,</p>
+<p class="eq">D + τχ² ≥ g(τ) = min<sub>0≤v≤0.1</sub> [2v(1−v) + τ(v−0.1)²/0.09].</p>
+<p>This quadratic is convex and minimized at v=(0.1τ−0.09)/(τ−0.18), which is in [0,0.1). Its value at v=0.1 is 0.18. The limiting inferior success probability is at least 1−[δ+τ(A+B(1/ρ−1))]/g(τ). All terms averaged here are nonnegative, and the failed event includes a component of mass exactly 0.9. As a check at τ=0.9, g=0.1 and the formula reduces to 1−10δ−9(A+B(1/ρ−1)). The same bound follows directly from Σv<sub>j</sub>²≤0.9Σv<sub>j</sub>²/u<sub>j</sub> on failure.</p>
+
+<h2>Exact probability floors</h2>
+<table>
+<caption>Strict limiting inferior floors with both caps. Triple fractions are by ordinary label mass on each shore.</caption>
+<thead><tr><th>Donor fraction ρ</th><th>Triple fractions</th><th>Killed-path audit</th><th>Stationary, h=50</th><th>Stationary, h=32</th></tr></thead>
+<tbody>
+<tr><td>0.5%</td><td>30%, 30%</td><td>29.1%</td><td>83.333%</td><td>86.221%</td></tr>
+<tr><td>0.1%</td><td>40%, 40%</td><td>55%</td><td>88.831%</td><td>91.568%</td></tr>
+<tr><td>0.5%</td><td>0%, 60%</td><td>50.5%</td><td>87.670%</td><td>90.450%</td></tr>
+<tr><td>6%</td><td>0%, 0%</td><td>39.5% (two rays)</td><td>—</td><td>—</td></tr>
+<tr><td>0.05%</td><td>30%, 30%</td><td>—</td><td>12.448%</td><td>15.595%</td></tr>
+<tr><td>0.005%</td><td>40%, 40%</td><td>—</td><td>40.630%</td><td>43.746%</td></tr>
+<tr><td>10<sup>−14</sup></td><td>100%, 100%</td><td>—</td><td>50.798%</td><td>53.897%</td></tr>
+<tr><td>10<sup>−13</sup></td><td>100%, 100%</td><td>—</td><td>87.251%</td><td>90.045%</td></tr>
+</tbody>
+</table>
+<p>With the upper cap alone, the last profile and h=32 give a strict floor above 11.334%. The checker bounds roots on a rational grid of spacing 10<sup>−14</sup>, using upper bounds on a<sub>h</sub> and on δ, and verifies every stationary floor with an exact strict inequality. It scans τ from 0.90 through 6.00 in steps of 0.01 to select a witness. The donor fractions are fixed as N grows, including the smallest ones.</p>
+<p>For pure pairs c<sub>t</sub>=1/2 at every horizon, so even the best uniform diagonal term contributes (1/ρ−1)/50. At 6% donors this is about 0.3133, already above the chi-square cost 1/9 of an overlay with 90% of labels in one component and all donors in that component. The moment and bridge certificate gives no positive floor for that profile. The earlier 39.5% floor uses two rays forced to leave through distinct ports and tests all even arrivals for donor contact. <a href="HelfgottBoundedEntranceAudit.html">Pure-pair calculation</a></p>
+</main></body>
+</html>
