@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Large matching codes inside a common bad set</title>
+<style>
+body{max-width:74ch;margin:2.5rem auto;padding:0 1rem;font:1.08rem/1.57 Georgia,serif;color:#20262c}h1,h2{line-height:1.18}a{color:#184d70}.result{border-left:3px solid #446e83;padding:.65rem 1rem;background:#f0f5f7}.eq{overflow-wrap:anywhere}@media print{body{margin:0;max-width:none}h2{break-after:avoid}}
+</style>
+<main>
+<h1>Large matching codes inside a common bad set</h1>
+<p>A single weak 100-tuple law can have a common bad set containing a large matching code, even when every set of up to order N/log N disjoint edges has exponentially many extensions in the code. The two families can have nearly maximal minimum distance both internally and across the rectangle. The construction does require the code's edge frequencies to be highly nonuniform.</p>
+
+<h2>Statement</h2>
+<p>Write N = 2m and measure distance by 1 − |X ∩ Y|/m. Fix a relative tuple error ε &gt; 0, a distance slack 0 &lt; η &lt; 1 and any rate K &gt; 0. There are constants c &gt; 0 and an even d such that, for all sufficiently large multiples N of d, there exist matching families A and B on [N] with the following properties.</p>
+<div class="result">
+<ul>
+<li>A is the matching-image support of an ε-relative 100-tuple permutation law with O<sub>ε</sub>(N<sup>100</sup> log N) atoms.</li>
+<li>All distinct members of A ∪ B have distance at least 1 − η, with A and B disjoint. The diameter of B is 1.</li>
+<li>For t = ⌊cN/log N⌋, every partial matching of at most t edges is contained in at least exp(KN) members of B.</li>
+<li>Every union R ∪ X with R ∈ A and X ∈ B has all components of size O<sub>ε,η,K</sub>(N/log N). Both families are fixed before either matching is drawn.</li>
+</ul>
+</div>
+<p>In particular, for fixed tuple tolerance, a diagonal sequence has log |B|/N → ∞ and minimum distance tending to 1. On that sequence one can also impose local extension strength tending to infinity and component cap o(N). The fixed-parameter statement gives the stronger explicit order of the extension strength.</p>
+
+<h2>Anchor law</h2>
+<p>Partition [N] into cells of even size d. Use Theorem 4 of the local <a href="HelfgottFixedCells.lean">Fixed cells note</a> with tuple strength 500 and error at most min(ε/4, 1/4). The input needed here is a permutation law under which the matching image R, unioned with cliques on all cells, has all components of size at most a constant C. The source matching can be arbitrary. The subsequent coding argument does not use the pattern-count proof of that theorem.</p>
+<p>For any 250 disjoint prescribed target edges, the probability of their inclusion is at most (1 + ε′)/[(N−1)(N−3)⋯(N−499)]. This follows by summing over the disjoint ordered preimage prescriptions that form 250 source edges. Thus for any fixed collection F of O(m) possible edges, the probability of including at least a fixed positive fraction of m edges from F is O(N<sup>−250</sup>). Indeed, the expected number of included 250-edge subsets of F is O(1), counting only disjoint subsets, while the event supplies Ω(m<sup>250</sup>) such subsets.</p>
+<p>Sample L = ⌈C<sub>ε</sub>N<sup>100</sup> log N⌉ permutations. Chernoff bounds and a union bound over at most N<sup>200</sup> ordered 100-tuple prescriptions give the desired empirical tolerance with probability tending to one. Shorter prescriptions follow by summing extensions. Apply the preceding tail bound to the edges of a previous independent matching image and also to the set of all intracell edges, of size m(d−1). A union bound over O(L²) tests shows that simultaneously each pair of sampled images shares at most ηm/2 edges, and each image uses at most ηm/2 intracell edges. Take any such sample for A. The component cap C holds for every sampled image.</p>
+
+<h2>Plant edges and pack the fibers</h2>
+<p>Let Y be a product of uniform perfect matchings in the cells. For any partial matching E of at most t edges, delete every edge of Y incident to the endpoints of E, insert E and pair the remaining freed endpoints in a fixed order. Call the result X<sub>E</sub>(Y). There are at most 2t deletions and at most 2t additions. Every vertex touched by the repair is an endpoint of a deleted edge. In particular, each X<sub>E</sub>(Y) has at most 2t intercell edges. For any R ∈ A its agreement with X<sub>E</sub>(Y) is at most ηm/2 + 2t ≤ ηm for large N. The graph R ∪ Y lies within the components of R unioned with the cell cliques. Adding at most 2t edges merges at most 2t + 1 of those components into any one component, so R ∪ X<sub>E</sub>(Y) has cap (2t + 1)C.</p>
+<p>Put D = d/(2e), where e is the base of the natural logarithm. In a cell of size d = 2u, the probability that Y contains j specified disjoint edges is the reciprocal of the product of the j largest odd numbers up to d−1. Their geometric mean is at least that of all u odd numbers, which is at least (u!)<sup>1/u</sup> ≥ u/e. Across cells the probabilities multiply, and an intercell prescription has probability zero. Hence for any fixed matching W and integer s ≥ 0,</p>
+<p class="eq">Pr(|Y ∩ W| ≥ s) ≤ binom(m,s)D<sup>−s</sup> ≤ 2<sup>m</sup>D<sup>−s</sup>.</p>
+<p>Choose d so large that G = (η/2) log D − log 2 &gt; 8K. Set t = ⌊Gm/(16 log N)⌋, giving c = G/32. For large N, ⌊ηm⌋ + 1 − 2t ≥ ηm/2. Since the repair adds at most 2t edges, the probability that X<sub>E</sub>(Y) agrees with W on more than ηm edges is at most exp(−Gm), uniformly over all W and all E. This estimate uses the law in the requested fiber after imposing E.</p>
+<p>Start B with two edge-disjoint cell-internal matchings. For every E of size at most t, make ⌈exp(Gm/4)⌉ successive requests for a fresh member containing E. The number of requests is at most (t+1)N<sup>2t</sup>⌈exp(Gm/4)⌉ ≤ exp(Gm/2) for large N. At each request, the probability that a fresh X<sub>E</sub>(Y) violates the distance constraint with any prior member is less than one by the uniform bound and a union bound. Take a successful outcome. Exact duplicates would violate the distance constraint, so the request count gives distinct extensions. The extension quota is at least exp(KN). The two initial matchings give diameter 1.</p>
+
+<h2>Which hypotheses survive</h2>
+<p>Positive support in every low-order fiber, exponentially many choices in each fiber, maximum diameter, and arbitrarily high minimum distance all coexist with a rectangle that misses the giant. The construction also has subfactorial size for each fixed d and η. Dense forbidden-distance results such as the permutation theorem of Keevash and Long use ambient cardinality. These fiber counts and separation do not supply that density. The packing proof tests agreement with an arbitrary previous word, even one chosen from another fiber. <a href="https://people.maths.ox.ac.uk/keevash/papers/franklrodl-journal.pdf">Keevash and Long, Frankl–Rödl-type theorems for codes and permutations</a>.</p>
+<p>A quantitative obstruction to a second design is already present at one edge. Every distribution on B has expected intercell edge count at most 2t = o(m). Under a uniform matching the expectation is m(N−d)/(N−1). In particular, some intercell edge has inclusion probability at most 2t(N−1)/[m(N−d)] times its uniform probability. For a one-sided upper design, the complementary bound also fails. The expected intracell count is at least m−2t, although summing a constant-factor upper bound for its m(d−1) potential edges would give O(d). Thus even with every 50-edge prescription represented many times, no reweighting of this B can supply the matching marginals of a second weak 100-tuple law.</p>
+<p>This answers the code and qualitative fiber versions of the obstruction question. It leaves open whether the common bad set of a general admissible A can carry a second admissible law. The example exploits a low-order weighted inequality despite very rich unweighted fibers. <a href="https://mathoverflow.net/questions/286057">Helfgott, MathOverflow 286057(b)</a>.</p>
+<p>The <a href="HelfgottForbiddenMatchingCodes.py">finite checker</a> verifies edge planting, its edit budget, the component bound, and the elementary packing tail on small examples. The asymptotic anchor law is an input from the Fixed cells note.</p>
+</main>

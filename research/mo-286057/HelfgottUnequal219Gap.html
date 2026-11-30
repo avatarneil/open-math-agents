@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unequal odd counts at the width-100 frontier</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#17212c;margin:2rem auto;padding:0 1.2rem;max-width:53rem}
+h1,h2{line-height:1.2}h2{margin-top:2rem}table{border-collapse:collapse;width:100%}
+th,td{text-align:left;border-bottom:1px solid #bcc6d0;padding:.5rem}
+.math{overflow-wrap:anywhere;background:#f0f4f7;padding:.65rem .85rem}
+a{color:#164c85}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Unequal odd counts at the width-100 frontier</h1>
+<p>Take two isolate-free graphs on <i>N</i> labels with odd-component counts <i>a</i> and <i>b</i>. Relabel independently, with each ordered tuple prescription of width at most 100 having probability at most 17/16 times uniform. In the mixed case, either relabeling may have exactly uniform marginals through width 100. The bounds below apply to a component strictly larger than 0.9<i>N</i>. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question (b)</a></p>
+<table>
+<thead><tr><th scope="col"><i>N</i></th><th scope="col">Odd counts</th><th scope="col">Input laws</th><th scope="col">Strict probability lower bound</th></tr></thead>
+<tbody>
+<tr><td>219</td><td>(1,5)</td><td>Two upper caps</td><td>4,814,496 / 10<sup>9</sup></td></tr>
+<tr><td>220</td><td>(0,4)</td><td>One exact input</td><td>8,312,683 / 10<sup>9</sup></td></tr>
+<tr><td>220</td><td>(2,4)</td><td>One exact input</td><td>925,433 / 10<sup>9</sup></td></tr>
+</tbody>
+</table>
+<p>The order-219 row closes the first two-cap gap in the unequal-count frontier. The order-220 rows close both mixed-law gaps at that order. The archive already gives a relative closed-window bound above 13,751,479 / 10<sup>9</sup> for (219,1,5) when one input is exact. The equal-count results, including the order-220 four-odd-component case with four on each side, concern different profiles. <a href="HelfgottMixedFiniteFrontier.html">Unequal-count frontier</a> · <a href="HelfgottMarkedProjectorAudit.html">Equal-count results through 219</a> · <a href="HelfgottBranchWindow220.html">Equal-count closed-window sieve</a></p>
+
+<h2>Relative marginals and the closed witness</h2>
+<p>Refine each source component into pairs and, for odd size, one triple. Regard the relative permutation as a bijection between the two sets of block ports. A component of the resulting bipartite incidence multigraph has size equal to its number of edges, and its labels belong to a single original union component.</p>
+<p>For a prescribed relative tuple, let <i>u</i> and <i>v</i> be the normalized marginal densities of the corresponding input tuples on a common output. Each averages one and lies in [0,<i>c</i>], with <i>c</i>=17/16. Independence gives relative density E[<i>uv</i>]. The inequalities (<i>c</i>−<i>u</i>)(<i>c</i>−<i>v</i>)≥0 and <i>uv</i>≤<i>cu</i> give the bounds ℓ=255/256 and <i>h</i>=17/16. If either input has exact marginals then ℓ=<i>h</i>=1. These factors apply to the uniform mean of any nonnegative count expressed as a sum of indicators of prescriptions of width at most 100.</p>
+<p>Use a closed set <i>W</i> of size <i>w</i> in the window 17–21 at (219,1,5) and (220,0,4), and 19–21 at (220,2,4). Closed means a union of whole incidence components. If there is no component of size 2–79 outside <i>W</i>, then <i>W</i> equals the union of all components of size at most 79. At most one witness qualifies across all the sizes in the window.</p>
+<p>Subtract the global count of components of size 80–100. In the absence of those components, every residual component exceeds 100. Two such components need at least 202 labels. On the one-triple shore at most one component is odd, so two need at least 203. On the all-pair shore both are even, so two need at least 204. The three windows leave at most 202, 203 and 201 labels, respectively. Thus a qualifying witness leaves one component of size <i>N</i>−<i>w</i>, which exceeds 0.9<i>N</i>.</p>
+
+<h2>Fourth-order predecessor credit</h2>
+<p>For each <i>W</i>, order the residual components of size at most 79 by size, breaking ties by the least left port in a fixed label order. Charge only the first component if one exists. For a candidate of size <i>s</i>, let <i>x</i> count its predecessors of size at most <i>t</i>, where <i>t</i>≤<i>s</i>. The indicator that the candidate is first is bounded above by the indicator <i>x</i>=0. For even <i>k</i>, Bonferroni gives the pointwise upper bound</p>
+<p class="math">1<sub><i>x</i>=0</sub> ≤ 1 − binom(<i>x</i>,1) + binom(<i>x</i>,2) − ⋯ + binom(<i>x</i>,<i>k</i>).</p>
+<p>For <i>x</i>>0 the right side equals binom(<i>x</i>−1,<i>k</i>), with the usual zero convention. The new inequality uses <i>k</i>=4 alongside the archived <i>k</i>=2. The third moment adds credit, and the fourth moment pays for the extra subtraction.</p>
+<p>Let <i>M</i><sub><i>w</i></sub>(<i>s</i><sub>1</sub>,…) be the uniform mean number of closed <i>w</i>-sets together with an unordered selection of disjoint residual components of the indicated sizes. A selection of <i>r</i> predecessors and the candidate is counted once by the moment. If <i>t</i>=<i>s</i>, the candidate is the last of the selected components in the fixed order, including when several have size <i>s</i>. If <i>t</i>&lt;<i>s</i>, it is the unique largest component in the selection.</p>
+<p>For each (<i>w</i>,<i>s</i>), write <i>A</i><sub><i>r</i></sub>(<i>t</i>) for the sum of <i>M</i><sub><i>w</i></sub>(<i>s</i>,<i>d</i><sub>1</sub>,…,<i>d</i><sub><i>r</i></sub>) over 2≤<i>d</i><sub>1</sub>≤⋯≤<i>d</i><sub><i>r</i></sub>≤<i>t</i>. Subtract the smallest of the following upper charges.</p>
+<ul>
+<li><i>hM</i><sub><i>w</i></sub>(<i>s</i>) with no predecessors.</li>
+<li><i>hM</i><sub><i>w</i></sub>(<i>s</i>) − ℓ<i>A</i><sub>1</sub> + <i>hA</i><sub>2</sub> when <i>w</i>+<i>s</i>+2<i>t</i>≤100.</li>
+<li>The second-order charge minus ℓ<i>A</i><sub>3</sub> plus <i>hA</i><sub>4</sub> when <i>t</i>≤12 and <i>w</i>+<i>s</i>+4<i>t</i>≤100.</li>
+</ul>
+<p>Sum ℓ<i>M</i><sub><i>w</i></sub>() over the witness window. Subtract the chosen charges for sizes 2–79 and the global charge <i>h</i>∑<sub><i>s</i>=80</sub><sup>100</sup><i>M</i><sub>0</sub>(<i>s</i>). This yields a probability lower bound by the uniqueness and residual-size arguments above. Every term uses at most 100 specified port images.</p>
+
+<h2>Exact verification</h2>
+<p>For specified block collections on both shores, closing <i>W</i> costs 1/binom(<i>N</i>,<i>w</i>). Conditional on closure in the uniform reference law, the residual port bijection is uniform. For specified residual collections with <i>s</i> ports each, count the connected bijections and divide by binom(<i>N</i>−<i>w</i>,<i>s</i>)<i>s</i>!. Repeat on the remaining blocks and divide by the factorial of each repeated size’s multiplicity. The connected count starts with <i>s</i>! and subtracts the bijections with a proper component containing a fixed left block, classified by its two block collections. The checker uses this integer recurrence and rational arithmetic for every charge. It verifies that each new computed bound lies strictly between the displayed rational and that rational plus 10<sup>−9</sup>. <a href="HelfgottUnequal219Gap.py">Exact checker</a> · <a href="HelfgottMixedFiniteFrontier.py">Uniform moment implementation</a></p>
+<p><code>python3 -B HelfgottUnequal219Gap.py</code></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deletion balls force wide alternating components</title>
+<style>
+body{max-width:77ch;margin:2.5rem auto;padding:0 1rem;font:1.06rem/1.55 Georgia,serif}
+h1,h2{line-height:1.16}.result{padding:.7rem 1rem;border-left:3px solid #35786c;background:#edf5f2}
+.math{overflow-wrap:anywhere}a{color:#175776}
+@media(prefers-color-scheme:dark){body{background:#17201e;color:#e5eeeb}.result{background:#263835}a{color:#9ed2df}}
+</style>
+</head>
+<body><main>
+<h1>Deletion balls force wide alternating components</h1>
+<p class="result">If two fresh draws from one matching law are close often enough relative to the largest atom, every fixed opposite matching has a supported partner with a wide alternating component. At deletion radius two, the width is at least one plus the distinct-neighbor probability divided by twice the number of edges times the largest atom. The bound applies to the genuine supports of two prescribed exact strength-100 laws and can diverge even on polynomial-size supports.</p>
+
+<h2>The tail comparison</h2>
+<p>On 2<i>m</i> labels put <i>d</i>(<i>A</i>,<i>A′</i>) = <i>m</i> − |<i>A</i> ∩ <i>A′</i>|, and let <i>L</i>(<i>A</i>,<i>B</i>) denote the largest alternating width in their overlay. Width counts edges of one color. A doubled edge has width one. Let <i>A</i>, <i>A′</i> be fresh iid draws from μ, and independently take <i>B</i> from ν. Write <i>b</i><sub>r</sub>(<i>A</i>) = μ{<i>A′</i> : 0 &lt; <i>d</i>(<i>A</i>,<i>A′</i>) ≤ <i>r</i>}, <i>q</i><sub>r</sub> = E <i>b</i><sub>r</sub>(<i>A</i>), and <i>a</i> = max<sub><i>A</i></sub> μ(<i>A</i>). The puncture removes exactly the self-draw diagonal from the upper overlap tail.</p>
+
+<p>Let <i>D</i><sub>k</sub> count perfect matchings on 2<i>k</i> labels avoiding a specified perfect matching. Define</p>
+<p class="math"><i>H</i><sub>r</sub>(<i>m</i>,<i>W</i>) =
+⌊<i>m</i>(<i>W</i>−1)/2⌋
+Σ<sub>k=2,…,r</sub> C(<i>m</i>−2,<i>k</i>−2)<i>D</i><sub>k</sub>.</p>
+<p class="result"><strong>Tail inequality.</strong>
+<i>q</i><sub>r</sub>/2 ≤
+E[1{<i>L</i>(<i>A</i>,<i>B</i>) &gt; <i>W</i>} <i>b</i><sub>r</sub>(<i>A</i>)]
++ <i>aH</i><sub>r</sub>(<i>m</i>,<i>W</i>).
+In particular, when <i>b</i><sup>*</sup><sub>r</sub> = max<sub><i>A</i> ∈ supp μ</sub> <i>b</i><sub>r</sub>(<i>A</i>) is positive, the cross probability of width &gt; <i>W</i> is at least
+max(0, (<i>q</i><sub>r</sub>/2 − <i>aH</i><sub>r</sub>)/<i>b</i><sup>*</sup><sub>r</sub>).
+Both inequalities hold conditional on any fixed <i>B</i>.</p>
+
+<p>Order the anchors by the potential Φ(<i>A</i>,<i>B</i>) = Σ<sub>components <i>C</i></sub> width(<i>C</i>)². For a fixed distinct pair <i>A</i>, <i>A′</i>, mark the edges in <i>A</i> ∖ <i>A′</i>. If each component of <i>A</i> ∪ <i>B</i> contains at most one mark, removing the marks opens one alternating path per marked component. The new <i>A′</i>-edges join the path endpoints in cycles. A single path cannot close by itself because its closing edge would be its deleted <i>A</i>-edge. Every new cycle therefore groups at least two old marked components, and its width is the sum of their widths. The potential strictly increases. This includes a marked doubled edge, whose surviving path is just its <i>B</i>-edge.</p>
+
+<p>Conditional on <i>B</i>, exchangeability gives probability at least <i>q</i><sub>r</sub>/2 to a close distinct draw with Φ(<i>A′</i>,<i>B</i>) ≤ Φ(<i>A</i>,<i>B</i>). The starting overlay is either wide or contains two marks within one component. If its widths are all ≤ <i>W</i>, at most Σ<sub>C</sub> C(width(<i>C</i>),2) ≤ ⌊<i>m</i>(<i>W</i>−1)/2⌋ pairs of edges can serve as those two marks. For exactly <i>k</i> deletions, choose the other <i>k</i>−2 marks and a rematching on the 2<i>k</i> endpoints that restores none of the deleted edges. Each resulting <i>A′</i> has probability at most <i>a</i>. The union bound gives <i>H</i><sub>r</sub>. A wide starting overlay contributes at most its punctured-ball mass. Integrating gives the inequality. In particular, a coupling between <i>A</i> and <i>B</i> cannot substitute for the independent draws in this proof.</p>
+
+<h2>The support dichotomy</h2>
+<p>For a fixed <i>B</i>, let <i>W</i><sub>max</sub> = max<sub><i>A</i> ∈ supp μ</sub> <i>L</i>(<i>A</i>,<i>B</i>). Set <i>S</i><sub>r</sub> = Σ<sub>k=2,…,r</sub> C(<i>m</i>−2,<i>k</i>−2)<i>D</i><sub>k</sub>. Then</p>
+<p class="result"><i>W</i><sub>max</sub> ≥ 1 + <i>q</i><sub>r</sub>/(<i>amS</i><sub>r</sub>). At radius two this is 1 + <i>q</i><sub>2</sub>/(2<i>am</i>).</p>
+<p>Equivalently, a full cross rectangle capped at <i>W</i> must satisfy <i>q</i><sub>r</sub> ≤ 2<i>aH</i><sub>r</sub> on both sides for every radius. The test can use any auxiliary weights supported on one side. Absolute ball masses can be tiny even for a successful test. For an exact law and any fixed ball center <i>A</i>, a separate moment bound gives μ{<i>d</i>(<i>A</i>,<i>A′</i>) ≤ <i>r</i>} ≤ C(<i>m</i>,50)/[C(<i>m</i>−<i>r</i>,50) ∏<sub>j=0,…,49</sub>(2<i>m</i>−2<i>j</i>−1)] when <i>m</i>−<i>r</i> ≥ 50, by counting 50 shared edges. The new test instead uses mass relative to an atom and ignores the diagonal.</p>
+
+<p>For the uniform law on a support, <i>q</i><sub>r</sub>/<i>a</i> is the average number of other support points in a radius-<i>r</i> ball. A fixed-radius average growing faster than <i>m</i><sup><i>r</i>−1</sup> forces unbounded width. A refinement is useful when the allowed deletions lie in a prescribed pool of <i>h</i> edges at each anchor. Keep only pairs for which the deletion constraint holds in both directions, and compute the ball masses with that restriction. The event remains symmetric and the proof replaces <i>m</i> by <i>h</i> throughout <i>H</i><sub>r</sub>. For exact radius <i>k</i>, retain just that summand. These variants allow the comparison to be applied inside one dense part of a much larger support.</p>
+
+<h2>Exact sparse supports covered by the test</h2>
+<p>Fix a set of 2<i>h</i> labels and a matching on its complement. Let λ be uniform on the complete family of internal rematchings of these labels with the complement fixed. At radius two, every λ-anchor has 2C(<i>h</i>,2) distinct neighbors. All marks lie among its <i>h</i> internal edges. The refined bound forces width at least 1 + (<i>h</i>−1)/2 against every fixed opposite matching. Even a subset retaining a constant fraction of the ordered switch edges relative to the full family gives a constant times <i>h</i> by taking the uniform law on that subset.</p>
+<p>To embed such a family in an exact strength-100 law, start with the uniform matching law <i>U</i> and choose δ &gt; 0 small enough that <i>U</i> − δλ is pointwise nonnegative. Replace the normalized remainder by a Carathéodory representation of its vector of partial-matching inclusion probabilities through 50 edges. This uses O(<i>m</i><sup>100</sup>) points. Mixing the replacement with δλ preserves exactness and the chosen family. The matching law lifts to an exact permutation law by choosing a uniform transporter from a reference matching. For an ordered tuple, the transporter probability depends on the required paired images and on the absence of pairings among singleton images. Inclusion–exclusion expresses it in inclusion moments of at most 50 edges. <a href="HelfgottNeutralReference.html">Exact sparse laws and the transporter lift</a></p>
+
+<p>Choose <i>h</i> = ⌊log <i>m</i>/log log <i>m</i>⌋ for large <i>m</i>. The internal family and the resulting exact support are polynomial in <i>m</i>. For any reference matching, the 50-edge overlap bound implies that some support point shares at most <i>m</i>/2 edges with it. Its shuffle orbit for pair classes of minimum size <i>g</i> has at least (<i>g</i>/(6e))<sup><i>m</i>/6</sup> elements. Thus when <i>g</i> diverges, the support cannot be pair-shuffle closed for any such reference or classes. The disjunction of the known pair-shuffle hypothesis and the deletion-ball criterion is strictly weaker than pair-shuffle symmetry and still ensures unbounded width. The local criterion alone is a separate sufficient condition. <a href="HelfgottNeutralReference.html">Orbit-size bound</a> · <a href="HelfgottProductMeanGrowth.html">Pair-shuffle growth</a></p>
+
+<h2>Scope</h2>
+<p>The argument uses no new edges outside the supported images. The squared widths order the two starting points. The collision count then bounds the maximum width of a single component. The comparison gives zero when the punctured overlap tail is zero. Exact sparse supports with no nearby pairs therefore remain an open case, as does a general giant-component theorem. The common-partner path estimate addresses a different restriction with a particular allowable width. <a href="HelfgottPrimeCycleProducts.html">Common-partner path bound</a> · <a href="HelfgottSupportTradesCross.md">Support trades</a> · <a href="HelfgottSupportGeneration.md">Support generation</a> · <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a></p>
+<p><a href="HelfgottSupportDistanceDichotomy.py">Finite checker</a> exhaustively tests the merge implication on eight labels up to relabeling and checks the probability and support inequalities on weighted examples.</p>
+</main></body></html>

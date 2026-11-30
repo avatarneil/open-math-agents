@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the rare pair-cycle sieve</title>
+<style>
+body{margin:0;color:#1a2732;background:#f8fafb;font:1.05rem/1.6 Georgia,serif}
+main{max-width:52rem;margin:auto;padding:2rem 1.2rem 3rem}
+h1,h2,th{font-family:system-ui,sans-serif;line-height:1.2}
+h1{font-size:clamp(1.8rem,5vw,2.7rem)} h2{margin-top:2.3rem;font-size:1.28rem}
+.summary,.math{background:#edf3f8;padding:.8rem 1rem;border-left:3px solid #396785}
+.math{overflow-wrap:anywhere} a{color:#205e84} li{margin:.5rem 0}
+@media print{body{background:white}main{padding:0}a{color:inherit}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Audit of the rare pair-cycle sieve</h1>
+<p class="summary">The stated relative error O(log<sup>4</sup>N/Q + η/δ) holds under the given hypotheses. The same width order gives a relative asymptotic for Q ≫ log N, with error O((log<sup>4</sup>Q + log N)/Q + η/δ). The extension shortens the kernel walks to order log Q and retains an exponential envelope for the signed sieve coefficients.</p>
+<p><a href="HelfgottRarePairCycleSieve.html">Sieve under review</a> · <a href="HelfgottRarePairCycleSieve.py">Original checks</a> · <a href="HelfgottSuppressedBranchAudit.html">Trace enumeration</a> · <a href="HelfgottRareCycleSieveAudit.py">Independent checks</a></p>
+</header>
+
+<section>
+<h2>Size cutoff and signed error</h2>
+<p>Fix an outcome and order its realized short cycles. Each omitted subset has a unique initial segment whose size first exceeds K. The sum over its extensions equals the sign of that segment times (1−1)<sup>m</sup>, where m is the number of later short cycles. Every such prefix has size in (K,2K]. The unsigned subset count in this band therefore bounds the absolute remainder pointwise. With K=2, the realized profiles (2,2) and (1,1,1,1) give retained sums −1 and 3, respectively, while the indicator is zero in both cases.</p>
+<p>A disjoint cycle subset of size j fixes 2j raw assignments. Counting choices of pairs and dividing by the uniform cylinder denominator gives the common factor F<sub>j</sub>. A single size-i cycle uses i pairs on either shore, with count 4<sup>i</sup>(n<sub>L</sub>)<sub>i</sub>(n<sub>R</sub>)<sub>i</sub>/(2i), including the two-parallel-edge case i=1. The unordered multiplicities give the exponential series. Hence u<sub>j</sub>=binom(2j,j)/4<sup>j</sup> and a<sub>j</sub>=−u<sub>j</sub>/(2j−1) for j≥1. These formulas apply to the retained sum. Allowing larger individual sizes only increases the unsigned band count.</p>
+<p>For b=b<sub>L</sub>+b<sub>R</sub>=o(N), δ is comparable to b/N uniformly in the split. At x=N−2j the ratio is (1−b<sub>L</sub>/x)(1−b<sub>R</sub>/x)x/(x−1). When j≤2K=o(N), the log difference from log θ is O(1/N+bj/N²), including a zero terminal shore. Thus E<sub>j</sub>=log(F<sub>j</sub>/θ<sup>j</sup>) is O(j/N+bj²/N²). When b≫log²N, the supremum is o(1). Weighting the two terms by θ<sup>j</sup>|a<sub>j</sub>| gives O(δ<sup>−1/2</sup>/N + bδ<sup>−3/2</sup>/N²) = O(1/(N√δ)). Relative to √δ this is O(1/(Nδ)) = O(1/Q).</p>
+<p>For a two-sided cylinder error ε, perturb each signed term in absolute value before summation. The cost is at most εΣF<sub>j</sub>u<sub>j</sub>=O(ε/√δ), or O(ε/δ) relative to √δ. The unsigned band uses the upper cap 1+ε. Long cycles admit a union bound over left roots. Traversing 2K fresh assignments along a cycle larger than K avoids all terminals. The richer shore is queried K times with hazard at least δ/2. Disjoint failing leaves for each root have width 2K, so the long-cycle cost is O(N exp(−δK/2))=O(N<sup>−3</sup>). The remaining signed tail and unsigned band are negligible at this scale. In particular η=o(δ) gives the same leading term. The same bound guarantees the exact-law error order when η/δ=O(log<sup>4</sup>N/Q).</p>
+</section>
+
+<section>
+<h2>Kernel trace, conditioning and the width ledger</h2>
+<ul>
+<li><strong>Uniform trace.</strong> Reversal preserves the distinct raw edges of each surviving walk and its weight, so the killed kernel transition is symmetric. On simultaneous survival it is stochastic on each component. The diagonal contributes Q/(3·2<sup>d−1</sup>). In the rank-one enumeration the two seam weights sum to one on each side. The one-lap factor is controlled by the leading eigenvalue of the two-shore endpoint matrix and an exponentially decaying second eigenvalue. The repeated-lap bound is O((d+1)³2<sup>−d</sup>). A fresh endpoint has mass O(1/Q) per named port, and at most O(d) previously visited ports can close a cycle. Two such closures in O(d) trials cost O(d<sup>4</sup>/Q) after summing over Q roots. These are unconditional trace bounds. The use of one length is valid with sparse density, where the second eigenvalue is uniformly bounded away from ±1.</li>
+<li><strong>Survival.</strong> Before an endpoint the richer available shore still has at least Q unmatched branch ports for large Q. Organize fresh queries into units of up to two, restarting after a hit. A unit succeeds with conditional probability at least Q/N until the walk completes. If there are more than 2r fresh queries, the first r units have fewer than d hits. For r≥128(N/Q)log N and d≤8 log N+1, a binomial lower-tail comparison gives at most N<sup>−50</sup>. The O(Q2<sup>d</sup>) root and choice sequences cost less than N<sup>7</sup> times an absolute constant. A stopped failure leaf fixes at most L assignments, including when the walk advances on cached edges after its final fresh query. Summing these nonnegative cylinders once costs at most 1+η.</li>
+<li><strong>Exactly what survives conditioning.</strong> Fix one successful paired-walk transcript as an exact raw-edge cylinder. This includes any deterministic port-choice indices used for its coefficient. The transcript fixes all comparisons and reuse decisions along both walks. It exposes only complete chains and consumes both ports of each touched pair. The residual uniform law is a uniform bijection on N′=N−e ports per shore, with b′<sub>s</sub> equal to the remaining unmatched triple ports, which serve as terminals. A holds exactly when the residual has no pair cycle. The checker exhibits an original probability 4/5 and a conditioned probability 5/6. The residual cycle estimates use N′, b′, θ′, δ′, K′ throughout. The trace and survival estimates are applied on the original space.</li>
+<li><strong>Uniform residual parameters.</strong> At most 4d terminal ports are removed. Expanding δ′=(b′<sub>L</sub>+b′<sub>R</sub>)/N′−b′<sub>L</sub>b′<sub>R</sub>/N′² gives δ′/δ=1+O(W/N+d/Q) uniformly, including an empty shore. In the original regime N′∼N, b′∼b, K′≤2K for large N, and the residual long-cycle bound O((N′)<sup>−3</sup>) retains its order. The width ledger is e+4K′≤W+8K. The conditional cylinder ratios lie in [(1−η)/(1+η),(1+η)/(1−η)], so ε=2η/(1−η) suffices. This can exceed 1/4. The sieve proof uses a bounded upper cap and the two-sided additive error estimate, which apply with ε≤2/3. The independent tilt yields a conditional ratio 10/7 at η=1/4, exceeding the original upper cap 5/4.</li>
+<li><strong>Joint transfer.</strong> Bound the conditional absence probability separately on each transcript. Sum with its nonnegative trace coefficient and multiply the reference trace expectation by at most 1+η once. If D is kernel disconnection and F is survival failure, then 1<sub>A∩D</sub>≤1<sub>A</sub>(T−1)+2·1<sub>F</sub>, using T≥0 everywhere. Subtracting the lower bound on Pr(A) avoids dividing the unconditional trace error by √δ. The resulting relative errors are O(1/Q) from the sieve, O(log N/Q) from changing δ, O(log<sup>4</sup>N/Q) from the trace, and O(η/δ). The failure probability contributes O(N<sup>−40</sup>/√δ). Since Q grows and δ is comparable to Q/N, this term is negligible. No further power of δ enters.</li>
+</ul>
+</section>
+
+<section>
+<h2>Extension below log⁴ N</h2>
+<p>Keep r=⌈128(N/Q)log N⌉, W=4r, and K=⌈8δ<sup>−1</sup>log N⌉. Set d=⌈8 log Q⌉. The absolute survival estimate above still applies. Whenever Q≫log N, W and K are o(N), both before and after conditioning.</p>
+<ol>
+<li><strong>Keep exponential damping in the coefficient comparison.</strong> For j≤2K, |E<sub>j</sub>|/(δj)=O(1/b+j/N)=o(1). In particular |E<sub>j</sub>|≤δj/2. Then F<sub>j</sub>≤exp(−δj/2), and |F<sub>j</sub>−θ<sup>j</sup>|≤exp(−δj/2)|E<sub>j</sub>|. The signed weighted sum still costs O(1/(N√δ)) and the unsigned retained sum is O(1/√δ). The band is at most 2K exp(−δK/2)=O(N<sup>−3</sup>). These arguments apply with primed parameters as well.</li>
+<li><strong>Keep the sparse product in the endpoint bound.</strong> Write J=b<sub>L</sub>+b<sub>R</sub>−b<sub>L</sub>b<sub>R</sub>/N. For available branch counts A and B and current m≥N−W, the normalization for each live query pair is A+B−A(B−1)/(m−1). Its lower bound is J−g, with g=O(d)+b<sub>L</sub>b<sub>R</sub>(1/(N−W−1)−1/N). This yields g/J=O(d/Q+Q(W+1)/N²). The same-shore numerator is at most 1−b<sub>other</sub>/N+O(d/N), while the opposite-shore numerator is one. Weighting by query-pair hit probabilities also covers a last odd query by completing its pair for the upper bound. Across at most 2d fresh edges the multiplicative correction is 1+O(d²/Q+d log N/N). The endpoint matrix still has row sums 1+O(d/N) and second eigenvalue of absolute value ≤1/2. The rank-two contribution is now O(log<sup>4</sup>Q/Q). The terms involving 2<sup>−d/2</sup> or 2<sup>−d</sup> are smaller. The term d log N/N is absorbed by log<sup>4</sup>Q/Q, by splitting at Q=√N.</li>
+<li><strong>Apply the same joint argument.</strong> Uniformly, δ′/δ=1+O(log N/Q), and the same width W+8K suffices. Substituting the new trace and sieve bounds proves the displayed estimate below.</li>
+</ol>
+<p class="math">Pr(connected) = √δ [1 + O((log<sup>4</sup>Q + log N)/Q + η/δ)] for log N ≪ Q = o(N), at width w ≥ C(N/Q)log N and η ≤ 1/4.</p>
+<p>This crosses Q of order log⁴N and includes every Q=(log N)<sup>1+α</sup> with fixed α&gt;0. At Q≥C₀ log N for a sufficiently large absolute C₀, the same inequalities give a positive lower bound of order √δ when η≤cδ. Choose C₀ large so W/N, 2K/N and the residual analogues are small, W+8K≤N, and the relative term O(log N/Q) is small. At Q=o(log N) the prescribed K exceeds N/2 and the width W+8K exceeds N. This establishes failure of this cutoff and width calculation in that range. Connectivity at other widths or through a different argument remains open here. The sufficient width near the logarithmic scale is a substantial fraction of N and the extension leaves the original fixed-width question open.</p>
+</section>
+
+<section>
+<h2>Exact checks</h2>
+<p>The independent checker passed 8,190 ordered cutoff expansions, 24 completions of a fixed transcript, an explicit signed density tilt, and 117,891 rational endpoint bounds. The original checker also passed its 17,160 size budgets, 86,400 labeled bijections and 22,320 partial transcripts. The asymptotic extension follows from the estimates above.</p>
+</section>
+</main>
+</body>
+</html>

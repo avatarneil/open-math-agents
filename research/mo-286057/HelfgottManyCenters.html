@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many cutoff centers</title>
+<meta name="description" content="Covering a second admissible matching law by many switch balls reduces to a bounded-width independent overlay problem. The note gives exact ball-mass and center-count bounds, a rare-event dichotomy, and obstructions for generic, palette-correlated and group-based center families.">
+<style>
+:root{--ink:#192825;--bg:#fcfcfa;--head:#12483e;--link:#175c70;--rule:#d7ddd9;--box:#f1f5f2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e3e9e6;--bg:#141a19;--head:#8fd3c1;--link:#8cc7da;--rule:#34413d;--box:#1c2523}}
+:root[data-theme="dark"]{--ink:#e3e9e6;--bg:#141a19;--head:#8fd3c1;--link:#8cc7da;--rule:#34413d;--box:#1c2523}
+body{max-width:48rem;margin:2.8rem auto;padding:0 1rem;color:var(--ink);background:var(--bg);font:1.08rem/1.58 Georgia,serif}
+h1,h2,h3{line-height:1.16;color:var(--head)}h1{font-size:2.0rem}h2{margin-top:2rem;font-size:1.42rem}h3{font-size:1.12rem;margin-top:1.4rem}
+a{color:var(--link)}.formula{margin:1.1rem 0;text-align:center;font-size:1.12rem;overflow-x:auto}sup,sub{line-height:0}
+.thm{background:var(--box);border-left:3px solid var(--head);padding:.6rem .9rem;margin:1rem 0}
+table{border-collapse:collapse;margin:1rem auto;font-size:.98rem}td,th{border-bottom:1px solid var(--rule);padding:.25rem .7rem;text-align:right}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Can many cutoff balls cover a second admissible law?</h1>
+
+<p>Near one matching <i>B</i>, a single exactly 100-tuple-uniform red law defeats every list of exp(γ<i>m</i>) partners within <i>cm</i> switches, for every <i>c</i> &lt; C = 0.024651326201… (<a href="HelfgottOptimalSwitchLists.html">switch lists</a>). A second admissible law cannot stay inside one such ball. This note asks whether many separated balls can do the job together.</p>
+
+<p><strong>Verdict.</strong> I found no counterexample and no full positive theorem. I did find an exact reduction. Combining centers through universal ball defeat is equivalent, up to a constant-fraction gap, to an independent pair of admissible laws whose overlay has a <em>positive fraction of its tokens in cycles of bounded width</em>. This is a strictly stronger requirement than a counterexample to Helfgott’s question. Where the centers are placed does not matter, because the support of the second law can serve as its own family of centers. The cover must have at least about (0.95<i>N</i>)<sup>50</sup> balls. Generic centers can share a robust partner only when there are boundedly many of them. Centers that are correlated through a fixed palette of bounded partitions, or through a common proper permutation group, are ruled out.</p>
+
+<h2>Setting</h2>
+<p><i>N</i> = 2<i>m</i> labels. Strength 100 labels controls every prescribed set of <i>s</i> = 50 disjoint edges. Write <i>u</i><sub>s</sub> = 1/[(2<i>m</i>−1)(2<i>m</i>−3)⋯(2<i>m</i>−2<i>s</i>+1)] for the uniform inclusion probability. A law has relative error ε if each such probability lies in [(1−ε)<i>u</i><sub>s</sub>, (1+ε)<i>u</i><sub>s</sub>]. It has upper factor <i>A</i> if only the upper bound <i>A u</i><sub>s</sub> is assumed. The switch distance is dist(<i>X</i>,<i>Y</i>) = <i>m</i> − cyc(<i>X</i>∪<i>Y</i>). It is the graph metric of label transpositions. Widths count edges of either colour in an alternating cycle. <i>M</i><sub><i>I</i></sub>(<i>r</i>,<i>x</i>) is the fraction of tokens of <i>r</i>∪<i>x</i> in cycles whose width lies in <i>I</i>. A giant is a component with more than 0.9<i>N</i> labels.</p>
+<p>A red law <i>R</i> <strong>γ-universally defeats</strong> Ball(<i>B</i>,ρ) if Pr<sub><i>R</i></sub>[giant in <i>R</i>∪<i>x</i>] ≤ e<sup>−γ<i>m</i></sup> for <em>every</em> <i>x</i> in the ball. This is what “defeats every exp(γ′<i>m</i>) list” means once singleton lists are allowed. Conversely, it implies defeat of every list of size e<sup>γ<i>m</i>/2</sup> by a union bound. The cutoff law does this for ρ = <i>cm</i>, <i>c</i> &lt; C.</p>
+
+<h2>1. How much of an admissible law one ball can hold</h2>
+<div class="thm"><strong>Theorem 1.</strong> Let <i>X</i> have upper factor 1+ε at <i>s</i> edges, let <i>B</i> be any matching and ρ &lt; <i>m</i>/2. With <i>q</i> = <i>m</i> − 2ρ,
+<p class="formula">Pr[dist(<i>X</i>,<i>B</i>) ≤ ρ] ≤ (1+ε) C(<i>m</i>,<i>s</i>) <i>u</i><sub>s</sub> / C(<i>q</i>,<i>s</i>) = (1+o(1))(1+ε)(2<i>q</i>)<sup>−<i>s</i></sup>.</p>
+Hence a cover of the support of <i>X</i> by radius-<i>cm</i> balls needs at least (1−o(1))(2(1−2<i>c</i>)<i>m</i>)<sup>50</sup>/(1+ε) balls.</div>
+<p><em>Proof.</em> Shared edges are width-one cycles and every other cycle has width at least two, so cyc ≤ <i>S</i> + (<i>m</i>−<i>S</i>)/2 with <i>S</i> = |<i>X</i>∩<i>B</i>|. Thus dist ≤ ρ forces <i>S</i> ≥ <i>q</i>. Apply Markov’s inequality to C(<i>S</i>,<i>s</i>), whose mean is a sum of C(<i>m</i>,<i>s</i>) prescribed <i>s</i>-edge probabilities. ∎</p>
+<p>At <i>c</i> = C the bound gives about (0.9507<i>N</i>)<sup>50</sup> balls. The table shows the exact Fraction value of log<sub>10</sub> of the minimum count.</p>
+<div class="wrap"><table>
+<tr><th><i>m</i></th><th>radius ⌊C<i>m</i>⌋</th><th>log<sub>10</sub> min #balls</th><th>log<sub>10</sub>(2<i>q</i>)<sup>50</sup></th></tr>
+<tr><td>10<sup>3</sup></td><td>24</td><td>163.40</td><td>163.98</td></tr>
+<tr><td>10<sup>4</sup></td><td>246</td><td>213.90</td><td>213.96</td></tr>
+<tr><td>10<sup>5</sup></td><td>2465</td><td>263.95</td><td>263.95</td></tr>
+<tr><td>10<sup>6</sup></td><td>24651</td><td>313.95</td><td>313.95</td></tr>
+</table></div>
+<p><strong>Geometry of the centers.</strong> Let <i>B</i>(<i>X</i>) be a measurable choice of covering center. Every <i>s</i>-edge set <i>F</i> has Pr[<i>F</i> ⊂ <i>B</i>(<i>X</i>)∩<i>X</i>] ≤ (1+ε)<i>u</i><sub>s</sub>. The total of these probabilities is E C(|<i>B</i>(<i>X</i>)∩<i>X</i>|, <i>s</i>) ≥ C(<i>q</i>,<i>s</i>), a (1−2<i>c</i>)<sup><i>s</i></sup> fraction of the uniform total. So the center law is admissible after thinning. For every fixed matching <i>Z</i>, Pr[|<i>B</i>(<i>X</i>)∩<i>Z</i>| ≥ <i>am</i>] ≤ Pr[|<i>X</i>∩<i>Z</i>| ≥ (<i>a</i>−2<i>c</i>)<i>m</i>], which Markov bounds by (1+o(1))(1+ε)(2(<i>a</i>−2<i>c</i>)<i>m</i>)<sup>−50</sup>. Centers therefore keep away from every fixed matching, and in particular from each other in the product measure.</p>
+
+<h2>2. The positions of the centers drop out</h2>
+<div class="thm"><strong>Proposition 2.</strong> Let 0 ≤ <i>c</i><sub>1</sub> &lt; <i>c</i>. Suppose the support of <i>X</i> lies in ⋃<sub><i>i</i></sub> Ball(<i>B</i><sub><i>i</i></sub>, <i>c</i><sub>1</sub><i>m</i>), and <i>R</i> γ-universally defeats every Ball(<i>B</i><sub><i>i</i></sub>, <i>cm</i>). Then <i>R</i> γ-universally defeats Ball(<i>x</i>, (<i>c</i>−<i>c</i><sub>1</sub>)<i>m</i>) for every <i>x</i> in the support of <i>X</i>.</div>
+<p>This follows from the triangle inequality. So no cleverness in placing the centers can help. One may as well take the support points themselves as centers, with the smaller radius. The real question is how a single <i>R</i> relates to each point of an admissible support.</p>
+
+<h2>3. Rare events: universal defeat forces exponentially many atoms</h2>
+<div class="thm"><strong>Proposition 3.</strong> Let <i>R</i> have upper factor <i>A</i> and fix <i>c</i> &gt; 0.9/51. For large <i>m</i>, every <i>r</i> with at most √<i>m</i> tokens in widths ≤ 50 against <i>B</i> has some <i>x</i><sub><i>r</i></sub> in Ball(<i>B</i>,<i>cm</i>) with a giant in <i>r</i>∪<i>x</i><sub><i>r</i></sub>. Such <i>r</i> carry mass 1−O<sub><i>A</i></sub>(<i>m</i><sup>−1/2</sup>). If <i>R</i> γ-universally defeats the ball, each of them is an atom of mass at most e<sup>−γ<i>m</i></sup>. Hence |supp <i>R</i>| ≥ (1−O(<i>m</i><sup>−1/2</sup>)) e<sup>γ<i>m</i></sup>.</div>
+<p><em>Proof.</em> By the <a href="HelfgottRefreshThreshold.html">radius formula</a>, max over dist(<i>B</i>,<i>x</i>) ≤ <i>t</i> of L(<i>r</i>∪<i>x</i>)/2 is the sum of the <i>t</i> largest widths of <i>r</i>∪<i>B</i>. All but √<i>m</i> tokens lie in widths ≥ 51. So the top ⌊<i>cm</i>⌋ widths sum to at least min(<i>m</i>−√<i>m</i>, 51⌊<i>cm</i>⌋) &gt; 0.9<i>m</i>. Then Pr<sub><i>R</i></sub>[giant with <i>x</i><sub><i>r</i></sub>] ≥ Pr[<i>R</i> = <i>r</i>]. The expected token count in widths ≤ 50 is O<sub><i>A</i></sub>(1). ∎</p>
+<p>Thus for <i>c</i> between 0.9/51 = 0.01765 and C, the defeat function <i>f</i><sub><i>R</i></sub>(<i>x</i>) = Pr[giant with <i>x</i>] is positive somewhere on every ball and is only exponentially small. Zero success against a whole cluster must be bought list by list, as in the orbit reweighting of the switch-list note. Below 0.9/51 an entire ball can be killed (<a href="HelfgottRefreshThreshold.html">sharp radius</a>), but by Theorem 1 each such ball carries <i>X</i>-mass at most about (2(1−0.0353)<i>m</i>)<sup>−50</sup>.</p>
+
+<h2>4. What universal defeat forces on each support point</h2>
+<div class="thm"><strong>Theorem 4.</strong> Fix 0 &lt; ρ &lt; 1/2 and 0 &lt; η &lt; 0.1. There are <i>W</i> = <i>W</i>(ρ,η) and <i>p</i><sub>0</sub> = <i>p</i><sub>0</sub>(ρ,η) &gt; 0 with the following property for all large <i>m</i>, uniformly in <i>x</i>. If a fixed <i>r</i> has <i>M</i><sub>≤<i>W</i></sub>(<i>r</i>,<i>x</i>) &lt; 0.1 − η, then a random point <i>X</i>′ of Ball(<i>x</i>,ρ<i>m</i>), drawn independently of <i>r</i>, gives a giant in <i>r</i>∪<i>X</i>′ with probability at least <i>p</i><sub>0</sub>. Consequently, if <i>R</i> γ-universally defeats Ball(<i>x</i>,ρ<i>m</i>), then
+<p class="formula">Pr<sub><i>R</i></sub>[<i>M</i><sub>[51,<i>W</i>]</sub>(<i>R</i>,<i>x</i>) ≥ 0.1 − 2η] ≥ 1 − e<sup>−γ<i>m</i></sup>/<i>p</i><sub>0</sub> − O<sub><i>A</i></sub>(1/(η<i>m</i>)).</p></div>
+<p><em>Proof.</em> At least 0.9+η of the tokens lie in cycles of width &gt; <i>W</i>. Cut these cycles into consecutive blocks of widths in [<i>W</i>,2<i>W</i>). Run the switch construction of the <a href="HelfgottOptimalSwitchLists.html">above-C list</a> at a rate ρ′ &lt; ρ. It selects 2⌊ρ′<i>m</i>⌋ tokens, pairs them uniformly and transposes one random endpoint per pair, then spends o(<i>m</i>) merging switches. Keep only the selected tokens in big blocks whose partners are also in big blocks. Conditional on that set, their pairing is uniform, so the big blocks form a configuration model. Each block has mean degree at least <i>z</i>′<i>W</i> with <i>z</i>′ = 2ρ′(0.9+η). By the Janson–Łuczak fixed point, the token fraction of its giant is at least 1 − <i>x</i><sup><i>W</i></sup>, where <i>x</i> = 1−<i>z</i>′+<i>z</i>′<i>x</i><sup><i>W</i>−1</sup> tends to 1−<i>z</i>′. For <i>W</i> large the auxiliary giant has more than (0.9+η/2)<i>m</i> tokens. The fragment and merging stages of that proof turn this into an alternating giant with probability <i>p</i><sub>0</sub>. Those stages use only the auxiliary giant bound, and they cost o(<i>m</i>) further switches. Averaging over <i>r</i>, some fixed <i>x</i>′ in the ball has Pr<sub><i>R</i></sub>[giant] ≥ <i>p</i><sub>0</sub> Pr<sub><i>R</i></sub>[<i>M</i><sub>≤<i>W</i></sub> &lt; 0.1−η]. Widths ≤ 50 carry O<sub><i>A</i></sub>(1) tokens in expectation. ∎</p>
+<p>The checker computes <i>W</i>(ρ,η) under this bound. At ρ = C it gives <i>W</i> = 80, 100 and 116 for η = 0.05, 0.02 and 0.01. At ρ = 0.005 the values are 396, 500 and 579.</p>
+
+<div class="thm"><strong>Corollary 5 (many centers ⇒ bounded-width overlay).</strong> In the setting of Proposition 2, with ρ = <i>c</i>−<i>c</i><sub>1</sub> in Theorem 4, the independent pair (<i>R</i>,<i>X</i>) satisfies
+<p class="formula">Pr<sub><i>R</i>⊗<i>X</i></sub>[<i>M</i><sub>[51,<i>W</i>]</sub>(<i>R</i>,<i>X</i>) ≥ 0.1 − 2η] → 1.</p>
+Both laws here are the original admissible laws, with no thinning.</div>
+
+<h2>5. The converse, and the resulting sandwich</h2>
+<div class="thm"><strong>Proposition 6.</strong> Let <i>R</i> and <i>X</i> be independent, with <i>X</i> exactly <i>s</i>-edge-uniform. Suppose that with probability 1−o(1), all but o(<i>m</i>) tokens of <i>R</i>∪<i>X</i> lie in cycles of width ≤ <i>W</i>. Then Pr[giant in <i>R</i>∪<i>X</i>] → 0. If moreover 2<i>c</i>(<i>W</i>−1) &lt; 1, let <i>X</i>′ = <i>K</i><sub><i>c</i></sub><i>X</i> be the switch refresh with ⌊<i>cm</i>⌋ random token-pair transpositions. Then <i>X</i>′ is again exactly <i>s</i>-edge-uniform, independent of <i>R</i>, and supported within <i>cm</i> of supp <i>X</i>. Also Pr[giant in <i>R</i>∪<i>X</i>′] → 0.</div>
+<p><em>Proof.</em> The kernel <i>K</i><sub><i>c</i></sub> is defined intrinsically from its input, so it commutes with relabelling. By Schur’s lemma it preserves the isotypic decomposition of functions on matchings. Exact <i>s</i>-edge uniformity means the components in matching degrees 1,…,<i>s</i> vanish, so it is preserved. For a fixed pair (<i>r</i>,<i>x</i>), the refreshed tokens join the bounded blocks into a configuration model with mean excess degree below one. Its components have size O(log <i>m</i>) w.h.p. The o(<i>m</i>) tokens in long cycles attach only o(<i>m</i>) further mass. ∎</p>
+<p>The many-centers programme therefore sits between two versions of one problem. Here BWIO denotes bounded-width independent overlay.</p>
+<div class="thm"><strong>BWIO(θ,<i>W</i>).</strong> Are there independent laws <i>R</i>, <i>X</i>, both admissible at 100 labels, with Pr[<i>M</i><sub>[51,<i>W</i>]</sub>(<i>R</i>,<i>X</i>) ≥ θ] → 1?</div>
+<p>Universal many-center defeat implies BWIO(0.1−2η, <i>W</i>(<i>c</i>−<i>c</i><sub>1</sub>,η)). BWIO(1−o(1), <i>W</i>) with an exact <i>X</i> yields a many-center counterexample in which the success probability tends to zero. Even the weak end is far stronger than the absence of a giant. Under a uniform pair, the bounded-width mass is O(<i>W</i>/<i>m</i>), and Pr[<i>M</i><sub>≤<i>W</i></sub> ≥ θ] = exp(−Θ((θ<i>m</i>/<i>W</i>) log <i>m</i>)).</p>
+
+<h2>6. Why separated centers would need massive correlation</h2>
+<h3>Generic centers</h3>
+<div class="thm"><strong>Proposition 7.</strong> Let <i>B</i><sub>1</sub>,…,<i>B</i><sub><i>K</i></sub> be independent uniform matchings. The probability that some single <i>r</i> has <i>M</i><sub>≤<i>W</i></sub>(<i>r</i>,<i>B</i><sub><i>i</i></sub>) ≥ θ for every <i>i</i> is at most (2<i>m</i>−1)!!·<i>p</i><sup><i>K</i></sup>. Here <i>p</i> = Pr[Σ<sub><i>i</i>≤<i>m</i></sub> Bernoulli(1/(2<i>i</i>−1)) ≥ θ<i>m</i>/<i>W</i>] ≤ exp(−<i>L</i> log(<i>L</i>/(e<i>H</i><sub><i>m</i></sub>))), with <i>L</i> = θ<i>m</i>/<i>W</i> and <i>H</i><sub><i>m</i></sub> = Σ 1/(2<i>i</i>−1). The bound tends to 0 once <i>K</i> ≥ (1+δ)<i>W</i>/θ.</div>
+<p>The cycle count of <i>r</i>∪<i>U</i> for uniform <i>U</i> has exactly this Bernoulli law (checked exhaustively through ten labels). For fixed <i>r</i> the events are independent across the <i>B</i><sub><i>i</i></sub>. A union bound over <i>r</i> finishes the proof. With <i>W</i> = 51 and θ = 0.1, the exact threshold count decreases slowly toward 510: it is 6860 at <i>m</i> = 10<sup>4</sup>, 1411 at 10<sup>6</sup> and 1133 at 10<sup>7</sup>. Theorem 1 needs about (0.95<i>N</i>)<sup>50</sup> centers, already 10<sup>163</sup> at <i>m</i> = 1000. A many-center family must therefore be correlated in an extremely strong way.</p>
+
+<h3>No fixed palette of certificate partitions</h3>
+<div class="thm"><strong>Proposition 8.</strong> Let 𝒫 be a fixed family of <i>b</i> partitions of the labels with blocks of at most 2<i>W</i> labels. Then
+<p class="formula">Pr<sub><i>X</i></sub>[∃<i>P</i>∈𝒫 with ≥ θ<i>m</i> edges of <i>X</i> inside <i>P</i>-blocks] ≤ <i>b</i>(1+ε)<i>u</i><sub>50</sub>(<i>m</i>(2<i>W</i>−1))<sup>50</sup>/(50!·C(⌈θ<i>m</i>⌉,50)) ≈ <i>b</i>(1+ε)((2<i>W</i>−1)/(2θ<i>m</i>))<sup>50</sup>.</p></div>
+<p>There are at most <i>m</i>(2<i>W</i>−1) possible in-block edges, so the proof is Markov’s inequality at 50 edges. Under Corollary 5, the cycles of width ≤ <i>W</i> in <i>r</i>∪<i>X</i> form such a partition with θ = 0.1−2η. Both <i>r</i> and <i>X</i> close it. So for a typical fixed <i>r</i>, these certificate partitions must range over at least about (2θ<i>m</i>/(2<i>W</i>−1))<sup>50</sup> values as <i>X</i> varies. This excludes every scheme in which the bounded pieces are drawn from a fixed cell structure, including nested cut cells as in the <a href="HelfgottThreeAnchorDesign.html">three-anchor design</a>, whose cells must be bounded to be robust. That design reaches c log <i>N</i> anchors, while Theorem 1 asks for about <i>N</i><sup>50</sup>.</p>
+
+<h3>A single-center law is generic against other centers</h3>
+<p>Let <i>R</i><sub><i>B</i></sub> be the Aut(<i>B</i>)-shuffled cutoff law. For a uniform second center <i>B</i>′, the pair (<i>R</i><sub><i>B</i></sub>,<i>B</i>′) is an exactly uniform overlay by invariance. Its giant probability is therefore the universal value, which tends to artanh√0.1 = 0.3275. The Monte Carlo experiment has <i>m</i> = 6120 and 200 trials per row:</p>
+<div class="wrap"><table>
+<tr><th>second matching</th><th>giant frequency</th><th>mass in components ≤ 1020 labels</th></tr>
+<tr><td>uniform</td><td>0.360</td><td>0.041</td></tr>
+<tr><td><i>B</i>′ with <i>B</i>∪<i>B</i>′ Hamiltonian</td><td>0.335</td><td>0.045</td></tr>
+<tr><td>a cutoff draw around an independent center</td><td>0.355</td><td>0.047</td></tr>
+</table></div>
+<p>The standard error is about 0.034, and the bounded mass matches the uniform value of about <i>W</i>/(2<i>m</i>) = 0.042. A cutoff law built for one center behaves like a uniform law toward any unrelated center. So combining centers needs a genuinely joint design, not a mixture of single-center laws.</p>
+
+<h3>Group-closure barrier for joint orbit families</h3>
+<div class="thm"><strong>Proposition 9.</strong> Suppose a law on matchings has relative error ε &lt; 1 at 8 labels (4 edges), its support lies in a subgroup <i>G</i> ≤ S<sub><i>N</i></sub>, and <i>N</i> ≥ 25. Then <i>G</i> ⊇ A<sub><i>N</i></sub>.</div>
+<p><em>Proof.</em> Every prescribed partial matching {<i>a</i><sub><i>i</i></sub><i>b</i><sub><i>i</i></sub>} of 4 edges has positive probability. So for disjoint ordered 4-tuples there is <i>g</i> ∈ <i>G</i> with <i>g</i>(<i>a</i><sub><i>i</i></sub>) = <i>b</i><sub><i>i</i></sub>. Composing through a third tuple disjoint from both (<i>N</i> ≥ 12) makes <i>G</i> 4-transitive. For <i>N</i> &gt; 24 the classification of finite simple groups leaves only A<sub><i>N</i></sub> and S<sub><i>N</i></sub>. ∎</p>
+<p>The natural algebraic way to force bounded overlays for <em>all</em> pairs is to put both supports in a group of bounded exponent. Point reflections <i>x</i> ↦ <i>v</i>−<i>x</i> on (ℤ/<i>L</i>)<sup><i>d</i></sup> do this: every overlay has width ≤ <i>L</i>. At 2 labels the translations <i>x</i> ↦ <i>x</i>+<i>v</i> of 𝔽<sub>2</sub><sup><i>d</i></sup> are exactly 1-edge-uniform and every overlay has width ≤ 2, so BWIO holds trivially at that strength. Proposition 9 shows that every such construction fails at 8 labels. The products of any two supported involutions can still have bounded order without the supports lying in a small group, so the barrier does not settle BWIO.</p>
+
+<h2>What remains open</h2>
+<p>The open core is BWIO. Can two independent laws, each admissible at 100 labels, have a fixed positive fraction of their overlay in cycles of bounded width with probability tending to one? A positive answer at full mass gives an independent counterexample to Helfgott’s question, with success probability o(1). A negative answer, even at mass 0.05, rules out every many-center construction based on universal ball defeat. The reductions above do not use fixed transverse cell partitions, triple partitions or orientation codes. They also do not rule out counterexamples that defeat only the specific support of <i>X</i> and not whole balls. Such a counterexample can only use radii below 0.9/51 or atoms that depend on the list (Proposition 3).</p>
+
+<h2>Verification</h2>
+<p><a href="HelfgottManyCenters.py">HelfgottManyCenters.py</a> runs in about 12 seconds. It checks the following.</p>
+<ul>
+<li>Switch distance and the inequality |<i>X</i>∩<i>B</i>| ≥ <i>m</i> − 2 dist, by breadth-first search through 10 labels.</li>
+<li>The exact Bernoulli law of the uniform cycle count, through 10 labels.</li>
+<li>Equivariance of the refresh kernel under generators of S<sub>8</sub>, and exact preservation of 1-edge uniformity over three refresh steps from the 7-atom translation law.</li>
+<li>Exact Fraction ball-mass bounds.</li>
+<li>The generic-center thresholds and the <i>W</i>(ρ,η) table.</li>
+<li>The Monte Carlo table, which is reported as an experiment.</li>
+</ul>
+<p>Proposition 9 relies on the classification of 4-transitive groups, and Theorem 4 relies on the merging stage of the switch-list proof. Neither is re-verified here.</p>
+</main>
+</body>
+</html>
