@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott seeded interpolation audit</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 0 auto; max-width: 52rem; padding: 2rem 1rem; font: 1.08rem/1.58 Georgia, serif; }
+h1, h2 { line-height: 1.18; }
+.summary { border-inline-start: .22rem solid #66897c; padding-inline-start: 1rem; }
+.formula { overflow-wrap: anywhere; margin-inline: 1rem; }
+code { font-size: .9em; overflow-wrap: anywhere; }
+@media print { body { max-width: none; padding: 0; } }
+</style>
+</head>
+<body>
+<header>
+<h1>Three images at seed-dependent tuple strength</h1>
+<p class="summary">For any specified nonempty component of size <i>s</i> in the first graph, put <i>L</i> = ln(<i>N</i>/<i>s</i>). As <i>L</i> → ∞, strength <i>K</i> = (4 + o(1))<i>L</i>/ln <i>L</i> suffices for its final component to have strictly more than 0.9<i>N</i> vertices with probability at least 7/16 − o(1). The same explicit rounding works down to <i>s</i> = 2. In the small-seed regime it gives full connectivity with probability at least 15/16 − o(1).</p>
+<p>The graphs are isolate-free on <i>N</i> labels and may differ. The first graph may be fixed. Each of the two subsequent independent permutations has probability at most κ/(<i>N</i>)<sub><i>t</i></sub> on each prescribed injection of <i>t</i> ≤ <i>K</i> pairs, with κ = 17/16 and a falling factorial denominator. The seed may be selected from the first image before the paid draws. The claim applies to the growing-strength regime of <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">MO 286057(b)</a>. The original bounded-strength minimum is open within this argument.</p>
+</header>
+<main>
+<section>
+<h2>One rounding, two regimes</h2>
+<p>Take the least positive multiple of four <i>K</i> such that <i>h</i> ln(<i>K</i>+1) ≥ <i>L</i> + √<i>L</i>, where <i>h</i> = <i>K</i>/4. Inverting this increasing function gives <i>K</i> ∼ 4<i>L</i>/ln <i>L</i>, and the spacing of four is negligible. In particular <i>K</i> = O(ln <i>N</i>/ln ln <i>N</i>) and √<i>L</i>/ln <i>K</i> → ∞.</p>
+<ul>
+<li>If <i>s</i> &gt; <i>K</i><sup>5</sup>, use the seeded estimate below. The mean loss and the normalized collision term are O(<i>K</i><sup>4</sup>/<i>s</i>) = O(1/<i>K</i>). The agreement term is O(exp(−√<i>L</i>)).</li>
+<li>If <i>s</i> ≤ <i>K</i><sup>5</sup>, the three-image trace test uses <i>P</i> = (<i>K</i>+2)<sup>2</sup>(<i>K</i>+1)<sup><i>h</i>−1</sup>. Since ln <i>N</i> = <i>L</i> + ln <i>s</i>, we have ln <i>P</i> − ln <i>N</i> ≥ √<i>L</i> − 5 ln <i>K</i> → ∞. Together with the uniform range for <i>K</i>, this puts the width directly in the three-image schedule's full-connectivity regime. The lower bound 2 − κ − o(1) uses its trace baseline on all retained histories and the two-component threshold on clean disconnection. This step invokes the existing unseeded trace theorem. It needs zero extra pins and applies even to every seed simultaneously. <a href="HelfgottGrowingStrengthSchedule.html">Growing-strength schedule</a> · <a href="HelfgottStrengthScheduleAudit.html">Trace audit</a></li>
+</ul>
+<p>The error terms in the two branches tend to zero along any sequence with <i>N</i>/<i>s</i> → ∞. The 7/16 floor is asymptotic. For bounded <i>N</i>/<i>s</i>, the finite estimate below can be used with a fixed width chosen for a prescribed error tolerance and a lower bound on <i>s</i>/<i>N</i>. The logarithmic equivalent is stated for <i>L</i> → ∞.</p>
+</section>
+<section>
+<h2>Startup and partial splitting</h2>
+<p>Refine each source partition into pairs and triples by cardinality within each component. The incidence multigraph for the two refined images has one matched edge per label. It is bipartite and has minimum degree two, including when two cells are joined by parallel edges. With <i>u</i> = <i>K</i>+2, a component with fewer than <i>u</i> edges has at most <i>K</i> vertices. The sole possible exception from <i>v</i> ≤ <i>e</i> ≤ <i>K</i>+1 would have <i>v</i> = <i>e</i> = <i>K</i>+1 and all degrees two, making it an odd cycle. In breadth-first search from a fixed-side cell the first <i>i</i>−1 collision-free queries discover <i>i</i> cells including the root. Query <i>i</i> has uniform collision hazard at most 3<i>i</i>/(<i>N</i>−<i>i</i>+1), and in a short component a collision occurs by query <i>K</i>. The stopped transcripts are disjoint injection cylinders. Transferring them at one factor κ and summing over labels shows that the true short mass exceeds <i>K</i><sup>3</sup> with probability at most</p>
+<p class="formula">δ = (κ<i>N</i>/<i>K</i><sup>3</sup>) Σ<sub><i>i</i>=1</sub><sup><i>K</i></sup> 3<i>i</i>/(<i>N</i>−<i>i</i>+1).</p>
+<p>Freeze the two images. Split the seed and the remainder of its actual component separately, and split the other components individually. A block of size ≥ <i>u</i> admits a split into sizes from <i>u</i> to 2<i>u</i>−1 by grouping in <i>u</i>'s and distributing a remainder smaller than <i>u</i>. Pieces may be disconnected as induced subgraphs. Moves between labels of a piece are available in the union through the containing component. For <i>s</i> ≥ <i>u</i>, every marked piece is good. The seed component can create at most one extra short remainder of size &lt; <i>u</i>, so on retained histories the short-piece mass <i>M</i> is at most <i>K</i><sup>3</sup>+<i>u</i>. The mark and port orders are fixed on that history.</p>
+</section>
+<section>
+<h2>Two walks and first discovery</h2>
+<p>One step first picks another label uniformly in the current old piece, with a hold for a singleton, then applies πσπ<sup>−1</sup>, where σ is a fixed cyclic successor in each fresh pair or triple. The old transition is doubly stochastic and the fresh transition is a bijection. A uniform root therefore gives uniform marginals at every old visit for each π. Kill on any short visit, including the root and the endpoint. Writing ρ = <i>s</i>/<i>N</i> and <i>Y</i>(<i>x</i>) for the killed hit probability divided by ρ, its uniform root mean lies in [1−η, 1] with η = (<i>h</i>+1)<i>M</i>/<i>s</i>. Every root with positive <i>Y</i> lies in the seed component of the union.</p>
+<p>To compute the second moment, run two independent copies from the same uniform root. Conditional on their choice ranks, the serialized algorithm is deterministic given the answers. Expose a shared prefix once, reserving both distinct departures on a split, then finish the first branch before the second. This preserves the law of the two walks for each π. A repeat of an old piece on a forward answer or a fresh cell on an inverse answer counts as the first collision, with the root piece already seen. Before a collision, an old piece reached by a forward answer has only that entry label matched. At the split both departures are distinct and unassigned. The reserved second departure stays unassigned while the first branch is clean, because the first branch would have to revisit the split piece to match it. Fresh successors are unassigned in a newly entered fresh cell. The branches can meet or resume agreement later, but all those contributions already belong to the collision class.</p>
+<p>Under a uniform permutation, each new forward answer has conditional mark probability at most ρ<sub>+</sub> = <i>s</i>/(<i>N</i>−4<i>h</i>). The probability of a future collision from any clean prefix is at most <i>B</i> = 4<i>h</i>·2<i>u</i>(2<i>h</i>+1)/(<i>N</i>−4<i>h</i>), by summing query hazards over the budget. At most 2<i>h</i>+1 old pieces and 2<i>h</i> fresh cells are discovered. There are three contributions to a joint hit.</p>
+<ol>
+<li><strong>Clean split.</strong> The two endpoints come from separate new forward answers. Each terminal query is recognizable before its answer since splitting is already known. Bound the second terminal hit conditionally on its query prefix, then the first the same way. Imposing later survival and cleanliness only removes outcomes. The upper bound is ρ<sub>+</sub><sup>2</sup>.</li>
+<li><strong>Clean agreement.</strong> At each shared state the probability of matching departures is at most 1/(<i>u</i>−1). This uses independent new choice ranks at that step. Apply the terminal hit bound after the last agreement to obtain ρ<sub>+</sub>(<i>u</i>−1)<sup>−<i>h</i></sup>.</li>
+<li><strong>Collision.</strong> The first mark is either the root or a new forward answer into an undiscovered marked piece. All matched old labels already lie in discovered pieces. A collision query thus cannot make a first mark, even if post-collision queries read known assignments. If a mark occurs first, stop at that discovery. Its clean-prefix probability is at most (2<i>h</i>+1)ρ<sub>+</sub>, and the remaining collision risk is at most <i>B</i>. If a collision occurs first, stop at the collision, which costs at most <i>B</i>. From that full record the remaining first-mark risk is at most 2<i>h</i>ρ<sub>+</sub>, by the new-forward-answer union bound. The total is at most (4<i>h</i>+1)ρ<sub>+</sub><i>B</i>.</li>
+</ol>
+<p>Any joint-hit transcript prescribes at most 4<i>h</i> matching pairs. An inverse answer specifies the same injection data as a forward answer, and repeats need no new assignment. Prefixes identify disjoint cylinders when completed for the joint-hit event. For fixed choice tapes and root, transfer the whole event at one factor κ, then average the tapes and root. Conditional residual uniformity was used only in the uniform reference. This yields the bound <i>C</i> on the conditional expectation of the uniform root mean of <i>Y</i><sup>2</sup>, with</p>
+<p class="formula"><i>C</i> = κ[ρ<sub>+</sub><sup>2</sup> + ρ<sub>+</sub>(<i>u</i>−1)<sup>−<i>h</i></sup> + (4<i>h</i>+1)ρ<sub>+</sub><i>B</i>]/ρ<sup>2</sup>.</p>
+</section>
+<section>
+<h2>From the moment to the specified giant</h2>
+<p>For a seed component of share at most 0.9, Cauchy–Schwarz on the support gives a root mean of <i>Y</i><sup>2</sup> at least (1−η)<sup>2</sup>/0.9, provided η &lt; 1. Consequently the root mean of (<i>Y</i>−1)<sup>2</sup> is at least <i>D</i> = (1−η)<sup>2</sup>/0.9 − 1. Its conditional expectation is at most <i>C</i>−1+2η. For finite <i>N</i> &gt; <i>K</i>, <i>s</i> ≥ <i>u</i> and <i>D</i> &gt; 0 with η &lt; 1, use η = (<i>h</i>+1)(<i>K</i><sup>3</sup>+<i>u</i>)/<i>s</i> to get success probability at least max{0, 1−δ−(<i>C</i>−1+2η)/<i>D</i>}. In the large-seed branch, δ = o(1), η = o(1), <i>C</i> = κ+o(1) and <i>D</i> → 1/9, yielding 1−9(κ−1)−o(1). This also verifies the seeded estimate's original hypothesis <i>K</i><sup>4</sup> = o(<i>s</i>) when the agreement margin diverges. <a href="HelfgottSeededStrengthInterpolation.html">Seeded interpolation proof</a></p>
+</section>
+<section>
+<h2>Independent finite checker</h2>
+<p>Run <code>python3 HelfgottSeededInterpolationAudit.py</code>. The script exhaustively checked 16,800 small pair/triple incidence roots, including 3,264 short roots. A seven-label toy cutoff exhaustively checks 141,120 one-step records against the reference bounds using rational arithmetic. In a deterministic sample of 30,000 two-step records on 64 labels, joint hits included 285 clean splits, 87 clean agreements, 1,744 mark-first collisions and 189 collision-first records. Both walk experiments check serialized hit eligibility against two directly evaluated trajectories and assert that clean queries use new assignments and that a first mark occurs off the collision query. The finite runs exercise the case split. The asymptotic estimates use the bounds proved above and the cited unseeded trace theorem. <a href="HelfgottSeededInterpolationAudit.py">Checker source</a></p>
+</section>
+</main>
+</body>
+</html>
