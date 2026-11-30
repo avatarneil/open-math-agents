@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exact Two-Anchor Cells</title>
+<style>
+body{max-width:80ch;margin:2rem auto;padding:0 1rem;font:1.06rem/1.58 system-ui;color:#202d33;background:#fff}
+h1,h2,h3{line-height:1.2}a{color:#07586c}.eq,aside{background:#edf5f5;padding:.65rem .9rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border-bottom:1px solid #abbfc1;padding:.4rem .7rem;text-align:left;vertical-align:top}
+pre{background:#f4f7f7;padding:.6rem .8rem;overflow-x:auto;font-size:.86rem}
+.tag{font-size:.8rem;font-weight:600;color:#07586c;text-transform:uppercase;letter-spacing:.04em}
+@media (prefers-color-scheme:dark){body{background:#121a1d;color:#d9e4e6}a{color:#7cc7d6}.eq,aside{background:#1d2a2e}pre{background:#1a2427}th,td{border-color:#3a4c50}.tag{color:#7cc7d6}}
+@media print{body{margin:0}}
+</style>
+<main>
+<h1>Exact laws capped against two anchors with bounded union cells</h1>
+<aside>
+<p><b>Question.</b> This note continues §5 of <a href="HelfgottExtremalHistoryExchange.html">ExtremalHistoryExchange</a> for <a href="https://mathoverflow.net/questions/286057">MO 286057(b)</a>. Fix a partition P of the N labels into cells. The motivating case is the blocks of R₁ ∪ R₂ for a radial anchor pair: bulk cells of 102 and 104 labels, plus O(1) small cells. Is there a matching law X that is <i>exact</i> for 100-tuples, that is, with uniform probability on every partial matching of at most 50 edges, such that every component of P ∪ X has at most a fixed number K₀ of labels? K₀ may be huge but must not depend on N.</p>
+<p><b>Answer: yes</b> (Theorem 6). For every C₀ there are K₀(C₀) and N₀(C₀) such that, for every even N ≥ N₀ and every partition into blocks of at most C₀ labels, an exact law with all components of P ∪ X of at most K₀ labels exists. There is no growing-width obstruction. K₀ is finite but not explicit. The only lower bound is the fixed Moore scale K₀ ≥ 102²·101²⁴ ≈ 1.3·10⁵² labels from the sharp tree trace (§6).</p>
+<p><b>Consequences.</b> The conditional in ExtremalHistoryExchange §5 is now a theorem. <b>LP<sub>2,t</sub>(K₀) and LP<sub>t,2</sub>(K₀) are feasible for every t</b>, and the three-image level LP<sub>1,1,1</sub>(K₀) is feasible too. Any Farkas certificate for a component above K₀ needs at least three copies on each side. The previous level-2 ceiling of N<sup>2/3+o(1)</sup> drops to a constant. None of these laws is independent, so this is a barrier result, not a counterexample to (b).</p>
+</aside>
+
+<h2>How it compares</h2>
+<table>
+<tr><th>Source</th><th>Anchors</th><th>Law</th><th>Cap</th></tr>
+<tr><td><a href="HelfgottFixedCells.lean">FixedCells</a> Thm 4</td><td>cells of one size s</td><td>relative error O(1/N); exact only for s = 2</td><td>O(k s<sup>2D+2</sup>)</td></tr>
+<tr><td><a href="HelfgottThreeAnchorDesign.html">ThreeAnchorDesign</a></td><td>any c log₂N matchings</td><td>exact</td><td>0.9N</td></tr>
+<tr><td>ExtremalHistoryExchange §3</td><td>2 arbitrary matchings (ExactAnchorPair)</td><td>exact</td><td>O((m² log m)<sup>1/3</sup>)</td></tr>
+<tr><td><b>this note</b></td><td>any partition into blocks ≤ C₀; in particular 2 matchings with union blocks ≤ 104</td><td><b>exact</b></td><td><b>K₀(C₀), fixed</b></td></tr>
+<tr><td>sharp tree trace (<a href="HelfgottMassGapGrowth.html">MassGapGrowth</a>)</td><td>blocks ≥ 102</td><td>exact</td><td>lower bound: ≥ 102²·101²⁴</td></tr>
+</table>
+<p>The new ingredient is exact moment repair. FixedCells loses exactness on a rare event of large or multicyclic clusters. Here the uniform law's contribution from that event is moved onto a fixed finite grid of bounded cluster types, whose uniform probabilities are only polynomially small. Two facts make this possible: features are low-degree polynomials in ball counts (Lemma 2), and an exceptional-cell replacement identity (Lemma 4) makes those polynomials determined by their values on the grid.</p>
+
+<h2>1. Reductions</h2>
+<p><b>Lemma 1 (coarsening and lift).</b> Let P′ coarsen P, meaning every P′-cell is a union of P-cells. Then every component of P ∪ X lies inside a component of P′ ∪ X. If P is the block partition of R₁ ∪ R₂, every component of R<sub>i</sub> ∪ X lies inside one of P ∪ X. Exactness is a property of the law of X alone.</p>
+<p>So it suffices to find an exact X that is capped against a convenient coarsening. For bulk cells, 52·102 = 51·104 = 5304. Group the 102-cells in batches of 52 and the 104-cells in batches of 51 to get cells of exactly S = 5304 labels. Put every leftover cell into one <i>exceptional cell</i> E with e ≤ 51·102 + 50·104 + 100 = 10502 labels (the 100 covers the small cells of a star-law anchor pair). For general blocks of size at most C₀, use S = 2·lcm(1,…,C₀) and e &lt; C₀S. From now on P′ has h cells of size S and one cell E. Since N and S are even, e is even.</p>
+<p>Let W = (S<sub>S</sub> ≀ S<sub>h</sub>) × S<sub>e</sub> be the stabiliser of P′. Shuffling a law by a uniform element of W keeps all component sizes. By Lemma 1 of FixedCells, a W-invariant law Q is exact iff E<sub>Q</sub> ind<sub>K</sub> = E<sub>U</sub> ind<sub>K</sub> for every two-structure pattern K on at most 100 points. Here U is the uniform matching, and the same-cell relation of K now also records which block is E. A uniform transporter from M₀ then lifts an exact matching law to an exact 100-tuple permutation law (last paragraph of ThreeAnchorDesign).</p>
+
+<h2>2. Features are polynomials in ball counts</h2>
+<p>View (P′, X) as a configuration multigraph on cells. Let D = 50, and let 𝔅 be the finite set of rooted cell-balls of radius D, with E marked. Write n(X) ∈ ℕ<sup>𝔅</sup> for the vector of ball-type counts over all cells. All non-E cells have size S, so exactly one type β₀ is the regular tree with no E.</p>
+<p><b>Lemma 2.</b> For each pattern K there is a polynomial P<sub>K</sub> of degree at most 100, with coefficients independent of X, such that ind<sub>K</sub>(X) = P<sub>K</sub>(n(X)).</p>
+<p><i>Proof.</i> Inclusion–exclusion over forbidden pairs and cell merges, followed by Möbius inversion over identifications, writes ind<sub>K</sub> as an integer combination of products of hom(F, X) over connected patterns F. Each product has at most 100 factors. The pairs of every F form a partial matching of at most 100 points, so there are at most 50 of them, and the image of F lies within cell-distance 50 = D of the root cell. Hence hom(F, X) = Σ<sub>β</sub> n<sub>β</sub>(X)·hom<sub>root</sub>(F, β). ∎</p>
+<p><b>The seed region.</b> Let S*(X) be E together with all cells on cycles of length at most 2D+1. Let R(X) be the sub-configuration on cells within distance 2D of S*(X), with all pairs among them. A ball of radius D that contains a cycle contains one of length at most 2D+1. So every cell farther than D from S* has type β₀, and every other ball lies inside R. Therefore</p>
+<div class="eq">n(X) = h′·e<sub>β₀</sub> + Σ<sub>A comp. of R(X)</sub> n′(A),  where n′(A) = Σ<sub>c∈A</sub> (e<sub>β(c)</sub> − e<sub>β₀</sub>)</div>
+<p>Here h′ = h + 1 is the number of cells, and n′(A) can be computed in A completed by regular trees. In particular, every feature depends only on N and the isomorphism type of R(X).</p>
+<p><b>Lemma 3 (ball-mode surgery, FixedCells Lemma 3 and §4).</b> Suppose every component of R(X) has at most b cells and Σ<sub>A</sub>(|A| + d<sub>A</sub> + r₀ + 1) ≤ h/2, with r₀ = 10S<sup>2D+1</sup>. Then there is X₁ with R(X₁) = R(X) literally and every component of P′ ∪ X₁ of at most b + Sb + 2r₀ + 2 cells. The construction keeps the R-pairs, gives each dangling half-edge its own buffer cell, and completes bounded chunks greedily so that every cycle through a new pair has length at least 2D+2. The three verification steps of FixedCells Lemma 3 apply verbatim with D replaced by 2D. In particular, dangling half-edges sit at distance exactly 2D from S*, so the 2D-region does not change.</p>
+
+<h2>3. Spans, the exceptional cell and unisolvence</h2>
+<p>Let W₀ ⊂ ℝ<sup>𝔅</sup> be the span of n′(C) over all finite E-free partial configurations C of S-cells, with dangling half-edges completed by trees. The subspaces V<sub>M</sub> = span{n′(C) : |C| ≤ M} increase with M inside a fixed finite-dimensional space, so they stabilise. There is M₀ = M₀(S, D) with W₀ = V<sub>M₀</sub>. This step is not effective, and it is the reason K₀ is not explicit. Fix E-free C₁, …, C<sub>w</sub> with at most M₀ cells each whose vectors form a basis of W₀.</p>
+<p><b>Lemma 4 (E-replacement).</b> Let Q be the E-component of R(X), of any size. Let Y be the radius-2D ball of E in X, meaning cells within distance 2D with all pairs among them. Let Q<sup>Y</sup> be Y completed by trees, so the new cycles all have length at least 2D+2. Then n′(Q) − n′(Q<sup>Y</sup>) ∈ W₀.</p>
+<p><i>Proof.</i> Choose an E-free gadget Z: z cells of size S, with zS ≥ e and any internal pairing that leaves exactly e ports. Glue Z where E was, port t to the old partner of E's half-edge t, in both Q and Q<sup>Y</sup>. A common cell c changes its ball only if it is within distance D of E. Distances to Z after gluing equal distances to E before, and a detour through Z is never shorter than the old route through E. So every changed ball, before and after, lies inside Y ∪ Z. The radius-2D ball of E in Q<sup>Y</sup> is exactly Y, because any path leaving Y has length at least 2D+2. Hence</p>
+<div class="eq">n′(Q) − n′(Q[E→Z]) = n′(Q<sup>Y</sup>) − n′(Q<sup>Y</sup>[E→Z]).</div>
+<p>Both glued structures are E-free, so their vectors lie in W₀. ∎ The checker confirms the identity on random toy configurations and shows it fails if only radius 2D−1 is kept.</p>
+<p>Y ranges over a finite set 𝒴 of types. Combining Lemma 4 with the decomposition in §2 gives, for <b>every</b> matching X,</p>
+<div class="eq">n(X) ∈ h′e<sub>β₀</sub> + n′(Q<sup>Y(X)</sup>) + W₀.</div>
+<p><b>Lemma 5 (grid unisolvence).</b> The <i>grid</i> 𝒢 is the finite set of R-types made of one E-component Q<sup>Y</sup> with Y ∈ 𝒴, together with m<sub>j</sub> planted, widely separated copies of C<sub>j</sub>, for 0 ≤ m<sub>j</sub> ≤ 100. Suppose f = Σ c<sub>K</sub> ind<sub>K</sub> vanishes on every configuration whose R-type is in 𝒢. Then f vanishes on every matching.</p>
+<p><i>Proof.</i> By Lemma 2, f = P(n), where P has degree at most 100. For fixed Y, the map m ↦ h′e<sub>β₀</sub> + n′(Q<sup>Y</sup>) + Σm<sub>j</sub>n′(C<sub>j</sub>) is affine and injective. A polynomial of degree at most 100 in each variable that vanishes on {0,…,100}<sup>w</sup> is zero. So P vanishes on the whole coset, which contains every n(X) with Y(X) = Y. ∎</p>
+
+<h2>4. Exact moment repair</h2>
+<p>Write B ~ U and call B <i>good</i> if every component of R(B) has at most b cells and the room condition of Lemma 3 holds. Let π<sub>good</sub>(r) = P<sub>U</sub>(R(B) ≅ r, B good).</p>
+<ol>
+<li><b>Bad event.</b> One seed's 2D-neighbourhood has at most a = 2S<sup>2D</sup> cells. A component with more than b cells therefore covers more than b/a cells on short cycles. Adding covering cycles greedily, each new cycle raises the cycle rank by at least 1 and covers at most 2D+1 new cells. Together with connecting paths of length at most 4D+1, this gives a connected structure with rank q ≥ b/(a(2D+1)) − 1 and a bounded number of pairs. A fixed such structure has expected count O(N<sup>1−q</sup>), with one fewer free cell when it contains E. Room failure needs linearly many seeds and is far rarer. So P(bad) ≤ C<sub>b</sub>N<sup>2−q(b)</sup>, with q(b) → ∞.</li>
+<li><b>Grid mass.</b> Each grid type is a fixed bounded R-type. Its uniform probability is at least c<sub>𝒢</sub>N<sup>−e₀</sup>. Here e₀ is the total cycle rank in excess of one per component. The factor for "no other seeds" is a constant e<sup>−λ(S,D)</sup>. Both c<sub>𝒢</sub> and e₀ depend on 𝒢 only, not on b.</li>
+<li><b>Linear system.</b> Let A(N) be the matrix (ind<sub>K</sub>(g))<sub>K, g∈𝒢</sub>, whose entries are polynomials in N. Let τ<sub>K</sub> = E<sub>U</sub>[ind<sub>K</sub>; bad]. Then τ satisfies every linear relation among the ind<sub>K</sub>. By Lemma 5, a relation that holds on 𝒢 holds everywhere, so τ lies in the column space of A(N). Pick a square minor whose determinant is not identically zero. For N ≥ N₁ this gives a solution λ with |λ<sub>g</sub>| ≤ C N<sup>c₁</sup>·max<sub>K</sub>|τ<sub>K</sub>| ≤ C N<sup>c₁+100</sup>·P(bad). Again c₁ depends on 𝒢 only.</li>
+</ol>
+<p><b>Theorem 6.</b> Choose b so that q(b) > c₁ + e₀ + 103, and b larger than every grid component. For large N, define ν = π<sub>good</sub> + λ on R-types. Then |λ<sub>g</sub>| ≤ ½π<sub>good</sub>(g), so ν ≥ 0. The constant pattern K = ∅ gives ν total mass 1, and E<sub>ν</sub>ind<sub>K</sub> = E<sub>U</sub>[ind<sub>K</sub>; good] + E<sub>U</sub>[ind<sub>K</sub>; bad] = E<sub>U</sub>ind<sub>K</sub> for every K. Construct the law in four steps:</p>
+<ol>
+<li>Sample r ~ ν.</li>
+<li>Pick any configuration B with R(B) ≅ r. One exists because ν ≪ π<sub>good</sub>.</li>
+<li>Apply Lemma 3, shuffle by W, and lift by a uniform transporter.</li>
+</ol>
+<p>The result is an exact 100-tuple permutation law, and every component of P ∪ X has at most</p>
+<div class="eq">K₀ = S·(b + Sb + 2r₀ + 2) + e labels  (S = 5304, r₀ = 10·5304<sup>101</sup> for the 102/104 case).</div>
+<p><i>Proof.</i> The surgery preserves R literally, so by §2 every ind<sub>K</sub> is preserved. Lemma 1 and the reduction in §1 finish the argument. ∎</p>
+
+<h2>5. Lift to two matchings, and what it buys</h2>
+<p>Given anchors (R₁, R₂), let L<sub>R₁,R₂</sub> be the Theorem 6 law for the block partition of R₁ ∪ R₂. By Lemma 1 it is exact, and it is capped at K₀ against R₁ and against R₂ simultaneously. It depends on the anchors only through their union blocks. So G₂(K₀) contains every pair whose union has blocks of at most 104 labels, in particular every radial pair in the support of the star law. Two consequences follow.</p>
+<ul>
+<li><b>Level two.</b> Take (σ₁, σ₂) from the bi-exact star law (gR, gX) and τ<sub>j</sub> iid from L<sub>gR,gX</sub>. Conditioning on g, as in ExtremalHistoryExchange Theorem 3, gives exact product moments, so LP<sub>2,t</sub>(K₀) is feasible for all t, and symmetrically LP<sub>t,2</sub>(K₀). Level (1,1) is pinned at 104 and level (2,·) lies in [104, K₀]. A certificate for any scale above K₀, polynomial or not, must use at least three copies on each side.</li>
+<li><b>Three images.</b> Take (A, B) from the star law and C from the law for the blocks of A ∪ B. Then every tri-moment is exact and A ∪ B ∪ C is capped at K₀. So single-copy certificates for three images stop at fixed scale, between the Moore scale and K₀.</li>
+</ul>
+<p>This does <b>not</b> rescue the adaptive form of Theorem 3 at level two. That form needs an exact law capped against <i>arbitrary</i> answered pairs, and an adaptive adversary cannot be forced to keep its two answers radial. It also says nothing about independent laws: FixedCells Proposition 6 still shows that W(P)-symmetrised laws are useless as independent factors.</p>
+
+<h2>6. Lower scale</h2>
+<p>A fixed scale is forced. Every cell has at least 102 labels, so take s = 102 in the sharp tree trace of MassGapGrowth. A component with fewer than t ≤ P(s) = s²(s−1)²⁴ labels has tree trace at most (t−1)/P(s), so it charges at least 1/t to the cyclic trace U, and E U = O<sub>s</sub>(1). If K₀ &lt; P(102), all of the at least N/K₀ components are small, which gives N/K₀ ≤ K₀·O(1) — false for large N. Hence</p>
+<div class="eq">K₀ ≥ P(102) = 102²·101²⁴ ≈ 1.32·10⁵² labels.</div>
+<p>The Moore-cycle form in ExtremalHistoryExchange §5 gives the same order. Both bounds are fixed in N, which matches Theorem 6, so no growing-width obstruction exists. The upper bound is much larger, above 5304<sup>102</sup> ≈ 10<sup>380</sup> before the non-effective b, mostly because of the coarsening. Closing the gap would need the surgery done directly on the size-labelled 102/104 cells.</p>
+
+<h2>Checker</h2>
+<p><a href="HelfgottExactTwoAnchorCells.py">HelfgottExactTwoAnchorCells.py</a> uses exact integers and no external packages, and runs in about 23 s. It checks Lemma 4 at toy sizes, samples span dimensions for the stabilisation in §3, and does the arithmetic.</p>
+<pre>[1] D=1 s=3 e=4: identity holds 60/60; with radius 2D-1 it fails 25/60; n(X) != n(XY) in 60/60
+[1] D=1 s=4 e=2: identity holds 60/60; with radius 2D-1 it fails 46/60; n(X) != n(XY) in 60/60
+[1] D=2 s=3 e=4: identity holds 25/25; with radius 2D-1 it fails 21/25; n(X) != n(XY) in 25/25
+[2] D=1 s=3: (max cells M, ball types seen, span dimension) = [(2, 2, 2), (4, 9, 7), (6, 16, 14), (8, 16, 14), ..., (20, 16, 14)]
+[2] D=1 s=4: ... (6, 93, 78), (8, 119, 107), (10, 121, 109)
+[3] S = 52*102 = 51*104 = 5304; leftover cell e &lt;= 10502; P(102) = 102^2*101^24 = 1.321e+52</pre>
+<p>For s = 3 the span settles at 14 of 16 types, and the 2 missing dimensions are linear consistency relations. For s = 4 the sampled span is still creeping up at M = 10. This illustrates stabilisation without bounding M₀.</p>
+
+<h2>Status</h2>
+<p>Written proofs: Lemma 1, Lemma 2, Lemma 4, Lemma 5, and the repair argument of Theorem 6 given its inputs. Inputs that are cited or sketched:</p>
+<ul>
+<li>the ball-mode surgery, Lemma 3, adapted from FixedCells, whose own §4 is itself a sketch;</li>
+<li>the two configuration-model estimates in §4, items 1–2, which are standard first-moment and Poisson-type bounds written here without constants;</li>
+<li>the sharp tree trace, cited from MassGapGrowth.</li>
+</ul>
+<p>K₀ and N₀ are not effective, because of M₀ and the rational bound c₁. The checker verifies only toy-size identities. No asymptotic statement is checked numerically.</p>
+</main>

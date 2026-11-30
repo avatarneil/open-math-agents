@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anchored factors of two matching laws</title>
+<style>
+body{max-width:75ch;margin:2.5rem auto;padding:0 1rem;font:1.06rem/1.57 Georgia,serif;color:#232927;background:#fbfcfa}
+h1,h2{line-height:1.2}h2{margin-top:1.6em}a{color:#145e58}
+.eq,aside{background:#edf4f1;padding:.6rem .85rem;overflow-wrap:anywhere}
+aside{border-left:3px solid #39786d}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem}td,th{padding:.2rem .6rem;border-bottom:1px solid #c9d6d1;text-align:left}
+@media(prefers-color-scheme:dark){body{background:#181e1c;color:#e5ede9}.eq,aside{background:#23312d}a{color:#8ed5cb}td,th{border-color:#3b4b46}}
+</style>
+</head>
+<body><main>
+<h1>Anchored factors of two matching laws</h1>
+<aside>No genuine product counterexample was found. Instead, the natural way of factoring the constructed relative witnesses is ruled out at every even <i>N</i>. Suppose one of two independent matching laws is invariant under the stabilizer of some fixed matching <i>X</i><sub>0</sub>, so that it is a relative profile law lifted around a deterministic anchor. If both laws satisfy a two-edge inclusion bound far weaker than 1/16 admissibility at strength 4, the overlay is a Hamiltonian cycle with positive probability. The key step is an exact lemma: profiles <i>p</i> and <i>q</i> around a common anchor can be completed to a Hamiltonian overlay if and only if ℓ(<i>p</i>) + ℓ(<i>q</i>) ≤ <i>m</i> + 1, with no parity condition. A product counterexample at 212 or above must therefore use two laws, neither of which contains a full profile sphere of at most 54 cycles around any matching. Whether such laws exist remains open.</aside>
+
+<h2>1. Setting and the three constructions</h2>
+<p>Let <i>N</i> = 2<i>m</i>. In part (b) the overlay is <i>M</i><sub>1</sub> ∪ <i>M</i><sub>2</sub>, with <i>M<sub>i</sub></i> = Γπ<sub><i>i</i></sub> and π<sub>1</sub>, π<sub>2</sub> independent. For a fixed matching <i>X</i><sub>0</sub>, the <em>profile</em> of a matching <i>X</i> is the cycle type of <i>X</i><sub>0</sub> ∪ <i>X</i>, counted in pairs of <i>X</i><sub>0</sub>. Write ℓ(<i>p</i>) for its number of parts and <i>S</i>(<i>X</i><sub>0</sub>,<i>p</i>) for the sphere of matchings with profile <i>p</i>. The stabilizer <i>H</i> of <i>X</i><sub>0</sub> acts transitively on each sphere, since an isomorphism of 2-coloured overlays fixing <i>X</i><sub>0</sub> carries one matching to the other.</p>
+<p>A relative profile law ν, such as the exact giant-free witnesses of <a href="HelfgottFirstOpenEven.html">first open even orders</a>, can be turned into a pair of matchings in three ways.</p>
+<table>
+<tr><th>Construction</th><th>Pair (<i>M</i><sub>1</sub>, <i>M</i><sub>2</sub>)</th><th>Status</th></tr>
+<tr><td>Common relabeling</td><td>(σ<i>X</i><sub>0</sub>, σ<i>Y</i>), σ uniform, profile(<i>X</i><sub>0</sub>,<i>Y</i>) ~ ν</td><td>Admissible marginals, but dependent. This is not a product.</td></tr>
+<tr><td>Anchor plus radial lift</td><td><i>M</i><sub>1</sub> = <i>X</i><sub>0</sub>, <i>M</i><sub>2</sub> uniform on <i>S</i>(<i>X</i><sub>0</sub>,<i>p</i>), <i>p</i> ~ ν</td><td>A product, but <i>M</i><sub>1</sub> is a point mass and not admissible.</td></tr>
+<tr><td>Anchored factor</td><td><i>M</i><sub>1</sub> is <i>H</i>-invariant, i.e. a radial law around <i>X</i><sub>0</sub>, and <i>M</i><sub>2</sub> is any independent law</td><td>A genuine product. It is excluded below whenever both laws are admissible.</td></tr>
+</table>
+<p>The third row includes common-anchor convolutions. If both laws are radial around <i>X</i><sub>0</sub>, with profile laws ρ<sub>1</sub> and ρ<sub>2</sub>, then the overlay profile law is ρ<sub>1</sub>⋆ρ<sub>2</sub>. Its spherical transform is the product of the two transforms. Exactness of each factor through strength 100 therefore gives an exact relative law automatically. The only question is whether some pair of factors is giant-free. The theorem answers no for every pair of admissible factors.</p>
+
+<h2>2. The Hamiltonian triangle lemma</h2>
+<aside><b>Lemma.</b> For partitions <i>p</i>, <i>q</i> of <i>m</i>, the following are equivalent. (i) There are perfect matchings <i>X</i><sub>0</sub>, <i>X</i>, <i>Y</i> on 2<i>m</i> points such that <i>X</i><sub>0</sub> ∪ <i>X</i> has type <i>p</i>, <i>X</i><sub>0</sub> ∪ <i>Y</i> has type <i>q</i>, and <i>X</i> ∪ <i>Y</i> is one 2<i>m</i>-cycle. (ii) ℓ(<i>p</i>) + ℓ(<i>q</i>) ≤ <i>m</i> + 1.</aside>
+<p><b>Necessity.</b> The three matchings form a connected 3-edge-coloured cubic multigraph. Its bicoloured cycles are the faces of a closed surface, orientable or not, with 2<i>m</i> vertices and 3<i>m</i> edges. Euler's bound χ ≤ 2 gives ℓ(<i>p</i>) + ℓ(<i>q</i>) + 1 ≤ <i>m</i> + 2. Unlike the permutation version of Boccara (1982), no parity condition appears, because the surface may be non-orientable.</p>
+<p><b>Model.</b> Fix the Hamiltonian <i>X</i> ∪ <i>Y</i> as an alternating cycle <i>Z</i> through <i>m</i> x-nodes (the edges of <i>X</i>) and <i>m</i> y-nodes (the edges of <i>Y</i>). The 2<i>m</i> points are the edges of <i>Z</i>, and each has one x-end and one y-end. A choice of <i>X</i><sub>0</sub> is a perfect matching of the edges of <i>Z</i>; call its pairs <em>chords</em>. A chord {<i>e</i>,<i>f</i>} induces an edge x(<i>e</i>)–x(<i>f</i>) on x-nodes and an edge y(<i>e</i>)–y(<i>f</i>) on y-nodes. The resulting 2-regular multigraphs have cycle types exactly <i>p</i> and <i>q</i>. Every chord matching gives a valid triple with <i>X</i> ∪ <i>Y</i> Hamiltonian. A point <i>e</i> is an (<i>s</i>,<i>t</i>)-point if its x-cycle has size <i>s</i> and its y-cycle has size <i>t</i>.</p>
+<p><b>Moves.</b> Subdivide an edge <i>e</i> = {<i>y</i>,<i>x</i>} of <i>Z</i> into the path <i>y</i>–<i>x</i>′–<i>y</i>′–<i>x</i>, with new points <i>E</i><sub>1</sub> = {<i>y</i>,<i>x</i>′}, <i>E</i><sub>2</sub> = {<i>x</i>′,<i>y</i>′} and <i>E</i><sub>3</sub> = {<i>y</i>′,<i>x</i>}. Let <i>f</i> be the old partner of <i>e</i>.</p>
+<div class="eq">(a) {<i>E</i><sub>1</sub>,<i>f</i>}, {<i>E</i><sub>2</sub>,<i>E</i><sub>3</sub>}: the x-cycle of <i>e</i> grows by one, and a new y-loop appears.<br>
+(b) {<i>E</i><sub>3</sub>,<i>f</i>}, {<i>E</i><sub>1</sub>,<i>E</i><sub>2</sub>}: the y-cycle of <i>e</i> grows by one, and a new x-loop appears.<br>
+(c) {<i>E</i><sub>2</sub>,<i>f</i>}, {<i>E</i><sub>1</sub>,<i>E</i><sub>3</sub>}: both cycles of <i>e</i> grow by one.<br>
+(K) Subdivide both <i>e</i> and its partner <i>f</i>, giving <i>E</i><sub>1..3</sub> and <i>F</i><sub>1..3</sub>, and pair {<i>E</i><sub>3</sub>,<i>F</i><sub>3</sub>}, {<i>E</i><sub>1</sub>,<i>F</i><sub>1</sub>}, {<i>E</i><sub>2</sub>,<i>F</i><sub>2</sub>}. The old cycles are unchanged, a new 2-cycle is added to each side, and <i>E</i><sub>2</sub> is a (2,2)-point.</div>
+<p>Each move subdivides one induced edge, or in the case of (K) reproduces it, so these effects hold even when <i>f</i> shares a node with <i>e</i>.</p>
+<p><b>Induction.</b> The claim is stronger than the lemma. If ℓ(<i>p</i>) + ℓ(<i>q</i>) ≤ <i>m</i> + 1, then (<i>p</i>,<i>q</i>) is realizable. Moreover, for every part <i>s</i> of <i>p</i> and <i>t</i> of <i>q</i> with (<i>s</i>,<i>t</i>) ≠ (1,1), some realization has an (<i>s</i>,<i>t</i>)-point. For <i>m</i> ≥ 2 the pair (1,1) is genuinely impossible: such a point would make an edge common to <i>X</i> and <i>Y</i>. The bases are <i>m</i> = 1 and <i>p</i> = <i>q</i> = (2), the three matchings of <i>K</i><sub>4</sub>. For size <i>m</i> + 1:</p>
+<ol>
+<li><i>s</i> = 1. Realize (<i>p</i>−{1}, <i>q</i> with <i>t</i> lowered to <i>t</i>−1), then apply (b) at a point of a (<i>t</i>−1)-y-cycle. <i>E</i><sub>1</sub> is a (1,<i>t</i>)-point. The case <i>t</i> = 1 is the mirror image, using (a) and <i>E</i><sub>2</sub>.</li>
+<li><i>s</i>, <i>t</i> ≥ 2 and <i>p</i> has a part 1. Take an (<i>s</i>,<i>t</i>−1)-point of (<i>p</i>−{1}, <i>q</i> with <i>t</i>→<i>t</i>−1) and apply (b). <i>E</i><sub>3</sub> is an (<i>s</i>,<i>t</i>)-point. The case where <i>q</i> has a part 1 is the mirror image, using (a) and <i>E</i><sub>1</sub>.</li>
+<li>No part equals 1. Then ℓ(<i>p</i>), ℓ(<i>q</i>) ≤ (<i>m</i>+1)/2, so the sum has slack. If (<i>s</i>,<i>t</i>) ≠ (2,2), take an (<i>s</i>−1,<i>t</i>−1)-point of the lowered pair and apply (c). <i>E</i><sub>2</sub> is an (<i>s</i>,<i>t</i>)-point. If (<i>s</i>,<i>t</i>) = (2,2), realize (<i>p</i>−{2}, <i>q</i>−{2}) at size <i>m</i>−1 and apply (K).</li>
+</ol>
+<p>Each reduction lowers ℓ(<i>p</i>) + ℓ(<i>q</i>) by at least as much as the size, except in case 3. There the sum is unchanged, but the slack covers it. So the hypothesis is inherited, and no reduction ever asks for a (1,1)-point. Taking any (<i>s</i>,<i>t</i>) ≠ (1,1) proves the lemma for <i>m</i> ≥ 2. ∎</p>
+
+<h2>3. Exclusion theorem</h2>
+<aside><b>Theorem.</b> Let <i>m</i> ≥ 2, and let <i>M</i><sub>1</sub>, <i>M</i><sub>2</sub> be independent random perfect matchings. Suppose every two disjoint edges lie in <i>M<sub>i</sub></i> with probability at most (1+ε)/((2<i>m</i>−1)(2<i>m</i>−3)), with ε &lt; 2. If the law of <i>M</i><sub>1</sub> is invariant under the stabilizer of some matching <i>X</i><sub>0</sub>, then <i>M</i><sub>1</sub> ∪ <i>M</i><sub>2</sub> is a Hamiltonian cycle with positive probability.</aside>
+<p><b>Proof.</b> Let <i>L</i> = ⌊(<i>m</i>+1)/2⌋ and let <i>C</i><sub>1</sub> = |<i>X</i><sub>0</sub> ∩ <i>M<sub>i</sub></i>|. A profile with ℓ parts has <i>C</i><sub>1</sub> ≥ 2ℓ − <i>m</i> parts equal to 1. So ℓ ≥ <i>L</i> + 1 forces <i>C</i><sub>1</sub> ≥ 2, and</p>
+<div class="eq">P(ℓ ≥ <i>L</i>+1) ≤ E binom(<i>C</i><sub>1</sub>,2) ≤ (1+ε)·binom(<i>m</i>,2)/((2<i>m</i>−1)(2<i>m</i>−3)) ≤ (1+ε)/3 &lt; 1.</div>
+<p>Choose <i>Y</i> in the support of <i>M</i><sub>2</sub> with ℓ(profile(<i>X</i><sub>0</sub>,<i>Y</i>)) ≤ <i>L</i>, and a profile <i>p</i> with ℓ(<i>p</i>) ≤ <i>L</i> and P(<i>M</i><sub>1</sub> ∈ <i>S</i>(<i>X</i><sub>0</sub>,<i>p</i>)) &gt; 0. Since 2<i>L</i> ≤ <i>m</i> + 1, the lemma gives a triple (<i>X</i><sub>0</sub>′, <i>X</i>′, <i>Y</i>′) with the required profiles and a Hamiltonian <i>X</i>′ ∪ <i>Y</i>′. Pairs of matchings with equal profile are conjugate, so some permutation <i>g</i> sends (<i>X</i><sub>0</sub>′,<i>Y</i>′) to (<i>X</i><sub>0</sub>,<i>Y</i>). Then <i>X</i> = <i>gX</i>′ lies in <i>S</i>(<i>X</i><sub>0</sub>,<i>p</i>), and <i>X</i> ∪ <i>Y</i> is Hamiltonian. By <i>H</i>-invariance, P(<i>M</i><sub>1</sub> = <i>X</i>) = P(<i>M</i><sub>1</sub> ∈ <i>S</i>)/|<i>S</i>| &gt; 0. Independence gives P(<i>M</i><sub>1</sub> = <i>X</i>, <i>M</i><sub>2</sub> = <i>Y</i>) &gt; 0. ∎</p>
+<p>The bound on pairs of edges follows from 1/16 two-sided admissibility at strength 4, by summing over ordered preimages as in <a href="HelfgottSphericalProductCone.html">localized spherical constraints</a>. At <i>N</i> = 212 and ε = 1/16 the exact bound is P(ℓ ≥ 54) ≤ 94605/705584 ≈ 0.134. Neither strength 100 nor the 0.9<i>N</i> threshold is used, and the conclusion is the strongest possible one: a full Hamiltonian cycle.</p>
+<p><b>Support form.</b> The proof uses only one property of <i>M</i><sub>1</sub>: its support contains a full sphere <i>S</i>(<i>X</i><sub>0</sub>,<i>p</i>). Thus a giant-free product of admissible laws needs supports <i>F</i><sub>1</sub> and <i>F</i><sub>2</sub> that both satisfy the following.</p>
+<div class="eq">For no matching <i>X</i><sub>0</sub> and no profile <i>p</i> with ℓ(<i>p</i>) ≤ <i>m</i>+1−<i>L</i> does <i>F<sub>i</sub></i> contain all of <i>S</i>(<i>X</i><sub>0</sub>,<i>p</i>).</div>
+<p>At <i>m</i> = 106 the bound is ℓ(<i>p</i>) ≤ 54. In particular, neither support contains all matchings forming a single cycle with any fixed matching.</p>
+
+<h2>4. Consequences for the relative witnesses</h2>
+<ul>
+<li>The exact giant-free profile laws at <i>N</i> = 212–218 and the archived ones at <i>N</i> ≥ 220 can be lifted by common relabeling into an admissible pair with that relative law. This pair is dependent. Lifting one of them as a radial factor around an anchor gives a Hamiltonian overlay with positive probability against any admissible partner. This rules out uniform anchor conditioning, and every common-anchor convolution ρ<sub>1</sub>⋆ρ<sub>2</sub>, as a way to factor these witnesses.</li>
+<li>Giant-freeness is a property of the support <i>F</i><sub>1</sub> × <i>F</i><sub>2</sub>. If <i>Y</i> ∈ <i>F</i><sub>2</sub>, averaging <i>M</i><sub>1</sub> over relabelings fixing <i>Y</i> preserves both giant-freeness against <i>Y</i> and the original tuple tolerance. Exact tuple probabilities are preserved when the input law is exact. The existing witnesses show that each single <i>Y</i> is unobstructed at 212. A counterexample needs one <i>F</i><sub>1</sub> that works for every <i>Y</i> in an admissible <i>F</i><sub>2</sub> at once, while containing no low-ℓ sphere around any point.</li>
+<li>The first open even order for genuine products is still 206 or above, as before. The theorem does not decide 212 for products. What remains is the class of laws whose supports saturate no sphere of at most 54 cycles, for example randomized partial structures that are not stabilizer-invariant.</li>
+</ul>
+
+<h2>5. Certificates</h2>
+<p><a href="HelfgottRelativeLawFactorization.py">HelfgottRelativeLawFactorization.py</a> implements the moves and the induction as an explicit constructor that outputs the three matchings. It checks all of the following in about 36 s.</p>
+<ul>
+<li>An exhaustive enumeration of chord matchings for <i>m</i> ≤ 6 (run with <code>--brute 8</code> for <i>m</i> ≤ 8). It confirms that realizable pairs are exactly those with ℓ(<i>p</i>) + ℓ(<i>q</i>) ≤ <i>m</i> + 1, and that every adjacency except (1,1) occurs.</li>
+<li>The constructor recomputes all three profiles on 34,583 admissible pairs with <i>m</i> ≤ 14. The marked loop also checks the requested adjacency. The independent checker recomputes the three profiles on 28,001 marked constructions through <i>m</i> = 11.</li>
+<li>300 random pairs and two feasible extremal pairs at <i>m</i> = 106, including (2<sup>53</sup>, 2<sup>53</sup>), which needs move (K), and (<i>m</i>), (<i>m</i>). The audit checks two more feasible boundary cases. <a href="HelfgottRadialHamiltonAudit.html">Independent audit and cap thresholds</a>.</li>
+<li>The exact rational bound 94605/705584.</li>
+</ul>
+<p>Background: <a href="https://mathoverflow.net/questions/286057/">Helfgott's question</a> · <a href="HelfgottFirstOpenEven.html">first open even orders</a> · <a href="HelfgottSphericalProductCone.html">localized spherical constraints</a> · <a href="HelfgottIIDVersusProduct.html">iid versus prescribed images</a>. Boccara, <i>Cycles comme produit de deux permutations de classes données</i>, Discrete Math. 38 (1982), gives the orientable analogue.</p>
+</main></body>
+</html>

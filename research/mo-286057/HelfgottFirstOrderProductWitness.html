@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A conditioned product witness for long matching overlays</title>
+<style>
+body { max-width: 49rem; margin: 3rem auto; padding: 0 1.2rem; font: 1.08rem/1.55 Georgia, serif; color: #17212a; }
+h1, h2 { line-height: 1.2; }
+.eq { overflow-x: auto; padding: .6rem .8rem; background: #f2f5f7; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .3rem .5rem; text-align: left; border-bottom: 1px solid #cbd5dd; }
+a { color: #174d78; }
+</style>
+</head>
+<body>
+<main>
+<h1>A conditioned product witness for long matching overlays</h1>
+<p>Conditioning on a red–blue path gives a four-draw positivity certificate for two independent matching laws. It forces a Hamiltonian overlay at <i>N</i> = 12, 14, and 16 at tuple strengths 6, 8, and 8, respectively, with relative error 1/16. At 206, the same certificate family leaves a higher-degree mode uncontrolled even after using the 105-fold top-pin cap. The 90% question at 206 remains open.</p>
+
+<h2>Contract a path that is present in both conditioned laws</h2>
+<p>Write <i>N</i> = 2<i>m</i>, let <i>B</i> be the pin budget, and write <i>D</i><sub><i>k</i></sub> = (2<i>k</i>−1)!! with <i>D</i><sub>0</sub> = 1. Every prescribed set of at most <i>B</i> matching edges has its uniform probability within the tuple factors [1−ε, 1+ε]. This follows by summing disjoint prescriptions of the preimages of its endpoints.</p>
+<p>Fix distinct labels <i>x,y,z</i>. Condition red on <i>xy</i> and blue on <i>yz</i>. Delete those edges, remove <i>y</i>, and identify the surviving blue label <i>x</i> and red label <i>z</i> as a single root. Each operation acts on its own draw after fixing the path. The residual laws are independent on the same matching space of width <i>r</i> = <i>m</i>−1. The root component gains one width when the path is restored. A residual Hamiltonian cycle therefore lifts to an original one, and a residual non-root component of width at least 93 would itself suffice at 206.</p>
+<p>Put <i>b</i> = <i>B</i>−1 and κ = (1+ε)/(1−ε). For either conditional law and a residual <i>s</i>-pin <i>Q</i>, let <i>q</i>(<i>Q</i>) be its probability and <i>p</i><sub><i>s</i></sub> = <i>D</i><sub><i>r</i>−<i>s</i></sub>/<i>D</i><sub><i>r</i></sub> its uniform value. For <i>s</i> ≤ <i>b</i>, the ratio <i>q</i>/<i>p</i><sub><i>s</i></sub> is in [1/κ, κ] by dividing the augmented pin probability by the seed probability. For <i>s</i> = <i>B</i>, drop the seed from the numerator and bound the seed probability below. This gives the top-degree bound</p>
+<div class="eq"><i>q</i>(<i>Q</i>)/<i>p</i><sub><i>B</i></sub> ≤ κ(2<i>m</i>−2<i>B</i>−1).</div>
+<p>At 206 the factor is 105 for exact marginals and 119 with error 1/16. A residual atom determines a <i>b</i>-pin, so its density relative to uniform is at most κ<i>D</i><sub><i>r</i>−<i>b</i></sub>.</p>
+
+<h2>Two red draws and two blue draws</h2>
+<p>Operators below act in uniform-measure normalization. Let <i>J</i> project onto constants, <i>F</i><sub><i>s</i></sub> be the kernel binom(|<i>X</i> ∩ <i>Y</i>|,<i>s</i>)/[binom(<i>r</i>,<i>s</i>)<i>p</i><sub><i>s</i></sub>], and <i>P</i> project onto the matching constituent indexed by the column (1<sup><i>r</i></sup>). For any residual density <i>f</i>, &lang;<i>f</i>,(<i>F</i><sub><i>s</i></sub>−<i>J</i>)<i>f</i>&rang; is the variance of <i>q</i>(<i>Q</i>)/<i>p</i><sub><i>s</i></sub> over uniformly chosen <i>s</i>-pins. Indeed its second moment comes from a common pin on two independent draws, and its mean is 1 since every matching has binom(<i>r</i>,<i>s</i>) such pins. A mean-one variable in [<i>l,u</i>] has variance at most (<i>u</i>−1)(1−<i>l</i>), by expanding (<i>u</i>−<i>v</i>)(<i>v</i>−<i>l</i>) ≥ 0. Thus the pin energy is at most <i>v</i><sub>κ</sub> = (κ−1)(1−1/κ) through degree <i>b</i> and at most κ(2<i>m</i>−2<i>B</i>−1)−1 at degree <i>B</i>. The diagonal energy &lang;<i>f</i>,(<i>I</i>−<i>J</i>)<i>f</i>&rang; is at most κ<i>D</i><sub><i>r</i>−<i>b</i></sub>−1 by the density cap.</p>
+<p>For the column energy, write <i>C</i> for the residual component count. The kernel (−1)<sup><i>r</i>+<i>C</i></sup>2<sup><i>C</i></sup> equals [(<i>r</i>+1)!/<i>D</i><sub><i>r</i></sub>]<i>P</i> by the matching-scheme content evaluation at −2. Pointwise it is bounded above by 2<sup><i>C</i></sup>, which counts unions of components. If <i>b</i> ≥ ⌊<i>r</i>/2⌋, a specified cut is closed precisely when its smaller side is matched internally, a disjoint union of known pin events. Among cuts of a fixed size, closure probabilities have uniform mean because each matching closes the same number of cuts. Their ratios have variance at most <i>v</i><sub>κ</sub>. Squaring the closure probabilities for two same-color draws and summing over all cuts therefore gives</p>
+<div class="eq">&lang;<i>f</i>,<i>P f</i>&rang; ≤ (1+<i>v</i><sub>κ</sub>) [4<sup><i>r</i></sup>/binom(2<i>r</i>,<i>r</i>)] <i>D</i><sub><i>r</i></sub>/(<i>r</i>+1)!.</div>
+<p>Here 4<sup><i>r</i></sup>/binom(2<i>r</i>,<i>r</i>) is the uniform expectation of 2<sup><i>C</i></sup>. It follows by the same content evaluation at 2 on the constant constituent. The column calculation is the localized parity estimate used in the earlier spherical work. <a href="HelfgottSphericalProductCone.html">Localized spherical constraints</a></p>
+
+<h2>A finite certificate</h2>
+<p>Let <i>H</i> be the residual Hamiltonian indicator kernel and <i>u</i> its uniform row mean. Find nonnegative coefficients <i>a,e,d,c</i> such that both signs of <i>H</i>/<i>u</i>−<i>J</i> are dominated in positive semidefinite order by</p>
+<div class="eq"><i>G</i> = <i>a</i>(<i>F</i><sub><i>b</i></sub>−<i>J</i>) + <i>e</i>(<i>F</i><sub><i>B</i></sub>−<i>J</i>) + <i>d</i>(<i>I</i>−<i>J</i>) + <i>cP</i>.</div>
+<p>If <i>G</i> has same-color energy bounds <i>M</i><sub>red</sub> and <i>M</i><sub>blue</sub>, the conditional Hamiltonian probability is at least <i>u</i>(1−√(<i>M</i><sub>red</sub><i>M</i><sub>blue</sub>)). To see this, conjugate <i>H</i>/<i>u</i>−<i>J</i> by the inverse square root of <i>G</i> on its range. The resulting operator has norm at most 1, and the signed sandwich makes the original operator vanish on the kernel of <i>G</i>. Apply Cauchy–Schwarz to the red and blue conditional densities after multiplying by the square root of <i>G</i>. The two quadratic energies come from red–red and blue–blue draws. A free relative profile gives neither of these same-color bounds on the cross term.</p>
+<p>The operator inequalities amount to one scalar inequality per partition λ of <i>r</i>. The eigenvalue of <i>H</i>, before uniform normalization, is the product of 2<i>j</i>−<i>i</i> over zero-based cells (<i>i,j</i>) other than (0,0). Divide it by its value at λ = (<i>r</i>) to obtain the eigenvalue of <i>H</i>/<i>u</i>. For <i>F</i><sub><i>s</i></sub>, average its radial kernel against the spherical function at λ with the uniform profile weights. <a href="MatchingHamiltonianSpectrum.py">Hamiltonian spectrum</a></p>
+<p>At ε = 1/16, the rational choices below work with <i>e</i> = 0. The probability column is conditional on the fixed seed. The original Hamiltonian probability is bounded below by that column times [(15/16)/(2<i>m</i>−1)]².</p>
+<table>
+<thead><tr><th><i>N</i></th><th><i>B</i></th><th><i>a</i></th><th><i>d</i></th><th><i>c</i></th><th>Conditional lower bound</th></tr></thead>
+<tbody>
+<tr><td>12</td><td>3</td><td>75/368</td><td>1/32</td><td>1/32</td><td>105376/791775</td></tr>
+<tr><td>14</td><td>4</td><td>5/32</td><td>1/80</td><td>3/160</td><td>203488/883575</td></tr>
+<tr><td>16</td><td>4</td><td>245/1472</td><td>1/192</td><td>1/96</td><td>3847136/52837785</td></tr>
+</tbody>
+</table>
+<p>These are smaller instances of the same independent, approximate-tuple question at the 90% threshold, with the indicated budgets. Their offset <i>m</i>−2<i>B</i> differs from the offset 3 at 206.</p>
+
+<h2>Why the 105 cap does not close this certificate at 206</h2>
+<p>Take <i>r</i> = 102, <i>b</i> = 49, and λ = (51,1<sup>51</sup>). A common-pin Gram kernel of order <i>s</i> acts only on degree at most <i>s</i>, where the degree of λ is <i>r</i>−λ<sub>1</sub>. This follows by branching from the permutation representation on ordered lists of 2<i>s</i> labels, which maps onto the pin span. Here the degree is 51. All the common-pin terms through degree 50 vanish on λ, including the one limited by the 105 cap. The column operator vanishes there too. The absolute normalized Hamiltonian eigenvalue on this shape is 51!/[2<sup>51</sup>(101·100···51)], so the sandwich forces at least this much diagonal coefficient. Even at ε = 0, multiplying this coefficient by the available energy upper bound <i>D</i><sub>53</sub>−1 costs more than 10<sup>39</sup>, against a budget of 1. This obstruction holds for this sandwich using the stated cap-based diagonal bound, even if the column energy were free. It leaves open a sharper bound on higher-degree energies or a different kernel that detects width 93 directly.</p>
+<p><a href="HelfgottFirstOrderProductWitness.py">Exact checker</a>. Run <code>python3 HelfgottFirstOrderProductWitness.py</code> from this directory. It checks all three finite operator inequalities and the obstruction using rational arithmetic. Background reports cover <a href="HelfgottFirstOpenEven.html">the first open even orders</a>, <a href="HelfgottDeletionInduction.html">deletion and the 105 cap</a>, and <a href="HelfgottInduced206.html">induced tests at 206</a>.</p>
+</main>
+</body>
+</html>

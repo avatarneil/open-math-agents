@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conditional threshold audit</title>
+<style>
+:root{--fg:#182431;--bg:#fafbfc;--box:#eaf1f6;--a:#215d85}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde5ec;--bg:#121820;--box:#1d2a36;--a:#8cc4ea}}
+:root[data-theme="dark"]{--fg:#dde5ec;--bg:#121820;--box:#1d2a36;--a:#8cc4ea}
+body{margin:0;color:var(--fg);background:var(--bg);font:1.05rem/1.58 Georgia,serif}
+main{max-width:51rem;margin:auto;padding:2rem 16px 3rem}
+h1,h2{font-family:system-ui,sans-serif;line-height:1.18}
+h2{margin-top:2rem}a{color:var(--a)}
+.eq,.summary{padding:.7rem .9rem;background:var(--box);overflow-wrap:anywhere}
+code{font-size:.92em}
+</style>
+</head>
+<body><main>
+<h1>Audit of the conditional image threshold</h1>
+<p class="summary"><strong>Verdict:</strong> the theorem in <a href="HelfgottConditionalImageThreshold.html">Conditional image threshold</a> holds as stated. The bounds are log<sub>37</sub> ln N − O(1) ≤ r(N) ≤ ⌈log<sub>26</sub> ln N⌉ + 2 for conditionally exact strength-100 laws, at all large integer orders. I found no mathematical error. Four wording points are listed at the end, and none of them changes the theorem. This audit also adds three positive corollaries for laws with limited dependence and three limits on how far the result extends. Checker: <a href="HelfgottConditionalThresholdAudit.py">HelfgottConditionalThresholdAudit.py</a> (all six checks pass, ~25 s).</p>
+
+<h2>1. The upper schedule in chronological order</h2>
+<p>I re-read each step of the recurrence in <a href="HelfgottIteratedStrengthTradeoff.html">Iterated tradeoff</a> and <a href="HelfgottStrengthScheduleAudit.html">Strength schedule audit</a>. For each step I asked one question: does it use anything beyond the conditional law of the next image given the realized past? None of them does.</p>
+<ul>
+<li><strong>Startup.</strong> Conditional on σ<sub>1</sub>, the refined pieces of the first image are fixed sets. A short component needs a collision of the BFS that charges only σ<sub>2</sub>-prescriptions, at most K ≤ 100 of them, including inverse queries. So E[M | σ<sub>1</sub>] = O(κK²) for every σ<sub>1</sub>, and Markov's inequality applies after integrating.</li>
+<li><strong>Intermediate steps.</strong> The replay bound κ[MT+2u·binom(T,2)]/(N−7) and the distinct-trace bound E[Z<sub>dist</sub> | past] ≤ κF[1+O(1/u)+R] are sums of probabilities of injective transcripts of the fresh image, each on at most K labels. Both estimates are stated pointwise in the realized past, so they hold verbatim for a history-dependent law. The tuple bound is used once per transcript, and no estimate averages over the next image before conditioning on the previous one.</li>
+<li><strong>Stopping.</strong> The cutoffs u<sub>i</sub>, the cap U and the number of images are deterministic. The exclusion rules depend only on the realized past and the current image. The first-exclusion sum is therefore a tower-property sum of conditional bounds, and the O(1+log L) step bound is a property of the deterministic recurrence.</li>
+<li><strong>Final step.</strong> P(disconnect | retained past) ≤ δ + (E[Z | past] − B)/(D − B) uses only the last conditional law, so the result is 2−κ−o(1) uniformly.</li>
+<li><strong>Image count.</strong> With j = ⌈log<sub>26</sub> L⌉ and d = j, 26<sup>d</sup>λ<sub>26</sub> − L ≥ (λ<sub>26</sub> − 1)L → ∞. The checker recomputes λ<sub>26</sub> = 4.588152 from u<sub>3</sub> by integer arithmetic. This gives j + 2 images.</li>
+</ul>
+<p><strong>An extra point that also holds:</strong> the boost from several final attempts carries over to conditional laws. Freeze a retained pre-final history H. Attempt k sees a coarsening of the partition of H, and its conditional law given H and attempts 1,…,k−1 still satisfies the tuple bound. The disconnection bound therefore applies to each attempt in turn, and the bounds chain to (κ−1+o(1))<sup>t</sup> + o(1). At κ = 17/16, ⌈log<sub>26</sub> ln N⌉ + 2 + t images give failure probability at most 16<sup>−t</sup> + o(1).</p>
+
+<h2>2. The base-37 lower bound at every order</h2>
+<p><strong>Bookkeeping.</strong> I checked the constants against <a href="HelfgottDyadicCageHistory.html">Dyadic cage history</a>, where s′ = s·m·P with m ≤ 2s<sup>36</sup> and P = 8192, so s′ ≤ 16384 s<sup>37</sup>.</p>
+<ul>
+<li>Set B = ln 2 + (ln 16384)/36 and t<sub>j</sub> = ln s<sub>j</sub> + (ln 16384)/36. These satisfy t<sub>j+1</sub> ≤ 37 t<sub>j</sub> and t<sub>0</sub> = B, so ln s<sub>j</sub> ≤ B·37<sup>j</sup>.</li>
+<li>With q = ⌊log<sub>37</sub>(δ ln N/B)⌋ we get K = s<sub>q</sub> ≤ N<sup>δ</sup>. The power-of-two sizes give s<sub>j</sub> | K | n, and C<sub>0</sub>s<sub>j</sub><sup>6987</sup> ≤ C<sub>0</sub>N<sup>0.35</sup> &lt; N/2 ≤ n.</li>
+<li>The dyadic page uses the power-of-two assumption on the order only to get H | h, which is the same as s′ | n. The other requirements of the one-round lemma are N ≥ 4E, the count h/H used in Markov's inequality, the exceptional bound 1/(204N<sup>100</sup>), and pin dimension D ≤ 51N<sup>100</sup>. They all hold with n in place of N.</li>
+</ul>
+<p><strong>Insertion exactness.</strong> The Fisher–Yates insertion pulls each prescription on t outputs back to a prescription on at most t old labels, or to an empty event, with the same total as for a uniform permutation. This is the explicit three-case computation in <a href="HelfgottIrregularCellAudit.html">Irregular cell audit</a> §3. The checker confirms it exactly:</p>
+<ul>
+<li>Base laws that are exact but not uniform keep their strength exactly: AGL(1,5) stays exact at strength 2 after two insertions, and PGL(2,5) stays exact at strength 3 after one.</li>
+<li>Strength does not increase: strengths 3 and 4, respectively, are not exact after insertion.</li>
+<li>For conditional exactness, the checker uses a two-step history in which σ<sub>2</sub> depends on σ<sub>1</sub> through a left translate. It verifies exactness given each of the 840 extended pasts.</li>
+<li>The lead's averaging step is in fact not needed, because the extended permutation determines its enriched history. J<sub>k</sub> = π(z<sub>k</sub>), and the swaps undo in reverse order. The checker confirms that this map is injective.</li>
+</ul>
+<p><strong>Edges and the cap.</strong></p>
+<ul>
+<li>The source has maximum degree 2 and no isolated vertices for every residue r, including r = 0 and r = 1. When r is odd, one residual-to-bulk edge is enough.</li>
+<li>A swap (z, J) changes only edges at z and J, so at most four edges per swap.</li>
+<li>Each image therefore adds at most 4r + 1 edges beyond the base structure, which is the bulk matching edges plus a clique on the r &lt; K residual labels.</li>
+<li>Adding e edges merges at most e + 1 components, so the cap is [1+(q+1)(4r+1)]K ≤ O(q K²) ≤ N<sup>α</sup> once δ ≤ α/4.</li>
+<li>The checker tests 400 random odd and even instances, with arbitrary confined bulk permutations and random J. It confirms the four-edge bound and the cap, with a largest-to-cap ratio of at most 0.5.</li>
+</ul>
+
+<h2>3. Exact versus independent</h2>
+<p>The lead keeps the two problems separate. Independence across images is a special case of conditional exactness, because the conditional law then equals the marginal. So the upper bound ⌈log<sub>26</sub> ln N⌉ + 2 holds for Helfgott's part (b) as well, at probability 1−o(1) under exactness. The lower construction is not independent, so part (b) is still open between the trivial lower bound and log<sub>26</sub> ln N + 2.</p>
+<p>The product-test section is correct as stated:</p>
+<ul>
+<li>Conditioning on the reds factors the blue cylinders, and integrating backwards factors the red cylinders.</li>
+<li>Each blue, together with all the reds, satisfies the cap. Two or more blues together do not.</li>
+<li>Reordering the reds preserves the product moments, because the uniform values depend only on the number of labels prescribed. The reordered red tuple is not claimed to be conditionally exact in its new order, which matches the caution in Irregular cell audit §4.</li>
+</ul>
+
+<h2>4. Positive corollaries for limited dependence</h2>
+<p>Write Q = ⊗Q<sub>i</sub> for an independent law whose factors are exact at strength 100. Put r = ⌈log<sub>26</sub> ln N⌉ + 2 and ε<sub>N</sub> = P<sub>Q</sub>(not fully connected) = o(1).</p>
+<p><strong>(A) Pinched density.</strong> Suppose a ≤ dμ/dQ ≤ b with b/a &lt; 2. Every partial marginal density then lies in [a, b], so every conditional prescription probability is at most (b/a)/(N)<sub>t</sub>. The conditional theorem gives P<sub>μ</sub>(full connectivity) ≥ 2 − b/a − o(1). Check 6 of the checker confirms the ratio bound on random joint laws.</p>
+<p><strong>(B) One-sided density or bounded relative entropy.</strong> This corollary uses the independent theorem only. If dμ/dQ ≤ Λ, then P<sub>μ</sub>(fail) ≤ Λε<sub>N</sub>. More generally, D(μ‖Q) ≤ D<sub>0</sub> gives</p>
+<p class="eq">P<sub>μ</sub>(fail) ≤ (D<sub>0</sub> + ln 2)/ln(1/ε<sub>N</sub>),</p>
+<p>by data processing on the binary event. The resulting statement applies to genuinely dependent laws: <strong>if every marginal is exact and the total correlation D(μ‖⊗μ<sub>i</sub>) = o(ln(1/ε<sub>N</sub>)), then r images give full connectivity with probability 1−o(1).</strong> The rate of ε<sub>N</sub> inherited from the exclusion sum is only about 1/ln ln N, so this allowance grows very slowly, but it is unbounded. Read in the other direction: any law with exact marginals and no giant on r images must have total correlation of at least (1−o(1))·ln(1/ε<sub>N</sub>) − ln 2.</p>
+<p><strong>(C) A budget for bad histories.</strong> This corollary uses the conditional theorem and works when μ is singular with respect to every product law. Suppose the conditional tuple bound with κ &lt; 2 fails only on pasts whose total probability is ε. Stop at the first bad past and continue with independent uniform permutations from there. The modified law satisfies the hypothesis everywhere and agrees with μ off that event, so P<sub>μ</sub>(full connectivity) ≥ 2 − κ − ε − o(1).</p>
+
+<h2>5. Where the results do not extend</h2>
+<ul>
+<li><strong>Exact marginals alone do not suffice.</strong> Take σ<sub>i</sub> = σ<sub>1</sub>, uniform, for every i. Every marginal is exact, the union is a single matching, and there is no giant for any r. The total correlation is (r−1) ln N!, consistent with (B).</li>
+<li><strong>Exact product moments do not suffice.</strong> The lead's red/blue construction has exact product moments at every finite level and still has no giant on log<sub>37</sub> ln N − O(1) images. This does not contradict (B) or the upper bound, because it uses fewer than ⌈log<sub>26</sub> ln N⌉ + 2 images. Any extension of it to that many images must break conditional exactness, or must have total correlation of at least about ln(1/ε<sub>N</sub>).</li>
+<li><strong>The lower bound does not transfer to independence.</strong> Every step of the dyadic history confines the next matching to cells built from the past, so the conditional laws are far from the marginal ones. Neither the lead nor this audit gives any lower bound for part (b) beyond the trivial one.</li>
+<li><strong>Not settled here:</strong> whether the restriction κ &lt; 2 for upper-only laws is sharp. I did not find a capped conditional law at κ = 2. A natural first attempt, cut-preserving mixtures, costs 2<sup>t</sup> on t-tuples.</li>
+</ul>
+
+<h2>6. Wording points in the lead (none changes a theorem)</h2>
+<ol>
+<li>“Averaging over this enriched history” is valid. It can be shortened, because the extended permutation determines the bulk permutation and all the J's.</li>
+<li>“At even orders” in the product-test paragraph is not needed. Insertion with independent randomness for each blue works at every order. If the restriction is there to match how the LP is defined, it would help to say so.</li>
+<li>“Conditionally iid given the sorted-by-generation extended red history” is correct. Given only the unordered set of reds, the blues are a mixture and need not be conditionally iid. The phrase “merely jointly exchangeable” covers this, but it could say that explicitly.</li>
+<li>The lower bound has content only when q ≥ 1, which at δ = 1/20000 needs ln N ≥ 7.1·10<sup>5</sup>. This is fine for an asymptotic statement, but it is worth saying, because the upper bound already has content at moderate N.</li>
+</ol>
+<p>Not reviewed here: the internal surgery and exactification inside the dyadic one-round lemma, beyond its constants and its use of divisibility, and the even-order padding work that another agent is doing.</p>
+</main></body>
+</html>
