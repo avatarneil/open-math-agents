@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffuse bridge audit for unlayered paths</title>
+<style>
+body{max-width:54rem;margin:2.4rem auto;padding:0 1rem;color:#182830;background:#fcfcfa;font:1.05rem/1.57 Georgia,serif}
+h1,h2{line-height:1.2} h2{margin-top:1.9rem} a{color:#145d78}
+.eq{background:#edf3f5;padding:.55rem .8rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.3rem .65rem;text-align:left;border-bottom:1px solid #c7d3d9}
+@media print{body{margin:0;background:white}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Diffuse bridge audit for unlayered paths</h1>
+<p>The independent-traffic improvement extends to the unlayered 50-edge paths with fixed endpoints. Combining it with capped cores gives a strict 90% giant with limiting probability above 0.272% at 2.37% marked mass per shore and size prefactor 41. With one marked shore, the probability exceeds 0.124% at 4.66% and prefactor 21. The disjoint-pair coefficient remains 1 + 1/256 in these certificates. Conditional independence and positivity of the two-replica kernel alone allow that coefficient to be attained.</p>
+
+<section>
+<h2>Factorization with unequal cells and fixed endpoints</h2>
+<p>Fix two distinct endpoint cells A and B on the same shore. The shore assignment of each of the 51 path positions is deterministic. A shore record chooses one port at each endpoint on that shore and an ordered pair of distinct ports in an eligible cell at each interior position. It requires distinct cells among its own positions, including the endpoints. Order its 50 ports by edge index. Each such tuple uniquely determines its record because a port identifies its cell. A candidate path is exactly a pair of these shore records, so the uniform candidate law is the product of the uniform record laws. This holds for position-dependent pools, including repeated pools, because every exclusion involves positions on the same shore. The endpoint port choices within A and B are independent uniforms.</p>
+<p>For a pool at position i let W<sub>i</sub> = Σ<sub>D</sub> |D|(|D|−1), with the endpoints removed from eligible pools. First sample the interior ordered pairs independently with each pair equally likely. Condition on no cell repetition on the shore. If a pool has marked mass Ω(N), its cells have sizes in [b,2b−1], so W<sub>i</sub> = Ω(Nb) and the largest cell atom is O(b/N). With a pool of pairs and triples of mass Ω(N), the corresponding bounds are Ω(N) and O(1/N). The probability of a repeated cell is O(b/N) by a union bound over positions, even when their pools coincide. Thus the conditioning changes the total candidate count by a 1+o(1) factor relative to |A||B|∏W<sub>i</sub>. Each interior coordinate atom is bounded by (|D|−1)/W<sub>i</sub> before conditioning and by 1+o(1) times that afterward. This gives O(1/N), while endpoint atoms are at most 1/b. The bounds hold uniformly over the marked cells and accommodate unequal sizes. If pools are made arbitrarily small, the exact product identity still holds and diffuseness must be checked separately.</p>
+</section>
+
+<section>
+<h2>Integrated replica bounds</h2>
+<p>Let ε = 1/16, and suppose each independent relabeling has normalized cylinder densities in [1−ε,1+ε] through width 100. For a fixed injective j-tuple source law Q, let f be its image density relative to the uniform law λ on injective j-tuples. Write q = ⌊100/j⌋ and let κ be the chance of a port collision between q independent source samples. For a target T of uniform mass t, let h(π) be the conditional chance that one source sample lands in T. Conditional independence, the width-qj comparison on disjoint samples, and Jensen give</p>
+<p class="eq">(∫<sub>T</sub> f dλ)<sup>q</sup> ≤ E h<sup>q</sup> ≤ (1+ε)t<sup>q</sup>/r + κ,</p>
+<p>where r = 1−O(1/N) is the probability that q independent uniform output tuples are mutually disjoint. The all-hit probability under the disjoint reference is at most t<sup>q</sup>/r. Taking the root and choosing the positive-excess set gives ∫(f−1−a<sub>j</sub>)<sub>+</sub> dλ ≤ κ<sup>1/q</sup>+O(1/N), where a<sub>j</sub>=(1+ε)<sup>1/q</sup>−1. The density also obeys the original pointwise bounds. The source atom estimates bound κ by O(1/b) for the bridge at j = 50. This proof is uniform over T, including targets chosen from f after averaging over π.</p>
+<p>For the two shores, writing x=f−1 and y=g−1, integrate (a<sub>j</sub>−x)(a<sub>j</sub>−y) and (x+ε)(a<sub>j</sub>−y). Their negative parts are bounded in integral by constants times the excess integrals. Since both centered densities have mean zero, the normalized image match probability lies in [1−a<sub>j</sub><sup>2</sup>−o(1), 1+εa<sub>j</sub>+o(1)]. At j = 50 this gives the lower first-moment coefficient L = 1−a<sub>50</sub><sup>2</sup>. At j = 1 and 2 use uniform injective draws within the deterministic traffic cell and within the opposite marked set. If z is the traffic normalized by its uniform mean, the first and second factorial moments give E z ≥ 1−a<sub>1</sub><sup>2</sup>−o(1) and E z² ≤ 1+εa<sub>2</sub>+o(1). The diagonal costs O(1/b). Hence E V ≤ v+o(1), with v = εa<sub>2</sub>+2a<sub>1</sub><sup>2</sup>. V is the deterministic marked-port weighted average before any choice of core.</p>
+</section>
+
+<section>
+<h2>The 100-port second moment</h2>
+<p>Let X be the realized bridge count and μ its uniform mean. Conditional on the first candidate, specify which j edges of the second candidate agree with which edges of the first. Compatible nonempty proper patterns with c runs and a touched endpoints constrain j+c−a interior positions. Each constrained interior costs O(1/N) in the candidate count, each touched endpoint O(1/b), and the joint realization gains O(N<sup>j</sup>) over two independent matching probabilities. The relative contribution is O(N<sup>a−c</sup>b<sup>−a</sup>). For proper patterns, each run touches at most one endpoint, so c ≥ a and the contribution vanishes. There are only finitely many patterns. The same estimate holds for repeated pools since these only restrict the available choices. Full overlap gives the diagonal because cell simplicity and the ordered distinct endpoints uniquely determine the traversal. Any inconsistent union of prescriptions has probability zero.</p>
+<p>For disjoint pairs, at most 100 distinct assignments are needed. The independent-image cylinder comparison gives U = 1+ε², using the two centered image densities with pointwise magnitude at most ε. The uniform reference contribution is at most (N)<sub>50</sub>²/(N)<sub>100</sub> = 1+O(1/N) times μ². The proper overlaps also transfer using at most 100 assignments. Thus E X² ≤ (U+o(1))μ² + E X. With m = E X/μ the hit bound m²/(U+m/μ+o(1)) increases in m &gt; 0, so an asymptotic uniform lower bound M on μ gives bridge miss at most δ+o(1), with δ = 1−L²/(U+L/M).</p>
+</section>
+
+<section>
+<h2>What the conditional product constrains</h2>
+<p>For the disjoint term, let F be the density on 100 distinct outputs obtained from two conditionally independent images of the same shore's 50-tuple sampler, with the source samples conditioned to be mutually port-disjoint. Define G on the other shore in the same edge order. Disjointness of the sources is equivalent to disjointness of the outputs for each actual permutation. Each F and G has mean one and lies in [1−ε,1+ε]. The term in E X² equals μ² times the two source disjointness probabilities times (N)<sub>50</sub>²/(N)<sub>100</sub> times ∫FG. Both source factors approach one. Before restricting the two output tuples to be disjoint, the full law is a mixture of product measures h<sub>π</sub>⊗h<sub>π</sub>, where h<sub>π</sub> is the conditional image law of one sample. Its centered kernel about the mean has a nonnegative quadratic form, equal to the variance of conditional test probabilities. Restricting to disjoint tuples need not preserve that positivity.</p>
+<p>Even for an exactly positive mixture there is an obstruction. In an abstract output model with reference λ on a product of 50 label spaces with balanced signs, put s(x) equal to the product of the signs across the tuple. For a symmetric random bit θ ∈ {−1,1}, take the conditional density p<sub>θ</sub>(x) = 1+θ√ε s(x). Its mean is 1. The two-sample density is F(x,y)=1+εs(x)s(y). This lies in the required interval, has variance ε², and its centered kernel is positive semidefinite. Both shores can use independent copies of θ and the same signs, giving ∫F²=1+ε². All projections omitting at least one of the 100 coordinates are uniform, and the full density depends only on the product of signs of the 100 labels, so permuting the coordinates or changing the 50/50 split leaves it unchanged. Taking a finite balanced label pool and conditioning on distinct labels changes the moment by O(1/N). Replacing ε by ε−O(1/N) with sufficient slack absorbs the normalization error in the envelope.</p>
+<p>This example satisfies the envelope, lower-coordinate projections and conditional-product variance constraints in the limit. It claims no realization by the bridge samplers under admissible permutation laws. A strict gain needs a bridge-specific constraint that prevents both 100-port densities from approaching a common, balanced extremal sign. The conditional sampling identity and the Jensen bounds for one replica leave that possibility open.</p>
+<p>The seed rigidity argument uses common neighbors on the same 100-set and then changes a terminal label while retaining 49 fixed pairs. Under its high unmarked-density hypothesis the extension has conditional probability at least 2/3. The key inequality there bounds the oscillation in normalized likelihood by (1−w)/w, where w is the uniform probability of the terminal extension. Repartitioning an unchanged 100-set alone would preserve the parity example. A direct bridge version of the terminal step would require membership in specified endpoint cells of size O(b), which for fresh terminal labels under a fixed reference exposure has probability O(b/N) or smaller. The resulting oscillation inequality is vacuous. A successful transfer would need another comparison that changes the label set with a reference event of substantial conditional probability, or another restriction coming from the actual permutation images of cell pairs.</p>
+</section>
+
+<section>
+<h2>Joint capped-core certificate</h2>
+<p>For the unlayered pools, M = C<sup>51</sup>ρ<sup>49</sup> on two marked shores at b = ⌈C N<sup>1/51</sup>⌉, and M = C<sup>26</sup>ρ<sup>24</sup> on one marked shore at b = ⌈C N<sup>1/26</sup>⌉. These are lower bounds on the limiting mean, obtained from the two endpoint port counts and the 49 interior pools. Two independent marked ports on a shore have conditional probability D<sub>i</sub> of lying in distinct components. The fixed distinct-cell bound gives E D<sub>i</sub> ≤ δ+o(1), since two ports in one cell already communicate. Taking expectations in the capped-core inequality at t = 1 gives</p>
+<p class="eq">liminf P(giant) ≥ 1 − 10U(1−ρ)<sup>Σ h<sub>i</sub></sup> − δ Σ (10h<sub>i</sub>ρ)²/[2(10h<sub>i</sub>ρ−1)] − W,</p>
+<p>with visit counts (51,50) or (51), W = v on two shores and 0 on one. The actual marked masses exceed ρ by O(b/N), so the change in the capped weights vanishes. The uniform walk score is the all-unmarked probability up to o(1), and the adaptive record comparison still uses U. Both graphs have no isolated vertices, as needed for the cell successors.</p>
+<table>
+<thead><tr><th scope="col">Marked shores</th><th scope="col">Mass per shore</th><th scope="col">Prefactor C</th><th scope="col">Strict probability floor</th></tr></thead>
+<tbody>
+<tr><td>Two</td><td>2.45%</td><td>39</td><td>2.149%</td></tr>
+<tr><td>Two</td><td>2.40%</td><td>40</td><td>0.0279%</td></tr>
+<tr><td>Two</td><td>2.38%</td><td>41</td><td>1.733%</td></tr>
+<tr><td>Two</td><td>2.37%</td><td>41</td><td>0.272%</td></tr>
+<tr><td>One</td><td>4.80%</td><td>20</td><td>2.582%</td></tr>
+<tr><td>One</td><td>4.71%</td><td>21</td><td>3.387%</td></tr>
+<tr><td>One</td><td>4.67%</td><td>21</td><td>0.803%</td></tr>
+<tr><td>One</td><td>4.66%</td><td>21</td><td>0.124%</td></tr>
+</tbody>
+</table>
+<p>The checker rounds replica caps upward and evaluates these sufficient bounds by exact rational arithmetic. <a href="HelfgottDiffuseBridgeAudit.py">Probability checker</a></p>
+</section>
+</main>
+<footer><p><a href="HelfgottIndependentTraffic.html">Independent traffic</a> · <a href="HelfgottCappedCoreAudit.html">Capped-core audit</a> · <a href="HelfgottCriticalCoreAudit.html">Critical core audit</a> · <a href="HelfgottSeedExposureRigidity.html">Seed exposure rigidity</a></p></footer>
+</body>
+</html>

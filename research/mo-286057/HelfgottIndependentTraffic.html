@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent image laws at the mesoscopic bridge threshold</title>
+<style>
+body{max-width:53rem;margin:2rem auto;padding:0 1rem;color:#172630;background:#fcfcfa;font:1.06rem/1.57 Georgia,serif}
+h1,h2{line-height:1.18}h2{margin-top:1.8rem}.eq{background:#edf3f5;padding:.6rem .85rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;margin:1rem 0;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.35rem .55rem;border-bottom:1px solid #b7c4ca}
+a{color:#175575}@media print{body{margin:0;color:#000;background:#fff}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Independent image laws at the mesoscopic bridge threshold</h1>
+<p>Two independent width-100 image laws with error at most 1/16 give a stronger 50-edge bridge estimate when the candidate paths use growing cells. With no isolates in either source graph, the union has a component strictly larger than 90% with limiting inferior probability above <strong>2.4%</strong> when each graph has 2.45% of its mass in components of size at least ⌈1000 N<sup>1/51</sup>⌉. When only one graph has large components, 4.71% at size ⌈20000 N<sup>1/26</sup>⌉ gives probability above <strong>0.39%</strong>. The same proof improves the probability bounds at the previously certified densities.</p>
+</header>
+<main>
+<section>
+<h2>Replicate a source test and average over its images</h2>
+<p>Let π have normalized tuple cylinder densities in [1−ℓ, 1+ε] through width 100. Write Ω<sub>j</sub> for ordered injective j-tuples with uniform measure λ. For a source tuple X drawn from any fixed distribution Q on Ω<sub>j</sub>, independently of π, let f be the density of π(X) on Ω<sub>j</sub>. For q = ⌊100/j⌋, draw q independent source tuples and let κ be the probability that two share a port. Let r be the probability that q independent uniform output tuples share no port. For fixed j and q, r = 1−O(1/N).</p>
+<p>For any T ⊆ Ω<sub>j</sub>, put h(π) = P(π(X) ∈ T | π) and t = λ(T). The expectation of h<sup>q</sup> is the probability that all q independent source samples hit T under the same π. On disjoint source samples this is a union of qj-cylinder events. Under the uniform law the joint images are independent uniform tuples conditioned on no collision, so the all-hit probability is at most t<sup>q</sup>/r. The intersecting source samples contribute at most κ. Jensen now gives</p>
+<p class="eq">∫<sub>T</sub> f dλ ≤ [(1+ε)t<sup>q</sup>/r + κ]<sup>1/q</sup> ≤ [(1+ε)/r]<sup>1/q</sup> t + κ<sup>1/q</sup>.</p>
+<p>Choose T to be the positive excess set for the last linear bound. With a<sub>j</sub> = (1+ε)<sup>1/q</sup>−1 this yields ∫(f−1−a<sub>j</sub>)<sub>+</sub> dλ ≤ κ<sup>1/q</sup> + O(1/N). Also f remains in [1−ℓ, 1+ε] exactly. If every coordinate atom of Q is at most s, then κ ≤ binom(q,2)j²s by a union bound. For a deterministic marked subset S, j = 1 and Q uniform on S give the stated 100-test bound on the mean relative excess into any fixed positive-density target. The excess-set formulation controls targets of all sizes in integrated error. The argument applies to unequal cell sizes and correlated coordinates, including a pair of ports drawn from a common cell.</p>
+<h2>Correlation of the two factors</h2>
+<p>Take independent laws π and σ, and independent source samples from possibly different distributions Q and R. The probability of equality of the ordered image tuples is (N)<sub>j</sub><sup>−1</sup> ∫fg dλ. Here each density integrates to one. Put x = f−1, y = g−1 and use a and b for the two values of a<sub>j</sub>. When κ tends to zero on each side, the result is</p>
+<p class="eq">−min(ℓ<sub>π</sub>ℓ<sub>σ</sub>, ab) − o(1) ≤ ∫xy dλ ≤ min(ℓ<sub>π</sub>b, ℓ<sub>σ</sub>a) + o(1).</p>
+<p>For the lower bounds integrate (a−x)(b−y) and (x+ℓ<sub>π</sub>)(y+ℓ<sub>σ</sub>). For the upper bounds integrate (x+ℓ<sub>π</sub>)(b−y) and (a−x)(y+ℓ<sub>σ</sub>). When a factor exceeds its upper excess cap, the negative part of each product has integral bounded by a constant times the integrated excess just proved. The linear terms disappear because ∫x = ∫y = 0. This controls correlation between positive and negative point biases without any invariance assumptions. One concentrated side retains its exact cap ε in place of its replica cap, so the diffuse partner alone still improves the lower bound and gives the upper bound min(ℓ<sub>π</sub>b, ℓ<sub>σ</sub>a) with that substitution. The estimates are uniform whenever the source collision bounds are uniform.</p>
+</section>
+<section>
+<h2>The actual same-shore bridge moments</h2>
+<p>Use 50 edges between two fixed distinct marked endpoint cells, with 49 disjoint interior layers as in the critical-scale audit. A candidate path is specified independently on each shore. Select an endpoint port uniformly in its cell and select an ordered distinct port pair uniformly among all within-cell pairs in each interior layer. Order the 50 ports on each shore by the edge they must match. The resulting source tuple law has coordinate atoms O(1/b) at endpoints and O(1/N) in the interiors. For an interior port in a cell of degree d, its probability is (d−1)/Σ<sub>D</sub>|D|(|D|−1), which has the stated bound for the balanced large layers and for the pair/triple layers. The two-tuple samples on each side therefore have collision probability o(1), even at fixed critical prefactor.</p>
+<p>Write X for the realized bridge count, μ for its uniform mean, η = ε², U = 1+η and ε = 1/16. The identity for the two factors evaluates the true first moment:</p>
+<p class="eq">m := E X / μ ∈ [L−o(1), U<sub>1</sub>+o(1)], where L = 1−a<sub>50</sub>² and U<sub>1</sub> = 1+εa<sub>50</sub>.</p>
+<p>For the second moment, compatible pairs sharing some but not all edges contribute o(μ²) by the run count in the critical audit and the width-100 cylinder comparison. Pairs sharing no edges contribute at most (U+o(1))μ². Full overlap contributes exactly E X. Thus</p>
+<p class="eq">E X² ≤ (U+o(1)) μ² + E X.</p>
+<p>The full-overlap term can use U<sub>1</sub>μ as an upper bound, with U<sub>1</sub> ≈ 1.001924 compared with U ≈ 1.003906. Keeping the actual E X there gives a tighter failure estimate. Cauchy–Schwarz yields a hit probability at least m²/(U+m/μ+o(1)), an increasing function of m &gt; 0. For an asymptotic uniform floor M on μ the miss probability is at most</p>
+<p class="eq">δ + o(1), &nbsp; δ = 1 − L²/(U + L/M).</p>
+<p>For the critical size and density certificates below, use the conservative floors M = 1000<sup>51</sup>(ρ/26)<sup>49</sup> for two marked shores and M = 20000<sup>26</sup>(ρ/25)<sup>24</sup>/26<sup>25</sup> for one. As M grows the miss bound tends to 0.00577717, compared with about 0.01165795 from the original width-100 comparison. The disjoint-pair term uses 100 distinct ports on each shore, which permits only one replica. A strict gain in that coefficient for the bridge family remains open in this argument.</p>
+</section>
+<section>
+<h2>Fixed-cell traffic and the probability of a giant</h2>
+<p>Take a fixed marked cell of d growing ports on one shore and the deterministic opposite marked set of n ports with n/N tending to a positive constant. Let H count matches between them and z = H/(dn/N). For j = 1, 2 use Q and R uniform on injective tuples in the respective sets. The normalized expectation of (H)<sub>j</sub>, relative to its uniform reference (d)<sub>j</sub>(n)<sub>j</sub>/(N)<sub>j</sub>, is exactly ∫fg dλ. The first-moment lower bound is 1−a<sub>1</sub>²−o(1). The second factorial moment gives E z² ≤ 1+εa<sub>2</sub>+o(1) since d grows and H² = (H)<sub>2</sub> + H. Hence for every marked cell, and for the marked-port and shore weighted average V of (z−1)²,</p>
+<p class="eq">E V ≤ v + o(1), &nbsp; v = εa<sub>2</sub> + 2a<sub>1</sub>² ≈ 0.000076563.</p>
+<p>The previous bound was (101/99)η ≈ 0.00398548. The averaging here occurs on deterministic cells before choosing the largest marked core on each shore. For the realized cores, the traffic inequality in the critical audit applies directly to the realized V. The expected missed marked mass on either shore is at most δ+o(1) by the fixed-cell bridge bound. Thus the probability that the two selected cores differ is at most f+o(1), where f is the larger root of (f−2δ)² = fv, and f = 0 in the one-shore case.</p>
+<p>Follow the 100-crossing successor walk and thin the marked visits to density ρ. The exterior audit bounds the expected mass outside the chosen cores by u+o(1) with h = 101 or 51 visits as appropriate, Z ∼ Bin(h,ρ), and u = min<sub>1≤t≤h</sub> [U E(1−Z/t)<sub>+</sub> + δhρ/t]. Each walk record is uniform on its shore conditional on the matching, so the missed-core charge uses the new δ. The visible walk score still uses the standard U comparison. The success lower bound is 1−f−10u.</p>
+<table>
+<thead><tr><th>Marked shores</th><th>Mass per marked shore</th><th>Certified strict probability floor</th></tr></thead>
+<tbody>
+<tr><td>Both</td><td>2.45%</td><td>2.4%</td></tr>
+<tr><td>Both</td><td>2.7%</td><td>19.7%</td></tr>
+<tr><td>Both</td><td>3%</td><td>34.9%</td></tr>
+<tr><td>Both</td><td>10%</td><td>81.8%</td></tr>
+<tr><td>One</td><td>4.71%</td><td>0.39%</td></tr>
+<tr><td>One</td><td>5.1%</td><td>15.4%</td></tr>
+<tr><td>One</td><td>5.2%</td><td>18.7%</td></tr>
+<tr><td>One</td><td>6%</td><td>39.5%</td></tr>
+</tbody>
+</table>
+<p>The rational checker rounds the three replica caps upward and certifies the split probability by substitution into its quadratic. <a href="HelfgottIndependentTraffic.py">Rational checker</a></p>
+</section>
+<section>
+<h2>Where the relative density bound remains sharp</h2>
+<p>For even N let s be +1 on half the output labels and −1 on the rest. Tilt a uniform permutation by 1+εs(π(i)) for one distinguished input i. This is a probability density, and every cylinder at every width lies in [1−ε,1+ε] by conditional averaging. Tilt the other independent law at its own distinguished input k using the same s. Then the relative prescription matching i to k has density exactly 1+ε². Using the opposite sign in the second law gives 1−ε². Thus arbitrary concentration permits the full pointwise barrier already at width one.</p>
+<p>Even diffuse source samples can retain exceptional output tuples. Tilt by 1+εs(π<sup>−1</sup>(y<sub>0</sub>)), now using a balanced sign on the source labels, and sample X uniformly from its positive half. The image density at y<sub>0</sub> is exactly 1+ε. This explains the integrated error in the replica theorem. The upper cap in that theorem is asymptotic in L¹ above the cap and entails no pointwise improvement at a prescribed output.</p>
+<p>The seed exposure rigidity result compares different descriptions on the same set of 100 middle labels for an exterior event in a matching model. The replica bound instead tests arbitrary common output subsets using independent source samples, with room supplied by the unused tuple width. The all-visits charge from the exterior audit and the critical audit’s overlap enumeration then transfer the gain to the giant criterion. The results concern the growing-cell regime. The general two-perfect-matching problem, and a strict gain in the disjoint bridge second-moment coefficient, remain open here.</p>
+<p><a href="HelfgottMesoscopicGiant.html">Mesoscopic giant</a> · <a href="HelfgottCriticalCoreAudit.html">Critical core audit</a> · <a href="HelfgottCoreExteriorAudit.html">Core exterior audit</a> · <a href="HelfgottSeedExposureRigidity.html">Seed exposure rigidity</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assigned cell loads for sparse three-image giants</title>
+<style>
+body{max-width:54rem;margin:2.5rem auto;padding:0 1rem 2rem;font:1.06rem/1.6 Georgia,serif;color:#202a26;background:#fcfdfb}
+h1,h2{line-height:1.18}a{color:#155b4b}.eq{padding:.5rem .75rem;background:#eef4f1;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.38rem .55rem;border-bottom:1px solid #cad8d1}
+</style>
+</head>
+<body>
+<main>
+<h1>Assigned cell loads for sparse three-image giants</h1>
+<p>One fresh permutation with relative tuple error at most 1/16 through width 100 suffices for a component strictly larger than 90% when at least 60% of the old graph lies in components of size at least N<sup>γ</sup>, for any fixed γ &gt; 1/26. The fresh graph can be any graph without isolated vertices. The conditional success probability exceeds 0.90% for sufficiently large N, uniformly in the fixed old graph, the fresh graph and the fresh law. The old graph is also assumed isolate-free.</p>
+<p>In the three-image setting, take three independent laws with relative tuple error at most 1/16 through width 100. The table gives sufficient seed exponents and strict probability floors for a component larger than 0.9N. The seed percentage is a lower bound on the fraction of labels in components of size at least N<sup>α</sup> in each specified source.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Seed mass</th><th scope="col">α exceeds</th><th scope="col">Coverage after two draws</th><th scope="col">Terminal probability floor</th><th scope="col">Joint probability floor</th></tr></thead>
+<tbody>
+<tr><td>1% in each of two sources</td><td>1/1326</td><td>60%</td><td>0.90%</td><td>0.055%</td></tr>
+<tr><td>2% in each of two sources</td><td>1/1326</td><td>82%</td><td>3.01%</td><td>0.43%</td></tr>
+<tr><td>3% in each of two sources</td><td>1/1326</td><td>90%</td><td>3.50%</td><td>0.64%</td></tr>
+<tr><td>3% in one source</td><td>1/676</td><td>74%</td><td>2.41%</td><td>0.27%</td></tr>
+</tbody>
+</table></div>
+
+<h2>Assign incoming gaps on the old shore</h2>
+<p>Choose 1/26 &lt; γ<sub>0</sub> &lt; min(γ, 1/2) and set b = ⌈N<sup>γ<sub>0</sub></sup>⌉. Refine qualifying old components into cells of sizes b through 2b−1. Mark whole cells until they cover pN + O(b) ports, where p is the target coverage in the table. Refine all remaining cells and all fresh components into pairs and triples. In the proof write p for the realized marked fraction and q = 1−p. The incidence matching identifies each old port with its fresh counterpart. Each incidence edge is one actual label, and the cells stay inside the original components of their respective graphs.</p>
+<p>Let T be the permutation of old ports given by two alternating crossings with a cyclic successor in each arrival cell. Write T<sup>−1</sup> for its inverse, which takes the cyclic predecessor before each crossing. Fix the matching. For a marked cell C and j ≥ 1, let L<sub>j</sub>(C) be the fraction of its ports x for which T<sup>−1</sup>x through T<sup>−j</sup>x are all unmarked. Set L<sub>0</sub> = 1. If a start port first hits a mark at step j ≤ m, assign it to the cell containing that hit. Bijectivity makes |C|L<sub>j</sub>(C) the number assigned at step j. Writing M for the fraction of starts with zero marks at steps 0 through m, we have the deterministic identity</p>
+<div class="eq">M + (1/N) ∑<sub>C marked</sub> |C| ∑<sub>j=0</sub><sup>m</sup> L<sub>j</sub>(C) = 1.</div>
+<p>Take any actual component, and let s be its exterior fraction among the marked ports and F its exterior fraction among all labels. Walks stay in their actual component. In particular each assigned start outside the component has its terminal cell outside as well. For positive cutoffs a<sub>j</sub> and x<sup>+</sup> = max(x,0), define</p>
+<div class="eq">
+A = p(1 + ∑<sub>j=1</sub><sup>m</sup>a<sub>j</sub>), &nbsp;
+B = M + (1/N) ∑<sub>C marked</sub>|C| ∑<sub>j=1</sub><sup>m</sup>(L<sub>j</sub>(C) − a<sub>j</sub>)<sup>+</sup>.
+</div>
+<p>Then F ≤ As + B simultaneously for every actual component. The same inequality holds for the component selected after seeing the matching. The load identity accounts for each start exactly once, with misses held in M. The proof bounds the expectation of the aggregate excess B directly.</p>
+
+<h2>Replica moments in 100 assignments</h2>
+<p>For a fixed marked cell, independently sample r old ports in it with replacement, and query each backward walk through j old-to-old steps. Conditional on the matching the probability all r walks have unmarked predecessors throughout is L<sub>j</sub>(C)<sup>r</sup>. The joint transcript uses at most 2jr assignments. In the uniform reference its success probability is q<sup>jr</sup> + o(1), uniformly over marked cells.</p>
+<p>For the coupling, reserve the predecessor of each sampled root as its initial old departure. These departures are distinct except with probability O(r²/b). Traverse the walks consecutively. At each crossing the partner of a fresh departure is uniform among unused destination ports. Couple it to an independent uniform candidate. Declare an exception if the candidate is already used, its cyclic predecessor for the next query would be used, or either would collide with a reserved departure on that shore. The forbidden set has size O(jr+r) per crossing. A port differs from its own cyclic predecessor, so the newly revealed pair also leaves the next departure fresh. A reserved initial departure is released when its own walk starts. Thus all old arrivals can be coupled to independent uniform old ports with error O(r²/b + (jr+r)²/N). The forward miss M has uniform-reference mean q<sup>m+1</sup> + o(1) by the same fresh-crossing coupling using successors, including the uniform initial root.</p>
+<p>Fixing the sampled roots makes a full adaptive transcript a cylinder of at most the stated number of prescribed matching pairs, even for inverse and repeated queries. Transfer the complete event with one relative upper factor U = 17/16. Set r<sub>j</sub> = ⌊50/j⌋ and use m = 12. Then E L<sub>j</sub>(C)<sup>r<sub>j</sub></sup> ≤ Uq<sup>jr<sub>j</sub></sup> + o(1) and EM ≤ Uq<sup>m+1</sup> + o(1). For r &gt; 1, the maximum of (x−a)<sup>+</sup>/x<sup>r</sup> is (1−1/r)<sup>r−1</sup>/(ra<sup>r−1</sup>). Use a<sub>j</sub> = (103q/100)<sup>j</sup> to get</p>
+<div class="eq">E B ≤ E<sub>0</sub> + o(1), &nbsp; E<sub>0</sub> = Uq<sup>m+1</sup> + Up ∑<sub>j=1</sub><sup>m</sup> q<sup>j</sup>(1−1/r<sub>j</sub>)<sup>r<sub>j</sub>−1</sup> / [r<sub>j</sub>(103/100)<sup>j(r<sub>j</sub>−1)</sup>].</div>
+<p>The reference argument also gives convergence of each cell's load term to q<sup>j</sup> in mean square under uniformity, by using one and two replicas. Under relative error the positive-part bound permits a nonzero excess. A single moment of the entire truncated load would spend the maximum path length per replica, even for the much shorter and more frequent gaps.</p>
+
+<h2>Convert marked connectivity to a giant</h2>
+<p>Let D be the fraction of ordered pairs of marked ports lying in distinct actual components. The layered bridge bound gives E D ≤ δ + o(1), where δ = 1−(15/16)²/(17/16) = 47/272. For clarity, fix two distinct endpoint cells. Use 50 matching edges through 24 disjoint internal old marked layers and 25 disjoint fresh layers, each of order N ports. The expected bridge count under uniformity is Ω(b<sup>26</sup>/N). The uniform second moment is at most (1+o(1)) times its squared mean. The layered overlap count pins shared edges to the same positions. A proper nonempty pattern of j shared edges in c runs touching a endpoints fixes j+c−a internal cells' port choices at cost O(N<sup>−(j+c−a)</sup>) and costs O(b<sup>−a</sup>) at the endpoints. The joint prescription gains O(N<sup>j</sup>). Since c ≥ a, every such term is o(1) after normalization. Full overlap costs the inverse mean, which tends to zero. Transfer the first moment with 15/16 and the second with 17/16, using 50 and 100 assignments respectively. Cauchy–Schwarz gives the stated miss bound for each pair of distinct cells. Ports in one cell are already connected. <a href="HelfgottSparseIterationAudit.html">Layered bridge audit</a></p>
+<p>Choose the actual component with the largest marked mass and let s be the remaining marked fraction. The component masses give D ≥ max(2s(1−s), s). For w ≥ 2, this implies min(1, ws) ≤ c(w)D with c(w) = w²/[2(w−1)]. For s ≤ 1/w the ratio is bounded using 2s(1−s). From 1/w through 1/2 that denominator increases, and beyond 1/2 use D ≥ s and c(w) ≥ 2.</p>
+<p>If there is no component strictly larger than 0.9N, the selected component has exterior F ≥ 0.1. The simultaneous load bound yields 1 ≤ ws + 10B on failure, with w = 10A. Thus the failure indicator is bounded by c(w)D + 10B, pointwise, and the limiting inferior success probability is at least</p>
+<div class="eq">1 − c(10A)δ − 10E<sub>0</sub>.</div>
+<p>This cap matters when marked mass splits across several components. At target p = 0.6, A ≈ 1.0203981 and E<sub>0</sub> ≈ 0.00135887, giving a success floor of 0.00903335 before rounding down. Excess loads are charged without assuming independence from the marked component masses. <a href="HelfgottCappedCoreFailure.html">Capped component failure bound</a> · <a href="HelfgottCoreExteriorAudit.html">Stationary exterior and first-contact bounds</a></p>
+
+<h2>Apply after the first pair</h2>
+<p>In the independent-product setting, the first pair's relative permutation has tuple error at most 1/256 by averaging products of centered tuple densities over the common intermediate tuple. Use its unconditional law to obtain growing coverage with the existing sparse first-stage proof. Put e = 51 for two marked sources and e = 26 for one, choose 1/26 &lt; γ &lt; min(eα,1/2), and use the cutoff ⌈N<sup>γ</sup>⌉. For initial seed fraction ρ and h = 101 or 51 respectively, the limiting inferior coverage probability is at least</p>
+<div class="eq">1 − [U<sub>2</sub>(1−ρ)<sup>h</sup> + hρ(1−L<sub>2</sub>²/U<sub>2</sub>)]/(1−p), &nbsp; (L<sub>2</sub>, U<sub>2</sub>) = (255/256, 257/256).</div>
+<p>Condition on the two realized images in output coordinates. The third permutation keeps its original 1/16 bound by independence, so the single-relative terminal theorem applies to each covered history. Multiplying the two floors gives the table. The same reasoning applies with dependent laws if the first pair's unconditional relative law has the stated 1/256 bound and the third law satisfies the 1/16 bound conditional on each covered history. Marginal bounds alone provide neither guarantee in a dependent model. The proof uses the full conditional 1/16 error for the terminal stage. Its exponents match the earlier exact-third result. <a href="HelfgottSparseCoreIteration.html">Sparse first-stage proof and exact-third comparison</a></p>
+<p>All parameters in the moment bounds are fixed, b tends to infinity and b/N tends to zero. The path count also has b<sup>26</sup>/N tending to infinity. The errors are uniform over the partitions and laws under consideration, including covered histories that vary with N. <a href="HelfgottAssignedCellLoad.py">Exact rational certificate</a></p>
+</main>
+</body>
+</html>

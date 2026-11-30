@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Independent seed deficit</title>
+<style>
+body{max-width:53rem;margin:2.5rem auto;padding:0 1rem;color:#202628;background:#fff;font:1.04rem/1.6 Georgia,serif}
+h1,h2{line-height:1.2}h2{margin-top:2rem}.eq{background:#eff4f1;padding:.45rem .8rem;overflow:auto}
+table{border-collapse:collapse}th,td{text-align:left;padding:.45rem;border-bottom:1px solid #ccd5d0;vertical-align:top}
+a{color:#205c60}
+@media (prefers-color-scheme:dark){body{color:#dfe6e3;background:#161a1b}.eq{background:#22302b}a{color:#7fc4c8}th,td{border-color:#3a4642}}
+</style>
+<main>
+<h1>Cartesian supports for two moving seeds</h1>
+<p>Source Γ on N labels: one connected seed of s = ρN labels and m = (N−s)/2 disjoint pairs. The images Γ<sup>P</sup> and Γ<sup>Q</sup> are taken under independent permutation laws P and Q. Each law is admissible: every ordered t-tuple prescription has probability in [1/U, U]·1/(N)<sub>t</sub> for t ≤ 100, with U = 17/16, unless a lower strength is stated. Success means an overlay component strictly larger than 0.9N. An <em>all-fail Cartesian pair</em> consists of supports A and B such that every (a, b) ∈ A × B fails. <a href="HelfgottDistributedSeedSharpness.html">DistributedSeedSharpness</a> builds a failing <em>relative</em> law R = P<sup>−1</sup>Q below about 2.254%. It achieves uniform marginals only through dependent coupling.</p>
+<table>
+<thead><tr><th>Question</th><th>Result here</th></tr></thead>
+<tbody>
+<tr><td>Can moving-seed folding be made Cartesian at strength 100?</td><td><b>Reduction (Theorem 1).</b> An all-fail Cartesian pair at any seed density ρ yields one with the <em>same laws</em> for the perfect-matching source. So the seed route is at least as hard as the open matching instance of 286057(b), and every product barrier proved for matchings applies to it.</td></tr>
+<tr><td>Second-moment (low-strength) cap</td><td><b>True counterexample (Theorem 2).</b> iid laws, exact through ordered 3-tuples, with every supported pair failing for all ρ ≤ 22.5%. It fails at width 4.</td></tr>
+<tr><td>Product-specific cap at strength 100</td><td><b>Positive theorem (Theorem 3).</b> Under two-sided inputs the relative law has error at most 1/272. Success has positive probability for fixed ρ &gt; 2.26118% and large N. Below that, a Cartesian construction remains possible but is exactly as open as the matching case.</td></tr>
+</tbody>
+</table>
+
+<h2>1. Seed completion: Cartesian seeds imply Cartesian matchings</h2>
+<p><b>Theorem 1.</b> Let s be even and let Γ<sub>0</sub> be obtained from Γ by replacing the seed with any perfect matching on its s labels. Then for every pair of permutations (a, b), each component of Γ<sub>0</sub><sup>a</sup> ∪ Γ<sub>0</sub><sup>b</sup> lies inside a component of Γ<sup>a</sup> ∪ Γ<sup>b</sup>. Hence if (P, Q) is an all-fail independent pair for Γ, the same (P, Q) is an all-fail independent pair for the perfect-matching source Γ<sub>0</sub>. More generally, the set of densities with an all-fail Cartesian pair is closed downwards.</p>
+<p><i>Proof.</i> A new edge inside a(seed) joins two labels of the connected graph a(seed), so its endpoints are already connected in Γ<sup>a</sup>. All other edges are shared. Admissibility is a property of the permutation laws, not of the source graph, so P and Q remain admissible and independent. For lower densities, split the seed into a smaller connected seed and pairs; the same refinement applies. ∎</p>
+<p><b>Consequence for path moves.</b> Suppose a cut-compatible, moment-preserving fold could be performed against many moving seed sets at once. That would give one law Q such that for every a ∈ A, b ∈ B the pure exterior cycles carry at least 0.1N labels. The union S(a, b) of those cycles is then a common closed set of size at least 0.1N for both matchings that avoids both seeds. After completion, it is a common closed cut of exactly the kind that <a href="HelfgottCutGeometryProduct.html">CutGeometryProduct</a> controls. The following matching barriers therefore apply verbatim:</p>
+<ul>
+<li>cover mass at most c(n<sub>b</sub>−1)(d)<sub>k</sub>/D<sub>k</sub> on lifts of any fixed partition (<a href="HelfgottColoredCoverProduct.md">ColoredCoverProduct</a>);</li>
+<li>no fixed block geometry for the witness cuts (CutGeometryProduct);</li>
+<li>combined KL deficit at least (104−o(1)) log m, with negative success-weighted overlap on a harmonic of degree at least 51 (<a href="HelfgottProductEntropyGap.html">ProductEntropyGap</a>).</li>
+</ul>
+<p>In particular, fixed cell structures shared by A and B cannot realize the many-seed fold.</p>
+<p><b>Separation from the conditional construction.</b> For matchings, a failing relative law exists at full strength: fold every component into widths 51 to h, as in <a href="HelfgottExtremalPair.html">ExtremalPair</a>. DistributedSeedSharpness is the ρ &gt; 0 analogue and exists only below about 2.254%. The relative law is therefore never the obstruction. What remains is factoring a failing R as P<sup>−1</sup>Q with independent admissible factors. Theorem 1 shows that seeds do not make this factoring easier: they only add the requirement that the cut avoid both seeds. Any positive theorem for two independent matching images at strength 100 would transfer to every seed density.</p>
+
+<h2>2. A true Cartesian counterexample at the second-moment cap</h2>
+<p><b>Theorem 2.</b> Let N = 2<sup>n</sup> with n ≥ 2, take V = F<sub>2</sub><sup>n</sup>, and let s be even with 4s ≤ 0.9N. Define one law as follows:</p>
+<ul>
+<li>choose a uniform nonzero u;</li>
+<li>let T be the union of s/2 uniformly chosen cosets of ⟨u⟩;</li>
+<li>let a be a uniform permutation that maps the seed onto T and the source pairs onto the translation edges {x, x+u} of V∖T.</li>
+</ul>
+<p>Then the law is exact on every ordered tuple of width at most 3. If P and Q are iid copies, every pair in the Cartesian product of their supports fails, so the failure probability is 1 for all ρ ≤ 22.5%.</p>
+<p><i>Exactness.</i> The construction is equivariant under the affine group AGL(n, 2): applying g ∈ AGL(n, 2) replaces u by its linear image and permutes the cosets, so the law of g∘a equals the law of a. Any three distinct points of F<sub>2</sub><sup>n</sup> are affinely independent, so AGL(n, 2) is transitive on ordered triples of distinct points. For any fixed source tuple of width t ≤ 3, the image probability is therefore constant over all (N)<sub>t</sub> targets, and so equals 1/(N)<sub>t</sub>. ∎</p>
+<p><i>Failure for every pair.</i> Let a and b use translations u and v and seed sets T and T′, and put K = ⟨u, v⟩, which has order 2 or 4. Every pair edge lies inside a K-coset. Seed edges lie inside T or T′. Each of the s/2 cosets of ⟨u⟩ that make up T lies in a single K-coset, and the same holds for T′. So the K-cosets that meet T ∪ T′ number at most s and contain at most 4s labels. That union is closed, and it contains every seed component. Every other component lies in one K-coset and has at most 4 labels. If 4s ≤ 0.9N, no component exceeds 0.9N. Moreover, at least 1−4ρ of the labels lie on pure exterior cycles. ∎</p>
+<p>This counterexample is not a conditional construction. The two laws are independent and even identical, and failure is a deterministic property of each support pair. It stops at width 4. Two source pairs sent onto an affine plane y<sub>0</sub>+y<sub>1</sub> = y<sub>2</sub>+y<sub>3</sub> are overweighted by a factor of order N, and other targets receive probability 0. At N = 16 and s = 4 the exact width-4 ratios range over [0, 13]. This is the k = 1 versus k ≥ 2 boundary of the Cayley certificates in ColoredCoverProduct. For comparison, at exact width 3 the moving-seed counting of <a href="HelfgottTwoMovingSeeds.html">TwoMovingSeeds</a> reduces the segment budget to r<sup>3</sup> and gives success above 1−0.1<sup>1/3</sup> ≈ 53.6%. The strength-3 Cartesian threshold therefore lies in [22.5%, 53.6%].</p>
+
+<h2>3. The product-specific cap at strength 100</h2>
+<p>For a fixed width t write p<sub>c</sub> = (1+α<sub>c</sub>)/(N)<sub>t</sub> and q<sub>c</sub> = (1+β<sub>c</sub>)/(N)<sub>t</sub> for the tuple laws of P and Q. Here α and β have mean zero and take values in [−1/17, 1/16]. The relative cylinder Pr[b(y) = a(x)] equals Σ<sub>c</sub> p<sub>c</sub>q<sub>c</sub> = (1 + mean αβ)/(N)<sub>t</sub>. Bhatia–Davis gives |mean αβ| ≤ η = (1/16)(1/17) = 1/272. With upper-only inputs no such gain is possible; see the conditioning example in <a href="HelfgottTwoMovingSeedsAudit.html">TwoMovingSeedsAudit</a>.</p>
+<p>From these relative bounds, E X ≥ (1−η)λ and E(X)<sub>j</sub> ≤ (1+η)λ<sup>j</sup> for j ≤ 100, where λ = s²/N. Hölder with t = 100 gives Pr(X &gt; 0) ≥ [(1−η)<sup>100</sup>/((1+η)M<sub>100</sub>(λ))]<sup>1/99</sup>, with M<sub>100</sub> → 1. The 101-segment estimate gives E Y ≤ (1+η)r<sup>101</sup> + o(1). Since Pr(success) ≥ Pr(X &gt; 0) − 10 E Y,</p>
+<p class="eq">success has positive limit probability whenever 10(1+η) r<sup>101</sup> &lt; [(1−η)<sup>100</sup>/(1+η)]<sup>1/99</sup>, that is, for ρ &gt; 2.26118%.</p>
+<p>The checker verifies a rational certificate at ρ = 2.2613%, after raising both sides to the 99th power. Consequently, any strength-100 two-sided Cartesian seed counterexample must live at ρ &lt; 2.26118%. By Theorem 1, it would also settle the matching instance.</p>
+
+<h2>Verification and scope</h2>
+<p><a href="HelfgottIndependentSeedDeficit.py">Checker</a> (about 35 s, standard library only):</p>
+<ul>
+<li>exact rational enumeration at N = 16 for s = 2, 4, 6 over all source types and all target triples, all ratios equal to 1;</li>
+<li>width-4 ratios at N = 16, s = 4 range over [0, 13];</li>
+<li>all 14,400 support pairs at N = 16, s = 2 have largest component 4;</li>
+<li>3,000 random pairs at N = 64 for each s ∈ {2, 8, 14} stay within 4s;</li>
+<li>seed completion refines components on 500 random instances;</li>
+<li>the product-cap root and its rational certificate.</li>
+</ul>
+<p>The proofs above are written mathematics. Nothing here is kernel-checked.</p>
+<p>Still open: all-fail Cartesian seed pairs at strengths 4 to 100 for ρ below 2.26118% (two-sided) or below 2.3133% (upper-only). By Theorem 1, a counterexample at any such strength would answer the corresponding open matching question negatively.</p>
+</main>
