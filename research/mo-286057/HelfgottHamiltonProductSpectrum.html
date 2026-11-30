@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamiltonian overlays of independent matching laws</title>
+<style>
+body{max-width:78ch;margin:2.5rem auto;padding:0 1rem;font:1.07rem/1.55 Georgia,serif;color:#202830}
+h1,h2,h3{line-height:1.2}section{margin:2.1rem 0}
+.eq,.result{padding:.65rem .85rem;background:#eef4f6;overflow-wrap:anywhere}
+a{color:#155467}dt{font-weight:bold}dd{margin:0 0 .75rem}
+@media print{body{max-width:none;margin:0}.eq{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Hamiltonian overlays of independent matching laws</h1>
+<p class="result">Two independent laws with upper 50-edge pin ratio 17/16 have spanning probability Ω(N<sup>−1/2</sup>) if their combined KL deficit to full matching uniform is at most 100 log(N/2). The same conclusion follows if the product of their centered density L² norms is o((N/2)<sup>51</sup>). With unrestricted laws, the corresponding critical scales are 2 log(N/2) and N−2. A common forced edge attains both unrestricted thresholds and makes spanning impossible.</p>
+</header>
+<main>
+<section>
+<h2>The Hamiltonian spectrum</h2>
+<p>Write N = 2m. Let U be uniform on perfect matchings, and let f and g be the densities of the two independent laws. The indicator H(x,y) is one when the two matchings form a single alternating component. Its uniform row mean is p = 2<sup>m−1</sup>(m−1)!/(2m−1)!! ∼ √π/(2√m), by arranging the m edges of x in cyclic order and choosing endpoints. Let T be the operator with kernel H/p relative to U. If f′ and g′ are subdensities then p⟨f′,Tg′⟩ is the spanning mass they contribute.</p>
+<p>The matching module splits into the Specht modules S<sup>2λ</sup> for partitions λ of m. The degree is k = m−λ₁. The constant eigenvalue of T is 1. With zero-based row and column indices its other eigenvalues are</p>
+<div class="eq">ω<sub>λ</sub> = ∏<sub>(i,j)∈λ, (i,j)≠(0,0)</sub>(2j−i) / [2<sup>m−1</sup>(m−1)!].</div>
+<p>This is the Diaconis–Lander formula for the one-cycle orbital. The degree-one value is −1/(2m−2). <a href="https://arxiv.org/pdf/1409.2057">Lindzey, Theorem 4.3 and Lemma 4.7</a></p>
+<p>In the row-major list of the k cells below row one, the cell at one-based position ℓ has i ≤ ℓ and j ≤ ℓ−1. Its content has absolute value 1 for ℓ = 1 and at most 2(ℓ−1) for ℓ ≥ 2. Cancelling the top row therefore gives</p>
+<div class="eq">|ω<sub>λ</sub>| ≤ (k−1)!/[2(m−1)<sub>k</sub>] = 1/[2k binom(m−1,k)],</div>
+<p>where (r)<sub>k</sub> is a falling factorial. For a second bound, a cell (i,j) of zero-based row-major index a satisfies a ≥ i(j+1)+j ≥ 2j+i for i ≥ 1. Pairing each content with the denominator factor 2a gives |ω<sub>λ</sub>| ≤ 2<sup>−k</sup>. For fixed t, degrees t+1 through ⌊(t+2)log₂m⌋ have max |ω| = O<sub>t</sub>(m<sup>−t−1</sup>), since the factorial bound decreases up to that cutoff for large m. Above it the exponential bound suffices. At t+1 this order is attained by λ = (m−t−1,1<sup>t+1</sup>), whose below-row content product is (−1)<sup>t+1</sup>(t+1)!. In particular degree one is the largest nonconstant absolute eigenvalue for all sufficiently large m.</p>
+</section>
+<section>
+<h2>Pin energies bound the unnormalized low degrees</h2>
+<p>For fixed t ≥ 1, form the operator K<sub>t</sub> by retaining a uniform t-subset Q of the edges of x and drawing a new uniform matching containing Q. Under U the pins themselves are uniform over t-edge partial matchings. Thus K<sub>t</sub> is positive semidefinite, with quadratic form E<sub>Q</sub>(E<sub>U</sub>[h | Q⊆x])². It is invariant under relabeling. The span of the pin indicators with ≤k edges is exactly the sum of degrees ≤k. Indeed, the orbits of the pointwise stabilizer of 2k vertices are classified by the internal partial matching, whose indicators are linear combinations of the pin indicators by inclusion–exclusion. The branching rule gives a fixed vector for this stabilizer exactly when the first row of 2λ has length ≥2m−2k. Taking relabeling spans yields the assertion. <a href="HelfgottIndependentWindowSpectrum.html">Independent Window Spectrum</a></p>
+<h3>Fixed-degree eigenvalues of the redraw operator</h3>
+<p>For k ≤ t the eigenvalue κ<sub>t,λ</sub> of K<sub>t</sub> on degree k satisfies</p>
+<div class="eq">κ<sub>t,λ</sub> = (t)<sub>k</sub> m<sup>−k</sup>(1+O<sub>t</sub>(1/m)).</div>
+<p>To see this, fix a k-edge pin P with endpoint set A, and put C(x) = |{e∈x : e⊆A}|. Write u<sub>j</sub>(s) = ∏<sub>r=0…j−1</sub>(2s−2r−1)<sup>−1</sup>, the pin probability on 2s labels. When a retained Q is compatible with P and contains exactly R⊆P on A, the remaining t−|R| edges of Q are outside A. Their number of choices is binom(m−2k+C(x),t−|R|). The uniform completion then contains P with probability u<sub>k−|R|</sub>(m−t). Consequently K<sub>t</sub>1<sub>P</sub> is the sum over R of that binomial times 1<sub>R</sub>(x)u<sub>k−|R|</sub>(m−t)/binom(m,t).</p>
+<p>On the event R⊆x, write m−2k+C(x) as (m−2k+|R|)+(C(x)−|R|). Expand by Vandermonde in binom(C(x)−|R|,j), which counts j internal x-edges distinct from R. Here j≤k−|R|, and after multiplication by 1<sub>R</sub> the terms with j&lt;k−|R| have degree below k. The surviving pins all use precisely A. The R=P term is L 1<sub>P</sub>, where L = binom(m−k,t−k)/binom(m,t). For R properly contained in P the corresponding coefficient is binom(m−2k+|R|,t−k)u<sub>k−|R|</sub>(m−t)/binom(m,t), of order O<sub>t</sub>(L/m). These coefficient matrices have uniformly bounded block size. The degree-k quotient is an equivariant image of the resulting linear operator on the formal pin basis, so its eigenvalues are among those of the blocks. Each block is L times the identity plus a matrix of row sums in absolute value O<sub>t</sub>(L/m). Finally L ∼ (t)<sub>k</sub>m<sup>−k</sup>.</p>
+<p>Combining the two eigenvalue estimates gives |ω<sub>λ</sub>|/κ<sub>t,λ</sub> ≤ (1+O<sub>t</sub>(1/m))/[2k binom(t,k)] ≤ c<sub>m</sub>, where c<sub>m</sub> = (1+O<sub>t</sub>(1/m))/(2t) can be chosen as an upper bound. Degree one asymptotically attains it.</p>
+<h3>Subdensities and weak caps</h3>
+<p>Let 0 ≤ f′ ≤ f have mass a. If f has upper t-edge pin ratio A, then r(Q) = E<sub>U</sub>[f′ | Q⊆x] lies in [0,A] and has mean a, even when the truncation removes different masses from different pin fibers. It follows that ⟨f′−a,K<sub>t</sub>(f′−a)⟩ ≤ a(A−a). With an analogous bound for g′ of mass b and cap B, weighted Cauchy–Schwarz gives</p>
+<div class="eq">|⟨f′,T<sub>1…t</sub>g′⟩| ≤ c<sub>m</sub> √[a(A−a)b(B−b)].</div>
+<p>Here T<sub>1…t</sub> is the contribution of degrees 1 through t. This inequality uses the original upper cap on the unnormalized densities. For original probability densities with A = B = 1+ε the charge is at most c<sub>m</sub>ε. Exact original pins annihilate all these degrees on that side, whereas an exact law can have a truncated density with nonzero low-degree energy.</p>
+<p>With only f capped the same argument degree by degree gives |⟨f′,T<sub>k</sub>g′⟩| ≤ O<sub>t</sub>(m<sup>−k/2</sup>)√[a(A−a)] ‖g′−b‖₂, since κ<sub>t,λ</sub> = O<sub>t</sub>(m<sup>−k</sup>). Summing costs O<sub>A,t</sub>(m<sup>−1/2</sup>‖g′−b‖₂). In either case the degrees above t cost at most O<sub>t</sub>(m<sup>−t−1</sup>‖f′−a‖₂‖g′−b‖₂).</p>
+</section>
+<section>
+<h2>Density and entropy criteria</h2>
+<p>For two capped originals, set a=b=1 and use the two charges above. If √[(A−1)(B−1)] &lt; 2t and the centered L² product is o(m<sup>t+1</sup>), the spanning probability is Θ(p). For one cap, the same order follows if ‖g−1‖₂ = o(m<sup>1/2</sup>) and the centered product is o(m<sup>t+1</sup>). When either original law has exact pins, the product condition alone suffices. These criteria also give positive lower bounds for sufficiently small fixed multiples at the stated scales.</p>
+<p>For the entropy criteria write D<sub>f</sub> = E<sub>U</sub> f log f and similarly for g, with natural logarithms. Truncate by retaining f′ = f 1<sub>f≤M<sub>f</sub></sub> and g′ analogously. Then a ≥ 1−(D<sub>f</sub>+1/e)/log M<sub>f</sub> and ‖f′‖₂² ≤ M<sub>f</sub>a. The mass bound uses f log f ≥ −1/e on the range f≤1. Positivity of H implies that the original spanning probability is at least p multiplied by the difference between ab and the sum of the two relative charges.</p>
+<dl>
+<dt>Two caps</dt>
+<dd>Choose fixed target masses a₀,b₀∈(0,1) with 4t²a₀b₀ &gt; (A−a₀)(B−b₀). Then ab exceeds the low-degree charge by a fixed positive margin for a≥a₀,b≥b₀. It suffices that
+<div class="eq">D<sub>f</sub>/(1−a₀) + D<sub>g</sub>/(1−b₀) ≤ [2(t+1)−η] log m</div>
+for fixed η&gt;0. Use log M<sub>f</sub> = (D<sub>f</sub>+1/e)/(1−a₀) plus a fixed small positive multiple of log m, and analogously for g, so the high charge tends to zero. For A=B=17/16 and t=50, any fixed combined coefficient below 102(1−(17/16)/101) ≈ 100.927 works by taking a₀=b₀ just above (17/16)/101.</dd>
+<dt>One cap</dt>
+<dd>Suppose f is capped, D<sub>g</sub> ≤ (1−η)log m and D<sub>f</sub>+D<sub>g</sub> ≤ [2(t+1)−η]log m. Set log M<sub>i</sub> = D<sub>i</sub>+δlog m with 0&lt;δ&lt;η/2. Both retained masses stay bounded below. The individual cutoff for g makes the one-cap low charge o(1), and the product of cutoffs does the same for the high charge. This gives Ω(p) for the actual independent laws.</dd>
+<dt>Unrestricted</dt>
+<dd>Without pins, |⟨f−1,T(g−1)⟩| ≤ ‖f−1‖₂‖g−1‖₂/(2m−2) for large m. A centered product below (1−η)(2m−2) gives Ω(p). Truncation with log M<sub>i</sub> = D<sub>i</sub>+δlog m gives Ω(p) whenever D<sub>f</sub>+D<sub>g</sub> ≤ (2−η)log m, using 0&lt;δ&lt;η/2. The entropy conclusions are lower bounds because the discarded mass may also contribute to spanning.</dd>
+</dl>
+</section>
+<section>
+<h2>Elementary extremizers and scope</h2>
+<p>Let U<sub>e</sub> be uniform conditioned on containing a fixed edge e. If both laws equal U<sub>e</sub>, the doubled edge prevents spanning for m&gt;1. Each KL deficit is log(2m−1), each centered squared L² norm is 2m−2, and the sole nonconstant component is degree one. More generally set f and g to the densities of (1−α)U+αU<sub>e</sub> and (1−β)U+βU<sub>e</sub>. The probability is exactly p(1−αβ), and the centered norm product is αβ(2m−2). For fixed α the first deficit is α log(2m−1)+O(1), and likewise for β. This proves sharpness of the unrestricted critical L² constant and the leading combined KL coefficient. The extremizers violate the fixed cap on e. The capped exponents above are sufficient ranges, with the exponent 51 sharp for the high-degree operator norm. Sharpness for nonnegative capped laws remains open here.</p>
+<p>A small deficit on a single law alone can fail even with a cap on that law. Take g to be a point mass at x and f to be uniform conditioned on H(·,x)=0. Then f has KL deficit −log(1−p)=O(m<sup>−1/2</sup>) and upper pin ratio ≤1/(1−p), and the pair never spans. The point mass is uncapped. An exactly uniform side gives p for every partner by the constant row sum.</p>
+</section>
+<section>
+<h2>Relation to the earlier notes</h2>
+<ul>
+<li>The finite exact-moment theorem uses cut envelopes and a column test to remove particular surviving Hamiltonian constituents. The present bounds charge all surviving degrees by a single norm, with an explicit guarantee on unnormalized low projections for weak pins. <a href="HelfgottIndependentWindowSpectrum.html">Independent Window Spectrum</a></li>
+<li>The strict-giant calculation gets one extra power on each fixed degree from deleting finitely many short cycles. Hamiltonian success vanishes as soon as one strict short cycle is prescribed, so the corresponding centered moment is of order p. Here the redraw estimate supplies a small relative constant in place of that extra power. <a href="HelfgottProductEntropyGap.html">Product Entropy Gap</a></li>
+<li>The long-orbit argument covers many orbitals and gives exponential decay at linear degrees. The single-cycle product used here directly resolves the polynomial scale at degree 51. <a href="HelfgottLongOrbitSpectrum.html">Long Orbit Spectrum</a></li>
+<li>The earlier full-space entropy bound uses a coarse multiplicity estimate, and the within-profile examples use a different reference measure. The criteria here use the full matching space and its Hamiltonian operator, so the within-sphere parity examples do not test the new ranges. <a href="HelfgottComplementaryProfileBias.html">Complementary Profile Bias</a></li>
+</ul>
+</section>
+</main>
+</body>
+</html>

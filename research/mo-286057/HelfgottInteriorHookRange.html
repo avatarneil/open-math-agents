@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interior hook range</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Interior hook range: every hook at m ≤ 2.0434B</h1>
+
+<p><b>Result.</b> <a href="HelfgottJointColumnEnergy.html">Joint column energy</a> and <a href="HelfgottBalancedKreinEnergy.html">balanced Krein energy</a> left the interior hooks (a, 1<sup>m−a</sup>) with a ≳ c(δ)B open. Here they are closed at a genuinely fixed δ > 0, by making the lifted interior-hook threshold "near 2.044" of <a href="HelfgottAsymptoticProjectorRange.html">asymptotic projector range</a> §3 rigorous. The proof bounds positive Jack growth probabilities along one explicit class of Kerov paths. Its error terms are explicit, and a concavity/convexity grid certifies the sign of the rate. Bessel tilts, self or cross, do <i>not</i> help on interior hooks wherever the bounds are informative (§5).</p>
+<ol>
+<li><b>Theorem I (interior hooks, proved; pins with relative error ε through B).</b> Let 1000 ≤ m ≤ 2(1+η)B with 0 ≤ η ≤ η<sub>c</sub> = 0.02169. For two independent such laws,
+<div class="eq">Σ<sub>0.1m ≤ a ≤ m−B−1</sub> charge(a, 1<sup>m−a</sup>)/h<sub>0</sub> ≤ (1+ε) e<sup>2.25+L</sup> (B+1) m e<sup>−γ(η)m</sup>,  L ≤ 1.84,</div>
+with γ = 0.0272, 0.0145, 0.0021, 0.00021 at η = 0, 0.01, 0.02, 0.0215 (nats per unit of m). This part needs only ε-pins, because it uses lifted projectors.</li>
+<li><b>Corollary H (all hooks; exact pins).</b> Add Corollary N of the column note for a &lt; 0.1m. At a = 0.1m its σ<sub>t</sub> is 0.216 > σ* = 0.189 for every η ≤ η<sub>c</sub>, so each term decays at 0.087 bits per unit of m or faster. Hooks with a ≥ m−B carry no energy. So for every fixed δ ∈ (0, 0.0434], with m = (2+δ)B, the <b>whole hook family</b> has total charge poly(B)·e<sup>−c(δ)B</sup>.</li>
+<li><b>Corollary 3 (column, hooks and two-row band; exact pins).</b> Together with Theorem C (column) and Corollary W (band), every shape with ℓ(λ) ≤ 2 or λ<sub>2</sub> ≤ 1 (the column, all hooks, all two-rows) has exponentially small total charge at m = (2+δ)B for each fixed δ ∈ (0, 0.0434].</li>
+<li><b>Proposition L (the lifted hook threshold, two-sided).</b> The lifted interior-hook charge is e<sup>mΦ<sub>η</sub>(a/m)+O(log m)</sup>, where Φ<sub>η</sub>(α) = min<sub>ξ</sub> φ (§2). The worst hook sits at a ≈ 0.3704m. The exact lifted threshold η<sub>L</sub> lies in [0.02169, 0.0221], so m/B ∈ [2.0434, 2.0442]. The lower end is certified. The upper end is a floating-point evaluation (§3).</li>
+</ol>
+<p><b>Not achieved.</b></p>
+<ul>
+<li><b>No full two-image Hamiltonian theorem.</b> The "middle shapes" remain: three or more rows, and not a hook. Near the two-row band they are genuinely uncovered, and their lifted rate is positive for every η > 0 (§6). The case split in §6 is a reduction, not a proof.</li>
+<li><b>No improvement past 2.0434 for hooks.</b> Lifted kernels cannot pass 2.0442 for hooks. In exact tests (§5), every Bessel tilt is worse than lifted on interior hooks wherever the bounds are below about 5. A hook threshold beyond 2.044 needs a third method.</li>
+<li><b>Constants are only good for large B.</b> Theorem I's bound drops below 1 only for m ≥ 1219 at η = 0.01, m ≥ 10,520 at η = 0.02, and m ≈ 1.6·10<sup>6</sup> at η = 0.0217. Fixed strength 100 gains nothing from it (§4).</li>
+</ul>
+
+<h2>1. Hook growth probabilities along one path class</h2>
+<p>Notation follows the projector-range note: p<sub>s</sub> = D<sub>m−s</sub>/D<sub>m</sub>, T(λ) = |h<sub>λ</sub>|dim(2λ), and Ch(λ; s, ν) = A<sub>s</sub>p<sub>s</sub>T(λ)/p<sup>↑</sup><sub>s</sub>(ν→λ) (Theorem 1 there), with A<sub>B</sub> = 1+ε. A hook's subshapes are hooks, so every chain into (a, 1<sup>k</sup>), k = m−a, stays among hooks. From (A, 1<sup>K</sup>) with A ≥ 2 and K ≥ 1, Kerov's rule gives
+<div class="eq">arm = (2A+K−1)/((2A−1)(2A+K+1)),  leg = 2(2A+K)/((2A+K+1)(K+2))</div>
+(checked exactly for all 78 hooks with m ≤ 14, [1]).</p>
+<p><b>Lemma P.</b> Let x + y = B, a−x ≥ 2, k−y ≥ 1, and ν = (a−x, 1<sup>k−y</sup>). With Λ = ∏<sub>A=a−x</sub><sup>a−1</sup>(2A−1)<sup>−1</sup>·∏<sub>K=k−y</sub><sup>k−1</sup> 2/(K+2),
+<div class="eq">e<sup>−2B/(m−B)</sup> binom(B,x) Λ ≤ (1 − 2/(m−B+3))<sup>B</sup> binom(B,x) Λ ≤ p<sup>↑</sup><sub>B</sub>(ν→λ) ≤ binom(B,x) Λ.</div>
+<i>Proof.</i> A increases only at arm steps, so the arm steps meet A = a−x, …, a−1 in that order whatever the interleaving. The leading factors 1/(2A−1) multiply to the same value on every path, and likewise for the legs. There are binom(B,x) interleavings. Each correction factor lies in [1 − 2/(2A+K+1), 1], and 2A+K+1 ≥ m−B+3 along the path. Finally −log(1−u) ≤ u/(1−u). ∎ The checker verifies both inequalities in exact rationals in 99 cases ([2]).</p>
+<p><b>Closed form.</b> Since (2a−2)! = D<sub>a−1</sub>2<sup>a−1</sup>(a−1)!, the factor p<sub>B</sub>T/(h<sub>0</sub>binom(B,x)Λ) collapses to
+<div class="eq">U(a,x) = 2m D<sub>m−B</sub> / [(m+a−1)(m+a) binom(B,x) D<sub>a−x−1</sub> 2<sup>B−x</sup> (m−a−B+x+1)!],  charge(a,1<sup>k</sup>)/h<sub>0</sub> ≤ (1+ε) e<sup>2B/(m−B)</sup> U(a,x).</div>
+The constraint y ≤ k−1 holds automatically for x ≥ 0, since a ≤ m−B−1. Two choices of x are used:</p>
+<ul>
+<li><b>Branch A (via the near-column (2, 1<sup>m−B−2</sup>)):</b> x = a−2. Using D<sub>n</sub>/(n−1)! = n·binom(2n,n)/2<sup>n</sup> ≤ n2<sup>n</sup>, U(a,a−2) ≤ 2<sup>m−2B+a</sup>/(2binom(B,a−2)), which is checked exactly in [3]. Hence charge ≤ 2(1+ε)e²(B+1)·e<sup>mψ<sub>β</sub>((a−2)/m)</sup>, with
+<div class="eq">ψ<sub>β</sub>(α) = (1 + α − 2β) ln 2 − β H(α/β),  β = B/m.</div></li>
+<li><b>Branch B (interior start):</b> x = ⌊ξm⌋ for a chosen ξ.</li>
+</ul>
+<p><b>Lemma T (Stirling, proved).</b> For admissible a, x,
+<div class="eq">log U(a,x) ≤ m φ(a/m, x/m; B/m) + log(B+1) + 0.25,  φ(α,ξ;β) = (1−α−2(β−ξ)) ln 2 + (1−β) H((α−ξ)/(1−β)) − β H(ξ/β).</div>
+<i>Proof.</i> Use √2(2n/e)<sup>n</sup>e<sup>−1/(12n)</sup> ≤ D<sub>n</sub> ≤ √2(2n/e)<sup>n</sup>e<sup>1/(24n)</sup> (Robbins), n! ≥ √(2πn)(n/e)<sup>n</sup>, and binom(B,x) ≥ e<sup>BH(x/B)</sup>/(B+1). The shifts a−x−1 → a−x and n+1 → n cost at most ln(2(a−x)), by monotonicity of t ln(2t/e) and t ln(t/e). The polynomial prefactors combine to 4m(a−x)/((m+a−1)(m+a)) ≤ 4. The remaining constant is ln 4 + 1/8 − ½ ln 4π &lt; 0.25. The linear and ln m terms cancel exactly, because (α−ξ) + (1−β−α+ξ) = 1−β. ∎ On samples the slack is about −5 nats ([4]).</p>
+
+<h2>2. The sign of the rate: a certified grid</h2>
+<p><b>Monotone in β.</b> ∂φ/∂β = −2ln 2 + ln(1−p) + ln(1−q) &lt; 0, with p = (α−ξ)/(1−β) and q = ξ/β. Likewise ∂ψ/∂β = −2ln 2 + ln(1−α/β) &lt; 0. So more pins only help, and it suffices to certify at β<sub>0</sub> = 1/(2(1+η)).</p>
+<p><b>Shape in α.</b> For fixed ξ, φ is concave in α, since H is concave. So on a cell [α<sub>0</sub>, α<sub>1</sub>], φ ≤ φ(α<sub>0</sub>) + max(0, ∂<sub>α</sub>φ(α<sub>0</sub>))(α<sub>1</sub>−α<sub>0</sub>). ψ is convex in α, so on a cell it is at most the larger endpoint value.</p>
+<p><b>Rounding.</b> Branch B replaces ξ by x/m ∈ (ξ−1/m, ξ]. On the box β ∈ [β<sub>0</sub>, ½], m ≥ 1000, the bound |∂<sub>ξ</sub>φ| = |2ln 2 − H′(p) − H′(q)| ≤ L is taken at the box corners, since H′ is monotone. This costs e<sup>L</sup>. The choice ξ ∈ [0.003, min(α, β<sub>0</sub>) − 0.003] together with m ≥ 1000 guarantees 0 ≤ x ≤ min(a−2, B).</p>
+<p>On each of 4000 cells covering α ∈ [0.1, 1−β<sub>0</sub>] (20,000 cells at η = 0.0217), the certificate keeps the smaller of the two branch bounds. Values are in nats per unit of m:</p>
+<table>
+<tr><th>η</th><th>m/B ≤</th><th>certified −max rate γ</th><th>L</th><th>cells using A / B</th></tr>
+<tr><td>0</td><td>2.0000</td><td>0.02717</td><td>1.79</td><td>2716 / 1284</td></tr>
+<tr><td>0.01</td><td>2.0200</td><td>0.01447</td><td>1.81</td><td>2678 / 1322</td></tr>
+<tr><td>0.02</td><td>2.0400</td><td>0.00209</td><td>1.83</td><td>2640 / 1360</td></tr>
+<tr><td>0.0215</td><td>2.0430</td><td>0.00021</td><td>1.84</td><td>2634 / 1366</td></tr>
+<tr><td>0.0217</td><td>2.0434</td><td>0.00002</td><td>1.84</td><td>13169 / 6831</td></tr>
+</table>
+<p>Bisection on the 4000-cell grid certifies every η ≤ 0.02169. Branch A, a path through the near-column hook (2, 1<sup>…</sup>), wins for a/m below about 0.37. Branch B wins above, with ξ/β ≈ 0.15 at the worst hook and smaller beyond it. The two branches cross exactly at the worst hook, which is why the projector-range continuum showed two competing minimizers in ξ. Every ingredient is a closed-form float with a margin ≥ 2·10<sup>−5</sup> against rounding errors near 10<sup>−15</sup>. That is the one non-symbolic step.</p>
+<p><b>Proof of Theorem I.</b> There are at most m hooks. Each is bounded by (1+ε)e²·max(2(B+1)e<sup>mψ</sup>, e<sup>0.25+L</sup>(B+1)e<sup>mφ</sup>), and the exponent is ≤ −γm on its cell. ∎ <b>Corollary H.</b> The column note's Corollary N covers t = a−1 ≤ 0.1m with σ<sub>t</sub> ≥ 0.2163 at η = η<sub>c</sub>, and larger σ<sub>t</sub> for smaller t. Its per-term exponent (m−t)(1−H<sub>2</sub>(σ<sub>t</sub>)) is ≤ −0.087(m−t) bits, and Lemma S of the balanced note supplies the Stirling step ([6]). ∎</p>
+<p class="note">The near-column zero of the rate is tiny: ψ > 0 only for a/m &lt; 0.0026 at η = η<sub>c</sub>. Corollary N's range, a ≲ 0.18m, overlaps it with a wide margin. The split at 0.1m is a convenience.</p>
+
+<h2>3. How sharp: the lifted threshold itself</h2>
+<p>Lemma P is two-sided up to e<sup>2</sup>. Summing over x costs at most a factor B+1. So the lifted s = B hook charge equals min<sub>x</sub>U(a,x) up to a factor (B+1)e<sup>2</sup>, and Φ<sub>η</sub>(α) = min<sub>ξ</sub>φ is the exact rate. Two edge cases are not handled rigorously: s &lt; B kernels, which have smaller β and are therefore worse asymptotically by the monotonicity above, and starts at the column ν = (1<sup>…</sup>). Against the exact DP of the projector-range checker, the single-class bound is off by at most 7.2 nats for B ≤ 100 ([7]). At a/m = 0.3704 the continuum value max<sub>α</sub>min<sub>ξ</sub>φ is +0.00030 at η = 0.0220 and +0.00042 at η = 0.0221 (floating point, 2·10<sup>5</sup>-point ξ grid). So η<sub>L</sub> ∈ [0.02169, 0.0221]. That gives m/B ∈ [2.0434, 2.0442], and the "2.044" of the projector-range note is confirmed to three decimals.</p>
+
+<h2>4. Widths that grow with order, and fixed strength 100</h2>
+<p><b>Growing widths.</b> Corollary 3 controls the window m − 2B ≤ 0.0434B, which grows linearly with the order. The lifted-only window was (3/2)log<sub>2</sub>B − O(log log B). This is the first fixed-δ statement covering the whole hook family. It requires m ≥ 1000, and the explicit bound beats 1 only from m ≈ 1219 (η = 0.01) or m ≈ 10,520 (η = 0.02).</p>
+<p><b>Fixed strength B = 100.</b> The theorem gives nothing at B = 100: m0 = 1000 > 204, and [2B, 2.0434B] contains only m = 200–204. The finite exact-pin picture, in floating point and log<sub>2</sub> of charge/h<sub>0</sub>, uses the exact lifted DP or Corollary N for hooks, Theorem C for the column and Corollary W for the band ([9]):</p>
+<table>
+<tr><th>(B, m)</th><th>offset</th><th>all hooks</th><th>column</th><th>band</th><th>total</th></tr>
+<tr><td>(100, 203)</td><td>3</td><td>−9.13</td><td>−46.18</td><td>−34.61</td><td>−9.13</td></tr>
+<tr><td>(100, 205)</td><td>5</td><td>−5.71</td><td>−45.02</td><td>−31.71</td><td>−5.71</td></tr>
+<tr><td>(100, 207)</td><td>7</td><td>−2.16</td><td>−43.86</td><td>−29.47</td><td>−2.16</td></tr>
+<tr><td>(100, 209)</td><td>9</td><td>+1.55</td><td>−42.68</td><td>−27.53</td><td>+1.55</td></tr>
+<tr><td>(50, 105)</td><td>5</td><td>−0.97</td><td>−23.33</td><td>−14.61</td><td>−0.97</td></tr>
+<tr><td>(50, 107)</td><td>7</td><td>+2.78</td><td>−22.16</td><td>−12.41</td><td>+2.78</td></tr>
+</table>
+<p>At B = 100 the exact-pin column and band bounds have 27–44 bits of slack. The binding family is the interior hooks near a ≈ 0.37m (a = 76–78), where lifted kernels are used. The offset reached, 7 at B = 100 and 5 at B = 50, is therefore the same as the lifted-only certificate. Fixed strength 100 gains slack on the column and band, but no larger range of m. Middle shapes are omitted, so these rows are not a Hamiltonian certificate. The linear window 0.0434B overtakes the observed logarithmic offsets (5, 7, 10, 11 at B = 50–400) only near B ≈ 250. The rigorous constants push this much further.</p>
+
+<h2>5. Tilts for interior hooks: one-row/one-column structure, and why they lose</h2>
+<p><b>Cross-tilted Bessel (proved).</b> The proof of Theorem J works for T = ω<sub>μ</sub> and any μ. It gives
+<div class="eq">‖f<sub>ν</sub>‖² ≤ 1/Q<sub>μ,ν</sub>(m − λ<sub>1</sub> ≤ s),  Q<sub>μ,ν</sub>(λ) = d<sub>λ</sub>E<sub>unif</sub>[ω<sub>μ</sub>ω<sub>ν</sub>ω<sub>λ</sub>] ≥ 0,  Σ<sub>λ</sub>Q<sub>μ,ν</sub>(λ) = 1.</div>
+Mixtures T = Σ τ<sub>μ</sub>ω<sub>μ</sub> are convex combinations of these, so for a single shape one μ is optimal. Dvir's bound on Kronecker supports forces |μ ∩ ν| ≥ m−s, so useful tilts lie within s cells of ν. For a ≤ s+1 the column qualifies, and that is Theorem J. For interior hooks only nearby hooks qualify.</p>
+<p><b>Hook Krein law (derived from Theorem H and the content identity; not separately machine-checked).</b> Theorem H writes ω<sub>(a,1<sup>m−a</sup>)</sub> = c<sub>a</sub>Σ<sub>t&lt;a</sub>(m+t)G<sub>t</sub>, with Σ<sub>t</sub>G<sub>t</sub>u<sup>t</sup> = (−½)<sup>m−ℓ</sup>∏<sub>k</sub>(1 − ½u<sup>ρ<sub>k</sub></sup>) and c<sub>a</sub> = (a−1)!(−2)<sup>a−1</sup>/(m)<sub>a</sub>. Then G<sub>t</sub>G<sub>t′</sub> = 4<sup>−m</sup>[u<sup>t</sup>v<sup>t′</sup>]p<sub>ρ</sub>[X], with p<sub>k</sub>[X] = 4 + (uv)<sup>k</sup> − 2u<sup>k</sup> − 2v<sup>k</sup> and p<sub>1</sub>[X] = (2−u)(2−v). So
+<div class="eq">Q<sub>ν</sub>(λ) = c<sub>a</sub>² 4<sup>−m</sup> π<sub>m</sub>(λ) Σ<sub>t,t′&lt;a</sub>(m+t)(m+t′)(−1)<sup>t+t′</sup>[u<sup>t</sup>v<sup>t′</sup>] J<sub>λ</sub>[1<sup>4</sup> + uv ; u, v],</div>
+where the last alphabet has four ones and uv as ordinary (one-row) letters and u, v as α-dual (one-column) letters. That specialization is Jack-positive, so the alternation sits entirely in the extraction signs (−1)<sup>t+t′</sup>. This is the alternating one-row/one-column Pieri decomposition: rows ≤ 5, two free columns. It explains why no envelope-type lower bound on the tail exists. Theorem K's positive Legendre integrals have no analogue here.</p>
+<p><b>Exact comparison ([8], m ≤ 18, best μ over all shapes).</b> Interior hooks, a > s+1, against the exact lifted charge:</p>
+<table>
+<tr><th>(m, B)</th><th>a</th><th>best tilt (μ)</th><th>lifted</th></tr>
+<tr><td>(14, 6)</td><td>5, 6, 7</td><td>1.05, 1.14, 0.66 (hooks 4, 7, 9)</td><td>0.152, 0.479, 0.142</td></tr>
+<tr><td>(16, 6)</td><td>5–9</td><td>3.3, 5.4, 4.7, 2.7, 0.97</td><td>0.45, 2.2, 2.7, 0.98, 0.18</td></tr>
+<tr><td>(18, 8)</td><td>6–9</td><td>0.89, 1.2, 0.87, 0.42</td><td>0.06, 0.23, 0.22, 0.046</td></tr>
+</table>
+<p>The best μ is always ν itself or an adjacent hook, as Dvir predicts. It loses to lifted by factors of 1.7–15 at every interior hook with m/B ≤ 3. Only at m/B ≥ 3.5 (B = 4), where both bounds exceed 1, does a tilt sometimes win, and then by less than a factor of 2 (for example 150 against 210 at (16, 4), a = 6). A |u| = |v| = r contour envelope with the sorted-count heuristic predicts a positive self-tilt rate at α ≈ 0.37 already at m = 2B. That prediction is heuristic only: the LDP of the super-Jack measure is not proved. Together with the table, it is why interior hooks stay with lifted kernels.</p>
+
+<h2>6. Toward all eigen-shapes: the case split that remains</h2>
+<p>Every λ ⊢ m with nonzero Hamiltonian eigenvalue and m−λ<sub>1</sub> > B falls into one of five cases:</p>
+<ol>
+<li><b>Column:</b> Theorem C (exact pins), threshold 2.6415.</li>
+<li><b>Hooks:</b> Corollary H, threshold 2.0434 here, limited by lifted interior hooks.</li>
+<li><b>Two-rows:</b> Corollary W, threshold 2.6415.</li>
+<li><b>Near-band middle shapes</b> (m−b−c, b, μ) with |μ| = c = o(m). The lifted rate is continuous on the profile space. At η > 0 it is positive near the band, whose rate is η ln 2/(1+η). So shapes with c ≲ ηB/log m are exponentially charged by lifted kernels, just as the near-column hooks were. These are <b>not covered</b>. The natural tool is the band analogue of Corollary N. Condition on a closed 2c-set, and use the column-times-two-row Pieri (vertical c-strip) product zonal, so that (m−b−c, b, 1<sup>c</sup>) reduces to the band at m−c. The column note's §5 vertical-strip support is the needed positivity. I did not carry it out.</li>
+<li><b>Other middle shapes.</b> The projector-range note checked these numerically (grids at B = 100, 200): they stay below the hook and two-row maxima, with strictly negative lifted rate at η = 0. A proof needs Kerov path bounds for general three-row and two-column shapes, as in Lemma P. There the leading factors are again order-independent, because arm/leg-type factors depend only on the row or column being extended. That gives a multi-parameter φ and a larger grid. This is the next finite certificate that would directly support a theorem.</li>
+</ol>
+<p>A full two-image theorem at fixed δ ∈ (0, 0.0434] therefore reduces to cases 4 and 5. Nothing found here suggests either fails.</p>
+
+<h2>7. Status</h2>
+<p><b>Proved:</b> Lemma P, the closed form U and branch A (exact rationals), Lemma T, Theorem I (grid certificate, float margins ≥ 2·10<sup>−5</sup>), Corollaries H and 3, the cross-tilted Bessel inequality, and the hook Krein formula (by derivation).<br>
+<b>Numerical:</b> the upper bracket η<sub>L</sub> ≤ 0.0221, the finite B = 50 and 100 totals, the exact-zonal tilt comparison, and the envelope heuristic.<br>
+<b>Open:</b> near-band and other middle shapes, hooks beyond 2.0442 (this needs a non-lifted, non-Bessel method), and the ε-robust column and band.</p>
+<p class="note"><b>Checker:</b> <a href="HelfgottInteriorHookRange.py">HelfgottInteriorHookRange.py</a>. Run <code>python3 HelfgottInteriorHookRange.py</code> (about 40 s; needs numpy). Add <code>--big</code> for the m = 16, 18 tilt diagnostics and the B = 200 totals. It imports HelfgottAsymptoticProjectorRange.py, HelfgottJointColumnEnergy.py, HelfgottBalancedKreinEnergy.py and their dependencies. Exact: [1]–[3]. Certificate: [5], [6]. Floating point: [4], [7]–[9].</p>
+</body>
+</html>

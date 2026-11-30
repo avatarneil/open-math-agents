@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-column hook energies</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Near-column hook energies: closed form and reduction to the column</h1>
+
+<p><b>Result.</b> Two theorems and a set of exact certificates for the hooks (a, 1<sup>m−a</sup>), building on <a href="HelfgottLabelledCutEnergies.html">labelled-cut energies</a> and <a href="HelfgottAsymptoticProjectorRange.html">asymptotic projector range</a>.</p>
+<ol>
+<li><b>Theorem H (closed form, proved).</b> For every hook and every overlay profile ρ ⊢ m,
+<div class="eq">(−2)<sup>m−ℓ(ρ)</sup> ω<sub>(a,1<sup>m−a</sup>)</sub>(ρ) = (a−1)!/(m)<sub>a</sub> · Σ<sub>S : ‖S‖ ≤ a−1</sub> (−2)<sup>a−1−|S|</sup> (m + ‖S‖),</div>
+where S runs over sets of components of x∪y, ‖S‖ is their total size in edges per colour, and |S| is how many components S has. The zonal therefore depends only on the components of size at most a−1, which sharpens the earlier "c ≤ a" span. For example, a = 2 gives ((m+1)n<sub>1</sub> − 2m)/(m(m−1)), where n<sub>1</sub> is the number of shared edges.</li>
+<li><b>Theorem R (restriction, proved).</b> A near-column hook is charged at most what the column is charged on a smaller problem:
+<div class="eq">|h<sub>(t+1,1<sup>m−t−1</sup>)</sub>| ‖f<sub>(t+1,1<sup>m−t−1</sup>)</sub>‖² / h<sub>0</sub> ≤ (1+ε)² · m(m−t+1)/((m−t)(m+t+1)) · U<sub>col</sub>(m−t, B−t; 2ε/(1−ε)).</div>
+Here U<sub>col</sub> is any valid column-charge bound for laws on m−t edges whose pins through B−t have the stated relative error, and the middle factor is always below 1.</li>
+<li><b>Certificates.</b> Inserting the exact column overlay-LP certificates of the labelled-cut note into Theorem R gives exact rational bounds on near-column hook charges. At fixed m/B these stay flat or decrease in m, while the lifted charges grow like 2<sup>r</sup>. At m/B = 3 the (2,1<sup>m−2</sup>) bound is 0.230, 0.208 and 0.199 at m = 24, 30 and 36, against lifted charges of 1.08, 2.52 and 6.48 (§4).</li>
+</ol>
+<p><b>Not achieved.</b></p>
+<ul>
+<li>No certificate beyond N = 210 at B = 50. At B = 50 the binding shapes are interior hooks with a ≈ 0.37m, not near-column hooks. At m = 112 they carry about 2.7·10<sup>3</sup>·h<sub>0</sub>, against 0.43·h<sub>0</sub> for all hooks with a ≤ 6.</li>
+<li>No theorem at fixed δ. Theorem R reduces the near-column barrier to the column barrier, but the column is still controlled only by finite certificates (m ≤ 40).</li>
+<li>Adding hook rows directly to the overlay-profile LP does not help: it is weaker than lifted projectors on hooks (§5).</li>
+</ul>
+
+<h2>1. The closed form</h2>
+<p>Normalise ω<sub>λ</sub>(ρ) = [p<sub>ρ</sub>]J<sub>λ</sub> · z<sub>ρ</sub> 2<sup>ℓ(ρ)−m</sup>/m! (Jack, α = 2). This is the zonal spherical function of (S<sub>2m</sub>, H<sub>m</sub>), since [p<sub>1<sup>m</sup></sub>]J<sub>λ</sub> = 1. The row gives ω ≡ 1 and the column gives (−1/2)<sup>m−ℓ</sup>.</p>
+<p><b>Product rule.</b> If F and G have degrees k and m−k, then
+<span class="eq" style="display:block">(FG)^(ρ) = binom(m,k)<sup>−1</sup> Σ<sub>S: ‖S‖ = k</sub> F̂(ρ|<sub>S</sub>) Ĝ(ρ|<sub>S<sup>c</sup></sub>).</span>
+This holds because [p<sub>ρ</sub>](FG) sums over splittings of the parts, and z<sub>ρ</sub>/(z<sub>ρ′</sub>z<sub>ρ″</sub>) counts the labelled component sets with that splitting. Take F = J<sub>(t)</sub> and G = J<sub>(1<sup>m−t</sup>)</sub>. Then
+<span class="eq" style="display:block">P<sub>t</sub>(ρ) := (J<sub>(t)</sub>J<sub>(1<sup>m−t</sup>)</sub>)^(ρ) = binom(m,t)<sup>−1</sup> Σ<sub>‖S‖ = t</sub> (−1/2)<sup>(m−t)−(ℓ−|S|)</sup> = (−1/2)<sup>m−ℓ</sup> (−2)<sup>t</sup> A<sub>t</sub>/binom(m,t),</span>
+where A<sub>t</sub> = Σ<sub>‖S‖=t</sub>(−1/2)<sup>|S|</sup>. Only components of size at most t can enter.</p>
+<p><b>Pieri.</b> By the vertical-strip Pieri rule for Jack polynomials (Macdonald VI (6.24), Jack limit; Stanley 1989), J<sub>(t)</sub>e<sub>m−t</sub> lies in the span of J<sub>(t,1<sup>m−t</sup>)</sub> and J<sub>(t+1,1<sup>m−t−1</sup>)</sub>. So P<sub>t</sub> = xω<sub>t</sub> + (1−x)ω<sub>t+1</sub>, with ω<sub>a</sub> the hook zonal, and the two weights sum to 1 because every function equals 1 at ρ = 1<sup>m</sup>. To find x, evaluate at ρ<sub>2</sub> = (2,1<sup>m−2</sup>), where ω<sub>λ</sub>(ρ<sub>2</sub>) = (2n(λ′) − n(λ))/(m(m−1)) (the content value; checked for every λ with m ≤ 8). After multiplying by 2m(m−1) the three values are:</p>
+<ul>
+<li>P<sub>t</sub>: 2t(t−1) − (m−t)(m−t−1);</li>
+<li>ω<sub>t</sub>: 2t(t−1) − (m−t+1)(m−t);</li>
+<li>ω<sub>t+1</sub>: 2t(t+1) − (m−t)(m−t−1).</li>
+</ul>
+<p>Hence x = (ω<sub>t+1</sub> − P<sub>t</sub>)/(ω<sub>t+1</sub> − ω<sub>t</sub>) = 4t/(2(m+t)):</p>
+<div class="eq">P<sub>t</sub> = (2t/(m+t)) ω<sub>(t,1<sup>m−t</sup>)</sub> + ((m−t)/(m+t)) ω<sub>(t+1,1<sup>m−t−1</sup>)</sub>.</div>
+<p><b>Proof of Theorem H.</b> Let Φ<sub>a</sub> be the right-hand side of Theorem H multiplied by (−1/2)<sup>m−ℓ</sup>. In terms of the P<sub>s</sub> it reads Φ<sub>a</sub> = ((a−1)!/(m)<sub>a</sub>) Σ<sub>s&lt;a</sub> (−2)<sup>a−1−s</sup>(m+s) binom(m,s) P<sub>s</sub>. Then (2t/(m+t))Φ<sub>t</sub> + ((m−t)/(m+t))Φ<sub>t+1</sub> = P<sub>t</sub>, because the coefficient of P<sub>s</sub> for s &lt; t is proportional to 2(−2)<sup>t−1−s</sup> + (−2)<sup>t−s</sup> = 0, and the coefficient of P<sub>t</sub> is 1. Since Φ<sub>1</sub> = (−1/2)<sup>m−ℓ</sup> = ω<sub>col</sub> and the recursion determines ω<sub>t+1</sub> from ω<sub>t</sub> (its second weight is nonzero), induction on t gives Φ<sub>a</sub> = ω<sub>a</sub>. ∎ The checker also compares the formula with brute-force Jack zonals for every hook and profile at m ≤ 10. Before the proof it was found by exact fitting, and it agrees through m = 14.</p>
+<p class="note"><b>Remark (checked, not proved here).</b> More generally, for every λ with ℓ(λ) = m−k and k &lt; m/2, the function (−2)<sup>m−ℓ(ρ)</sup>ω<sub>λ</sub>(ρ) depends only on n<sub>1</sub>, …, n<sub>k</sub>, the numbers of components of each size up to k. This was checked exactly at m = 9, 10 and 11. It is what the α ↔ 1/α duality ω<sub>α</sub>J<sup>(α)</sup><sub>λ</sub> ∝ J<sup>(1/α)</sup><sub>λ′</sub> predicts: λ′ is near a single row, and near-one-row coefficients are character polynomials in the small cycle counts.</p>
+
+<h2>2. Restriction: near-column hooks are column problems</h2>
+<p>Let X and X′ be independent with density f. By §4 of the labelled-cut note, ⟨A, ω<sub>λ</sub>⟩ = ‖f<sub>λ</sub>‖²/dim(2λ), where A is the law of the overlay profile. A set S of components with ‖S‖ = t is the same thing as a 2t-set T of labels that is closed in both X and X′. So
+<div class="eq">⟨A, P<sub>t</sub>⟩ = binom(m,t)<sup>−1</sup> Σ<sub>|T|=2t</sub> Pr(T closed in X)² · ‖g<sub>T,col</sub>‖² / Cat(m−t),</div>
+where g<sub>T</sub> is the law of X restricted to T<sup>c</sup>, conditioned on T being closed. Each term is nonnegative.</p>
+<p><b>Conditioned pins.</b> The event {T closed} ∩ {Q ⊂ X} is the disjoint union, over perfect matchings z of T, of the pin events {z ∪ Q ⊂ X}. If pins through B have relative error ε, then Pr(T closed) ≤ (1+ε) D<sub>t</sub>D<sub>m−t</sub>/D<sub>m</sub>. Also g<sub>T</sub> has pins through B−t with relative error at most 2ε/(1−ε); with exact pins they are exact. By Pieri and ⟨A, ω<sub>t</sub>⟩ ≥ 0, ‖f<sub>t+1</sub>‖²/dim ≤ ((m+t)/(m−t))⟨A, P<sub>t</sub>⟩. Multiply by c<sub>t+1</sub> = |h|dim/h<sub>0</sub>. The hook coefficient is c<sub>a</sub> = D<sub>m</sub>2<sup>a</sup>(a−1)! m/((m+a−1)(m+a)(2a−2)!(m−a+1)!), and the column coefficient is c<sub>col</sub>(n) = Cat(n)/2<sup>n−1</sup>. Together with binom(2m,2t)D<sub>m−t</sub>/D<sub>m</sub> = 2<sup>t</sup>t! binom(m,t)/(2t)!, the constants collapse to
+<div class="eq">c<sub>t+1</sub> · (m+t)/(m−t) · binom(2m,2t)(D<sub>t</sub>D<sub>m−t</sub>/D<sub>m</sub>)²/binom(m,t) / c<sub>col</sub>(m−t) = m(m−t+1)/((m−t)(m+t+1)) = 1 − t(m−t−1)/((m−t)(m+t+1)).</div>
+This proves Theorem R. ∎ The checker verifies the following at m = 5, B = 2 by brute force over all 945 matchings, on four extreme points of the exact-pin polytope:</p>
+<ul>
+<li>the identity for ⟨A, P<sub>t</sub>⟩, with t = 1, 2;</li>
+<li>that the conditioned pins are exact;</li>
+<li>the hook inequality.</li>
+</ul>
+<p>It verifies the constant identity exactly for m ≤ 60.</p>
+<p>The reduction keeps the problem's offset close to the original: m′ − 2B′ = r + t. For a near-column hook with t = o(B), the ratio m′/B′ moves by O(t/B).</p>
+
+<h2>3. Which hooks bind</h2>
+<p>All values are in units of h<sub>0</sub>, from the lifted dynamic programmes of the asymptotic-range note (floating point).</p>
+<table>
+<tr><th>setting</th><th>column</th><th>hooks a ≤ 6</th><th>hooks a &gt; 6</th><th>two-rows</th><th>largest</th></tr>
+<tr><td>B=50, m=106</td><td>0.179</td><td>0.0078</td><td>1.99</td><td>0.122</td><td>a=40: 1.0</td></tr>
+<tr><td>B=50, m=108</td><td>0.682</td><td>0.030</td><td>21.4</td><td>0.567</td><td>a=41: 8.0</td></tr>
+<tr><td>B=50, m=112</td><td>9.88</td><td>0.428</td><td>2.7·10³</td><td>10.7</td><td>a=42: 1.0·10³</td></tr>
+</table>
+<p>At B = 50 the barrier is the interior hooks around a ≈ 0.37m, whose asymptotic rate is positive once η = m/(2B) − 1 exceeds about 0.022. To certify N &gt; 222 one would have to remove about 2.7·10³·h<sub>0</sub> of interior-hook charge at m = 112. The overlay programme cannot do that (§5), and neither can Theorem R. Hook (42, 1<sup>70</sup>) would become a column problem at (71, 9), where m/B ≈ 7.9.</p>
+<p>At fixed η the picture reverses. The binding hooks are the near-column ones, and the lifted charge of hook a scales like 2<sup>r</sup>m<sup>−a−1/2</sup>. At η = 0.02 the log<sub>10</sub> charges for a = 1, …, 6 are −1.0, −3.0, −4.7, … at B = 200, and +5.3, +2.7, +0.4, −1.7, … at B = 800. Interior hooks there stay below 10<sup>−3.8</sup>. The binding range is a ≲ r/log<sub>2</sub>m, which is exactly where Theorem R moves m/B only by O(1/log m).</p>
+
+<h2>4. Certified near-column hook charges</h2>
+<p>All bounds take ε = 1/16. Each reduction entry is (1+ε)²·m(m−t+1)/((m−t)(m+t+1))·U<sub>col</sub>, where U<sub>col</sub> is the exact rational column certificate of the labelled-cut programme at (m−t, B−t) with ε′ = 2/15. The lifted entries are the per-shape optimal lifted charges. All entries are upper bounds in units of h<sub>0</sub>, and the better bound in each pair is in bold.</p>
+<table>
+<tr><th>m/B</th><th>m</th><th>B</th><th>a=2 reduction</th><th>a=2 lifted</th><th>a=3 reduction</th><th>a=3 lifted</th><th>a=4 reduction</th><th>a=4 lifted</th></tr>
+<tr><td>5/2</td><td>20</td><td>8</td><td>0.188</td><td><b>0.101</b></td><td>0.208</td><td><b>0.056</b></td><td>0.253</td><td><b>0.053</b></td></tr>
+<tr><td>5/2</td><td>30</td><td>12</td><td><b>0.134</b></td><td>0.153</td><td>0.146</td><td><b>0.054</b></td><td>0.169</td><td><b>0.032</b></td></tr>
+<tr><td>5/2</td><td>40</td><td>16</td><td><b>0.105</b></td><td>0.305</td><td>0.114</td><td><b>0.079</b></td><td>0.130</td><td><b>0.033</b></td></tr>
+<tr><td>8/3</td><td>24</td><td>9</td><td><b>0.177</b></td><td>0.263</td><td>0.211</td><td><b>0.127</b></td><td>0.277</td><td><b>0.105</b></td></tr>
+<tr><td>8/3</td><td>32</td><td>12</td><td><b>0.146</b></td><td>0.526</td><td><b>0.166</b></td><td>0.186</td><td>0.197</td><td><b>0.109</b></td></tr>
+<tr><td>8/3</td><td>40</td><td>15</td><td><b>0.124</b></td><td>1.22</td><td><b>0.144</b></td><td>0.342</td><td>0.167</td><td><b>0.155</b></td></tr>
+<tr><td>3</td><td>24</td><td>8</td><td><b>0.230</b></td><td>1.08</td><td><b>0.337</b></td><td>0.596</td><td>0.593</td><td><b>0.576</b></td></tr>
+<tr><td>3</td><td>30</td><td>10</td><td><b>0.208</b></td><td>2.52</td><td><b>0.315</b></td><td>1.09</td><td><b>0.494</b></td><td>0.794</td></tr>
+<tr><td>3</td><td>36</td><td>12</td><td><b>0.199</b></td><td>6.48</td><td><b>0.289</b></td><td>2.30</td><td><b>0.453</b></td><td>1.35</td></tr>
+<tr><td>16/5</td><td>32</td><td>10</td><td><b>0.305</b></td><td>8.80</td><td><b>0.487</b></td><td>3.81</td><td><b>0.817</b></td><td>2.78</td></tr>
+<tr><td>40/13</td><td>40</td><td>13</td><td><b>0.242</b></td><td>20.2</td><td><b>0.380</b></td><td>6.59</td><td><b>0.573</b></td><td>3.51</td></tr>
+</table>
+<p>Along each fixed ratio the reduction column decreases with m, while the lifted column roughly doubles with each increase of r. The reduction wins for a = 2 from m/B ≈ 2.5 and m ≥ 30. For a = 3 and 4 it wins from m/B ≈ 8/3 to 3, and its margin grows with m. Taking the better bound per hook, the hooks a = 2, 3, 4 together cost at most 0.94 at (36, 12), against 10.1 lifted, and at most 1.2 at (40, 13), against 30.3 lifted. Default runs reproduce the m ≤ 32 rows. The m = 36 and 40 rows need <code>--big</code> and were computed by the same function.</p>
+
+<h2>5. What does not work</h2>
+<ul>
+<li><b>Hook rows in the overlay LP.</b> The rows are the two-row and hook zonals and the column zonal: all are kept positive, and those of degree ≤ B are pinned exactly. The LP then bounds the single-hook charge at (24, 10) by 0.46, 1.5 and 3.3 for a = 2, 3, 4. The lifted charges there are 0.065, 0.028 and 0.020. The programme drops the constraints carried by the middle shapes (a, b, 1<sup>k</sup>). The zonal of an interior hook is small on every profile relative to its weight c<sub>a</sub>, so a few balanced profiles realise large values. Adding the lifted per-shape bounds as caps lowers the joint two-row, column and hook group by only 7–32% at m ≤ 32 (for example 3.45 → 3.14 at (32, 14)), so it gives no new full certificate at m ≤ 40.</li>
+<li><b>A full Hamiltonian certificate at m ≤ 40.</b> At (40, 18) the grouped lifted charge is 2.3·h<sub>0</sub>. Summed per shape, hooks contribute about 2.1, almost all of it interior, and middle shapes about 0.65. The near-column hooks a = 2, 3, 4 cost only 0.019, 0.004 and 0.002 lifted there, against 0.089, 0.093 and 0.097 from Theorem R, so the reduction does not help at this ratio.</li>
+</ul>
+
+<h2>6. Status of a fixed-δ theorem</h2>
+<p><b>Proved here:</b></p>
+<ul>
+<li>Theorem H, the closed form of every hook zonal.</li>
+<li>Theorem R. For m = (2+δ)B, the hooks with a ≤ a<sub>1</sub> together cost at most (1+ε)² Σ<sub>t&lt;a<sub>1</sub></sub> U<sub>col</sub>(m−t, B−t; 2ε/(1−ε)). This holds for every valid column bound U<sub>col</sub>, and in particular for every future asymptotic one.</li>
+</ul>
+<p><b>Missing:</b></p>
+<ul>
+<li>An asymptotic column bound. The column certificates exist only for m ≤ 40 and are observed, not proved, to decrease at fixed m/B ≲ 3.</li>
+<li>A way to sum over a. The binding range a ≲ r/log<sub>2</sub>m grows with B, so even a uniformly bounded column charge would leave a total of order δB/log B. A fixed-δ theorem needs column charges that decay like o(log B/B) at slightly enlarged ratios, or a joint treatment of the R<sub>t</sub> = ⟨A, P<sub>t</sub>⟩. These are averaged column energies of conditioned laws, and the inversion of Pieri expresses every hook energy through them with alternating signs.</li>
+</ul>
+<p>A natural next step is an overlay programme with variables indexed by (t, conditioned profile), which would couple the R<sub>t</sub> across t.</p>
+<p>The two-row band is unaffected. Interior hooks (beyond η ≈ 0.022) and middle shapes remain the lifted-kernel obstruction at finite B. In particular they decide the B = 50 question.</p>
+
+<p class="note"><b>Checker:</b> <code>HelfgottNearColumnEnergy.py</code>. Run <code>python3 HelfgottNearColumnEnergy.py</code> (about 40 s; needs numpy and scipy); add <code>--big</code> for the m = 36 and 40 rows of §4. It imports <code>HelfgottLabelledCutEnergies.py</code>, <code>HelfgottAsymptoticProjectorRange.py</code>, <code>Helfgott206GiantCross.py</code> and <code>MatchingAssociationBounds.py</code>.</p>
+<ul class="note">
+<li>Exact checks: [1]–[2], [4] and the certificates [5]. The certificates use floating point only to propose LP multipliers; each U is then re-evaluated exactly over all profiles.</li>
+<li>Brute force in floating point, tolerance 10<sup>−12</sup>: [3].</li>
+<li>Floating-point diagnostics: §3 and §5.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-column middle shapes</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Middle shapes with a long column: a certified lifted bound</h1>
+
+<p><b>Result.</b> <a href="HelfgottNearBandMiddle.html">Near-band middle shapes</a> proved Corollary NB for middle shapes (a, b, 1<sup>c</sup>) with c ≤ (1−2δ)B. It left the shapes with c &gt; (1−2δ)B to a floating-point map. This note certifies that region with lifted kernels. The ingredients are Lemma P3 of that note, termwise Robbins bounds, an explicit integer-rounding lemma and a cell grid. The grid is evaluated in 50-digit decimal arithmetic with exact rational geometry. Every error term is written out. One certificate, at δ<sub>*</sub> = 0.04338, covers every δ ∈ (0, δ<sub>*</sub>]. It also covers the edge b/m → 0 down to b = 2, for a ≥ 0.0028m. The only middle shapes it leaves open are in the column corner 2 ≤ b ≤ a &lt; 0.0028m.</p>
+<ol>
+<li><b>Theorem MI (long-column middle shapes, proved; pins with relative error ε through B).</b> Let 0 &lt; δ ≤ δ<sub>*</sub> = 0.04338, m ≤ (2+δ)B and m ≥ 5000. Let λ = (a, b, 1<sup>c</sup>) with a ≥ b ≥ 2 and c ≥ 1. Suppose c &gt; (1−2δ)B, or c &gt; 0.998B when δ &lt; 0.001. If a ≥ 0.0028m, then
+<div class="eq">ln(charge(λ)/h<sub>0</sub>) ≤ ln(1+ε) − γ m + E(m),  E(m) = 20(ln m + 1) + 11 ln 2 + 5/12 + 2 ln(2πm) + 5 ln m + ½ ln(2m+1) − ln 600,</div>
+with γ = 3.19·10<sup>−5</sup> nats per unit of m. If moreover b ≥ 0.005m, the same holds with γ = 0.02141. Summing over the at most m² shapes,
+<div class="eq">Σ<sub>λ as above</sub> charge(λ)/h<sub>0</sub> ≤ (1+ε) m² e<sup>E(m) − γm</sup>.</div>
+This sum is below 1 from m ≈ 1.4·10<sup>4</sup> when b ≥ 0.005m, and from m ≈ 1.6·10<sup>7</sup> on the whole region a ≥ 0.0028m. At a smaller fixed δ the rates are larger (§3).</li>
+<li><b>Corollary (middle shapes, exact pins).</b> Combine Theorem MI with Corollary NB of the near-band note. NB covers c ≤ (1−2δ)B for δ ∈ [0.001, ½], and c ≤ 0.998B for δ &lt; 0.001. Together with Corollary 3 of the <a href="HelfgottInteriorHookRange.html">hook note</a>, this gives the following for every fixed δ ∈ (0, 0.04338] and m ≤ (2+δ)B. The column, all hooks, the whole two-row band and every middle shape with a ≥ 0.0028m have total charge poly(m)·e<sup>−c(δ)m</sup>. The only shapes with nonzero Hamiltonian eigenvalue left open are the middle shapes in the column corner 2 ≤ b ≤ a &lt; 0.0028m. All of these have c &gt; 0.99m &gt; B.</li>
+<li><b>Dependence.</b>
+ <ul>
+ <li><i>Pins.</i> Theorem MI uses only the lifted kernel, with A<sub>s</sub> ≤ 1+ε for s ≤ B. It holds under ε-pins, exactly as Theorem I of the hook note does. The Corollary needs exact pins, because NB and the band do.</li>
+ <li><i>All orders.</i> A single choice of pin count s = ⌈β<sub>0</sub>m⌉ ≤ B serves every δ ≤ δ<sub>*</sub>. Here β<sub>0</sub> = 1/(2+δ<sub>*</sub>), rounded down to 50 digits. The certified region γ ≥ g<sub>min</sub> = (1−2δ<sub>*</sub>)β<sub>0</sub> (rounded down) contains every c with c &gt; (1−2δ)B for δ ∈ [0.001, δ<sub>*</sub>], or c &gt; 0.998B for δ &lt; 0.001. Shapes with b + c ≤ B or a ≥ m−B carry no energy, but they are covered anyway. The theorem holds for every m ≥ 5000 with m ≤ (2+δ)B, including m &lt; 2B.</li>
+ <li><i>Finite constants.</i> All of them are in E(m). The bound m ≥ 5000 comes from the margin μ = 0.001 in the rounding lemma (μm ≥ 5). There are no hidden O(1) terms.</li>
+ <li><i>Inputs taken as proved.</i> Theorem 1 of the <a href="HelfgottAsymptoticProjectorRange.html">projector-range note</a> (the lifted kernel identity). Lemma P3 and the closed form of T(a,b,1<sup>c</sup>) from the near-band note. Robbins' Stirling bounds.</li>
+ </ul></li>
+</ol>
+
+<h2>1. The finite inequality</h2>
+<p>Notation follows the near-band note. Fix an integer path x + y + z = s, with ν = (a−x, b−y, 1<sup>c−z</sup>), a−x ≥ b−y ≥ 2 and c−z ≥ 1. Theorem 1 gives charge(λ)/h<sub>0</sub> ≤ A<sub>s</sub>·G, where G = (D<sub>m−s</sub>/D<sub>m</sub>)·T(λ)/(h<sub>0</sub>·LB) and LB is the Lemma P3 lower bound for p<sup>↑</sup><sub>s</sub>(ν→λ). Write LB = κ<sub>gap</sub>·LB<sub>0</sub>, where LB<sub>0</sub> is LB without the gap factor.</p>
+<p><b>Lemma A (exact factorisation).</b> G = Pref<sub>0</sub>·E/κ<sub>gap</sub>, where
+<div class="eq">E = D<sub>m−s</sub> a! D<sub>b</sub> x! y! z! 2<sup>x−z−b</sup> / (D<sub>a</sub> b! (a−x)! D<sub>b−y</sub> (c−z)! s!),<br>
+Pref<sub>0</sub> = 2m(2a−2b+1)(max(x,y)+1) / (Π<sub>4</sub>Q<sub>c</sub>P<sub>c</sub>) · 2b(c+1)(a−x)(2b−2y−1) / ((c−z+1)a(2b−1)),</div>
+with Π<sub>4</sub> = (2a+c+1)(2a+c)(2b+c)(2b+c−1). Q<sub>c</sub> and P<sub>c</sub> are the Q and P correction ratios of Lemma P3. Moreover Pref<sub>0</sub> ≤ m<sup>5</sup>/600 and 1/κ<sub>gap</sub> ≤ √(2m+1).</p>
+<p><i>Proof.</i> Expand Λ as 2<sup>x</sup>(a−1)!/(a−x−1)! · D<sub>b−1</sub>/D<sub>b−y−1</sub> · 2<sup>−z</sup>(c+1)!/(c−z+1)! (inverted), and use h<sub>0</sub> = (m−1)!2<sup>m−1</sup>/D<sub>m</sub>. Then shift (a−1)! → a!/a, D<sub>b−1</sub> → D<sub>b</sub>/(2b−1) and so on. For the bound, Π<sub>4</sub>Q<sub>c</sub>P<sub>c</sub> = P<sub>s</sub>(P<sub>s</sub>+1)Q<sub>s</sub>(Q<sub>s</sub>−1) ≥ 5·6·5·4 = 600, because P<sub>s</sub>, Q<sub>s</sub> ≥ 5. Also 2m(2a−2b+1) ≤ 4m², max(x,y)+1 ≤ m, 2b(c+1)/(c−z+1) ≤ b(c+1) ≤ m²/4, and the two remaining ratios are ≤ 1. The gap factor is either 1 or √((2(a−b)+1)/(2(a−x−b+y)+1)) ≥ (2m+1)<sup>−1/2</sup>. ∎ The checker verifies the identity and Pref<sub>0</sub> ≤ m<sup>5</sup>/600 in exact rationals. It does so on 24,529 (shape, path) pairs: every middle shape with m ≤ 22 and every admissible path with s ≤ 7. It also matches T and LB<sub>0</sub> against the near-band checker's own functions ([1]).</p>
+<p><b>Lemma S (Stirling).</b> Let F be m·Φ written in unnormalised variables:
+<div class="eq">F(X,Y,S) = (c−S+X+Y−Z)ln 2 + ℓ(m−S) − ℓ(a−X) − ℓ(b−Y) − ℓ(c−Z) − ℓ(S) + ℓ(X) + ℓ(Y) + ℓ(Z),  Z = S−X−Y, ℓ(u) = u ln u.</div>
+Then ln E ≤ F(x, y, s) + ln 2 + 5/12 + 2 ln(2πm).</p>
+<p><i>Proof.</i> Use n ln n − n ≤ ln n! ≤ n ln n − n + ½ln(2π max(n,1)) + 1/12 and n ln(2n) − n ≤ ln D<sub>n</sub> ≤ n ln(2n) − n + ½ ln 2, for all n ≥ 0. Both follow from Robbins' bounds, since D<sub>n</sub> = (2n)!/(2<sup>n</sup>n!). Apply the lower bounds to the six factors in the denominator, at no cost. Apply the upper bounds to the six in the numerator, which costs 2·(½ln 2 + 1/24) + 4·(½ln(2πm) + 1/12) (D<sub>m−s</sub>, D<sub>b</sub>; a!, x!, y!, z!). The −n terms cancel, because both sides have total size m+a+b. The n ln n terms and the powers of 2 then reproduce F exactly. ∎ On 400 random cases with m ≤ 3000 the slack is at least 12 nats ([2]).</p>
+<p><b>Lemma R (integer paths).</b> The certificate fixes a continuum path for each cell. It is realised in integers by one of three families, with s = ⌈β<sub>0</sub>m⌉ ≤ B and μ = 0.001:</p>
+<ul>
+<li><b>G:</b> x = ⌊ξ<sup>*</sup>m⌋, y = ⌊υ<sup>*</sup>m⌋. Require γ − ζ<sup>*</sup> ≥ μ, and either υ<sup>*</sup> = 0 or b̄ − υ<sup>*</sup> ≥ μ. Also α − ξ<sup>*</sup> ≥ b̄ − υ<sup>*</sup> + μ·[υ<sup>*</sup> &gt; 0].</li>
+<li><b>F1:</b> x = ⌊ξ<sup>*</sup>m⌋ and y = b − 2. The continuum point is υ = b̄. Require α − ξ<sup>*</sup> ≥ μ, 1−α−β<sub>0</sub>+ξ<sup>*</sup> ≥ μ and β<sub>0</sub> − ξ<sup>*</sup> − b̄ ≥ 0.</li>
+<li><b>F2:</b> x = a − 2 and y = b − 2, so ν = (2, 2, 1<sup>m−s−4</sup>). The continuum point is (ξ, υ) = (α, b̄). Require α + b̄ ≤ β<sub>0</sub>.</li>
+</ul>
+<p>All the conditions are affine in the shape, so checking them at the vertices of a cell checks the whole cell. For m ≥ 5000 (so μm ≥ 5) and m ≥ 12, the realised path is admissible: z ≥ 0, c−z ≥ 1, b−y ≥ 2 and a−x ≥ b−y. Moreover
+<div class="eq">|F(x, y, s) − F(ξ<sup>*</sup>m, υ<sup>*</sup>m, β<sub>0</sub>m)| ≤ 20(ln m + 1) + 10 ln 2.</div>
+<p><i>Proof.</i> Move S, then X, then Y, in unit steps: at most five steps in F2, four in F1 and three in G. Along these moves Z increases monotonically and every argument stays in [0, m]. Each step changes four ℓ-terms, by at most ln m + 1 each (for m ≥ 3), and the linear part by at most 2 ln 2. ∎ On 3000 random cases the change is at most 0.27 of the bound ([3]).</p>
+<p><b>Proposition.</b> Combining the three lemmas, for every middle shape and every realised path, ln(charge/h<sub>0</sub>) ≤ ln(1+ε) + mΦ(a/m, b/m, c/m; continuum path, β<sub>0</sub>) + E(m). The end-to-end check computes ln G with lgamma at sample shapes for m = 2·10<sup>4</sup> and 10<sup>5</sup>. In every case it sits 20–40 nats below m·(cell bound), well inside E(m) ≈ 300 ([5]).</p>
+
+<h2>2. The sign of Φ on cells</h2>
+<p>The cells are polygons in (α, b̄) = (a/m, b/m), with γ = 1−α−b̄. Each is a rectangle clipped exactly, in rationals, to α ≥ b̄, α ≤ 1−β<sub>0</sub>, γ ≥ g<sub>min</sub>, b̄ ≥ b<sub>0</sub>, and α ≥ a<sub>min</sub> where that applies. Each family has a structure that turns its cell bound into finitely many evaluations:</p>
+<ul>
+<li><b>G</b>: for a fixed path, Φ is concave in the shape, being linear plus −ℓ of affine maps. So Φ ≤ Φ(p<sub>0</sub>) + ∇Φ(p<sub>0</sub>)·(p−p<sub>0</sub>), maximised over the vertices.</li>
+<li><b>F1</b>: Φ = const + A(α) + C(b̄). Here A(α) = −α ln 2 − ℓ(α−ξ) − ℓ(1−α−β+ξ) is concave, so it gets a tangent bound. C(b̄) = b̄ ln 2 + ℓ(b̄) + ℓ(β−ξ−b̄) is convex, so its maximum is at an endpoint. This separability is exact: on the face υ = b̄, γ − ζ = 1−α−β+ξ does not depend on b̄.</li>
+<li><b>F2</b>: Φ = (1+α+b̄−2β)ln 2 − βH<sub>3</sub>(α/β, b̄/β, ζ/β). This is convex, so its maximum is at a vertex. It is the three-row analogue of the hook branch A rate ψ.</li>
+</ul>
+<p>The path parameters are chosen in floating point, but every quantity that enters a bound is recomputed exactly. Feasibility is checked in rationals. Φ, the gradient and the vertex values are computed with Python's decimal at 50 digits, whose ln is correctly rounded, plus a margin of 10<sup>−30</sup>. Cells are bisected until the bound is below the target ([4]).</p>
+<p class="note">Why the faces matter. The generic family G needs b−y ≥ 2 with a margin, so it pays about b̄·ln(1/b̄) for the second row. That cost alone makes the rate positive near b/m ≈ 10<sup>−4</sup> at δ<sub>*</sub>. F1 starts row 2 at length exactly 2, so its rate tends continuously to the hook rate φ as b̄ → 0. F2 likewise tends to the hook branch-A rate ψ. Because the finite errors in E(m) depend only on m, the edge b = O(1) needs no special treatment here. This is unlike Lemma T for hooks.</p>
+
+<h2>3. Certificate</h2>
+<p>At δ<sub>*</sub> = 0.04338 ([4]):</p>
+<table>
+<tr><th>region (c ≥ g<sub>min</sub>m)</th><th>certified sup Φ (nats/m)</th><th>cells (F2 / F1 / G)</th><th>worst cell</th></tr>
+<tr><td>interior: b ≥ 0.005m, all a ≥ b</td><td>−0.021417</td><td>754 / 541 / 19</td><td>α ≈ 0.368, b/m = 0.005, F1</td></tr>
+<tr><td>edge strip: 0 ≤ b/m ≤ 0.005, a ≥ 0.0028m</td><td>−0.000032</td><td>1707 / 694 / 0</td><td>α ≈ 0.3704, b/m → 0, F1</td></tr>
+</table>
+<p>The edge-strip margin is thin for a structural reason. At b̄ = 0, F1 is the hook rate at the worst interior hook, a ≈ 0.370m. δ<sub>*</sub> sits at the hook threshold η<sub>c</sub> = 0.02169 of the hook note. The value is still a strict, rounding-guarded certificate.</p>
+<p>Per δ (sharp certified values from <code>--sweep</code>, each with its own β<sub>0</sub>(δ) and g<sub>min</sub>(δ)):</p>
+<table id="sweep">
+<tr><th>δ</th><th>interior b ≥ 0.005m</th><th>m<sub>0</sub></th><th>edge strip a ≥ 0.0028m</th><th>m<sub>0</sub></th></tr>
+<tr><td>0.001</td><td>−0.047157</td><td>6.0·10<sup>3</sup></td><td>−0.015021</td><td>2.1·10<sup>4</sup></td></tr>
+<tr><td>0.01</td><td>−0.042059</td><td>6.8·10<sup>3</sup></td><td>−0.011907</td><td>2.8·10<sup>4</sup></td></tr>
+<tr><td>0.02</td><td>−0.035892</td><td>8.2·10<sup>3</sup></td><td>−0.008479</td><td>4.0·10<sup>4</sup></td></tr>
+<tr><td>0.04</td><td>−0.023450</td><td>1.3·10<sup>4</sup></td><td>−0.001709</td><td>2.3·10<sup>5</sup></td></tr>
+<tr><td>0.04338</td><td>−0.021417</td><td>1.4·10<sup>4</sup></td><td>−0.000032</td><td>1.6·10<sup>7</sup></td></tr>
+</table>
+<p class="note">Here m<sub>0</sub> is the first m at which m²e<sup>E(m)−γm</sup> &lt; 1. The interior's worst cell is always on the cut b = 0.005m next to a ≈ 0.37m. The rate there increases with b, and is about −0.0086 at b = 0.002m and −0.0040 at b = 0.001m (floating point at δ<sub>*</sub>). That is why the strip is certified separately rather than by lowering the cut.</p>
+
+<h2>4. Overlap and what remains</h2>
+<ul>
+<li><b>With Corollary NB (c ≤ (1−2δ)B).</b> The two regions overlap along c = (1−2δ)B, because the certificate uses the rounded-down g<sub>min</sub>. There is no gap in c.</li>
+<li><b>With the edge b/m → 0.</b> This is an explicit overlap. The strip 2 ≤ b ≤ 0.005m with a ≥ 0.0028m is certified, so the boundary analysis is needed only in the column corner. The strip's constants are uniform in b, so b = O(1) is included. Hooks (b ≤ 1) are not part of Theorem MI: Lemma P3 needs b−y ≥ 2. They remain with Theorem I and Corollary H.</li>
+<li><b>Still needed: the column corner</b> 2 ≤ b ≤ a &lt; 0.0028m, which has c &gt; 0.994m. There the lifted rate is positive. At b̄ = 0 it is the hook ψ, positive for a/m ≲ 0.0026. The bisection fails below a ≈ 0.0026m at δ<sub>*</sub>. At δ = 0.02, a ≥ 0.002m certifies and a ≥ 0.001m does not. The natural tool is the column-side dual reduction of the near-band note (§4), whose rate is only floating point there. Its float rate at the corner is about −0.13 nats/m (for example −0.132 at (0.0028, 0.0028) and −0.131 at (0.0028, 0.0001)), so a certified version should close the corner with a wide margin. I did not certify it, because it needs the explicit form of Theorem C, which is outside this scope.</li>
+</ul>
+
+<h2>5. Status</h2>
+<p><b>Proved:</b> Lemmas A, S and R and the Proposition, by written proof plus exact-rational and decimal checks. Theorem MI for all 0 &lt; δ ≤ 0.04338, m ≥ 5000, under ε-pins, from the cell certificate. The Corollary, under exact pins.</p>
+<p><b>Floating point:</b> the per-δ choice of path parameters (any choice is valid once the exact checks pass), the edge-profile remarks, the column-corner dual-rate values, and the end-to-end lgamma comparisons.</p>
+<p><b>Open:</b> the column corner a &lt; 0.0028m (certified dual-reduction rate). Useful finite constants: E(m) is generous, by 250 nats or more against the observed slack, and m<sub>0</sub> ≈ 1.4·10<sup>4</sup> is far from B = 100. The ε-robust band and NB, which are inherited. Anything past the hook threshold.</p>
+<p class="note">Checker: <a href="HelfgottMiddleInteriorCertificate.py">HelfgottMiddleInteriorCertificate.py</a>. Run <code>python3 HelfgottMiddleInteriorCertificate.py</code> (about 10 s; needs numpy). Add <code>--sweep</code> for the per-δ table (several minutes). For the cross-check in [1] it optionally imports HelfgottNearBandMiddle.py. Exact: [1]. Decimal: [2], [4]. Floating point: [3], [5].</p>
+</body>
+</html>

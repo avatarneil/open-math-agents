@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Middle shapes, hook boundary</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Middle shapes at the hook boundary: b = o(m) inherits the hook rate</h1>
+
+<p><b>Result.</b> <a href="HelfgottNearBandMiddle.html">Near-band middle shapes</a> left open the middle shapes (a, b, 1<sup>c</sup>) with c &gt; (1−2δ)B. Its map found the binding edge at b = o(m), next to the interior hook (0.37m, 1<sup>0.63m</sup>). This note settles that edge, b ≤ 0.005m and in fact up to b ≤ 0.02m, at every δ ≤ 0.04338. A middle shape with small b is compared exactly with the hook (a, 1<sup>b+c</sup>). Lemma P3's path that empties row 1 down to two cells costs at most a polynomial times the hook's own lifted bound, uniformly in b. So the hook rate transfers, and the sign is certified with interval arithmetic. The near-column corner a + b ≤ 0.045m goes to the dual reduction, with exact constants. No restriction on c is needed.</p>
+
+<ol>
+<li><b>Lemma C (hook comparison, proved; exact rationals).</b> Let λ = (a, b, 1<sup>c</sup>) ⊢ m, with a ≥ b ≥ 2, c ≥ 1 and 2B ≤ m. Take x with 2 ≤ x ≤ a−2, put y = b−2 and z = B−x−y, and assume z ≥ 0, c−z ≥ 1 and 4(b−2) ≤ B−x. Then, for laws with pins of relative error ε through B,
+<div class="eq">charge(λ)/h<sub>0</sub> ≤ (1+ε) · Rat/κ<sub>gap</sub> · U(a, x) ≤ (1+ε) · 23(B+1)m² · U(a, x).</div>
+Here U(a, x) is the hook closed form of <a href="HelfgottInteriorHookRange.html">Interior hook range</a> §1, for the hook (a, 1<sup>b+c</sup>) and the same x.</li>
+<li><b>Theorem HB (boundary strip, proved; interval certificate).</b> Fix δ<sub>0</sub> ∈ {0.001, 0.01, 0.02, 0.04, 0.04338}. Assume m ≥ 1000 and 2B ≤ m ≤ (2+δ)B with δ ≤ δ<sub>0</sub>. Let S be the set of middle shapes (a, b, 1<sup>c</sup>) with 2 ≤ b ≤ min(a, 0.005m), c ≥ 1 and a ≤ m−B−1. Shapes with a ≥ m−B carry no energy.
+<div class="eq">Σ<sub>S, a ≥ 0.04m</sub> charge/h<sub>0</sub> ≤ (1+ε)·23e<sup>0.25+L</sup>(B+1)²m⁴·e<sup>−γ<sub>L</sub>m</sup>  (ε-pins),<br>
+Σ<sub>S, a+b ≤ 0.045m</sub> charge/h<sub>0</sub> ≤ 7(m+1)<sup>10</sup>·e<sup>−γ<sub>D</sub>m</sup>  (exact pins).</div>
+The two pieces cover S. The rates are in nats per unit of m, and L ≤ 1.84:
+<table>
+<tr><th>δ<sub>0</sub></th><th>m/B ≤</th><th>γ<sub>L</sub> (lifted)</th><th>γ<sub>D</sub> (dual)</th><th>lifted bound &lt; 1 for m ≥</th></tr>
+<tr><td>0.001</td><td>2.001</td><td>0.02656</td><td>0.1063</td><td>1,872</td></tr>
+<tr><td>0.01</td><td>2.01</td><td>0.02082</td><td>0.1038</td><td>2,477</td></tr>
+<tr><td>0.02</td><td>2.02</td><td>0.01446</td><td>0.1010</td><td>3,691</td></tr>
+<tr><td>0.04</td><td>2.04</td><td>0.00206</td><td>0.0954</td><td>32,147</td></tr>
+<tr><td>0.04338</td><td>2.04338</td><td>0.000029</td><td>0.0945</td><td>≈ 3.3·10<sup>6</sup></td></tr>
+</table>
+Both rates decrease in β = B/m, so each row covers every δ ≤ δ<sub>0</sub>. The same certificate closes with b ≤ 0.02m at δ<sub>0</sub> = 0.001 and at δ<sub>0</sub> = 0.04338 (γ<sub>L</sub> is unchanged; γ<sub>D</sub> = 0.0956 and 0.0836). At δ<sub>0</sub> = 0.001 a 400-cell grid closes up to b ≤ 0.0618m. The cutoff 0.005 is therefore far from tight. It overlaps the interior specialist's b/m ≥ 0.005 with room to spare.</li>
+<li><b>Interval re-certification of the hook rate (by-product).</b> With b<sub>max</sub> = 0, the same grid is Theorem I's own grid, extended down to a = 0.04m. At η = 0.02169 (δ = 0.04338) it is now certified in interval arithmetic, with γ = 2.9·10<sup>−5</sup> against an error budget of 10<sup>−40</sup>. This replaces the float margin of 2·10<sup>−5</sup> that the hook note flagged.</li>
+</ol>
+
+<p><b>Not achieved.</b></p>
+<ul>
+<li>Nothing here is a full two-image theorem. This note covers only b ≤ 0.005m (up to 0.02m); the interior 0.005m &lt; b with c &gt; (1−2δ)B belongs to the sibling certificate.</li>
+<li>The near-column corner a + b ≤ 0.045m needs exact pins, because the dual reduction and Theorem C do. The rest of the strip needs only ε-pins.</li>
+<li>Constants are for large m only. At δ = 0.04338 the bound beats 1 only from m ≈ 3.3·10<sup>6</sup>. The margin is the hook's, and that margin is genuinely tiny there.</li>
+</ul>
+
+<h2>1. Proof of Lemma C</h2>
+<p>Notation follows the hook and near-band notes. The lifted charge is Ch(λ; B, ν) = A<sub>B</sub>p<sub>B</sub>T(λ)/p<sup>↑</sup><sub>B</sub>(ν→λ), with A<sub>B</sub> = 1+ε (projector-range Theorem 1). The closed form of T(a, b, 1<sup>c</sup>) is the near-band note's, and the hook's is T(a, 1<sup>k</sup>) = 2<sup>m</sup>m!/((2a+k−1)(2a+k)D<sub>a−1</sub>(k+1)!).</p>
+<p><b>Start and path.</b> Start from ν = (a−x, 2, 1<sup>c−z</sup>). Lemma P3, with y = b−2 row-1 steps, gives p<sup>↑</sup> ≥ binom(B,z)binom(x+y,x)/(max(x,y)+1)·Λ<sub>mid</sub>·κ<sub>gap</sub>·(Q,P corrections). By definition U(a,x) = p<sub>B</sub>T<sub>hook</sub>/(h<sub>0</sub>binom(B,x)Λ<sub>hook</sub>), with Λ<sub>hook</sub> taken on the hook path (x arm steps, B−x leg steps). This is an algebraic identity; no validity of the hook path is needed. Hence charge/h<sub>0</sub> ≤ (1+ε)·U(a,x)·Rat/κ<sub>gap</sub>, with Rat = T<sub>mid</sub>binom(B,x)Λ<sub>hook</sub>/(T<sub>hook</sub>·P3 without κ<sub>gap</sub>).</p>
+<p><b>Collapse.</b> Four cancellations occur:</p>
+<ul>
+<li>The Q, P corrections of P3 have end values Q<sub>e</sub> = 2b+c and P<sub>e</sub> = 2a+c. These cancel the denominator (2a+c+1)(2a+c)(2b+c)(2b+c−1) of T<sub>mid</sub> exactly.</li>
+<li>The column products telescope. The hook leg runs from K = c−z+2 to b+c−1, and the middle column from C = c−z to c−1.</li>
+<li>The row-1 product of P3 is 1/D<sub>b−1</sub>.</li>
+<li>The counts reduce to binom(B,x)/(binom(B,z)binom(x+y,x)) = 1/binom(y+z, y).</li>
+</ul>
+<p>The result is</p>
+<div class="eq">Rat = (max(x,y)+1) · (2a−2b+1)/(2a−1) · (m+a−1)(m+a)/(P<sub>s</sub>(P<sub>s</sub>+1)) · (c+1)/2 · (c−z+2)/(c−z+4) · C(b)/binom(B−x, b−2) · ∏<sub>A=a−x</sub><sup>a−1</sup> 2A/(2A−1),</div>
+<p>with C(b) = binom(2b−2, b−1)/2<sup>b−1</sup> and P<sub>s</sub> = m+a−B−x−2. The checker verifies this identity in exact rationals on every admissible path with m ≤ 60 ([1]).</p>
+<p><b>Bounds.</b> Bound the factors one at a time:</p>
+<ul>
+<li>max(x,y)+1 ≤ B+1.</li>
+<li>(2a−2b+1)/(2a−1) ≤ 1.</li>
+<li>P<sub>s</sub> ≥ m−B ≥ m/2, because x ≤ a−2. With m+a ≤ 2m, the third factor is at most 16.</li>
+<li>(c+1)/2 ≤ m/2, and (c−z+2)/(c−z+4) ≤ 1.</li>
+<li>C(b) ≤ 2<sup>b−1</sup>. With k = b−2 ≤ (B−x)/4, binom(B−x, k) ≥ ((B−x)/k)<sup>k</sup> ≥ 4<sup>k</sup>. So the binomial factor is at most 2<sup>1−k</sup> ≤ 2.</li>
+<li>Since (2A/(2A−1))² ≤ A/(A−1), the product is at most √(a−1).</li>
+<li>1/κ<sub>gap</sub> = 1 if x ≥ y, and is otherwise at most √(2a).</li>
+</ul>
+<p>Altogether Rat/κ<sub>gap</sub> ≤ 16√2(B+1)m·a ≤ 23(B+1)m². ∎ The checker confirms the bound in 7,945 exact cases with m ≤ 81; the largest ratio is 6·10<sup>−3</sup>. It also checks the whole chain against the exact Kerov DP for p<sup>↑</sup> in 124 cases with m ≤ 20 ([2]).</p>
+
+<p><b>Why it is a gain, not a loss.</b> In the continuum, the y = b−2 path rate is exactly</p>
+<div class="eq">Φ(α, b̄, γ; ξ, υ = b̄) = φ<sub>hook</sub>(α, ξ; β) + b̄ ln 2 − (β−ξ)·H(b̄/(β−ξ)) ≤ φ<sub>hook</sub> − b̄·ln((β−ξ)/(2b̄)).</div>
+<p>The terms (1−β)H((α−ξ)/(1−β)) agree. Only the start entropy changes: H<sub>3</sub>(ξ, b̄, ζ) = H(ξ) + (β−ξ)H(b̄/(β−ξ)). The checker confirms the identity to 4·10<sup>−16</sup> ([5]). Numerically, at δ = 0.04338 the worst rate over α falls from −0.0007 (hooks) to −0.0036, −0.0060, −0.0109 and −0.0226 at b/m = 0.0005, 0.001, 0.002 and 0.005. So the strip is <i>strictly better</i> than hooks. The binding edge of the near-band map is exactly b → 0. Theorem HB does not use this gain. It uses only that the correction is at most a polynomial, which keeps the certificate b-free.</p>
+
+<h2>2. Exact rate certificate (lifted part)</h2>
+<p>By Lemma C, each shape is bounded by 23(1+ε)(B+1)m² times the hook bound for U(a,x). The hook note gives two exact routes:</p>
+<ul>
+<li><b>Branch A</b> (x = a−2): U ≤ 2<sup>m−2B+a</sup>/(2binom(B,a−2)) ≤ 2(B+1)e<sup>mψ<sub>β</sub>((a−2)/m)</sup>.</li>
+<li><b>Branch B</b> (x = ⌊ξm⌋): log U ≤ mφ(a/m, x/m; β) + log(B+1) + 0.25 (Lemma T), and |φ(x/m) − φ(ξ)| ≤ L/m.</li>
+</ul>
+<p>The b-dependence enters only through admissibility. Branch A needs α + 4b<sub>max</sub> + 1/m<sub>0</sub> ≤ β<sub>0</sub>. Branch B needs 0.003 ≤ ξ ≤ min(α<sub>0</sub>, β<sub>0</sub> − 4b<sub>max</sub>) − 0.003, and then m ≥ 1000 gives x ≥ 3, x ≤ a−3, z ≥ 0, c−z ≥ 2 and 4(b−2) ≤ B−x. Both checks are built into each cell.</p>
+<p>The cell rule is the hook note's: ψ is convex in α, so its maximum is at the endpoints; φ is concave in α, so a tangent bound applies; both decrease in β, so evaluate at β<sub>lo</sub> ≤ 1/(2+δ<sub>0</sub>). The difference is in the arithmetic. Every value is computed in Python decimal at 50 digits with correctly rounded ln, plus an outward margin of 10<sup>−40</sup>. L is the corner maximum of |2ln2 − H′(p) − H′(q)|, since H′ is monotone. The choice of ξ is a float heuristic, but any admissible ξ gives a valid bound. No floating-point step is left ([4]).</p>
+<p>Totals: there are at most m² shapes in S, and e<sup>0.25+L</sup> ≥ 2. This gives the stated (1+ε)·23e<sup>0.25+L</sup>(B+1)²m⁴e<sup>−γ<sub>L</sub>m</sup>.</p>
+
+<h2>3. Near-column corner: the dual with exact constants</h2>
+<p>Here u = a+b ≤ u<sub>0</sub>m, with u<sub>0</sub> = 0.04 + b<sub>max</sub>. As a → 0 the lifted rate tends to (1−2β)ln 2 &gt; 0, so a column-side tool is needed, just as for hooks. The dual reduction of the near-band note (§4) gives charge/h<sub>0</sub> ≤ R<sub>dual</sub>·U<sub>C</sub>(c, B−u); it needs u ≤ B, which holds. Its exact closed form is</p>
+<div class="eq">R<sub>dual</sub> = m(c+1)(2a)(2b−1)(a−1)!D<sub>b−1</sub> / ((2a+c)(2b+c−1)2<sup>b+1</sup>(a+b)!) ≤ m(c+1)/((2a+c)(2b+c−1)binom(a+b,a)) ≤ m/c ≤ 2.</div>
+<p>The checker confirms both the closed form and the inequality against the note's definition for 2,360 shapes ([3]). The inequality uses D<sub>n</sub> ≤ 2<sup>n</sup>n!. The binomial is an extra gain that is not used.</p>
+<p>For U<sub>C</sub>, take s = ⌊(B−u)/2⌋ and j = ⌊s/3⌋ ≥ (B−u−5)/6, and keep the single atom λ* = (c−3j, j, j, j). Lemma S of the balanced note gives E(λ*) ≥ 3π/(16(c+1)<sup>4</sup>), and a multinomial coefficient is at least e<sup>cH<sub>4</sub></sup>/(c+1)<sup>4</sup>. So</p>
+<div class="eq">log U<sub>C</sub> ≤ c(ln 2 − H<sub>4</sub>(1−3τ, τ, τ, τ)) + ln 2 + 8ln(c+1) + ln(16/(3π)),  τ = j/c ≥ (β − u<sub>0</sub>)/(6(1−u<sub>0</sub>)) − 5/(6m<sub>0</sub>(1−u<sub>0</sub>)).</div>
+<p>The lower bound on τ holds because τ decreases in u, and H<sub>4</sub> increases in τ ≤ ¼. With c ≥ (1−u<sub>0</sub>)m, the rate is γ<sub>D</sub> = −(1−u<sub>0</sub>)(ln 2 − H<sub>4</sub>(τ<sub>min</sub>)), certified in decimal. At δ<sub>0</sub> = 0.04338 and u<sub>0</sub> = 0.045, 3τ<sub>min</sub> = 0.233 &gt; σ* = 0.189. Summing at most m² shapes gives 7(m+1)<sup>10</sup>e<sup>−γ<sub>D</sub>m</sup>. The checker also verifies Lemma S's lower bound at the atoms (c−3j, j³) for c ≤ 40 in exact rationals ([3]).</p>
+
+<h2>4. For stitching</h2>
+<ul>
+<li><b>Exact b cutoff.</b> 2 ≤ b ≤ ⌊0.005m⌋ is proved at every δ ≤ 0.04338. b ≤ ⌊0.02m⌋ is proved at δ<sub>0</sub> ∈ {0.001, 0.04338}, so at every δ ≤ 0.04338, with the same γ<sub>L</sub>.</li>
+<li><b>Range of c.</b> All c ≥ 1. The hypothesis c &gt; (1−2δ)B is not used, so the strip overlaps Corollary NB as well.</li>
+<li><b>Range of a.</b> b ≤ a ≤ m−B−1. Shapes with a ≥ m−B carry no energy. The pieces are a ≥ 0.04m (lifted) and a+b ≤ 0.045m (dual); they overlap on 0.04m ≤ a ≤ 0.045m − b.</li>
+<li><b>Size.</b> m ≥ 1000 and 2B ≤ m ≤ (2+δ)B. Explicit totals are in Theorem HB.</li>
+<li><b>Pins.</b> The lifted part needs ε-pins, with a factor 1+ε. The dual corner needs exact pins.</li>
+<li><b>Inherited and used as proved:</b>
+  <ul>
+  <li>Lemma P3, the closed form of T and the dual reduction (near-band §4, §5).</li>
+  <li>Lemma T and the branch-A bound (hook §1).</li>
+  <li>The lifted-charge formula (projector range).</li>
+  <li>Theorem C (column note).</li>
+  <li>Lemma S (balanced note).</li>
+  </ul></li>
+<li><b>Gaps.</b> None inside the stated strip. Outside it, the band 0.005m &lt; b, c &gt; (1−2δ)B is the sibling's. The ε-robust column and band (and so the corner) remain open, as before.</li>
+</ul>
+
+<h2>5. Status</h2>
+<p><b>Proved:</b> Lemma C (exact identity and bound); Theorem HB at δ<sub>0</sub> = 0.001, 0.01, 0.02, 0.04 and 0.04338 (interval certificate, with exact constants for m ≥ 1000); the interval re-certification of the hook rate at η = 0.02169 for a ≥ 0.04m.<br>
+<b>Floating point (diagnostic only):</b> the choice of ξ in each cell (any choice is valid), and the size of the b-gain in §1.</p>
+
+<p class="note">Checker: <a href="HelfgottMiddleHookBoundary.py">HelfgottMiddleHookBoundary.py</a>. Run <code>python3 HelfgottMiddleHookBoundary.py</code> (about 30 s; needs numpy). It imports HelfgottNearBandMiddle.py, HelfgottInteriorHookRange.py and HelfgottJointColumnEnergy.py. Exact checks: [1]–[3]. Interval certificate: [4]. Floating-point diagnostics: [5].</p>
+</body>
+</html>

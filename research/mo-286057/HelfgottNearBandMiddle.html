@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Near-band middle shapes</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Near-band middle shapes: a closed-set reduction to the two-row band</h1>
+
+<p><b>Result.</b> <a href="HelfgottInteriorHookRange.html">Interior hook range</a> §6 left the middle shapes open: three or more rows, and not a hook. Near the two-row band they are uncovered by lifted kernels. That note proposed a band analogue of the closed-subset column reduction (Corollary N). This note carries it out. Under exact pins, every middle shape whose column below the second row has length c ≤ (1−2δ)B costs at most a factor (c+1)2<sup>−c</sup> times a two-row band charge on the smaller problem (m−c, B−c). The extra 2<sup>−c</sup> pays for the worse ratio (m−c)/(B−c). The resulting rate is certified with interval arithmetic.</p>
+<ol>
+<li><b>Observation 0 (middle shapes, proved).</b> The Hamiltonian eigenvalue ω<sub>λ</sub>((m)) = m2<sup>1−m</sup>P(λ)/m!, with P(λ) = ∏<sub>cells ≠ (0,0)</sub>(2j−i), vanishes whenever λ<sub>3</sub> ≥ 2, because the cell (2,1) contributes 2·1−2 = 0. So the only middle shapes that carry charge are (a, b, 1<sup>c</sup>) with a ≥ b ≥ 2 and c ≥ 1. Shapes with b + c ≤ B, or with a ≥ m−B, carry no energy under exact pins through B.</li>
+<li><b>Theorem M (reduction, proved; exact pins through B, 1 ≤ c ≤ B).</b> Let λ = (a, b, 1<sup>c</sup>) and κ = (a, b) ⊢ m−c. For each law with exact pins through B,
+<div class="eq">charge(λ)/h<sub>0</sub> ≤ R(a,b,c) · sup<sub>ν</sub> charge<sub>ν</sub>(κ)/h<sub>0</sub>(m−c),  R = (m/(m−c))·(c+1)2<sup>−c</sup>·(2a)(2b−1)/((2a+c)(2b−1+c)) ≤ (m/(m−c))(c+1)2<sup>−c</sup>.</div>
+Here ν runs over laws on m−c edges with exact pins through B−c. Summed over b at fixed c, Σ<sub>b</sub> charge(m−b−c, b, 1<sup>c</sup>)/h<sub>0</sub> ≤ (m/(m−c))(c+1)2<sup>−c</sup>·W(m−c, B−c), where W(m′, B′) is any bound on the sum of per-shape two-row charges that holds uniformly over such laws. For two independent laws, use Cauchy–Schwarz shape by shape, as in the earlier notes.</li>
+<li><b>Corollary NB (near-band middle shapes; exact pins).</b> Insert Corollary W of <a href="HelfgottBalancedKreinEnergy.html">balanced Krein energy</a> for W. For every δ ∈ [0.001, ½] and every m ≤ (2+δ)B,
+<div class="eq">Σ<sub>b ≥ 2, 1 ≤ c ≤ (1−2δ)B</sub> charge(m−b−c, b, 1<sup>c</sup>)/h<sub>0</sub> ≤ poly(m) · 2<sup>−γ(δ)m</sup>,  γ(δ) > 0,</div>
+with γ(δ) = 0.0069, 0.023, 0.057, 0.080, 0.085, 0.039 bits per unit of m at δ = 0.002, 0.01, 0.04338, 0.1, 0.2, 0.5. These rates come from the interval certificate in §3. For 0 &lt; δ &lt; 0.001 the same bound holds for c ≤ 0.998B. For ½ &lt; δ &lt; 0.6415 it holds for c ≤ θ(δ)B with θ(δ) > 0, for example θ(0.6) = 0.171. As δ → 0 the covered range tends to the whole of c ≤ B.</li>
+<li><b>Combined status (exact pins).</b> With Corollary 3 of the hook note, take m ≤ (2+δ)B with δ ≤ 0.04338. Then the column, all hooks, the whole two-row band and every middle shape with c ≤ (1−2δ)B ≥ 0.913B have exponentially small total charge. The bound 0.04338 = 2(1+0.02169) − 2 is the certified hook value η<sub>c</sub> = 0.02169. The hook note's "2.0434" rests on its η = 0.0217 row, whose float margin is only 2·10<sup>−5</sup>. It is not a rounding of 2.04338, so I do not use it here.</li>
+<li><b>Lemma P3 and a lifted map (lemma proved; map floating point).</b> A three-row analogue of Lemma P bounds the lifted charge of every (a, b, 1<sup>c</sup>) by an explicit rate Φ (§5). The map covers all middle shapes, using the reduction, its column-side dual (§4) and Φ. On an 80×80 grid it finds no uncovered shape at δ ≤ 0.04338. The binding edge is b = o(m) next to the interior hooks, where Φ reduces to the hook rate. This is evidence, not a certificate.</li>
+</ol>
+<p><b>Not achieved.</b></p>
+<ul>
+<li><b>No full two-image Hamiltonian theorem.</b> The proved part leaves the middle shapes with c > (1−2δ)B. These are (a, b, 1<sup>c</sup>) with a long third column, c ≈ B or more, and a+b ≤ (1+3δ)B. They are not near the band. The lifted path class handles them in floating point (§6), but the two-dimensional grid with explicit Stirling constants and rounding was not certified.</li>
+<li><b>Exact pins only.</b> The reduction step itself tolerates relative pin error ε: it costs (1+ε)², and conditioned pins have error 2ε/(1−ε). The band bound it calls, though, needs exact pins or the Gram hypothesis (H<sub>η</sub>). The ε = 1/16 setting is not covered.</li>
+<li><b>Finite B.</b> At B = 100 the reduction is far better than lifted kernels for small c, by 15–20 bits at c = 1, 2. Summed up to c = (1−2δ)B it is not below 1 at m = 205, because of the polynomial factors. At B = 200 it is below 2<sup>−8</sup> (§7).</li>
+</ul>
+
+<h2>1. Product zonals on closed sets, and the e-Pieri coefficient</h2>
+<p>Notation follows the column and band notes: D<sub>k</sub> = (2k−1)!!, d<sub>λ</sub> = dim S<sup>2λ</sup>, π<sub>m</sub>(λ) = d<sub>λ</sub>/D<sub>m</sub>, and ω<sub>λ</sub> is the zonal spherical function of (S<sub>2m</sub>, H<sub>m</sub>). For an iid overlay, ⟨A, ω<sub>λ</sub>⟩ = ‖f<sub>λ</sub>‖²/d<sub>λ</sub> ≥ 0, and charge(λ)/h<sub>0</sub> = d<sub>λ</sub>|ω<sub>λ</sub>((m))|⟨A, ω<sub>λ</sub>⟩.</p>
+<p><b>Product rule</b> (near-column note §1). (J<sub>μ</sub>J<sub>κ</sub>)^(ρ) = binom(m,c)<sup>−1</sup> Σ<sub>S: ‖S‖=c</sub> ω<sub>μ</sub>(ρ|<sub>S</sub>) ω<sub>κ</sub>(ρ|<sub>S<sup>c</sup></sub>). A set S of overlay components with ‖S‖ = c is exactly a 2c-set T of labels that is closed in both matchings. Take μ = (1<sup>c</sup>), the column, and κ = (a, b). Then
+<div class="eq">P := (J<sub>(1<sup>c</sup>)</sub>J<sub>κ</sub>)^ = Σ<sub>λ</sub> g<sub>λ</sub> ω<sub>λ</sub>,  g<sub>λ</sub> ≥ 0,  Σ g<sub>λ</sub> = 1,</div>
+where λ runs over κ plus a vertical c-strip.</p>
+<p><b>Lemma G (proved).</b> g<sub>λ</sub> is the α = 2 coefficient of J<sub>λ</sub> in J<sub>κ</sub>J<sub>(1<sup>c</sup>)</sub>, namely c!·(c<sub>κ</sub>/c<sub>λ</sub>)·∏<sub>s∈C−R</sub> b<sub>λ</sub>(s)/b<sub>κ</sub>(s). Here c<sub>λ</sub> = ∏(2a(s)+l(s)+1), b(s) = (2a+l+1)/(2a+l+2), and C − R is the set of cells of κ in a column of the strip but not in a row of the strip (Macdonald VI (6.24), Jack limit). For λ = (a, b, 1<sup>c</sup>), only the cells (0,0) and (1,0) change, and
+<div class="eq">g(a,b,1<sup>c</sup>) = (2a+1)(2b) / ((2a+1+c)(2b+c)).</div>
+Nonnegativity also has a direct proof. The kernel Σ<sub>T</sub> 1[T closed in x]1[T closed in y]ω<sub>col</sub>(x<sub>T</sub>, y<sub>T</sub>)ω<sub>κ</sub>(x<sub>T<sup>c</sup></sub>, y<sub>T<sup>c</sup></sub>) is a sum of products of positive semidefinite kernels. A radial PSD kernel has nonnegative zonal coefficients. The checker matches every coefficient of these products against brute-force zonals for m ≤ 9 (224 coefficients, all vertical strips onto two-rows, exact; [1]).</p>
+
+<h2>2. Proof of Theorem M</h2>
+<p><b>Step 1 (closed sets).</b> Since every ⟨A, ω<sub>μ</sub>⟩ ≥ 0, g<sub>λ</sub>⟨A, ω<sub>λ</sub>⟩ ≤ ⟨A, P⟩. Write Pr(z) = Pr(z ⊂ X) for a perfect matching z of T. Let Y<sub>z</sub> be X restricted to T<sup>c</sup>, conditioned on z ⊂ X, with law g<sub>z</sub>. Then
+<div class="eq">⟨A, P⟩ = binom(m,c)<sup>−1</sup> Σ<sub>|T|=2c</sub> Σ<sub>z,z′</sub> Pr(z)Pr(z′) ω<sub>col</sub>(z,z′) ⟨ĝ<sub>z</sub>, ĝ<sub>z′</sub>⟩<sub>κ</sub>,  ⟨ĝ<sub>z</sub>, ĝ<sub>z′</sub>⟩<sub>κ</sub> = E[ω<sub>κ</sub>(Y<sub>z</sub>, Y′<sub>z′</sub>)].</div>
+This holds for every law, and the checker confirms it on random laws at m = 5 ([3]).</p>
+<p><b>Step 2 (Gram bound).</b> The matrix M<sub>zz′</sub> = Pr(z)Pr(z′)⟨ĝ<sub>z</sub>, ĝ<sub>z′</sub>⟩<sub>κ</sub> is a Gram matrix, so it is PSD. As an operator on the D<sub>c</sub> matchings of T, ω<sub>col</sub> equals (D<sub>c</sub>/d<sub>col</sub>) times a projection, and d<sub>col</sub> = dim S<sup>(2<sup>c</sup>)</sup> = Cat(c). Hence tr(ω<sub>col</sub>M) ≤ (D<sub>c</sub>/Cat(c)) Σ<sub>z</sub> Pr(z)² ‖ĝ<sub>z</sub>‖²<sub>κ</sub>.</p>
+<p><b>Step 3 (pins).</b> With exact pins through B and c ≤ B, Pr(z) = p<sub>c</sub> = D<sub>m−c</sub>/D<sub>m</sub>. Each g<sub>z</sub> has exact pins through B−c, because Pr(Q ⊂ Y<sub>z</sub>) = Pr(z∪Q ⊂ X)/Pr(z ⊂ X) = D<sub>m−c−|Q|</sub>/D<sub>m−c</sub>. Using binom(2m,2c)p<sub>c</sub> = binom(m,c)/D<sub>c</sub>,
+<div class="eq">⟨A, ω<sub>λ</sub>⟩ ≤ D<sub>c</sub>D<sub>m−c</sub> / (D<sub>m</sub> Cat(c) g<sub>λ</sub>) · max<sub>z</sub> ‖g<sub>z,κ</sub>‖²/d<sub>κ</sub>.</div>
+<b>Step 4 (constants).</b> Multiply by d<sub>λ</sub>|ω<sub>λ</sub>((m))| and divide by the κ-charge factor d<sub>κ</sub>|ω<sub>κ</sub>((m−c))|. Two identities finish the job. First, |P(λ)| = |P(κ)|(c+1)!. Second, the hook product of 2λ = (2a, 2b, 2<sup>c</sup>) is H(2κ)·c!(c+1)!·(2a+1+c)(2a+c)(2b+c)(2b−1+c)/((2a+1)(2a)(2b)(2b−1)). With D<sub>c</sub>/(c!Cat(c)) = (c+1)/2<sup>c</sup>, the constants collapse to R. ∎ The checker verifies R against its definition in exact rationals for all 17,487 shapes with m ≤ 60, and ω<sub>λ</sub>((m)) against brute-force zonals for m ≤ 9 ([2]). On random laws at m = 5, the largest ratio g⟨A,ω<sub>λ</sub>⟩ / (right side of Step 2) is 0.73 ([3]).</p>
+<p class="note">Where the gain comes from. The column zonal on T has top eigenvalue D<sub>c</sub>/Cat(c), against D<sub>c</sub> for the all-ones kernel (the row, used in Theorem R). The factor Cat(c) ≈ 4<sup>c</sup>/(√π c<sup>3/2</sup>) is what turns the c-dependence of the constants into (c+1)2<sup>−c</sup>. Pinning the 2c labels of T costs about 2<sup>c</sup>, so the net is a gain of 2<sup>−c</sup>. That is the slack needed to move from (m, B) to the worse ratio (m−c)/(B−c). The same closed-set mechanism drives the cut construction in <a href="HelfgottTwoSupportEntropy.html">two support entropy</a>.</p>
+
+<h2>3. The rate, and its interval certificate</h2>
+<p>Put β = B/m and t = c/B, so m′ = m(1−tβ) and B′ = B−c. Corollary W bounds each two-row charge at (m′, B′) by poly(m′)·2<sup>m′F(3j′/m′)</sup>, where j′ = ⌊⌊B′/2⌋/3⌋ and F(x) = 1 − H<sub>2</sub>(1−x, x/3, x/3, x/3). F is decreasing on [0, ¾], and 3j′ ≥ (B′−5)/2. Since B′ ≥ 2δB on the covered range, replacing 3j′/m′ by σ = B′/(2m′) costs at most (5/2)log<sub>2</sub>(3m/(δB)) bits, which is O(log m). Each term is therefore poly(m)·2<sup>m·r(t,β)</sup>, with
+<div class="eq">r(t, β) = −tβ + (1−tβ) F(σ),  σ = β(1−t)/(2(1−tβ))  (bits per unit of m).</div>
+There are at most m² shapes, so the total is poly(m)·2<sup>m·max r</sup>.</p>
+<p><b>Monotone in β.</b> ∂r/∂β = −t(1+F) + (1−tβ)F′(σ)∂σ/∂β ≤ 0, because F ≥ −1, F′ ≤ 0 for σ ≤ ¾, and ∂σ/∂β > 0. More pins only help, so it suffices to certify at β = 1/(2+δ).</p>
+<p><b>Cell bound.</b> σ is decreasing in t, so on [t<sub>0</sub>, t<sub>1</sub>] we have F(σ(t)) ≤ F(σ(t<sub>1</sub>)) and r ≤ −t<sub>0</sub>β + max<sub>t∈{t<sub>0</sub>,t<sub>1</sub>}</sub>(1−tβ)F(σ(t<sub>1</sub>)). The checker evaluates this with Python's <code>decimal</code> at 50 digits. Its <code>ln</code> is correctly rounded, and σ is rounded down with outward margins of 10<sup>−40</sup>. It bisects in t until every cell is negative ([4]).</p>
+<p><b>Certificate.</b> δ ∈ [0.001, ½] is split into 79 strips [δ<sub>lo</sub>, δ<sub>hi</sub>]. On each strip, r &lt; 0 is certified for all t ≤ 1 − 2δ<sub>lo</sub> at β = 1/(2+δ<sub>hi</sub>), which covers every m ≤ (2+δ)B with δ in the strip. That takes 507 cells, and the largest cell bound is −2.4·10<sup>−4</sup>. Per δ:</p>
+<table>
+<tr><th>δ</th><th>m/B ≤</th><th>largest certified θ (c ≤ θB)</th><th>certified γ on c ≤ (1−2δ)B, bits/m</th><th>rate at c = 0</th></tr>
+<tr><td>0.002</td><td>2.002</td><td>0.999</td><td>0.0069</td><td>−0.2067</td></tr>
+<tr><td>0.01</td><td>2.01</td><td>0.997</td><td>0.0234</td><td>−0.2036</td></tr>
+<tr><td>0.02</td><td>2.02</td><td>0.994</td><td>0.0370</td><td>−0.1997</td></tr>
+<tr><td>0.04338</td><td>2.04338</td><td>0.986</td><td>0.0573</td><td>−0.1906</td></tr>
+<tr><td>0.1</td><td>2.1</td><td>0.958</td><td>0.0795</td><td>−0.1692</td></tr>
+<tr><td>0.2</td><td>2.2</td><td>0.886</td><td>0.0848</td><td>−0.1335</td></tr>
+<tr><td>0.3</td><td>2.3</td><td>0.785</td><td>0.0743</td><td>−0.0999</td></tr>
+<tr><td>0.5</td><td>2.5</td><td>0.454</td><td>0.0389</td><td>−0.0389</td></tr>
+<tr><td>0.6</td><td>2.6</td><td>0.171</td><td>(c ≤ 0.0001B) 0.0110</td><td>−0.0111</td></tr>
+</table>
+<p>The rate at c = 0 is the band's own rate, which reaches zero at δ* = 0.6415. The covered range shrinks to nothing there. In the other direction, θ(δ) → 1 as δ → 0. At δ = 0 the rate stays negative up to c = B, where the reduction runs out of pins.</p>
+
+<h2>4. The column-side dual</h2>
+<p>The product P is symmetric. Put κ = (a, b) on the closed set T (|T| = 2u, with u = a+b ≤ B) and the column (1<sup>c</sup>) on the complement. The same three steps then give charge(λ)/h<sub>0</sub> ≤ R<sub>dual</sub>·U<sub>C</sub>(c, B−u), where U<sub>C</sub> is Theorem C of the column note, and
+<div class="eq">R<sub>dual</sub> = R·|ω<sub>κ</sub>((u))|/2<sup>1−c</sup> = d<sub>λ</sub>|ω<sub>λ</sub>((m))|D<sub>u</sub>D<sub>c</sub> / (D<sub>m</sub> d<sub>κ</sub> g<sub>λ</sub> Cat(c) 2<sup>1−c</sup>) = e<sup>−u H(a/u) + O(log m)</sup>.</div>
+The last equality is checked numerically: log R<sub>dual</sub>/u is −0.6946 against −0.6931 at (120, 120, 1<sup>560</sup>), and −0.4508 against −0.4506 at (200, 40, 1<sup>560</sup>) ([2]). This controls middle shapes near the column: a + b small, with entropy gain H(a/u). It plays the role of Corollary N for the middle shapes. I state it as proved, with its rate in floating point only.</p>
+
+<h2>5. Lemma P3: a lifted path class for (a, b, 1<sup>c</sup>)</h2>
+<p>From (A, b′, 1<sup>C</sup>) with b′ ≥ 2 and C ≥ 1, put d = 2A−2b′. Kerov's rule gives, exactly ([6], 385 states):
+<div class="eq">row 0: (d+2)(2A+C) / ((d+1)·2A·(2A+C+2)),  row 1: d(2b′+C−1) / ((d+1)(2b′−1)(2b′+C+1)),  column: 2(2A+C+1)(2b′+C) / ((2A+C+2)(2b′+C+1)(C+2)).</div>
+<b>Lemma P3 (proved).</b> Let ν = (a−x, b−y, 1<sup>c−z</sup>) be a partition with b−y ≥ 2, c−z ≥ 1 and x+y+z = B. With Λ = ∏<sub>A=a−x</sub><sup>a−1</sup>(2A)<sup>−1</sup> ∏<sub>b′=b−y</sub><sup>b−1</sup>(2b′−1)<sup>−1</sup> ∏<sub>C=c−z</sub><sup>c−1</sup> 2/(C+2),
+<div class="eq">p<sup>↑</sup><sub>B</sub>(ν→λ) ≥ binom(B,z)·binom(x+y,x)/(max(x,y)+1) · Λ · κ<sub>gap</sub> · Q<sub>s</sub>(Q<sub>s</sub>−1)/(Q<sub>e</sub>(Q<sub>e</sub>−1)) · P<sub>s</sub>(P<sub>s</sub>+1)/(P<sub>e</sub>(P<sub>e</sub>+1)),</div>
+where Q = 2b′+C and P = 2A+C at the start (s) and end (e). The gap factor is κ<sub>gap</sub> = 1 if a−b ≥ (a−x)−(b−y), and √((2(a−b)+1)/(2(a−x−b+y)+1)) otherwise.</p>
+<p><i>Proof.</i></p>
+<ul>
+<li><b>Leading factors.</b> The leading factors 1/(2A), 1/(2b′−1) and 2/(C+2) are path-independent, as in Lemma P.</li>
+<li><b>Counting paths.</b> Valid paths are the interleavings whose row-0/row-1 walk keeps A ≥ b′. By reflection their number is binom(x+y,x) − binom(x+y, x+g<sub>0</sub>+1), where g<sub>0</sub> = (a−x)−(b−y). Pairing factors shows this is at least binom(x+y,x)/(max(x,y)+1). The column steps interleave freely.</li>
+<li><b>Gap corrections.</b> A row-0 step from gap d contributes M/(M−1) and a row-1 step contributes M/(M+1), where M is the upper end of the edge crossed. An edge crossed up and back gives M²/(M²−1) > 1. A net downward crossing gives M/(M+1) ≥ √((M−1)/(M+1)), and these telescope.</li>
+<li><b>Q and P corrections.</b> They are bounded below by ratios of f(Q) = Q(Q−1) and g(P) = P(P+1) at the two ends, which also telescope. ∎</li>
+</ul>
+<p>The bound holds against the exact chain DP in 333 cases, in exact rationals; the ratio of bound to exact value lies in 0.014–0.89 ([6]).</p>
+<p><b>Closed form and rate.</b> T(a,b,1<sup>c</sup>) = 2<sup>m</sup>m!(2a−2b+1) / [D<sub>a</sub>2<sup>b−1</sup>(b−1)!c!(2a+c+1)(2a+c)(2b+c)(2b+c−1)] (exact, [2]). Write α, b̄, γ = a/m, b/m, c/m, β = B/m and ξ, υ, ζ = x/m, y/m, z/m. Then the lifted charge is e<sup>mΦ + O(log m)</sup> with
+<div class="eq">Φ = (γ − β + ξ + υ − ζ) ln 2 + (1−β) H<sub>3</sub>((α−ξ, b̄−υ, γ−ζ)/(1−β)) − β H<sub>3</sub>((ξ, υ, ζ)/β),  ξ − υ ≤ α − b̄.</div>
+At b̄ = υ = 0 this is exactly the hook rate φ of the hook note. The exact finite value approaches Φ: +0.0281 and +0.0322 at m = 400 and 1600, against Φ = +0.0335, at one sample shape ([7a]). As in the hook note, ∂Φ/∂β = −2ln 2 + ln((γ−ζ)/(1−β)) + ln(ζ/β) &lt; 0, and Φ is concave in the shape for fixed (ξ, υ, ζ). That is the structure a certified two-dimensional grid would need.</p>
+
+<h2>6. Which shapes survive: a map (floating point)</h2>
+<p>For each middle shape, take the best of the reduction rate, the dual rate and min Φ over the path parameters (80×80 shape grid, nats per unit of m; [7]):</p>
+<table>
+<tr><th>δ</th><th>worst rate among shapes the reductions miss</th><th>at (a, b, c)/m</th><th>edge b/m → 0 (hook limit)</th></tr>
+<tr><td>0.01</td><td>−0.0351</td><td>(0.373, 0.002, 0.625)</td><td>−0.0221</td></tr>
+<tr><td>0.02</td><td>−0.0291</td><td>(0.373, 0.002, 0.625)</td><td>−0.0160</td></tr>
+<tr><td>0.04338</td><td>−0.0152</td><td>(0.373, 0.002, 0.625)</td><td>−0.0007</td></tr>
+<tr><td>0.06</td><td>−0.0056</td><td>(0.373, 0.002, 0.625)</td><td>+0.0098</td></tr>
+<tr><td>0.1</td><td>+0.0167</td><td>(0.373, 0.002, 0.625)</td><td>+0.0319</td></tr>
+<tr><td>0.2</td><td>+0.0784</td><td>(0.272, 0.265, 0.463)</td><td>+0.0867</td></tr>
+</table>
+<p>Reading of the map:</p>
+<ul>
+<li><b>Near-band shapes</b> (c small) go to the reduction with large margin. Lifted kernels fail on them for every δ > 0.</li>
+<li><b>The window c ≈ B, a+b ≈ (1+δ)B</b> is where both reductions run out of pins. Lifted kernels handle it easily at small δ: at B = 40, m = 82 the exact DP gives −0.18 bits per unit of m on (21, 21, 1<sup>40</sup>).</li>
+<li><b>Near-column middle shapes</b> go to the dual.</li>
+<li><b>The binding edge</b> is b = o(m) next to the interior hook (0.37m, 1<sup>0.63m</sup>), and it reproduces the hook threshold. So, numerically, middle shapes add no new constraint beyond hooks, and the full two-image threshold of these methods is the hook one, η ∈ [0.02169, 0.0221].</li>
+</ul>
+<p>The grid misses b/m &lt; 1/160, which is why the column for δ = 0.06 shows a negative worst rate while the edge column is positive. A certificate must treat the edge b = O(1) with exact constants, as Lemma T did for hooks.</p>
+
+<h2>7. Finite sizes</h2>
+<p>These are log<sub>2</sub> of summed bounds in units of h<sub>0</sub>, in floating point ([5]). Each reduction term is R·U<sub>κ</sub>(m−c, B−c), with the exact single-atom band bound |ω<sub>κ</sub>((m′))|/max<sub>j</sub>Q<sub>fam</sub> of the band note. After the slash is the exact lifted DP, summed only over the most balanced shapes (a−b ≤ 24), so the true lifted sum is larger.</p>
+<table>
+<tr><th>(B, m)</th><th>c = 1</th><th>c = 2</th><th>c = 4</th><th>c = 8</th><th>Σ c ≤ B/4</th><th>Σ c ≤ B/2</th><th>Σ c ≤ (1−2δ)B</th></tr>
+<tr><td>(100, 205)</td><td>−31.7 / −11.2</td><td>−32.3 / −16.3</td><td>−34.0</td><td>−29.0</td><td>−19.3</td><td>−15.0</td><td>+4.0</td></tr>
+<tr><td>(100, 210)</td><td>−27.0 / −5.9</td><td>−27.8 / −10.7</td><td>−29.9</td><td>−25.2</td><td>−15.7</td><td>−11.3</td><td>−0.4</td></tr>
+<tr><td>(100, 220)</td><td>−19.3 / +4.5</td><td>−20.3 / −0.4</td><td>−22.7</td><td>−18.2</td><td>−8.8</td><td>−3.8</td><td>−0.5</td></tr>
+<tr><td>(200, 410) <span class="note">--big</span></td><td>−71.2 / −8.3</td><td>−72.0 / −14.1</td><td>−64.4</td><td>−69.3</td><td>−53.7</td><td>−45.7</td><td>−8.2</td></tr>
+<tr><td>(200, 420) <span class="note">--big</span></td><td>−63.5 / +2.1</td><td>−64.4 / −3.7</td><td>−57.0</td><td>−62.3</td><td>−47.0</td><td>−38.2</td><td>−13.9</td></tr>
+</table>
+<p>At B = 100, the near-band middle shapes with c ≤ B/2 cost 2<sup>−15</sup> to 2<sup>−4</sup> in total. Lifted kernels already charge them 2<sup>−11</sup> to 2<sup>+4.5</sup> at c = 1 alone. The large-c end of the reduction is not useful at B = 100, because the polynomial factors dominate there. At B = 200, though, the whole range c ≤ (1−2δ)B is already below 2<sup>−8</sup>.</p>
+
+<h2>8. Status</h2>
+<p><b>Proved (exact pins):</b> Observation 0; Lemma G; Theorem M; Corollary NB, with the rate certified by interval arithmetic for δ ∈ [0.001, ½] and c ≤ (1−2δ)B; the dual reduction; Lemma P3 and the closed form of T.</p>
+<p><b>Floating point:</b> the dual's rate, the rate Φ and its convergence, the union map of §6, and the finite table.</p>
+<p><b>Open:</b></p>
+<ul>
+<li>A certified two-dimensional Φ-grid, with explicit constants, for the middle shapes with c > (1−2δ)B, including the edge b = O(1) next to the hooks. Together with Corollary 3 of the hook note, this is the last missing piece of a fixed-δ two-image Hamiltonian theorem for δ ≤ 0.04338 under exact pins.</li>
+<li>The ε-robust band, which is inherited.</li>
+<li>Anything past the hook threshold.</li>
+</ul>
+<p class="note">Checker: <a href="HelfgottNearBandMiddle.py">HelfgottNearBandMiddle.py</a>. Run <code>python3 HelfgottNearBandMiddle.py</code> (about 25 s; needs numpy). Add <code>--big</code> for B = 200 rows in [5]. It imports MatchingAssociationBounds.py, HelfgottAsymptoticProjectorRange.py and HelfgottBalancedKreinEnergy.py, with their dependencies. Exact checks: [1], [2], [6]. Brute force in floating point: [3]. Interval certificate: [4]. Floating-point diagnostics: [5], [7].</p>
+</body>
+</html>

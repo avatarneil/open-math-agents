@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the middle-shape hook boundary</title>
+<style>
+body{max-width:76ch;margin:2.5rem auto;padding:0 1rem;font:1.06rem/1.55 system-ui,sans-serif}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{padding:.65rem 1rem;border-inline-start:.2rem solid #578477;background:Canvas;overflow-wrap:anywhere}
+table{border-collapse:collapse}td,th{padding:.25rem .65rem;border-bottom:1px solid #888;text-align:right}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Middle-shape hook boundary audit</h1>
+<p>For Helfgott MO 286057(b), the small-second-row strip has a uniform exponential bound at m/B ≤ 2.001. Two fixed path rules and one column atom suffice. The outward-enclosed grid also gives a strict sign at m/B ≤ 2.04338. Some rates in the source table round upward, including the binding .000029. A valid lifted rate there is .0000287.</p>
+</header>
+
+<section>
+<h2>Uniform bound at δ = .001</h2>
+<p>Let m and B be integers with m ≥ 1000 and 2B ≤ m ≤ 2001B/1000. Consider partitions λ = (a,b,1<sup>c</sup>) with a ≥ b ≥ 2, b ≤ ⌊m/200⌋ and c ≥ 1. With exact pins, at a ≥ m−B the energy vanishes because the diagram contains the row of length m−B, so its module lies in the pin span. For the other shapes a ≤ m−B−1. With exact pins through B, the total relative charge of the strip is bounded by</p>
+<p class="eq">23e<sup>9/4</sup>(B+1)²m⁴e<sup>−m/50</sup> + 7(m+1)<sup>10</sup>e<sup>−m/10</sup>.</p>
+<p>The bound holds for the sum of the per-shape envelopes, uniformly over the laws. The lifted envelope on a ≥ .04m also holds with the source's relative pin error ε through B, with the factor 1+ε. The column argument here uses exact pins. Per-shape Cauchy–Schwarz gives the same strip bound for absolute cross charges of two exact-pin laws. For a larger available pin budget B<sub>avail</sub> with m ≤ 2.001B<sub>avail</sub>, one may take B = ⌈1000m/2001⌉ for m ≥ 2001. This choice is admissible even for odd m, since m/2−1000m/2001 ≥ 1/2 at m ≥ 2001.</p>
+</section>
+
+<section>
+<h2>Exact same-arm comparison</h2>
+<p>Put n=m−B, A=a−x, y=b−2, z=B−x−y and C=c−z. Use a P3 path from (A,2,1<sup>C</sup>) and compare with the hook (a,1<sup>b+c</sup>) using the same x and B−x leg additions. The hook keeps C+2 leg cells. The hypotheses 2≤x≤a−2, C≥1 and 4y≤B−x imply a valid start and z≥0. The ratio compares the hook's leading path expression with the P3 lower bound, so the hook's own path correction does not enter.</p>
+<p>The P3 start factors are P<sub>s</sub>=2A+C=n+a−x−2 and Q<sub>s</sub>=C+4. For the Q and P telescopes, Q(Q−1) and P(P+1) give smaller ratios than the actual transition corrections on a row or column increment. For the gap, an up and down pair at upper endpoint d contributes d²/(d²−1)≥1. A net down step contributes at least √((d−1)/(d+1)), which telescopes. Reflection subtracts the binomial with lower index x+(A−2)+1 from binom(x+y,x). That index is at least max(x,y)+1 because the final gap is nonnegative. Its ratio to the full count is at most min(x,y)/(max(x,y)+1), giving the stated count with denominator max(x,y)+1. These arguments allow an endpoint tie, including A=2 when y=0.</p>
+<p>For the two T values, use T=2<sup>m</sup>m!|P(λ)|/H(2λ), where H(2λ) is the product of ordinary hook lengths in the doubled diagram. In the middle shape, |P(λ)|=2<sup>a−1</sup>(a−1)!D<sub>b−1</sub>(c+1)!. In H(2λ), the lower rows give c!(c+1)!, the first two columns of the top rows give the four mixed P,Q factors, and the remaining top-row hooks give (2a−1)!/(2a−2b+1). The remaining second-row hooks give (2b−2)!. In the comparison hook with k=b+c, the lower rows give k!(k+1)! and the top row gives (2a+k)(2a+k−1)(2a−2)!, while |P|=2<sup>a−1</sup>(a−1)!k!.</p>
+<p>Multiply T<sub>mid</sub>/T<sub>hook</sub> by the hook leading path weight divided by the P3 bound with the gap factor removed. The P3 endpoint P,Q factors cancel the four mixed factors in T<sub>mid</sub>. The leg products contribute 2<sup>y</sup>(c+1)!(C+3)!/[(b+c+1)!(C+1)!]. The second-row inverse product gives D<sub>b−1</sub>, where D<sub>r</sub>=(2r−1)!!. The interleavings contribute (max(x,y)+1)/binom(B−x,y). Cancelling the factorials gives</p>
+<p class="eq">Rat = (max(x,y)+1) · (2a−2b+1)/(2a−1) · (m+a−1)(m+a)/[P<sub>s</sub>(P<sub>s</sub>+1)] · (c+1)/2 · (C+2)/(C+4) · [binom(2b−2,b−1)/2<sup>b−1</sup>]/binom(B−x,y) · ∏<sub>A≤i&lt;a</sub>2i/(2i−1).</p>
+<p>At b=2, y=0 and the central binomial factor divided by the removal binomial equals 1. For y&gt;0, binom(B−x,y) ≥ ((B−x)/y)<sup>y</sup> ≥ 4<sup>y</sup>, so the factor is at most 2<sup>1−y</sup>. Also P<sub>s</sub>≥n≥m/2 and the product is at most √(a−1), by squaring and telescoping i/(i−1). The inverse gap correction is at most √(2a). Combining the factors gives Rat/κ<sub>gap</sub> ≤ 16√2(B+1)ma ≤ 23(B+1)m². The lifted projector formula then gives the relative charge bound (1+ε)·23(B+1)m²U(a,x), with a single division by h<sub>0</sub>.</p>
+<p>The imported hook formula is U=2mD<sub>n</sub>/[(m+a−1)(m+a) binom(B,x)D<sub>A−1</sub>2<sup>B−x</sup>(n−A+1)!]. At x=a−2, the central binomial upper bound and the binary type lower bound give U ≤ 2(B+1)e<sup>mψ</sup>. For the Stirling bound set l=n−A≥2. Replace D<sub>A−1</sub> by D<sub>A</sub>/(2A−1) and bound (l+1)! below by l!. The double-factorial Stirling ratio and the factorial lower bound give a prefactor at most 4e<sup>1/8</sup>/√(4π) &lt; e<sup>1/4</sup> after the binary type loss B+1 is taken out. The exponential part is e<sup>mφ</sup>. Both paths therefore incur at most (B+1)max(2,e<sup>1/4+L</sup>) before the ratio bound, where L controls the floor in the second path. Summing at most m² shapes gives the displayed lifted polynomial.</p>
+</section>
+
+<section>
+<h2>Two path rules for the entire lifted range</h2>
+<p>Write α=a/m, β=B/m, β<sub>0</sub>=1000/2001, and H for binary entropy in nats. The rate functions are</p>
+<p class="eq">ψ(t;β)=(1+t−2β)ln 2−βH(t/β)<br>
+φ(α,ξ;β)=(1−α−2(β−ξ))ln 2+(1−β)H((α−ξ)/(1−β))−βH(ξ/β).</p>
+<p>For .04≤α≤.37 take x=a−2. Then (a−2)/m lies in [.038,.37]. Convexity of ψ puts the maximum at one of the two endpoints. For α≥.37 take x=⌊3m/40⌋. At ξ=3/40, concavity of φ in α and its negative slope at .37 bound the entire right interval by φ(.37,3/40;β<sub>0</sub>). Both rates decrease in β on their domains. The checker bounds the left endpoint maximum by −.02938 and the right tangent intercept by −.02480; the slope is below −1.05.</p>
+<p>For either x, 2≤x≤a−2 and B−x≥4(b−2) follow from β≥β<sub>0</sub>, with x/m≤.37. The identity C=n−a+x+2≥x+3 handles the full c range. In the second branch the floor moves ξ by at most .001. Throughout that move p=(α−ξ)/(1−β) lies in [.58,.86] and q=ξ/β lies in [.148,.151], using α≤1−β. The derivative 2ln 2−H′(p)−H′(q) increases in each argument and has absolute value below 2 at the two bounding corners. Thus the floor costs at most e².</p>
+</section>
+
+<section>
+<h2>Column corner</h2>
+<p>If α&lt;.04 then u=a+b≤.045m&lt;B. Conditioning on the closed u-edge piece gives exact residual pins through B−u. The imported dual multiplier is R·|ω<sub>(a,b)</sub>((u))|/2<sup>1−c</sup>, where |ω<sub>(a,b)</sub>((u))|=(a−1)!D<sub>b−1</sub>/[2<sup>b</sup>(u−1)!]. Substitution gives</p>
+<p class="eq">R<sub>dual</sub> = m(c+1)(2a)(2b−1)(a−1)!D<sub>b−1</sub> / [(2a+c)(2b+c−1)2<sup>b+1</sup>u!] ≤ m(c+1)/[(2a+c)(2b+c−1)binom(u,a)] ≤ m/c ≤ 2.</p>
+<p>Here D<sub>b−1</sub>≤2<sup>b−1</sup>(b−1)!. For Theorem C take j=⌊(B−u)/6⌋. The atom (c−3j,j,j,j) lies in the tail at strength 2⌊(B−u)/2⌋. Its τ=j/c lies in [ (β<sub>0</sub>−.045−.005)/(6(1−.045)), 1/12 ], by the integer floor and monotonicity in u. The four-cell entropy H<sub>4</sub>(1−3τ,τ,τ,τ) increases there.</p>
+<p>The exact gamma-product formula from Lemma S gives the needed lower prefactor. Jensen applied to a Gamma(x+1,1) variable gives Γ(x+3/2)/Γ(x+1)≤√(x+1). Applying the recurrence once gives Γ(x+5/2)/Γ(x+1)≤(3/2)(x+1)<sup>3/2</sup>. The four ratios and the Vandermonde lower bound 12 then give E≥π/[4(c+1)³]≥3π/[16(c+1)⁴]. This verifies the printed constant directly. The four-cell type lower bound contributes another factor (c+1)<sup>−4</sup>. Thus U<sub>C</sub> ≤ [32/(3π)](c+1)⁸exp(c(ln 2−H<sub>4</sub>)). With c≥.955m the exponent is below −.10633m. Multiplying by 2 and summing at most m² shapes yields the stated bound with constant 7.</p>
+</section>
+
+<section>
+<h2>Grid verification and corrected rates</h2>
+<p>Each real cell has exact rational endpoints. At fixed β<sub>0</sub>, convexity bounds branch A at the ends of the expanded interval [α<sub>lo</sub>−.002,α<sub>hi</sub>]. The stricter test α<sub>hi</sub>+4b<sub>max</sub>+.001≤β<sub>0</sub> guarantees admissibility. Branch B clamps its proposal to [.003,min(α<sub>lo</sub>,β<sub>0</sub>−4b<sub>max</sub>)−.003] and uses a tangent upper bound at α<sub>lo</sub>. This guarantees 3≤x≤a−3 and 4y≤B−x for every integer realization. The actual p is bounded above by both 1−(ξ−.001)/(1−β<sub>0</sub>) and 2(α<sub>hi</sub>−ξ+.001), since α≤1−β and β≤1/2. Its lower bound is (α<sub>lo</sub>−ξ)/(1−β<sub>0</sub>). The complementary q bounds are 2(ξ−.001) and ξ/β<sub>0</sub>. The checker verifies strictly interior bounds in every selected branch B cell.</p>
+<p>The independent grid verifier rounds each rational log argument outward before taking correctly rounded Decimal logs, then takes the adjacent representable value outward on each side. All subsequent arithmetic is rational. This supplies explicit enclosures for the real cells and the rounding constants. The source's heuristic selects ξ only. Increasing β improves the rates, so each row covers the whole interval β<sub>0</sub>≤β≤1/2. For the fixed δ=.001 cut, the logarithms instead use 24 rational terms of the atanh series after reducing the argument to [1,2], with a geometric bound on the tail.</p>
+<table>
+<caption>Certified rates for b/m ≤ .005 in nats per edge</caption>
+<thead><tr><th scope="col">δ upper bound</th><th scope="col">Lifted γ</th><th scope="col">Dual γ</th></tr></thead>
+<tbody>
+<tr><td>.001</td><td>.02656</td><td>.1063</td></tr>
+<tr><td>.01</td><td>.02082</td><td>.10378</td></tr>
+<tr><td>.02</td><td>.01446</td><td>.10096</td></tr>
+<tr><td>.04</td><td>.00206</td><td>.09539</td></tr>
+<tr><td>.04338</td><td>.0000287</td><td>.09446</td></tr>
+</tbody>
+</table>
+<p>For these rows one can use 23e<sup>2.09</sup>(B+1)²m⁴ as the common lifted prefactor, with 1+ε when appropriate, and 7(m+1)<sup>10</sup> as the dual prefactor. The source table's crossing sizes used a floating-point search with unrounded rates and are diagnostics. At b/m≤.02 the dual cutoff changes to u/m≤.06. The same lifted rates at the two endpoint budgets .001 and .04338 hold there, with dual rates .09558 and .08358. The separate 400-cell experiment at δ=.001 and b/m≤.0618 certifies rates .0000268 and .06510 with L≤3.76.</p>
+</section>
+
+<footer>
+<p>Run <code>python3 HelfgottMiddleHookBoundaryAudit.py</code> for the rational cut. Add <code>--grid</code> for the outward-enclosed grids, using the source's NumPy path proposals. The original checker's finite exact-rational comparisons and small Kerov dynamic programs also pass. <a href="HelfgottMiddleHookBoundaryAudit.py">Audit checker</a> · <a href="HelfgottMiddleHookBoundary.html">Source boundary proof</a> · <a href="HelfgottNearBandMiddle.html">P3 and dual reduction</a> · <a href="HelfgottInteriorHookRange.html">Hook formulas</a> · <a href="HelfgottJointColumnEnergy.html">Theorem C</a> · <a href="HelfgottBalancedKreinEnergy.html">Lemma S</a></p>
+</footer>
+</main>
+</body>
+</html>

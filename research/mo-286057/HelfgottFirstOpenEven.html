@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First open even orders for two matching images</title>
+<style>
+body{max-width:75ch;margin:2.5rem auto;padding:0 1rem;font:1.06rem/1.57 Georgia,serif;color:#232927;background:#fbfcfa}
+h1,h2{line-height:1.2}h2{margin-top:1.6em}a{color:#145e58}
+.eq,aside{background:#edf4f1;padding:.6rem .85rem;overflow-wrap:anywhere}
+aside{border-left:3px solid #39786d}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem}td,th{padding:.2rem .6rem;border-bottom:1px solid #c9d6d1;text-align:right}
+@media(prefers-color-scheme:dark){body{background:#181e1c;color:#e5ede9}.eq,aside{background:#23312d}a{color:#8ed5cb}td,th{border-color:#3b4b46}}
+</style>
+</head>
+<body><main>
+<h1>First open even orders for two matching images</h1>
+<aside>The relative tuple marginals of two independent 100-tuple laws with errors 1/16 cannot force a component larger than 0.9<i>N</i> at <i>N</i> = 212, 214, 216 or 218. At each order there is an exact rational, giant-free cycle-profile law with every uniform short binomial moment, checked over Q. The archived sieve covers every even <i>N</i> ≤ 204, and archived witnesses cover <i>N</i> ≥ 220. The gap for this method is therefore 206–210. Floating-point linear programs suggest that 210 also fails, that 208 probably fails, and that 206 is still undecided. The question for independent laws remains open at 206.</aside>
+
+<h2>1. Setting</h2>
+<p>Let <i>N</i> = 2<i>m</i>, with a fixed red matching and a random blue matching from the relative law of the two images. A giant means a cycle with at least <i>g</i>(<i>m</i>) red pairs, where 2<i>g</i> &gt; 1.8<i>m</i>. At <i>m</i> = 103 this is <i>g</i> = 93. Write <i>C</i><sub><i>j</i></sub> for the number of cycles with <i>j</i> red pairs, and <i>b</i>(<i>L</i>) = ∏(2<i>j</i>)<sup>−<i>c<sub>j</sub></i></sup>/<i>c<sub>j</sub></i>! for a multiset of parts. The uniform profile law is <i>K<sub>m</sub></i> <i>b</i>(profile), with <i>K<sub>m</sub></i> = 4<sup><i>m</i></sup>/binom(2<i>m</i>,<i>m</i>). The uniform binomial moment of a test multiset <i>T</i> of weight at most 50 is <i>R</i><sub>|<i>T</i>|</sub><i>b</i>(<i>T</i>). By <a href="MatchingSharpLaw.lean">MatchingSharpLaw.lean</a>, any profile law with exactly these moments lifts to an exact relative 100-tuple permutation law.</p>
+<p>No test sees a part larger than 50. A giant-free law must therefore send the uniform giant mass to profiles whose visible small part changes. At <i>m</i> = 103 the forced window is a small-part weight <i>s</i> in [2,10]. The cases <i>s</i> = 0 and 1 hide as two untestable parts, 51+52 or 51+51.</p>
+
+<h2>2. Two witness families</h2>
+<p><b>Tiny-uniform family.</b> Fix <i>t</i> &lt; 50. A profile is split into tiny parts <i>A</i> (≤ <i>t</i>, weight <i>s</i>), medium parts <i>M</i> (in (<i>t</i>,50]), and a rest <i>r</i>. The rest is either empty, a single part in (50, <i>g</i>), or two parts above 50. Take μ = <i>b</i>(<i>A</i>) φ(<i>s</i>,<i>M</i>,<i>r</i>). Let <i>a<sub>s</sub></i> be the coefficients of exp(Σ<sub><i>j</i>≤<i>t</i></sub> <i>z<sup>j</sup></i>/2<i>j</i>). The factorial-moment identity for <i>b</i> reduces every test to one linear equation per pair (<i>w</i>, <i>T</i><sub>med</sub>), where <i>w</i> = |<i>T</i><sub>tiny</sub>|:</p>
+<p class="eq">Σ φ(<i>s</i>,<i>M</i>,<i>r</i>) <i>a</i><sub><i>s</i>−<i>w</i></sub> ∏ binom(<i>c<sub>j</sub></i>(<i>M</i>), <i>t<sub>j</sub></i>) = <i>R</i><sub><i>w</i>+|<i>T</i><sub>med</sub>|</sub> <i>b</i>(<i>T</i><sub>med</sub>).</p>
+<p>The uniform law lies in the family. A giant-free solution with φ ≥ 0 exists at <i>m</i> = 106 for <i>t</i> = 30 (261 support cells) and at <i>m</i> = 107 for <i>t</i> = 40 (106 cells). Both are solved and checked over Q.</p>
+<p><b>Bidirectional surgery.</b> This extends the archived move set. For small profiles <i>A</i> of weight <i>s</i> below a cutoff <i>f</i>, signed mass <i>x</i>·<i>b</i>(<i>A</i>) moves between (<i>A</i>,<i>r</i>) and (<i>A</i>,<i>j</i>,<i>r</i>−<i>j</i>), where <i>f</i> ≤ <i>j</i> ≤ 50. A two-part cell may also donate up to its own uniform mass. A non-forced single part may donate or receive mass. Only tests containing one medium part change, in proportion to Σ <i>x</i>·mult·binom(2(<i>s</i>−<i>w</i>),<i>s</i>−<i>w</i>)/4<sup><i>s</i>−<i>w</i></sup>. These sums vanish exactly at <i>m</i> = 108 (<i>f</i> = 27, 558 transfers) and <i>m</i> = 109 (<i>f</i> = 26, 578 transfers). The archived one-directional moves needed <i>m</i> ≥ 110.</p>
+
+<h2>3. Floating-point scan of the open window</h2>
+<p>This is the minimum giant mass in the tiny-uniform family, with exact moments (δ = 0) unless stated. These values are upper bounds for the best possible law, not lower bounds on the giant probability.</p>
+<table>
+<tr><th><i>N</i></th><th><i>t</i> = 25</th><th>20</th><th>17</th><th>15</th><th>13</th></tr>
+<tr><td>206</td><td>0.0764</td><td>0.0670</td><td>0.0571</td><td>0.0479</td><td>0.0393</td></tr>
+<tr><td>206, δ = 1/256</td><td>0.0696</td><td>0.0597</td><td>0.0495</td><td>0.0403</td><td>0.0315</td></tr>
+<tr><td>208</td><td>0.0441</td><td>0.0353</td><td>0.0271</td><td>0.0199</td><td>0.0131</td></tr>
+<tr><td>210</td><td>0.0182</td><td>0.0107</td><td>0.0044</td><td>0</td><td></td></tr>
+<tr><td>212</td><td>0</td><td>0</td><td></td><td></td><td></td></tr>
+</table>
+<p>Each row decreases roughly linearly in <i>t</i>, by about 0.004 per unit at 206 and 208. At <i>N</i> = 210 the value at <i>t</i> = 16 is 0.0017, and the zero at <i>t</i> = 15 is a floating-point vertex. Its basis has about 1400 rows and was not solved over Q. At 206 the residual giant mass stays spread over <i>s</i> = 2,…,8, at about 30–40% of the uniform mass of each slice. A linear extrapolation reaches zero near <i>t</i> ≈ 4 for 206 and <i>t</i> ≈ 10 for 208. Below <i>t</i> ≈ 8 the family has more than 3·10<sup>5</sup> cells.</p>
+
+<h2>4. Tolerance is not a free relaxation for witnesses</h2>
+<p>The archived lower bounds and the δ = 1/256 rows above use only inclusion tests <i>P</i>(<i>B</i> ⊇ <i>Q</i>). A relative tuple cylinder σ(<i>x</i>) = <i>y</i> is instead the induced event <i>B</i> ∩ binom(<i>y</i>,2) = <i>P</i>, and it carries the same relative bound 1/256. For exact moments every induced test is determined, by MatchingHomPolynomial. For approximate moments it is a signed inclusion–exclusion sum, and its error is not controlled by the moment errors. A certified relative witness at 206 or 208 must therefore be exact, or must be checked against induced tests directly.</p>
+<p>For lower bounds, these induced constraints are valid and stronger than inclusion. Each one pays δ once on a positive cylinder probability, instead of once per Bonferroni term. A dual built from induced cylinders, such as an exploration from one root to depth 50 pairs or from two roots to depth 25, is the remaining route to a positive giant bound at 206 from the relative law alone.</p>
+
+<h2>5. What remains</h2>
+<p>For the relative-marginal method, the first open even order is 206, followed by 208 and 210. A decision at 206 needs one of two things. One is an exact giant-free profile law in a family richer than <i>t</i> ≈ 13 (column generation over the free small part). The other is a dual certificate verified on every giant-free profile. For two independent laws, rather than their relative law, 206 remains open. The local factorization argument in <a href="HelfgottTwoImageGiant.py">HelfgottTwoImageGiant.py</a> only realizes directions near uniform. None of the witnesses above is known to factor through two individual laws with error 1/16.</p>
+<p>Checker: <a href="HelfgottFirstOpenEven.py">HelfgottFirstOpenEven.py</a> (exact witnesses in about 10 s; <code>--scan</code> for the floating-point table). Background: <a href="https://mathoverflow.net/questions/286057/">Helfgott’s question</a> · <a href="HelfgottTwoImageGiant.py">two-image bound through 204</a> · <a href="HelfgottSphericalProductCone.html">localized spherical constraints</a>.</p>
+</main></body></html>

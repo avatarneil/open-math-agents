@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Subspace Products</title>
+<style>
+:root{--bg:#fbfbf8;--fg:#1d1f21;--muted:#5b6066;--rule:#d9d9d2;--box:#f1f1ea;--accent:#2f5d8a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181a;--fg:#e6e6e1;--muted:#a3a7ad;--rule:#33363a;--box:#202226;--accent:#8fb6dc}}
+:root[data-theme="dark"]{--bg:#17181a;--fg:#e6e6e1;--muted:#a3a7ad;--rule:#33363a;--box:#202226;--accent:#8fb6dc}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 Georgia,serif;margin:0;padding:0 16px}
+main{max-width:46rem;margin:2rem auto 4rem}
+h1{font-size:1.6rem;line-height:1.25}h2{font-size:1.2rem;margin-top:2.2rem;border-bottom:1px solid var(--rule)}
+.box{background:var(--box);border-left:3px solid var(--accent);padding:.7rem 1rem;margin:1rem 0}
+code{font-size:.9em}table{border-collapse:collapse;font-size:.92rem;width:100%;overflow-x:auto;display:block}
+td,th{border:1px solid var(--rule);padding:.25rem .5rem;text-align:center}.muted{color:var(--muted)}
+</style>
+</head>
+<body><main>
+<h1>Binary subspace products: what cross moments see of W<sub>x</sub>∩W<sub>y</sub></h1>
+<p class="muted">MO 286057(b), two images, bounded-width rectangles. Checker: <code>HelfgottBinarySubspaceProduct.py</code>
+(<code>python3 HelfgottBinarySubspaceProduct.py</code>, about 35 s. The <code>lp</code> and <code>farkas</code> modes need numpy and scipy from the user site, so don't use <code>-I</code>. All asserts pass.)
+The proofs are written mathematics and nothing is kernel-checked. The LP widths are floating-point HiGHS results. Every claimed infeasibility carries a Farkas certificate that is rounded and then verified in exact Fraction arithmetic.</p>
+
+<div class="box"><b>Verdict for the lead.</b> I found no inverse theorem and no bounded-width product counterexample.
+What I did get pins down which part of the subspace picture the hypotheses can see, and where independence has to enter.
+<ol>
+<li><b>Locality lemma (new in this form).</b> Every cross moment with at most t edges per side is a function of
+the counts c<sub>1</sub>,…,c<sub>t</sub> of overlay components of width ≤ t, together with m. In code language, the moments see only
+the part of W<sub>x</sub>∩W<sub>y</sub> spanned by minimal supports of weight ≤ 2t. All longer components are invisible to them, whatever their sizes.</li>
+<li><b>Re-cut coupling (Theorem 2, exact).</b> Take a uniform pair and cut every component of width &gt; t into components of widths
+in [t+1, 2t+1]. Then relabel uniformly. Every cross moment is preserved exactly, and every supported overlay has all widths ≤ 2t+1. So
+dim(W<sub>x</sub>∩W<sub>y</sub>) ≥ m/(2t+1) holds identically on the support. At strength 100 (t = 50) this gives width 101. It is the two-sided analogue of the
+SwitchConnectedSupports fixed-anchor example. It sharpens the bounded-component couplings of JohnsonProductSupports and RectangleCorruption to an explicit width.</li>
+<li><b>The coupling threshold is t+2 in all tested cases.</b> Conjugation-invariant couplings with exact cross moments and all widths ≤ W exist
+for W = t+2 (t = 2: m = 6…16; t = 3: m = 9, 10, 12). They do not exist for W = t+1, with exact Farkas certificates. So exclusion at width k+1
+(ResolvingClassImages Thm R, PositiveWidthAudit) is in reach of <i>linear</i> certificates, at least for t = 2, 3.
+<b>Product structure is first genuinely needed at width t+2.</b> This matches NextWidthRigidity. There, one anchor is feasible at width k+2 and only
+two-anchor product certificates kill it at N = 12, 14. My LP says couplings are feasible at width 4 for N = 12, 14 but not for N = 10.</li>
+<li><b>Closure-kernel / Cauchy–Schwarz certificates are vacuous (Prop. 4).</b> A bounded-width rectangle forces
+E∏<sub>C</sub>(1+λ<sup>|C|</sup>) ≥ (1+λ<sup>2W</sup>)<sup>m/W</sup>. Moving this onto μ⊗μ by Cauchy–Schwarz is beaten by the diagonal of any
+Carathéodory-sparse exact law. The same holds for every exterior-power or weight-enumerator test of the form Σ<sub>S</sub>w(S)μ(Cl S)ν(Cl S).</li>
+</ol>
+Taken together: no certificate that is linear in the joint law and uses ≤ t-edge cross moments can force width beyond 2t+1, and in small cases not beyond t+1.
+An unbounded-width theorem must use the rank-one structure μ⊗ν nonlinearly (several anchors at once, as in NextWidthRigidity),
+or quantitative pin masses (PinnedMassGap, RootWidthIteration). It cannot come from any statistic of the short part of W<sub>x</sub>∩W<sub>y</sub>.</div>
+
+<h2>Setting and the code dictionary</h2>
+<p>There are N = 2m labels. A matching x defines W<sub>x</sub> ⊂ F<sub>2</sub><sup>N</sup>, the unions of x-edges. It is self-dual: v·(e<sub>a</sub>+e<sub>b</sub>) = 0 for every
+edge ab forces v to be constant on edges. W<sub>x</sub>∩W<sub>y</sub> consists of the unions of overlay components, so its dimension is c(x,y). Its
+minimal supports are exactly the components, and (W<sub>x</sub>∩W<sub>y</sub>)<sup>⊥</sup> = W<sub>x</sub>+W<sub>y</sub>. The width of a component is its number of x-edges,
+with a shared edge having width 1. Let c<sub>i</sub>(x,y) count components of width i, and put S = Σ<sub>i≤t</sub> i c<sub>i</sub>.
+A cross moment is P(X ⊆ x, Y ⊆ y) for partial matchings with |X|,|Y| ≤ t. Under the product of uniform laws it is
+u<sub>|X|</sub>u<sub>|Y|</sub>, with u<sub>j</sub> = 1/((N−1)(N−3)⋯(N−2j+1)).</p>
+<p>For a law π on pairs that is invariant under simultaneous relabeling, P<sub>π</sub>(X⊆x, Y⊆y) depends only on the isomorphism type P of the
+two-colored graph X∪Y. It equals E<sub>π</sub>N<sub>P</sub>(x,y) divided by the number of placements of P, where N<sub>P</sub> counts sub-configurations of type P.
+Such a π is determined by its law κ on cycle types (partitions of m). Exact cross moments ⇔ E<sub>κ</sub>N<sub>P</sub> = E<sub>U⊗U</sub>N<sub>P</sub> for every P.</p>
+
+<h2>1. Locality lemma</h2>
+<p><b>Lemma 1.</b> If P has at most t edges of each color, then N<sub>P</sub>(x,y) depends only on m and (c<sub>1</sub>,…,c<sub>t</sub>)(x,y).</p>
+<p><i>Proof.</i> The components of X∪Y are alternating cycles and alternating paths. A cycle component of P has width ≤ t. It maps onto a
+whole overlay component of the same width, so its placements are counted by the c<sub>i</sub>, i ≤ t. Split the path components into those
+placed in short components (width ≤ t), which is again a function of the c<sub>i</sub>, and those placed in long components. All path components
+together have at most 2t edges. Count the long placements by inclusion–exclusion over the graph of required conflicts, where two paths conflict if they share a vertex.
+A connected cluster of required conflicts spans an interval with at most Σ(edges)+1 ≤ 2t+1 vertices. Every long component is a cycle with
+≥ 2t+2 vertices, so a cluster never wraps and the integer offsets inside the cluster are well defined. The number of placements of a cluster is therefore
+(number of offset solutions) × L, where L = 2(m − S) is the number of vertices in long components. Here an alternating cycle fixes the direction once the
+start vertex and the colour of the first edge are given. Each inclusion–exclusion term is a function of L, hence of m and the c<sub>i</sub>. □</p>
+<p>Checked over every cycle type for (m,t) = (8,1), (10,1), (8,2), (10,2), (12,2), (9,3), (10,3) (mode <code>lemma</code>).
+In code terms, the moments see the weight-≤2t part of the minimal-support decomposition of W<sub>x</sub>∩W<sub>y</sub>, together with how much weight lies outside it.
+All low-weight primal and dual support weights, exterior-power counts C(c,j) restricted to short components, and the Johnson layers of
+JohnsonProductSupports are of this kind.</p>
+
+<h2>2. The re-cut coupling</h2>
+<p><b>Theorem 2.</b> For all t ≥ 1 and m, there is a law π on pairs of perfect matchings with these properties. (i) π is invariant under simultaneous relabeling, and each marginal is
+exactly uniform. (ii) P<sub>π</sub>(X⊆x, Y⊆y) = u<sub>|X|</sub>u<sub>|Y|</sub> exactly whenever |X|,|Y| ≤ t. (iii) Every supported pair has all components of width ≤ 2t+1, so dim(W<sub>x</sub>∩W<sub>y</sub>) ≥ m/(2t+1).</p>
+<p><i>Proof.</i> Draw (x,y) uniform. Keep the components of width ≤ t. The remaining width r = m − S is 0 or ≥ t+1. Write r as a sum of parts in [t+1, 2t+1]:
+take parts t+1 while r ≥ 2t+2, and the last part lies in [t+1, 2t+1]. Re-cut the long components accordingly on the same vertex set, then relabel uniformly.
+The short counts are unchanged and all new long widths are ≥ t+1. So by Lemma 1 every N<sub>P</sub> is unchanged pointwise, and hence in expectation. □
+Exact Fraction equality of all bi-moment classes is checked in mode <code>reroute</code>.</p>
+<p>The construction is a coupling, not a product, and it does not contradict Theorem R. At t = 50 it shows that no argument linear in the joint law, using
+cross pins of ≤ 50 edges per side, can force any width beyond 101, let alone a giant.</p>
+
+<h2>3. The exact coupling threshold</h2>
+<p><b>Lower bound W ≥ t+1 (any coupling, relative error ε).</b> c<sub>i</sub> for i ≤ t is a sum of cross pins with i edges per side, so
+E Σ<sub>i≤t</sub> i c<sub>i</sub> ≤ (1+ε)<sup>2</sup>(t/2)(1+O(1/m)) &lt; m. One-sided, against a fixed y with a single law, the same bound holds with factor (1+ε).</p>
+<p><b>Computed threshold.</b> W* is the least W such that some invariant coupling with all widths ≤ W has exact cross moments through t edges per side.</p>
+<table><tr><th>t</th><th>m</th><th>W*</th><th>width t+1</th></tr>
+<tr><td>1</td><td>8, 10</td><td>2 = t+1</td><td>feasible (parity: c<sub>1</sub> ∈ {0,2,…})</td></tr>
+<tr><td>2</td><td>5</td><td>5</td><td>infeasible</td></tr>
+<tr><td>2</td><td>6–16</td><td>4 = t+2</td><td>infeasible; exact certificates at m = 8, 10, 12, 14, 16</td></tr>
+<tr><td>3</td><td>9, 10, 12</td><td>5 = t+2</td><td>infeasible; exact certificates at m = 9, 12 (m = 10 float only)</td></tr>
+<tr><td>3</td><td>11</td><td>6</td><td>infeasible (small-m representability)</td></tr></table>
+<p><b>Proposition 3 (sketch, W* ≤ t+2 for m ≥ m<sub>0</sub>(t)).</b> Re-cut with parts in {t+1, t+2}. Every r ≥ t²+t is representable.
+The non-representable remainders r ∈ [1, t²+t−1] require S ≥ m − t² − t, which has probability m<sup>−Ω(m/t)</sup> under the uniform law.
+Condition on representable short parts and repair the moment vector by the interior/rational-separation argument of RectangleCorruption.
+The moment hull of the conditioned short-part law contains a ball of radius bounded below independently of m, because the Poisson limit charges every small grid point.</p>
+<p><b>Conjecture.</b> W* = t+2 for every t ≥ 2 and m ≥ m<sub>0</sub>(t). The obstruction at t+1 is arithmetic. When all long components have width exactly t+1,
+S ≡ m (mod t+1), and the matched low moments of (c<sub>1</sub>,…,c<sub>t</sub>) are incompatible with that congruence. The certificates found have 25–89 pattern types,
+and I did not reduce them to a closed form.</p>
+
+<h2>4. Cauchy–Schwarz on closure profiles is vacuous</h2>
+<p>For λ ∈ (0,1) let K<sub>λ</sub>(x,y) = Σ<sub>S∈W<sub>x</sub>∩W<sub>y</sub></sub>λ<sup>|S|</sup> = ∏<sub>C</sub>(1+λ<sup>|C|</sup>) = Σ<sub>S</sub>λ<sup>|S|</sup>1[x,y∈Cl S]. It is positive semidefinite.
+A width-≤W rectangle gives E<sub>μ⊗ν</sub>K<sub>λ</sub> ≥ (1+λ<sup>2W</sup>)<sup>m/W</sup>, while the uniform value is O(1).
+Cauchy–Schwarz makes one law satisfy E<sub>μ⊗μ</sub>K<sub>λ</sub> ≥ (1+λ<sup>2W</sup>)<sup>m/W</sup>. But an exact law with at most C(2m,100) atoms
+(Carathéodory) already has diagonal contribution ≥ (1+λ<sup>2</sup>)<sup>m</sup>/C(2m,100), which is exponentially larger. Exact numbers are in mode <code>csdiag</code>.
+So no weighted support-weight or exterior-power kernel, closed under the bound E<sub>μ⊗ν</sub> ≤ √(E<sub>μ⊗μ</sub>E<sub>ν⊗ν</sub>), separates sparse exact laws.
+This is the same diagonal phenomenon that makes RetainedCutResampling's cut count ≥ 1 automatic.</p>
+
+<h2>Comparison with the named notes</h2>
+<ul>
+<li><b>IntersectingCutCodes / TwoSupportEntropy / ProductEntropyGap.</b> These are global (Fourier, density, entropy) tests. They are untouched here and remain the only routes that see long components. They need either density or entropy, and polynomial supports defeat both.</li>
+<li><b>RetainedCutResampling.</b> Its range sum Σμ(Cl S)ν(Cl S) ≥ 1 is the λ = 1 top layer of K<sub>λ</sub>. Prop. 4 is the weighted version of its diagonal defeat.</li>
+<li><b>SupportDistanceDichotomy.</b> Ball mass relative to the atom is a genuinely non-linear functional of μ. It is outside the scope of Theorem 2 and remains a live mechanism.</li>
+<li><b>JohnsonProductSupports, RectangleCorruption.</b> These already give bounded-component exact couplings. Theorem 2 gives the explicit width 2t+1 for two images, and §3 the apparent sharp value t+2.</li>
+<li><b>ResolvingClassImages, PositiveWidthAudit, NextWidthRigidity, PinnedMassGap, RootWidthIteration.</b> §3 places their width milestones. Width k+1 is coupling-infeasible (linear). From k+2 onward, couplings exist, so progress must use several anchors or pin-mass quantities, as those notes do.</li>
+</ul>
+
+<h2>Not done</h2>
+<p>There is no closed-form certificate for W* ≥ t+2 at general t, and no rigorous m<sub>0</sub>(t) in Proposition 3. I made no attempt at multi-copy (r,s) exact
+couplings with bounded width beyond what JohnsonProductSupports states. An upper-cap-only version via finite quotients of the Coxeter group on
+K<sub>r,s</sub> with labels w &gt; (r+s)t is immediate from small cancellation. Two-sided relative-error versions with three or more colours need gadgets for
+β ≥ 2 short structures, and I did not construct them.</p>
+</main></body></html>

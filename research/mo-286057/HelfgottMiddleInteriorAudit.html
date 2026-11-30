@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helfgott middle-interior certificate audit</title>
+<style>
+body{max-width:57rem;margin:2.5rem auto;padding:0 1.1rem;color:#172331;background:#fff;font:1.06rem/1.58 Georgia,serif}
+h1,h2{line-height:1.2}h2{margin-top:2rem}a{color:#174b71}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #c4cdd6;text-align:left;padding:.45rem}
+.eq{padding:.55rem .8rem;background:#f0f4f7;overflow-wrap:anywhere}
+code{font-size:.9em;overflow-wrap:anywhere}
+@media print{body{margin:0;max-width:none}h2{break-after:avoid}}
+</style>
+</head>
+<body><main>
+<h1>Helfgott middle-interior certificate audit</h1>
+<p><strong>The finite lifted estimate passes at both ratios.</strong> With the complementary boundary estimate and the Hamiltonian assembly, it gives a uniform asymptotic for two independent exact-pin matching laws at m ≤ 2.04338B. An independent outward-rounded grid also verifies the long-column estimate with the first-row clip removed, which supplies the missing coverage for relative-error pins in that estimate.</p>
+
+<h2>Finite lifted bound</h2>
+<p>Let A=a−x, K=b−y, C=c−z and n=m−s, with x+y+z=s. Use D<sub>j</sub>=(2j−1)!! and h<sub>0</sub>=2<sup>m−1</sup>(m−1)!/D<sub>m</sub>. In the lifted theorem substitute the doubled-diagram hook-length expression for T and divide by the P3 lower path probability. The endpoint factors of P3 cancel the four mixed factors in T. The result is Pref<sub>0</sub>E/κ<sub>gap</sub> as printed in the certificate. An independent checker obtains T from individual hooks and contents, and computes the exact upward probability by interlacing-corner recursion. Across 8,992 admissible shape/start pairs with 5≤m≤18 and 1≤s≤7 it verifies P3 by squaring both sides, checks the factorial identity, and checks the prefactor. This includes start and end ties and net downward gap walks.</p>
+<p>For all integer paths, P<sub>s</sub>=2A+C≥5 and Q<sub>s</sub>=2K+C≥5 imply that P<sub>s</sub>(P<sub>s</sub>+1)Q<sub>s</sub>(Q<sub>s</sub>−1)≥600. The remaining factors are bounded by 4m², m and b(c+1)≤m²/4, with A/a and (2K−1)/(2b−1) at most one. The last inequality uses b+c+1≤m. Hence Pref<sub>0</sub>≤m⁵/600 and the inverse gap is at most √(2m+1). In the finite check the largest prefactor divided by m⁵/600 was 0.02498959. The analytic bound applies uniformly.</p>
+<p>Robbins applied to (2j)!/(2<sup>j</sup>j!) gives a nonnegative correction to j ln(2j)−j for j≥1. The correction is at most ½ ln 2+1/24, with j=0 handled by the exact value 1. Two upper double-factorial bounds and four upper ordinary-factorial bounds cost ln 2+5/12+2 ln(2πm). All denominator corrections can be dropped in the upper bound. The factorial sizes on each side sum to m+a+b, so the linear terms cancel. The powers of two give (C−z)ln 2, and the remaining entropy terms give mΦ.</p>
+
+<h2>Integer paths and closed boundaries</h2>
+<p>Fix β=1/(2+δ) exactly and take s=⌈βm⌉≤B. For the fixed path G, x=⌊ξm⌋ and y=⌊υm⌋ increase Z relative to its real value by less than 3. The .001m margin in the retained column therefore keeps C≥1 at m≥5000. If υ=0, b−y=b≥2 and the ordering survives because only the first-row removal is floored. If υ&gt;0, the .001m margins in the retained second row and row ordering absorb the two floor errors. For F1, set y=b−2. The column loss from rounding is less than 4, and the margin keeps A≥2 and C≥1. For F2, removals a−2,b−2 give C=m−s−4≥1 and z≥4. All three paths have z≥0 since the real removal count in the column is nonnegative and rounding only increases it.</p>
+<p>Move the pin count up first, then each row removal down. The column removal increases throughout, the other retained coordinates stay nonnegative, and every entropy argument stays in [0,m]. The total displacement takes at most five pieces of length one or less. For ℓ(u)=u ln u, the change on each piece is at most ln m+1, including pieces touching zero. Each piece affects four ℓ-terms and at most 2 ln 2 in the linear term. Thus the uniform rounding cost is 20(ln m+1)+10 ln 2.</p>
+<p>The interior test is exactly 200b≥m, or b≥⌈m/200⌉. The boundary audit tests b≤⌊m/200⌋. When 200 divides m both include equality, and otherwise the cut lies between consecutive integers. The edge-strip proof evaluates b/m=0 by continuity and integer paths still require b≥2. The retained-column restriction in the grid is c/m≥(1−2δ)β, which includes every c&gt;(1−2δ)B. For one result over all smaller values of δ, use δ=.04338 throughout and split the near-band and long-column pieces at (1−2δ)s for this effective pin count.</p>
+
+<h2>Rational geometry and reproduced rates</h2>
+<p>The audit recursively bisects a closed rational rectangle and clips by a≥b and c/m≥(1−2δ)β, retaining even points and segments. It runs with and without the source cut a/m≤1−β. Fixed-path feasibility is affine, so vertex tests suffice. For G, the negative ℓ-terms give concavity in the shape and a tangent upper bound. For F1 the α-term is concave and the b/m-term convex. Replacing the α-term with its tangent makes the combined function convex, so the audit maximizes their sum at the same polygon vertex. The source's separate maxima are also valid. F2 is affine plus a sum of convex ℓ-terms, and likewise attains its upper bound at a vertex. Every log is enclosed by outward conversion of its rational argument and outward neighbors of the correctly rounded Decimal logarithm. All arithmetic on those enclosures is rational. The source G search only proposes witnesses.</p>
+<p>The source checker reproduces its 1,314 and 2,401 accepted cells at δ=.04338. Its default run targets −.0214 and −.00003, so the advertised stronger margins require checking its returned worst bounds. The independent checker asserts the stronger margins directly. The binding interior cells at the larger ratio lie near a/m=.3682 and b/m=.005. The binding strip cells lie near a/m=.3704 and b/m=0.</p>
+<table>
+<thead><tr><th scope="col">δ</th><th scope="col">Region</th><th scope="col">Certified decay γ</th><th scope="col">First crossing of the summed envelope</th></tr></thead>
+<tbody>
+<tr><td>.001</td><td>b/m≥.005</td><td>.04715</td><td>5,986</td></tr>
+<tr><td>.001</td><td>0≤b/m≤.005, a/m≥.0028</td><td>.01502</td><td>21,282</td></tr>
+<tr><td>.04338</td><td>b/m≥.005</td><td>.02141</td><td>14,391</td></tr>
+<tr><td>.04338</td><td>0≤b/m≤.005, a/m≥.0028</td><td>.0000319</td><td>16,153,521</td></tr>
+</tbody>
+</table>
+<p>Both grid domains give all four rates. At δ=.04338, the largest clipped bound was approximately −.021416620807 on the interior and −.000031910152335 on the strip. The corresponding unclipped bounds were approximately −.021415458797 and −.000031931566842. The crossings use the certified rates and the exact-pin envelope m² exp(E(m)−γm), with</p>
+<p class="eq">E(m)=20(ln m+1)+11 ln 2+5/12+2 ln(2πm)+5 ln m+½ ln(2m+1)−ln 600.</p>
+<p>The relative-error envelope has the additional factor 1+ε. The original clipped grid alone can omit the region a/m&gt;1−β for relative-error pins. Exact pins kill that region because a≥m−s implies membership in the pin span. The unclipped verification covers those shapes independently of vanishing. The crossing sizes apply to the indicated lifted families, while the full error also includes the other spectral families.</p>
+
+<h2>Assembling the exact-pin theorem</h2>
+<p>Use the effective pin budget B′=⌈m/(2+δ)⌉. For all sufficiently large m, B′≤m/2 and B′≤B, including orders m≤2B for the original budget. The Hamiltonian assembly identifies the constant projection and bounds the absolute cross charge by the geometric mean of the two summed one-law charges. Exact pins kill b+c≤B′. The nonzero remaining eigenvalues belong to the column, hooks, two rows and middle shapes.</p>
+<ul>
+<li>The middle boundary audit already covers every b/m≤.005, for every c. Its exact dual estimate applies at a/m&lt;.04, which includes the entire a/m&lt;.0028 corner and has a+b&lt;B′. Its same-arm estimate covers a/m≥.04. At δ=.04338 the verified lifted and dual decay rates are .0000287 and .09446. Thus the thin strip above a/m=.0028 is useful for the lifted statement, while the full exact-pin assembly needs only the b/m≥.005 interior from this audit.</li>
+<li>For middle shapes outside the boundary strip, split at c=(1−2δ)B′. The near-band rate is convex in c/B′ by the entropy perspective, and decreases as B′/m increases. At δ=.04338 the two endpoint bounds are below −.13210 and −.03977 nats per original edge. The band and near-column rates at the same ratio are below −.13210 and −.06672 respectively, with the latter per residual edge and at least .9m residual edges. These are independent log enclosures using the assembly's uniform polynomial transfer.</li>
+<li>For the interior hooks at δ=.04338, rerunning the boundary verifier with b<sub>max</sub>=0 independently certifies the same two binary hook branches at rate .0000287. Its first branch already includes the (a−2)/m shift. Its second branch has bounded derivative through the floor and retained leg ≥1 for a≤m−B′−1. Use the hook path bound for those branches. At δ=.001 the Hamiltonian assembly's hook rates suffice and its binding near-band endpoint is below −.00277017.</li>
+</ul>
+<p>Consequently for independent exact-pin laws through B and m≤2.04338B, there are uniform C,k and m<sub>0</sub> such that for m≥m<sub>0</sub>,</p>
+<p class="eq">|Pr(single alternating cycle)/h<sub>0</sub>(m)−1| ≤ C(m+1)<sup>k</sup> exp(−.0000287m).</p>
+<p>At m≤2.001B the same assertion holds with decay .00277 and possibly different constants. In both ranges the probability is asymptotic to √π/(2√m), hence positive for sufficiently large m. The result uses the lifted projector identity, the column and band energy bounds, and the Pieri and conditional energy reductions audited in the companion notes. It gives an asymptotic and leaves the full finite onset unspecified.</p>
+
+<h2>Scope for the MathOverflow question</h2>
+<p>For exact permutation laws uniform on ordered tuples of width w, a perfect matching acquires exact pins through B=⌊w/2⌋. The resulting order range is N=2m≤2⌊2.04338⌊w/2⌋⌋ and needs width growing linearly with order. Width 100 gives B=50 and m≤102 in this range, far below the proved asymptotic regime. The full assembly requires exact pins, including for low-degree vanishing and the conditional band and column bounds. For a base graph with a spanning matching the two matching images provide a connected spanning subgraph. The minimum number of images for all graphs without isolated vertices remains open here. <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">MathOverflow 286057</a></p>
+
+<footer>
+<p>Reproduce both domains with <code>PYTHONDONTWRITEBYTECODE=1 python3 HelfgottMiddleInteriorAudit.py --extend</code>. NumPy is used for the G witness search and boundary proposals. <a href="HelfgottMiddleInteriorAudit.py">Checker</a> · <a href="HelfgottMiddleInteriorCertificate.html">Interior certificate</a> · <a href="HelfgottMiddleHookBoundaryAudit.html">Boundary audit</a> · <a href="HelfgottHamiltonAssemblyAudit.html">Assembly audit</a> · <a href="HelfgottInteriorHookRange.html">Hook path bound</a></p>
+</footer>
+</main></body>
+</html>

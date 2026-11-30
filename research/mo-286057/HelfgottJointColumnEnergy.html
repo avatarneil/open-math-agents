@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joint column energy</title>
+<style>
+:root{--fg:#17212a;--bg:#fff;--eq:#f2f5f7;--rule:#cbd5dd;--accent:#59877e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}}
+:root[data-theme="dark"]{--fg:#dde4ea;--bg:#12171c;--eq:#1d252c;--rule:#34414c;--accent:#7fb3a8}
+body{max-width:80ch;margin:3rem auto;padding:0 16px;font:1.08rem/1.55 system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:2rem}
+.eq{border-left:3px solid var(--accent);background:var(--eq);padding:.4rem .8rem;overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border-bottom:1px solid var(--rule);padding:.2rem .55rem;text-align:right}th:first-child,td:first-child{text-align:left}
+.note{opacity:.85;font-size:.97rem}li+li{margin-top:.4rem}
+</style>
+</head>
+<body>
+<h1>Joint column energy: a column-tilted Bessel bound</h1>
+
+<p><b>Result.</b> This note gives a single linear inequality that controls the column and every hook (a, 1<sup>m−a</sup>) with a ≤ s+1 at the same time, for laws whose pins through 2s are exact. It builds on <a href="HelfgottNearColumnEnergy.html">near-column hook energies</a> (Theorems H and R), <a href="HelfgottLabelledCutEnergies.html">labelled-cut energies</a>, <a href="HelfgottAsymptoticProjectorRange.html">asymptotic projector range</a> and the Bessel inequality of <a href="HelfgottSphericalProductCone.html">localized spherical constraints</a>. The column coefficient has a closed form. It is the tail of an explicit probability measure: the α = 2 Schur–Weyl measure in four variables.</p>
+<ol>
+<li><b>Theorem C (column, proved; exact pins through 2s).</b>
+<div class="eq">‖f<sub>col</sub>‖² ≤ 1 / Π<sub>m</sub>(λ<sub>1</sub> ≥ m − s),  Π<sub>m</sub>(λ) = d<sub>λ</sub> ∏<sub>(i,k)∈λ</sub>(4 + 2k − i) / (4<sup>m</sup> D<sub>m</sub>).</div>
+Here d<sub>λ</sub> = dim S<sup>2λ</sup>, D<sub>m</sub> = (2m−1)!!, and cells are indexed from zero (row i, column k). Π<sub>m</sub> is a probability measure carried by partitions with at most four rows. In units of h<sub>0</sub>, the column charge is at most U<sub>C</sub> = 2<sup>−(m−1)</sup>/Π<sub>m</sub>(λ<sub>1</sub> ≥ m−s). For two independent such laws the same bound holds for |h<sub>col</sub>⟨f<sub>col</sub>, g<sub>col</sub>⟩|/h<sub>0</sub>.</li>
+<li><b>Theorem J (joint, proved).</b> With the same hypothesis, Σ<sub>ν</sub> κ<sub>ν</sub> ‖f<sub>ν</sub>‖²/d<sub>ν</sub> ≤ 1. Every κ<sub>ν</sub> is ≥ 0, κ<sub>ν</sub> vanishes unless ℓ(ν) ≥ m−s, and κ<sub>col</sub> = Cat(m)·Π<sub>m</sub>(λ<sub>1</sub> ≥ m−s). So the total charge of the column and the hooks with a ≤ s+1 is at most max<sub>a</sub> c<sub>a</sub>/κ<sub>a</sub>, without summing over a.</li>
+<li><b>Rate (proved up to a routine Stirling estimate, §3).</b> Take s = ⌊B/2⌋ and σ = s/m. Then
+<div class="eq">log<sub>2</sub> U<sub>C</sub> = m (1 − H<sub>2</sub>(1−σ, σ/3, σ/3, σ/3)) + O(log m).</div>
+This decays exponentially if and only if σ > σ* = 0.18929, that is, <b>m/B < 2.6415</b> (δ* = 0.6415). The lifted-projector column charge grows like 2<sup>m−2B</sup> at every δ > 0.</li>
+<li><b>Corollary N (column plus a linear range of hooks; exact pins).</b> Combine Theorem C with Theorem R on the conditioned laws. For each fixed δ < δ* and m ≤ (2+δ)B, the column and all hooks with a ≤ c(δ)B together charge at most 2<sup>−γ(δ)B + O(log B)</sup>, with c(δ), γ(δ) > 0. This covers the whole binding near-column range a ≲ r/log<sub>2</sub> m, and much more. §4 gives exact-integer certificates up to B = 400.</li>
+</ol>
+<p><b>Not achieved.</b></p>
+<ul>
+<li><b>Relative error.</b> Everything here assumes exact pins. The Bessel step needs the Gram matrix of V<sub>s</sub> under μ to be at most (1+η)·Id. Entrywise relative pin error ε does not obviously give this (§5). The ε = 1/16 setting of the earlier notes is therefore not covered.</li>
+<li><b>No fixed-δ Hamiltonian theorem.</b> The two-row band, the interior hooks (a ≈ 0.37m, beyond the range c(δ)B) and the middle shapes are untouched. In particular, the band is still controlled only by lifted kernels and finite overlay-LP certificates.</li>
+<li>At small m and m/B ≳ 2.67 the overlay LP of the labelled-cut note beats Theorem C. Below m/B ≈ 2.6, Theorem C wins by a factor of up to 40 at m ≤ 40 (§4).</li>
+</ul>
+
+<h2>1. The column-tilted Bessel inequality</h2>
+<p>Let V<sub>s</sub> be the span of inclusion indicators 1<sub>P</sub> of partial matchings with |P| ≤ s. Its constituents are the shapes of degree m − λ<sub>1</sub> ≤ s. Fix an orthonormal basis φ<sub>i</sub> of V<sub>s</sub> under the uniform measure. The reproducing kernel is K<sub>s</sub>(x,y) = Σ<sub>i</sub> φ<sub>i</sub>(x)φ<sub>i</sub>(y) = Σ<sub>deg λ ≤ s</sub> d<sub>λ</sub> ω<sub>λ</sub>(ρ(x,y)).</p>
+<p><b>Proof of Theorem J.</b> The function φ<sub>i</sub>φ<sub>j</sub> has degree at most 2s, so exact pins through 2s give E<sub>μ</sub>[φ<sub>i</sub>φ<sub>j</sub>] = δ<sub>ij</sub>. The column zonal ω<sub>col</sub> = (−1/2)<sup>m−ℓ</sup> is a radial positive semidefinite kernel with ω<sub>col</sub>(x,x) = 1. Write it as a Gram kernel ⟨v(x), v(y)⟩ with unit vectors v(x), and put u<sub>i</sub> = E<sub>μ</sub>[φ<sub>i</sub> v]. Bessel's inequality in L²(μ), applied coordinatewise, gives</p>
+<div class="eq">E<sub>μ×μ</sub>[K<sub>s</sub> ω<sub>col</sub>] = Σ<sub>i</sub> ‖u<sub>i</sub>‖² ≤ E<sub>μ</sub>‖v‖² = 1.</div>
+<p>By the Krein condition for the Gelfand pair (S<sub>2m</sub>, H<sub>m</sub>), every product ω<sub>λ</sub>ω<sub>col</sub> is a nonnegative combination of zonals. Since d<sub>λ</sub> > 0, K<sub>s</sub>ω<sub>col</sub> = Σ κ<sub>ν</sub> ω<sub>ν</sub> with κ<sub>ν</sub> ≥ 0. The support statement ℓ(ν) ≥ m−s is the tensor-product argument of the product-cone note. Finally E<sub>μ×μ</sub>ω<sub>ν</sub> = ‖f<sub>ν</sub>‖²/d<sub>ν</sub> ≥ 0. ∎</p>
+<p>Only one law enters, through the overlay of two iid copies. For two different laws, apply Cauchy–Schwarz shape by shape. The positivity used is Krein product positivity, together with positivity of the iid Fourier norms.</p>
+
+<h2>2. The column coefficient is a four-row Schur–Weyl tail</h2>
+<p><b>Content evaluation.</b> For every z,</p>
+<div class="eq">z<sup>ℓ(ρ)</sup> = Σ<sub>λ</sub> d<sub>λ</sub> θ<sub>λ</sub>(z) ω<sub>λ</sub>(ρ),  θ<sub>λ</sub>(z) = ∏<sub>(i,k)∈λ</sub>(z + 2k − i)/D<sub>m</sub>.</div>
+<p>This is p<sub>ρ</sub>(1<sup>z</sup>) = z<sup>ℓ</sup> inserted into p<sub>ρ</sub> = Σ π<sub>m</sub>(λ) ω<sub>λ</sub>(ρ) J<sub>λ</sub>, with J<sub>λ</sub>(1<sup>z</sup>) = ∏(z + 2k − i) at α = 2. Equivalently E<sub>unif</sub>[z<sup>ℓ</sup> ω<sub>λ</sub>] = θ<sub>λ</sub>(z). The checker confirms this exactly for z = 4, 3 and −2, for every λ with m ≤ 8.</p>
+<p><b>Proof of the κ<sub>col</sub> formula.</b> The coefficient of ω<sub>col</sub> in F is d<sub>col</sub>E<sub>unif</sub>[F ω<sub>col</sub>], and ω<sub>col</sub>² = 4<sup>−m</sup>·4<sup>ℓ</sup>. Hence</p>
+<div class="eq">κ<sub>col</sub> = Cat(m) 4<sup>−m</sup> Σ<sub>deg λ ≤ s</sub> d<sub>λ</sub> E<sub>unif</sub>[4<sup>ℓ</sup> ω<sub>λ</sub>] = Cat(m) Σ<sub>deg λ ≤ s</sub> d<sub>λ</sub>θ<sub>λ</sub>(4)/4<sup>m</sup> = Cat(m) Π<sub>m</sub>(m − λ<sub>1</sub> ≤ s).</div>
+<p>At z = 4 every content factor in rows 0–3 is positive, and the cell (4, 0) gives 0. So Π<sub>m</sub> ≥ 0, and it is supported on at most four rows. Evaluating at the diagonal (ℓ = m) gives Σ d<sub>λ</sub>θ<sub>λ</sub>(4) = 4<sup>m</sup>, so Π<sub>m</sub> is a probability measure. Theorem C follows from Theorem J, since ‖f<sub>col</sub>‖² = Cat(m)·E ω<sub>col</sub> ≤ Cat(m)/κ<sub>col</sub>. ∎</p>
+<p>Two sanity checks. At s = 0 the bound is ‖f<sub>col</sub>‖² ≤ Cat(m), which a point mass attains. At s = m−1 it is ‖f<sub>col</sub>‖² ≤ 1. Π<sub>m</sub> is the shape law of p<sub>1</sub><sup>m</sup> expanded in four-variable Jack polynomials (α = 2): the matching-scheme analogue of the RSK shape of a random word in four letters. In the language of the lead's suggestion, the relevant Laplace transform is the tilt by ω<sub>col</sub>² = 4<sup>ℓ−m</sup>. This tilt turns the uniform overlay law, Ewens(1/2), into Ewens(2), and κ<sub>col</sub> = E<sub>Ewens(2)</sub>[K<sub>s</sub>].</p>
+
+<h2>3. Exponential rate</h2>
+<p>For λ with at most four rows, the α-hook formula gives Π<sub>m</sub>(λ) = E(λ)·4<sup>−m</sup>·m!/∏λ<sub>i</sub>!, where E(λ) is a bounded product of Gamma-function ratios, polynomial in m. So Π<sub>m</sub> obeys the large-deviation principle of a sorted Multinomial(m; ¼,¼,¼,¼). The cheapest way to reach λ<sub>1</sub> ≥ m−s splits the remainder evenly over three rows, so</p>
+<div class="eq">−log<sub>2</sub> Π<sub>m</sub>(λ<sub>1</sub> ≥ m − σm) = m (2 − H<sub>2</sub>(1−σ, σ/3, σ/3, σ/3)) + O(log m)  (σ ≤ 3/4).</div>
+<p>Multiplying by 2<sup>−(m−1)</sup> gives item 3 of the Result. Exact integer evaluation gives log<sub>2</sub>E(λ*) = 6.2–7.5 for the balanced λ* at m = 100, 400, 1600 and 4000, consistent with a bounded factor. I have not written out the Gamma-ratio bound itself; the certificates in §4 do not use it.</p>
+<table>
+<tr><th>σ = s/m</th><th>m = 60</th><th>m = 120</th><th>m = 240</th><th>limit 1 − H<sub>2</sub></th></tr>
+<tr><td>0.15</td><td>+0.063</td><td>+0.099</td><td>+0.122</td><td>+0.152</td></tr>
+<tr><td>0.20</td><td>−0.123</td><td>−0.089</td><td>−0.068</td><td>−0.039</td></tr>
+<tr><td>0.25</td><td>−0.286</td><td>−0.255</td><td>−0.235</td><td>−0.208</td></tr>
+</table>
+<p class="note">Per-m exponent (log<sub>2</sub> U<sub>C</sub>)/m from the full sum, in floating point. The full sum agrees with the exact one at m = 60.</p>
+<p>The threshold σ* = 0.18929 corresponds to m/B = 1/(2σ*) = 2.6415. For comparison, at m/B = 2.4 the lifted rate is 1 − 2B/m = +0.167, while ours is −0.068.</p>
+
+<h2>4. Certified values</h2>
+<p><b>Column, exact rationals</b> (U<sub>C</sub> with s = ⌊B/2⌋, exact pins; LP values are from the labelled-cut note at ε = 1/16, where ε changes only the third or fourth digit):</p>
+<table>
+<tr><th>(m, B)</th><th>m/B</th><th>U<sub>C</sub> (this note)</th><th>overlay LP</th><th>lifted</th></tr>
+<tr><td>(40, 19)</td><td>2.11</td><td><b>0.00157</b></td><td>0.0619</td><td>0.0473</td></tr>
+<tr><td>(36, 16)</td><td>2.25</td><td><b>0.00308</b></td><td>0.0823</td><td>0.203</td></tr>
+<tr><td>(32, 14)</td><td>2.29</td><td><b>0.00609</b></td><td>0.0936</td><td>0.236</td></tr>
+<tr><td>(40, 17)</td><td>2.35</td><td><b>0.0155</b></td><td>0.0817</td><td>0.663</td></tr>
+<tr><td>(36, 14)</td><td>2.57</td><td><b>0.0308</b></td><td>0.102</td><td>2.83</td></tr>
+<tr><td>(32, 12)</td><td>2.67</td><td><b>0.0619</b></td><td>0.114</td><td>3.25</td></tr>
+<tr><td>(40, 15)</td><td>2.67</td><td>0.179</td><td><b>0.100</b></td><td>9.40</td></tr>
+<tr><td>(36, 12)</td><td>3.00</td><td>0.366</td><td><b>0.144</b></td><td>39.9</td></tr>
+<tr><td>(40, 13)</td><td>3.08</td><td>2.44</td><td><b>0.164</b></td><td>134</td></tr>
+</table>
+<p>Along a fixed ratio below 2.64 the bound falls geometrically: log<sub>2</sub> U<sub>C</sub> = −6.4, −10.3, −13.8, −17.1, −20.4 at m/B = 2.2 for B = 10, 20, 30, 40, 50, and −4.8, −6.7, −8.3, −9.6, −10.9 at m/B = 2.5. At m/B = 2.8 it rises slowly (−3.0 to −0.8), and at m/B = 3 it grows (−1.7 to +6.3).</p>
+<p><b>Column plus hooks (Corollary N).</b> With exact pins, a conditioned law g<sub>T</sub> (T closed, |T| = 2t) has exact pins through B−t. Theorem R of the near-column note then gives</p>
+<div class="eq">charge(t+1, 1<sup>m−t−1</sup>) ≤ m(m−t+1)/((m−t)(m+t+1)) · 2<sup>−(m−t−1)</sup> / Π<sub>m−t</sub>(λ<sub>1</sub> ≥ m−t−⌊(B−t)/2⌋).</div>
+<p>The exponent of the t-th term is (m−t)(1 − H<sub>2</sub>(σ<sub>t</sub>)), with σ<sub>t</sub> = ⌊(B−t)/2⌋/(m−t) decreasing in t. Every term with σ<sub>t</sub> > σ* is exponentially small, and these form a linear range of t: about t < (B − 0.379m)/0.621, which at m = (2+δ)B is 0.33B, 0.21B and 0.09B for δ = 0.1, 0.3 and 0.5. Stopping at the midpoint between σ<sub>0</sub> and σ* gives Corollary N. The rigorous values below use a single exact-integer term of Π for each t, which is a lower bound on the tail:</p>
+<table>
+<tr><th>δ</th><th>B</th><th>m</th><th>a<sub>1</sub></th><th>log<sub>2</sub> column</th><th>log<sub>2</sub> (column + hooks a ≤ a<sub>1</sub>)</th></tr>
+<tr><td>0.1</td><td>100</td><td>210</td><td>17</td><td>−32.1</td><td>−12.2</td></tr>
+<tr><td>0.1</td><td>200</td><td>420</td><td>35</td><td>−66.3</td><td>−28.8</td></tr>
+<tr><td>0.1</td><td>400</td><td>840</td><td>71</td><td>−135.9</td><td>−59.3</td></tr>
+<tr><td>0.3</td><td>100</td><td>229</td><td>11</td><td>−20.5</td><td>−6.2</td></tr>
+<tr><td>0.3</td><td>200</td><td>459</td><td>21</td><td>−42.1</td><td>−16.9</td></tr>
+<tr><td>0.3</td><td>400</td><td>919</td><td>43</td><td>−86.6</td><td>−38.9</td></tr>
+<tr><td>0.5</td><td>200</td><td>500</td><td>9</td><td>−15.2</td><td>−2.4</td></tr>
+<tr><td>0.5</td><td>400</td><td>1000</td><td>17</td><td>−33.2</td><td>−11.4</td></tr>
+</table>
+<p>With <code>--big</code>, B = 1600 gives log<sub>2</sub> totals of −260.2, −169.0 and −69.0 for δ = 0.1, 0.3 and 0.5, with a<sub>1</sub> = 285, 173 and 69. For comparison, the lifted near-column charges at fixed η grow like 2<sup>r</sup>m<sup>−a−1/2</sup>. With the earlier column certificates, Theorem R left a sum of order δB/log B.</p>
+
+<h2>5. Hooks inside the joint inequality, and the Pieri structure</h2>
+<p>Theorem J already contains every hook with a ≤ s+1, with coefficient κ<sub>a</sub> = d<sub>a</sub>E<sub>unif</sub>[K<sub>s</sub> ω<sub>col</sub> ω<sub>a</sub>]. At m = 7–9 with B = 4 or 6, the single bound max<sub>a</sub> c<sub>a</sub>/κ<sub>a</sub>, which covers all these hooks at once, beats the summed Theorem-R chain by a factor of 4.6–8.3. At B = 2 it is worse (for example 0.58 against 0.43 at m = 7). Hook by hook, the joint bound for a = 2 is 6–8 times better (diagnostic [7]). A large-m formula for κ<sub>a</sub> is the natural next step. The closed-subset formula gives its structure exactly:</p>
+<div class="eq">Σ<sub>t</sub> binom(m,t)(−1/2)<sup>t</sup> u<sup>t</sup> · ω<sub>col</sub>(ρ) P<sub>t</sub>(ρ) = 4<sup>−m</sup> ∏<sub>k</sub>(4 − 2u<sup>ρ<sub>k</sub></sup>) = 4<sup>−m</sup> p<sub>ρ</sub>[4 − 2u].</div>
+<p>Here P<sub>t</sub> is the row × column product zonal of Theorem H, and p<sub>ρ</sub>[4 − 2u] is the power sum at the virtual alphabet with p<sub>j</sub> = 4 − 2u<sup>j</sup>. This is the characteristic polynomial of the small cycle counts, twisted by the column. Hence [ω<sub>λ</sub>](ω<sub>col</sub>P<sub>t</sub>) = (−2)<sup>t</sup>binom(m,t)<sup>−1</sup>4<sup>−m</sup>π<sub>m</sub>(λ)[u<sup>t</sup>]J<sub>λ</sub>[4 − 2u]. By the ω<sub>α</sub>-duality, J<sub>λ/μ</sub>[−αu] vanishes unless λ/μ is a vertical strip. So ω<sub>col</sub>P<sub>t</sub> is a nonnegative zonal combination supported on four-row shapes plus a vertical t-strip. This is checked exactly for m ≤ 7. Inverting Pieri (Theorem H) then expresses each κ<sub>a</sub> through vertical-strip Pieri coefficients at α = 2, evaluated against the four-row weights J<sub>μ</sub>(1<sup>4</sup>). This is a finite-dimensional asymptotic problem of the same kind as §3, and I did not complete it.</p>
+
+<h2>6. Relative error</h2>
+<p>The general form of the Bessel step is E<sub>μ×μ</sub>[K<sub>s</sub> T] ≤ ‖G<sub>μ</sub>‖<sub>op</sub>, where G<sub>μ</sub> is the Gram matrix of the uniform-orthonormal basis of V<sub>s</sub> under μ. So all bounds hold with an extra factor 1+η under the hypothesis</p>
+<div class="eq">(H<sub>η</sub>)  E<sub>μ</sub>[φ²] ≤ (1+η) E<sub>unif</sub>[φ²] for every φ ∈ V<sub>s</sub>.</div>
+<p>Relative pin error ε through 2s bounds G<sub>μ</sub> − G<sub>unif</sub> entrywise in the indicator basis. The uniform indicator Gram matrix is badly conditioned, though, so this gives only η ≲ ε·cond, which is exponential in s. Hypercontractive routes lose a similar factor. A usable ε-version needs either a structural bound on the multiplier f<sub>≤2s</sub> restricted to V<sub>s</sub>, or a positive-kernel substitute for K<sub>s</sub>. Positive kernels such as Σ<sub>P</sub>1<sub>P</sub>⊗1<sub>P</sub> lead back to the conditioned column energies of Theorem R, and so to the lifted ceiling. This is the main gap between this note and the ε = 1/16 setting.</p>
+
+<h2>7. Self-tilted generalization, and the band</h2>
+<p>The same proof works with T = ω<sub>ν</sub> for any shape ν. Let Q<sub>ν</sub>(λ) = d<sub>λ</sub>E<sub>unif</sub>[ω<sub>ν</sub>²ω<sub>λ</sub>] be the Krein law of ω<sub>ν</sub>²; it is nonnegative and sums to 1. Then, with exact pins through 2s,</p>
+<div class="eq">‖f<sub>ν</sub>‖² ≤ 1/Q<sub>ν</sub>(m − λ<sub>1</sub> ≤ s),  charge(ν) ≤ |ω<sub>ν</sub>((m))| / Q<sub>ν</sub>(m − λ<sub>1</sub> ≤ s).</div>
+<p>For the column, Q = Π<sub>m</sub>. The diagnostic [8] compares it with lifted kernels at m ≤ 12. For the balanced two-row it gives 0.049, 0.085 and 0.086 at (10,4), (11,4) and (12,4), against lifted 0.091, 0.175 and 0.220, but 0.013 against 0.009 at (12,6). For hooks 2 and 3 it is worse than lifted at these sizes. For a two-row ν, the Legendre representation of the long-cycle note writes ω<sub>ν</sub>² as a double integral of p<sub>ρ</sub> at the four unimodular variables e<sup>±i(θ+φ)</sup>, e<sup>±i(θ−φ)</sup>. So Q<sub>ν</sub> is a four-variable Jack evaluation averaged against P<sub>n</sub>(cos θ)P<sub>n</sub>(cos φ). Its tail asymptotics are the concrete next target for the band.</p>
+
+<h2>8. Status</h2>
+<ul>
+<li><b>Proved (exact pins):</b> Theorems C and J, the content-product formula for κ<sub>col</sub>, the self-tilted bound, and the vertical-strip support of ω<sub>col</sub>P<sub>t</sub>.</li>
+<li><b>Proved up to a routine Stirling bound:</b> the threshold m/B < 2.6415 for exponential column decay, and Corollary N's linear hook range. Exact-integer certificates cover B ≤ 400 by default, and B ≤ 1600 with <code>--big</code>.</li>
+<li><b>Obstruction side.</b> 2.6415 is the exact limit of Theorem C: with T = ω<sub>col</sub> and strength 2s, Bessel over all of V<sub>s</sub> is already used. No pin-exact law with large column energy is known above it. Natural improvements: add a<sub>col</sub> ≤ 1/κ<sub>col</sub> and the row Σκ<sub>ν</sub>a<sub>ν</sub> ≤ 1 to the overlay LP of the labelled-cut note, or use T = ω<sub>col</sub>·(a PSD low-degree kernel).</li>
+<li><b>Not settled:</b> the ε-robust version, the band, interior hooks beyond c(δ)B, and middle shapes. These still decide whether a fixed-δ Hamiltonian theorem holds.</li>
+</ul>
+
+<p class="note"><b>Checker:</b> <code>HelfgottJointColumnEnergy.py</code>. Run <code>python3 HelfgottJointColumnEnergy.py</code> (about 25 s; needs numpy and scipy); add <code>--big</code> for B up to 1600 in [6] and for n = 4000 in the Stirling check. It imports <code>MatchingAssociationBounds.py</code>, <code>HelfgottNearColumnEnergy.py</code> and <code>HelfgottAsymptoticProjectorRange.py</code>.</p>
+<ul class="note">
+<li>Exact checks: [1] content evaluation; [2] Krein nonnegativity, the support ℓ(ν) ≥ m−s and κ<sub>col</sub> = Cat(m)Π (m ≤ 8, all s); [2b] the vertical-strip support (m ≤ 7); [4] rational U<sub>C</sub>; [6] exact-integer lower bounds on Π.</li>
+<li>Brute force, floating point: [3] E[K<sub>s</sub>ω<sub>col</sub>] ≤ 1 and Theorem C on extreme exact-pin laws at (m, B) = (5, 2), (5, 4) and (6, 2). The worst column energy is 6% of the bound.</li>
+<li>Floating-point diagnostics: [5] rates, [7] joint hook coefficients, [8] self-tilt against lifted.</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deletion induction in Helfgott (b)</title>
+<style>
+:root{--bg:#fbfcfa;--fg:#232927;--box:#edf4f1;--bar:#39786d;--link:#145e58;--rule:#c9d6d1}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181e1c;--fg:#e5ede9;--box:#23312d;--link:#8ed5cb;--rule:#3b4b46}}
+:root[data-theme="dark"]{--bg:#181e1c;--fg:#e5ede9;--box:#23312d;--link:#8ed5cb;--rule:#3b4b46}
+body{max-width:75ch;margin:2.5rem auto;padding:0 1rem;font:1.06rem/1.57 Georgia,serif;color:var(--fg);background:var(--bg)}
+h1,h2{line-height:1.2}h2{margin-top:1.6em}a{color:var(--link)}
+.eq,aside{background:var(--box);padding:.6rem .85rem;overflow-wrap:anywhere}
+aside{border-left:3px solid var(--bar)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;margin:1rem 0;font-size:.95rem}td,th{padding:.2rem .6rem;border-bottom:1px solid var(--rule);text-align:right}
+</style>
+</head>
+<body>
+<h1>Deletion induction on the order in Helfgott (b)</h1>
+
+<aside>Deleting two labels from both of two independent matching laws gives an exact induction on the order. Condition one side on the deleted pair being one of its edges. This holds for arbitrary independent laws, in probability and in support. It also costs one pin of budget, keeps the absolute width threshold, and turns the error δ into a ratio. The theorem runs only one way. The instance at order 206 is implied by the instance (102, 49 pins, width 93), and that instance is at least as hard. So no deletion chain can carry the region already certified below 206 up to 206. Joined deletion without conditioning keeps δ and independence. Its lift fails exactly on merges of two hidden orbits. Pins cannot bound these merges, and under uniform they have probability 0.128 at m = 103. A strength-3 product on F<sub>2</sub><sup>5</sup> shows the merge failure concretely. The independent-law question at 206 remains open.</aside>
+
+<h2>1. Two deletion laws</h2>
+<p>Let N = 2m, and let A, B be independent random perfect matchings on [N] whose laws are admissible. A law is <i>exact at budget B</i> if every pin set of at most B edges (equivalently, every induced pattern on at most 2B labels) has its uniform probability. It is <i>in the ratio class [λ, Λ]</i> if each such probability lies within factors λ, Λ of uniform. Helfgott's strength-100 condition with error 1/16 is budget 50 and class [15/16, 17/16]. Write L for the largest width (number of A-edges) of a component of A ∪ B. The question at N = 206 asks whether P(L ≥ 93) &gt; 0. Let p(m, B, t; class) be the infimum of P(L ≥ t) over independent pairs of admissible laws at order m. All thresholds below are <i>absolute widths</i> t, not fractions of m.</p>
+<p>Fix a seed {u, v}. The <b>joined projection</b> J deletes u and v from a matching and pairs their two partners, or simply removes uv if it is an edge. Apply J separately to A and B. The <b>edge-conditioned law</b> E first conditions A on uv ∈ A and then applies J, so A′ = A − uv. A random shared seed enters only through conditioning on it. Given the seed, A′ and B′ are functions of A and B alone, so they are independent.</p>
+
+<h2>2. Cycle surgery</h2>
+<p>Every vertex of A ∪ B has one A-edge and one B-edge. Each alternating cycle splits into two classes: walking in either direction, each vertex leaves by A in one class and by B in the other. J acts on the components as follows.</p>
+<div class="eq">u, v in different components (widths w₁, w₂) → one component of width w₁+w₂−1 (merge)<br>
+same component, same class → width w−1 (shrink)<br>
+same component, opposite classes at odd distance 2a+1 → widths a and w−1−a (split)</div>
+<p>If uv ∈ A, then u and v are adjacent on their cycle (a = 0), and the move is a pure shrink by one. This was checked against direct recomputation on 20 000 random pairs at N = 14, and on 2 000 edge seeds.</p>
+
+<h2>3. Residual marginals</h2>
+<p><b>J, one pair.</b> A pin set Q of A′ lifts to a disjoint union of pin sets of A with |Q|+1 edges: either Q ∪ {uv}, or one edge xy of Q replaced by xu, yv or by xv, yu. The same holds for induced patterns on T ∪ {u, v}. Uniform matchings therefore push forward to uniform matchings (each image has N−1 preimages). Exactness at budget B gives exactness at B−1, and the ratio class [λ, Λ] is preserved exactly, because a sum of positive cylinders keeps both factors.</p>
+<p><b>J through a neutral set.</b> Take a fixed set S of 2k labels with a fixed pairing Σ. Pair the endpoints of each A ∪ Σ path, which is the same as iterating J over Σ in any order. A pin of A′ can run through all k pairs, so exactness drops from B to B−k, and the ratio class is again preserved. A component of A′ ∪ B′ meets at most k+1 components of A ∪ B.</p>
+<p><b>E.</b> P(Q ⊂ A′ | uv ∈ A) = P(Q ∪ uv ⊂ A)/P(uv ∈ A). This is exact for |Q| ≤ B−1 and sends [λ, Λ] to [λ/Λ, Λ/λ], so 1/16 becomes [15/17, 17/15]. If the seed has P(uv ∈ A) ≥ 1/(N−1), the upper factor Λ survives unchanged. At level B the only information left is the one-sided bound</p>
+<div class="eq">P(Q ⊂ A′ | uv ∈ A) ≤ P(Q ⊂ A)/P(uv ∈ A) ≤ Λ U<sub>N</sub>(Q)/P(uv ∈ A),&nbsp;&nbsp; |Q| = B.</div>
+<p>For exact laws this is (N−1)U<sub>N</sub>(Q) = (N−2B−1)·U<sub>N−2</sub>(Q). At N = 206, B = 50 this factor is 105.</p>
+<p><b>Sharpness.</b> Linear programs over all exact-budget-2 laws on 8 labels show the loss is exactly one pin. The projected 1-pin marginals are exact, and 2-pin marginals can deviate by 0.0381 under J and by 0.1333 under E. The E value is the extreme case of the bound above: 3·(1/15) − 1/15. For two neutral pairs (10 labels, budget 3), 1-pin marginals are exact and 2-pin marginals deviate by 0.0127. So the loss is exactly k.</p>
+
+<h2>4. The edge-conditioned induction</h2>
+<aside><b>Theorem.</b> For every m, budget B ≥ 1, absolute width t and ratio class,
+<div class="eq">p(m, B, t; [λ, Λ]) ≥ p(m−1, B−1, t; [λ/Λ, Λ/λ]),&nbsp;&nbsp; and for exact laws p(m, B, t) ≥ p(m−1, B−1, t).</div>
+More precisely, for every independent admissible pair,
+<div class="eq">m · P(L ≥ t) ≥ Σ<sub>{u,v}</sub> P(uv ∈ A) · P<sub>E,uv</sub>(L′ ≥ t),&nbsp;&nbsp; Σ<sub>{u,v}</sub> P(uv ∈ A) = m.</div>
+The support version holds too: if some conditioned pair has a supported orbit of width ≥ t, then (A, B) has a supported orbit of width ≥ t.</aside>
+<p><i>Proof.</i> Under E the components of A′ ∪ B′ are those of A ∪ B, except that the cycle through uv loses one width. So L′ ≥ t implies L ≥ t. For fixed (A, B), at most m of the A-edges satisfy L′ ≥ t, and only when L ≥ t. Summing P(uv ∈ A)·P<sub>E,uv</sub> over seeds counts exactly these edges. Each conditioned pair is independent and lies in the class stated in §3. ∎</p>
+<p>The threshold must stay absolute. With the 0.9 rule g(m) = ⌊0.9m⌋+1, a component of width g(m)−1 that avoids the seed becomes a giant at order m−1, and the lift fails. The exact bookkeeping is</p>
+<div class="eq">Σ<sub>{u,v}</sub> P(uv ∈ A) P<sub>E,uv</sub>(L′ ≥ t−1) = m P(L ≥ t) + E[(m−L) 1{L = t−1}].</div>
+<p>Both identities were verified over Q on random sparse independent laws at N = 12. In that run the left side of the inequality is 38931/10519 against 27181/10519.</p>
+<p><b>Common neutral set.</b> Condition both A and B on a common partial matching Σ of size k. This adds k width-1 components and leaves everything else unchanged, which again lands on (m−k, B−k, t), now with both factors conditioned. It is the same diagonal with worse constants. Iterating E k times also gives p(m, B, t) ≥ p(m−k, B−k, t).</p>
+
+<h2>5. Why the induction points the wrong way</h2>
+<p>The theorem shows that the instance (103, 50, 93) follows from (102, 49, 93). It does not show the reverse, and the second instance is at least as hard as the first. In the notation of <a href="HelfgottInduced206.html">positive tests at 206</a>, the forced window is h = m − t and the offset is m − 2B. Each step lowers h by one and raises the offset by one, so (103−k, 50−k, 93) has window 10−k and offset 3+k. Both changes move away from the region certified below 206. There, offset 2 at B = 50 is positive, and the scaled models gain positivity only by widening h. Exact relative profile LPs confirm the monotonicity and show how quickly it decays. The profile form of E sends the size-biased cycle to one width less. It maps uniform(12) to uniform(11), and it maps every exact-B profile law to an exact-(B−1) law (least-squares residual 2·10<sup>−12</sup>).</p>
+<div class="tw"><table>
+<tr><th>start (m, B, t)</th><th>k = 0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td>(12, 8, 11)</td><td>0.3680</td><td>0.2136</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>(14, 8, 11)</td><td>0.5097</td><td>0.3987</td><td>0.2598</td><td>0.0607</td><td>0</td></tr>
+<tr><td>(16, 8, 12)</td><td>0.4847</td><td>0.3572</td><td>0.0075</td><td>0</td><td>0</td></tr>
+<tr><td>(18, 8, 13)</td><td>0.1340</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+</table></div>
+<p>The entries are v(m−k, B−k, t), the minimum of P(L ≥ t) over exact relative profile laws, in floating point. Every row is non-increasing, as the theorem requires. So deletion induction gives a negative transfer and no positive one. A giant-free independent pair at (m, B, t) restricts to one at (m−k, B−k, t), simply by conditioning on k supported edges of A. Any proof of 206 by deletion would first need to prove the harder instance (102, 49, 93) for the conditioned class. That class differs from the full class only by the level-B bound of §3, a factor-105 upper bound on 50-pin sets. That bound is the only new information the induction adds, and it is not known whether it matters.</p>
+
+<h2>6. The joined law and the bad merge</h2>
+<p>J keeps both the error class and independence. Its lift satisfies</p>
+<div class="eq">P(L ≥ t) ≥ P<sub>J,uv</sub>(L′ ≥ t) − P(Bad<sub>uv</sub>),&nbsp;&nbsp; Bad<sub>uv</sub> = {u, v in different components, w₁+w₂−1 ≥ t &gt; max(w₁, w₂)}.</div>
+<p>Merges are the only way a giant at order m−1 can fail to lift, since shrinks and splits only lose width. Bad is the hidden two-part event of the 206 reduction. A profile such as 52+51 is invisible to every test of weight ≤ 50, and J merges it into width 102. So pins do not control P(Bad). Under uniform matchings at m = 103 with t = 93, exact rational arithmetic gives P(L ≥ 93) = 0.3347, P(Bad<sub>uv</sub>) = 0.1277 for a fixed seed, loss P(L ≥ 93, L′ &lt; 93) = 0.1432, and P(L′ ≥ 93) = 0.3193 at order 102. These balance exactly. The bad mass is larger than every margin in the 206 tables. For E the only loss is a seed edge on a giant of width exactly 93, which has probability 0.0154, and the result again matches uniform at order 102.</p>
+<p><b>Product obstruction.</b> Let V = F<sub>2</sub><sup>5</sup> (N = 32, m = 16, t = g(16) = 15). Take A to be translation by a uniform nonzero vector. Take B independent: a uniform perfect matching inside each coset of a uniform codimension-2 subspace W. Both laws are exact at strength 3, as in <a href="HelfgottIIDVersusProduct.html">IID versus product</a>. Every component lies in W+c ∪ W+c+a, so L ≤ 8 on the whole Cartesian support. At the fixed seed {0, 31}, J merges two such blocks into width 15 with sampled probability about 0.08. E never does: none of the 148 seed-conditioned samples had L′ ≥ 15. A strength-100 version of this obstruction would itself be a giant-free independent pair, which is the open question.</p>
+
+<h2>7. Status</h2>
+<p>Deletion gives an exact, error-tracked induction for independent laws. The edge-conditioned version always lifts, but its target is harder. The joined version keeps δ, but it fails on hidden merges that pins do not see. Neither goes beyond the relative-law barrier at 206 described in <a href="HelfgottInduced206.html">positive tests at 206</a> and <a href="HelfgottFirstOpenEven.html">first open even orders</a>. Like the forest model in <a href="HelfgottTwoRootOrbitMass.html">two-root orbit mass</a>, each conditioned seed uses only one coordinate of product information. A route through deletion would need the level-B factor bound of §3 to change an LP value, or a lift that controls Bad through a Cartesian constraint. The independent-law question at 206 stays open.</p>
+<p>Checker: <a href="HelfgottDeletionInduction.py">HelfgottDeletionInduction.py</a> (about 12 s; NumPy, SciPy/HiGHS). It covers the surgery checks, the budget-sharpness LPs, the exact identities over Q, the F<sub>2</sub><sup>5</sup> sampling, the uniform numbers at m = 103 and the diagonal profile LPs. The N = 206 LP was not rerun.</p>
+</body>
+</html>

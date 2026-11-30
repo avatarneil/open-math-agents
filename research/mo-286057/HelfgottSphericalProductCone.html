@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Localized spherical constraints for two matching laws</title>
+<style>
+body{max-width:75ch;margin:2.5rem auto;padding:0 1rem;font:1.06rem/1.57 Georgia,serif;color:#232927;background:#fbfcfa}
+h1,h2{line-height:1.2}h2{margin-top:1.6em}a{color:#145e58}
+.eq,aside{background:#edf4f1;padding:.6rem .85rem;overflow-wrap:anywhere}
+aside{border-left:3px solid #39786d}
+@media(prefers-color-scheme:dark){body{background:#181e1c;color:#e5ede9}.eq,aside{background:#23312d}a{color:#8ed5cb}}
+</style>
+</head>
+<body><main>
+<h1>Localized spherical constraints for two matching laws</h1>
+<aside>At <i>N</i> = 206, every prescribed set of 41 disjoint edges in an iid strength-100 matching law has two distinct completions in the support whose overlay has an odd number of alternating components. The conclusion holds with relative tuple error 1/16. In each such cylinder, more than 39% of the conditional pair mass weighted by 2<sup>components</sup> consists of distinct pairs with this parity. The existence of a 90% component for general independent laws remains open.</aside>
+
+<h2>1. The localized parity restriction</h2>
+<p>Let <i>N</i> = 2<i>m</i>. Write <i>p</i><sub><i>s</i></sub> = ∏<sub>0≤<i>i</i>&lt;<i>s</i></sub>(2<i>m</i>−2<i>i</i>−1)<sup>−1</sup> for the uniform inclusion probability of <i>s</i> disjoint edges. The two-sided permutation tuple bounds imply the same relative bounds [1−ε, 1+ε] for edge inclusion through <i>q</i> = 50, by summing over the ordered preimages of the prescribed edges.</p>
+<p>Fix any partial matching <i>E</i> of size <i>j</i> ≤ <i>q</i>. Draw independently from the same law conditioned on containing <i>E</i>, and delete <i>E</i> from both draws. The residual matchings have <i>r</i> = <i>m</i>−<i>j</i> edges. Every atom of this conditional law has probability at most</p>
+<p class="eq"><i>a</i><sub><i>j</i></sub> = ((1+ε)/(1−ε)) <i>p</i><sub><i>q</i></sub>/<i>p</i><sub><i>j</i></sub>.</p>
+<p>Indeed, an atom extends <i>E</i> to a prescribed <i>q</i>-edge matching. Its unconditioned mass is at most (1+ε)<i>p</i><sub><i>q</i></sub>, and the conditioning event has probability at least (1−ε)<i>p</i><sub><i>j</i></sub>. Thus the diagonal pair mass is at most <i>a</i><sub><i>j</i></sub>, even for a nonuniformly weighted support.</p>
+<p>Let <i>C</i> be the number of residual alternating components. Two radial kernels on the residual matching space are positive semidefinite:</p>
+<p class="eq"><i>B</i> = 2<sup><i>C</i></sup>, &nbsp; <i>S</i> = (−1)<sup><i>r</i>+<i>C</i></sup>2<sup><i>C</i></sup>.</p>
+<p>For <i>B</i>, use the Gram representation by indicators of two-colorings constant on each matching edge. The number of common colorings is 2<sup><i>C</i></sup>. For <i>S</i>, in uniform-measure normalization the eigenvalue of <i>z</i><sup><i>C</i></sup> on the matching constituent λ is ∏<sub>(<i>i</i>,<i>k</i>)∈λ</sub>(<i>z</i>+2<i>k</i>−<i>i</i>)/(2<i>r</i>−1)!!, with zero-based coordinates. At <i>z</i> = −2 the cell (0,1) kills every shape except the column. The column eigenvalue has sign (−1)<sup><i>r</i></sup>. This is the matching-scheme content evaluation. <a href="https://arxiv.org/abs/2507.00813">On the association scheme of perfect matchings and their designs</a>.</p>
+<p>Positivity gives E<i>S</i> ≥ 0. It also gives E<i>B</i> ≥ <i>b</i><sub><i>r</i></sub> = 4<sup><i>r</i></sup>/binom(2<i>r</i>,<i>r</i>), the uniform row mean. Indeed, <i>B</i> has constant row sum and its restriction to the orthogonal complement of constants is positive semidefinite. The row mean follows by evaluating the content product on the one-row partition at <i>z</i> = 2. Half the sum of the two kernels is <i>B</i> times the indicator that <i>C</i> and <i>r</i> have the same parity. Deleting the diagonal therefore gives</p>
+<p class="eq">
+E[2<sup><i>C</i></sup> · 1{distinct, <i>C</i> ≡ <i>r</i> mod 2}] / E 2<sup><i>C</i></sup>
+≥ 1/2 − 2<sup><i>r</i></sup><i>a</i><sub><i>j</i></sub>/<i>b</i><sub><i>r</i></sub>.
+</p>
+<p>At <i>m</i> = 103, <i>j</i> = 41 and ε = 1/16, the residual width is 62, the weighted diagonal cap is below 1.500 and the uniform row mean is above 13.984. The exact lower bound exceeds 39/100. Restoring the 41 shared edges increases both <i>C</i> and <i>r</i> by 41, so it preserves the parity comparison and the ratio of weighted masses. This is a requirement within <em>every</em> 41-edge cylinder. In particular, an iid support cannot restrict all distinct pairs sharing at least 41 edges to profiles of even component count. <a href="HelfgottSphericalProductCone.py">Exact arithmetic checker</a>.</p>
+
+<h2>2. Constraints on the Fourier norm cone</h2>
+<p>There is a second, all-size constraint for exact laws. Use uniform-measure norm and write <i>V</i><sub><i>s</i></sub> for the span of <i>s</i>-edge inclusion functions and those of smaller degree. Its constituents are the matching-scheme spaces of degree <i>m</i>−λ₁ ≤ <i>s</i>. Let <i>K</i><sub><i>s</i></sub> be the reproducing kernel of <i>V</i><sub><i>s</i></sub>. In spherical normalization, <i>K</i><sub><i>s</i></sub> = Σ<sub>deg λ≤<i>s</i></sub> <i>d</i><sub>λ</sub>ω<sub>λ</sub>. On a cylinder as above the same definitions apply to the residual space. An exact law remains exact to order <i>q</i>−<i>j</i> there, by taking ratios of inclusion probabilities.</p>
+<p>Take 2<i>s</i> at most the available exact strength. An orthonormal basis φ<sub><i>i</i></sub> of <i>V</i><sub><i>s</i></sub> stays orthonormal under the law, since the product of two partial matching indicators is zero or an indicator of degree at most 2<i>s</i>. For any radial positive semidefinite kernel <i>T</i> with <i>T</i>(<i>X</i>,<i>X</i>) = 1, take feature vectors <i>v</i>(<i>X</i>) with Gram kernel <i>T</i>. For a law μ put <i>u</i><sub><i>i</i></sub>(μ) = E<sub>μ</sub>[φ<sub><i>i</i></sub>(<i>X</i>)<i>v</i>(<i>X</i>)]. Bessel applied in each feature coordinate gives Σ<sub><i>i</i></sub>‖<i>u</i><sub><i>i</i></sub>(μ)‖² ≤ 1. Removing the constant basis function yields</p>
+<p class="eq">
+0 ≤ E<sub>μ×μ</sub>[(<i>K</i><sub><i>s</i></sub>−1)<i>T</i>] ≤ 1 − E<sub>μ×μ</sub><i>T</i>.
+</p>
+<p>The analogous two-law quantity equals Σ<sub><i>i</i>≠0</sub>⟨<i>u</i><sub><i>i</i></sub>(μ),<i>u</i><sub><i>i</i></sub>(ν)⟩. Its absolute value is bounded by √[(1−E<sub>μ×μ</sub><i>T</i>)(1−E<sub>ν×ν</sub><i>T</i>)]. These statements also apply after separately conditioning both laws on the same cylinder. For <i>T</i> = ω<sub>λ</sub>, expanding each product ω<sub>κ</sub>ω<sub>λ</sub> with its nonnegative Krein coefficients turns the inequality into linear upper bounds on positive combinations of the iid Fourier norms, and a two-law bound on the corresponding signed combination. The upper bound uses exact tuple moments through orthonormality.</p>
+
+<p>With <i>T</i> equal to the column spherical function ω<sub>col</sub>, these inequalities reach only tall partitions. Every constituent in <i>K</i><sub><i>s</i></sub>ω<sub>col</sub> occurs in the tensor product of the column module and the permutation module on ordered lists of 2<i>s</i> distinct labels. The latter module maps onto <i>V</i><sub><i>s</i></sub> by pairing consecutive labels and taking inclusion indicators. Equivalently the tensor product is induced from the restriction of the column module to the pointwise stabilizer of the list. By branching and Frobenius reciprocity, the even target shape 2λ must share a subpartition of size 2<i>m</i>−2<i>s</i> with the shape (2<sup><i>m</i></sup>). Hence ℓ(λ) ≥ <i>m</i>−<i>s</i> and λ₁ ≤ <i>s</i>+1. At <i>N</i> = 206 the <i>s</i> = 25 test controls a combination supported on shapes with at least 78 rows.</p>
+<p>At <i>s</i> = 1 the only candidates are the column and τ = (2,1<sup><i>m</i>−2</sup>). Put <i>c</i> = <i>m</i>/(2<i>m</i>−1), <i>d</i> = <i>m</i>(2<i>m</i>−3) and <i>H</i> = |<i>X</i>∩<i>Y</i>|. Since the only nonconstant degree-one constituent has dimension <i>d</i>, <i>K</i>₁−1 = <i>d</i>(<i>H</i>−<i>c</i>)/(<i>m</i>−<i>c</i>). Write <i>a</i><sub>λ</sub> = E<sub>μ×μ</sub>ω<sub>λ</sub>. The Bessel bound gives the explicit joint restriction</p>
+<p class="eq">
+[1 + <i>d</i>α/(<i>m</i>−<i>c</i>)]<i>a</i><sub>col</sub> + [<i>d</i>β/(<i>m</i>−<i>c</i>)]<i>a</i><sub>τ</sub> ≤ 1,<br>
+α = 2<i>m</i>/(<i>m</i>+1)−<i>c</i>, &nbsp; β = <i>m</i>−2<i>m</i>/(<i>m</i>+1).
+</p>
+<p>To compute α, take the radial inner product of (<i>H</i>−<i>c</i>)ω<sub>col</sub> with ω<sub>col</sub>, then divide by its squared norm. The resulting expectation of <i>H</i>−<i>c</i> uses uniform pair weights tilted by 4<sup><i>C</i></sup>. For each specified edge of the first matching, forcing it to be shared contributes a factor 4 and leaves the same weighted count on <i>m</i>−1 edges. The one-row content product gives the resulting tilted overlap mean 4<i>m</i>/(4+2(<i>m</i>−1)). The two coefficients sum to <i>m</i>−<i>c</i> by evaluating at the diagonal, giving β.</p>
+
+<h2>3. A radial constraint that survives relative error</h2>
+<p>For <i>H</i> = |<i>X</i>∩<i>Y</i>|, the kernel binom(<i>H</i>,<i>j</i>) is the incidence Gram kernel of shared <i>j</i>-edge prescriptions. Its uniform row mean is <i>c</i><sub><i>j</i></sub> = binom(<i>m</i>,<i>j</i>)<i>p</i><sub><i>j</i></sub>. Subtracting this mean leaves a positive semidefinite kernel. Its pointwise product with the signed column kernel <i>S</i> is positive semidefinite by the Schur product theorem. In particular every iid profile law satisfies</p>
+<p class="eq">
+E[(binom(<i>H</i>,<i>j</i>)−<i>c</i><sub><i>j</i></sub>)(−1)<sup><i>m</i>+<i>C</i></sup>2<sup><i>C</i></sup>] ≥ 0,
+</p>
+<p>where <i>C</i> now counts the full overlay components. Replacing the iid law by a Cartesian product gives a signed cross term with the two same-law expectations as its Gram bounds. This family couples overlap and parity, including for sparse laws with relative errors. The cylinder argument in §1 further bounds the diagonal after localization. For fixed <i>q</i> and <i>m</i> tending to infinity the exponential diagonal factor in that quantitative bound eventually dominates its polynomial atom cap. Neither the localized parity requirement nor the operator bounds give a positive giant probability for the unrestricted product.</p>
+
+<p>Background <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s question</a> · <a href="HelfgottSparseSpectrum.html">Signed cross spectra</a> · <a href="HelfgottIndependentWindowSpectrum.html">Finite Hamiltonian spectrum</a> · <a href="HelfgottPrimeCycleProducts.html">Restricted cycle widths</a> · <a href="HelfgottWeakEntropy.md">Multilinear moment certificates</a>.</p>
+</main></body></html>
