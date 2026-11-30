@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the staged connectivity tail</title>
+<style>
+body{max-width:78ch;margin:2.5rem auto;padding:0 1rem 3rem;font:1.06rem/1.55 Georgia,serif;color:#202c36}
+h1,h2{line-height:1.2;color:#163448}h2{margin-top:1.65em}
+.eq{background:#edf4f7;padding:.65rem .85rem;overflow-wrap:anywhere}
+a{color:#195a77}
+</style>
+</head>
+<body>
+<main>
+<h1>Audit of the staged connectivity tail</h1>
+<p>The proposed stages give the sharp logarithmic full-connectivity tail for the two-sided weak 100-tuple law. The proof uses the one-sided old-count trace estimate after the count reaches N<sup>3/4</sup>. The same argument gives the sharp giant tail when the tuple distortion has logarithmic exponent at most one. For smaller distortion, the fixed-cut lower bound and the connectivity upper bound can have different exponents.</p>
+
+<h2>The quadratic count bound</h2>
+<p>Fix the past. Choose one cyclic successor within each source component and conjugate by the fresh relabeling. Each old block A has size a, and n<sub>AB</sub> counts successor arcs from A to B. The matrix M with entries n<sub>AB</sub>/√(ab) fixes the vector of square roots of block sizes on each component of its undirected support. These vectors have disjoint supports. Thus the squared Hilbert–Schmidt norm W bounds the number of components of the support. Adding the whole fresh graph can only reduce that number, since each successor arc joins vertices in one fresh component.</p>
+<p>Expand W under the uniform relabeling as a sum over ordered source arc pairs. Identical arcs give at most NC²/(N)<sub>2</sub>. Reversed arcs must use a diagonal cell and give at most NC/(N)<sub>2</sub>. Nonreversed adjacent arcs also require a diagonal cell. There are at most 2N ordered pairs of this type and their contribution is at most 2N Σ<sub>A</sub>a/(N)<sub>3</sub>. For disjoint arcs, bound the cell numerator by a²b², also when A = B. Their contribution is at most N⁴/(N)<sub>4</sub>. Here (N)<sub>k</sub> is a falling factorial and the estimates apply for large N. Consequently μ = E<sub>U</sub>W ≤ K(1+C²/N) with an absolute K.</p>
+<p>A transposition affects at most four source arcs. Remove the old affected arcs and then insert the new ones. Each cell count during removals is bounded by its original count and during insertions by its final count. A unit change therefore costs at most 2 min(a,b)/(ab) ≤ 2 in W, giving the bound 16. Coupling uniform completions by a transposition in the exposure martingale gives a sub-Gaussian tail on scale √N. In particular E<sub>U</sub>(W−μ)⁴ = O(N²) and E<sub>U</sub>W⁴ = O(μ⁴+N²).</p>
+<p>For j ≤ 4, W<sup>j</sup> expands into nonnegative cylinder sums of width at most 4j. Its raw expectation changes by at most ε E<sub>U</sub>W<sup>j</sup>. Expanding the centered fourth power and using Hölder on the raw moments shows that the signed transfer costs O(ε(μ⁴+N²)). Thus the weak fourth moment is O(N²+εμ⁴) for ε ≤ 1. This transfer uses both sides of the tuple constraint.</p>
+
+<h2>One image per attempt</h2>
+<ol>
+<li><p>Start with C ≤ N/2 after the first image. If I old blocks stay unmerged, then C′ ≤ (C+I)/2. For a fixed representative of A, isolation requires its fresh successor to lie in A. Under the uniform relabeling a specified target vertex has a uniform successor among the other N−1 targets. The two-label cylinder upper bound therefore gives E[I | past] ≤ (1+ε)Σ<sub>A</sub>(a−1)/(N−1) ≤ 2. At a ceiling L, failure to reach 3L/4 requires I &gt; L/2. A fixed number of such transitions reaches y₀N for an arbitrarily small fixed y₀, with each attempt failing with probability O(1/N). This separates the bootstrap into single-image attempts.</p></li>
+<li><p>At C ≤ Ny, set y′ = max(N<sup>−1/4</sup>, By²) for a fixed sufficiently large B and choose By₀ &lt; 1. Then T = Ny′ ≥ 2μ for all sufficiently large N and T ≥ N<sup>3/4</sup>. The weak fourth moment gives Pr(C′ &gt; T | past) = O(N²/T⁴+ε) = O(N<sup>−1</sup>+ε). Stop this recurrence upon reaching the floor. Before clipping, By is squared every time, so the stage count is O(log log N).</p></li>
+<li><p>At C ≤ N<sup>1−a</sup>, a ≥ 1/4, the 50-step trace bound, with fresh count at most N/2 and κ = 1+ε, gives E(C′−1 | past) = O(ε+N<sup>−a</sup>+N<sup>1−26a</sup>) = O(ε+N<sup>−a</sup>). Fix 0 &lt; δ &lt; 1 and take the next ceiling T = N<sup>1−a′</sup>, a′ = min(1,a+δ). Since C′ is integral, C′ &gt; T implies C′−1 ≥ floor(T) ≥ T/2, including T = 1. Markov gives O(ε+N<sup>−1+δ</sup>) per attempt. At most ⌈3/(4δ)⌉ successes suffice. <a href="HelfgottMeanTraceAudit.html">One-sided mean trace estimate</a></p></li>
+</ol>
+<p>Failure at a stage preserves its entry ceiling. Extend the stream and declare attempts after completion unfailed. For any prescribed set of fresh round indices, repeated conditional expectation bounds the probability that all are failures by p to the size of the set, with p = K<sub>δ</sub>(ε+N<sup>−1+δ</sup>). If m stages count the first image and one success at every later stage, disconnection at r images implies at least r−m+1 failures. For r ≥ m and p ≤ 1 the resulting bound is 2<sup>r−1</sup>p<sup>r−m+1</sup>, with m = O<sub>δ</sub>(1+log log N). Independence guarantees the same tuple bounds conditional on the past.</p>
+
+<h2>Sharp full-connectivity rate</h2>
+<p>For each sufficiently large N take a matching, with one pair replaced by a triple together with the leftover vertex when N is odd. Under an independent uniform relabeling a designated target pair is a source pair component with probability 2 times the number of source pairs divided by (N)<sub>2</sub>, which is Ω(1/N). The pair stays isolated if every image has that component. The balanced-cut construction separately gives Ω(ε) closure probability per image at all sufficiently large sizes. Taking the larger of these product probabilities gives [c(ε+1/N)]<sup>r</sup> for the worst disconnection probability F. <a href="HelfgottCutCrossover.html">Balanced-cut construction and padding</a></p>
+<p class="eq">For ε<sub>N</sub> → 0 and r/(log log N) → ∞, log F / [r log(1/(ε<sub>N</sub>+1/N))] → −1.</p>
+<p>The limit takes N → ∞ at each fixed δ, then lets δ decrease to zero. Indeed ε+N<sup>−1+δ</sup> ≤ 2(ε+1/N)<sup>1−δ</sup> for large N. The stage overhead is o(r) for each fixed δ and log(1/(ε+1/N)) diverges.</p>
+
+<h2>The actual giant</h2>
+<p>Let G be the worst probability that the union has no component strictly larger than 0.9N. Connectivity implies a giant, so the count bound applies to G. The balanced cut gives G ≥ [c(ε+N<sup>−25</sup>)]<sup>r</sup>, because both sides are below 0.9N. In particular, for r ≫ log log N, the same normalized limit −1 holds whenever limsup log(1/ε)/log N ≤ 1. This formulation also covers ε below N<sup>−1</sup> by a subpolynomial factor.</p>
+<p>For ε = N<sup>−α+o(1)</sup> with fixed α &gt; 1, the count proof gives limsup log G/(r log N) ≤ −1, and the cut lower bound gives liminf ≥ −min(α,25). When r ≫ log N the adaptive entropy bound matches the cut lower bound, yielding log G = −(1+o(1))r log(1/(ε+N<sup>−25</sup>)) for all vanishing ε, including the exact law. The interval between those round budgets for distortion with exponent greater than one remains open in this argument. <a href="HelfgottCutCrossover.html">Cut crossover and entropy bound</a></p>
+</main>
+</body>
+</html>

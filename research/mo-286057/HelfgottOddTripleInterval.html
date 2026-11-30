@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sharp odd-order cut rate on the full error interval</title>
+<style>
+body{max-width:79ch;margin:2.5rem auto;padding:0 1rem 2rem;color:#1c2924;font:1.06rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2}
+.eq,pre{background:#eef4f0;padding:.65rem .85rem;overflow-wrap:anywhere}
+a{color:#145842}
+</style>
+</head>
+<body>
+<main>
+<h1>The sharp odd-order cut rate on the full error interval</h1>
+<p>For the two-sided 100-tuple law and every 0 &lt; ε ≤ 1/16, the sharp limiting odd-order cut closure rate is</p>
+<p class="eq"><strong>2<sup>50</sup>Q(ε) = [D − H(H/D)<sup>1/48</sup>]/2</strong>, where D = 1 + ε and H = 1 − ε.</p>
+<p>A balanced cut with one triple and pairs attains the bound in the limiting program. Every maximizer in that program has one triple and limiting cut fraction 1/2. The construction uses the same densities as the endpoint proof, with the layer for triple patterns having zero or one odd-side mark set to 1 + (101/125)(t−1). <a href="HelfgottOddTripleExtremum.html">Endpoint construction</a></p>
+
+<h2>Upper bound</h2>
+<p>Write B = 2<sup>50</sup>. An odd-order graph without isolates can be reduced by partitioning each component into pairs and, for each odd component, one triple. Every original closure closes the reduced partition, which can itself be realized by a graph. Let b ≤ 1/2 be the smaller-side fraction. When b tends to zero, closure has probability at most Db + o(1), by testing the image of a fixed distinct mate of a smaller-side vertex. <a href="HelfgottCutTailAudit.html">Mate bound</a></p>
+
+<p>Two cutoffs apply before the number of triples is assumed bounded. Choose a fixed-point-free permutation cycling the vertices within each component. Let w be the number of its smaller-to-larger arcs divided by the order. Put S = w/[b(1−b)], Y = (b−w)/b², λ = b/(1−b), and W = 2−S = 1−λ+λY. In a positive-b limit, events E on h marks with uniform reference mass u have E[1<sub>E</sub>S<sup>m</sup>], E[1<sub>E</sub>Y<sup>m</sup>] ≤ Du when h+2m ≤ 100. Sample ordered arcs of this permutation independently. The fraction of lists with shared endpoints or an endpoint among the fixed marks is O(1/N), and the uniform side probabilities for disjoint lists converge to the products used to normalize S and Y. Convexity gives the same cap for W, using P(E) ≤ Du. Closure has S = 0, W = 2 and Y = 1/b. <a href="HelfgottOddCutTail.html">Marked arc tests</a></p>
+<ul>
+<li>For b ≤ 9/20, the unmarked quantity S<sup>50</sup> + 1−λ + λY<sup>50</sup> is everywhere at least 2, since S+W=2. On closure its excess over 2 is (b<sup>−49</sup>−1)/(1−b) = Σ<sub>j=1</sub><sup>49</sup>b<sup>−j</sup>. Its expectation is at most 2D. The excess on closure decreases with b and exceeds 16B at b=9/20, so Bq &lt; ε/8.</li>
+<li>For b ≥ 9/20 and at least eight odd components, require three labels in each of eight distinct odd components to be monochromatic within their group. This E contains closure and has u=(b³+(1−b)³)<sup>8</sup> ≤ (103/400)<sup>8</sup>. Apply the two marked upper bounds for S and W with m=38. Since S<sup>38</sup>+W<sup>38</sup> is at least 2 everywhere and equals 2<sup>38</sup> on closure, the lower bound P(E) ≥ Hu gives (2<sup>38</sup>−2)q ≤ 4εu. The verifier checks Bq &lt; 49ε/100 by an integer comparison.</li>
+</ul>
+
+<p>The remaining odd triple counts are k = 1, 3, 5, 7. Let z be the crossing pair count divided by the order and put T=z/[b(1−b)] and L=(b−z)/b². For an event E on h marks containing closure C, set m=⌊(100−h)/2⌋. Sampling disjoint source pairs gives the upper bounds Du on E[1<sub>E</sub>L<sup>m</sup>] and E[1<sub>E</sub>T<sup>m</sup>], and the lower bound Hu on E[1<sub>E</sub>L<sup>m−1</sup>T]. These follow by summing the cylinder inequalities over assignments in E. On C, T=0 and L=1/b. Hölder on E ∖ C gives</p>
+<p class="eq">Hu ≤ (Du−qb<sup>−m</sup>)<sup>(m−1)/m</sup>(Du)<sup>1/m</sup>, hence q ≤ b<sup>m</sup>u[D−H(H/D)<sup>1/(m−1)</sup>].</p>
+<p>For k=1, mark two labels of the triple and require both on the odd side, which closure forces by parity. Then m=49 and u equals b² or (1−b)². For k≥3, mark all 3k labels and require monochromatic triples and the prescribed parity of the number on the smaller side. Then u is the sum of binom(k,j)b<sup>3j</sup>(1−b)<sup>3(k−j)</sup> over j of that parity. In either test the monomials of b<sup>m</sup>u have larger exponents on b than on (1−b), so each strictly increases up to b=1/2. At that cut Bb<sup>m</sup>u equals 1/2, 1/4, 1/8 or 1/16 for k=1, 3, 5 or 7, respectively. For the last three counts, m=45, 42 or 39 and the bracket is at most 2εm/(m−1), by the tangent bound for (1+v)<sup>−1/(m−1)</sup> at v=0 with v=2ε/H. Each resulting Bq bound is strictly below ε. The one-triple bound gives the stated formula and exceeds ε because H/D&lt;1.</p>
+
+<h2>Attaining law</h2>
+<p>At b=1/2 the two internal factors both equal 2−T. Label the odd side 1 and let x=t−1. The defining relation is ((1+x)/(1−x))<sup>48</sup>=D/H. Write S<sub>x</sub>=(1+x)<sup>48</sup>+(1−x)<sup>48</sup>. The construction uses</p>
+<p class="eq">t=1+x, &nbsp; t<sub>0</sub>=1+(101/125)x,<br>
+q=[D−H(1−x)/(1+x)]/(2B), &nbsp; r<sub>2</sub>=2/S<sub>x</sub>, &nbsp; r<sub>3</sub>=r<sub>2</sub>(1−x)/(1+x),<br>
+r<sub>0</sub>=r<sub>1</sub>=2−2q−(3r<sub>2</sub>+r<sub>3</sub>)/4.</p>
+<p>Use a flagged atom of mass q at pattern 111 and T=0. Each of the eight full patterns with k ones gets mass r<sub>k</sub>/8 at T=t<sub>0</sub> for k≤1 and T=t for k≥2. All nine masses are positive, their sum is one, and the flag obeys the cut parity condition. Write t<sub>k</sub> for the unflagged parameter for a pattern with k ones.</p>
+<p>A cylinder specifying h triple labels with l ones, i internal pairs across the two sides, and f crossing pairs has normalized moment</p>
+<p class="eq">M = Σ<sub>k=l</sub><sup>l+3−h</sup> [binom(3−h,k−l)/2<sup>3−h</sup>] r<sub>k</sub>(2−t<sub>k</sub>)<sup>i</sup>t<sub>k</sub><sup>f</sup> + 1<sub>{l=h, f=0}</sub>2<sup>h+i</sup>q.</p>
+<p>The count limit is h+2(i+f) ≤ 100. At fixed n=i+f and f≥1 the flag contributes zero. Increasing f at fixed n increases the unflagged terms, since t<sub>k</sub>/(2−t<sub>k</sub>)&gt;1. Thus f=1 and f=n bound the positive-f tests, and f=0 is checked separately. For n=0 there is only f=0.</p>
+<p>The limiting law lifts to relabelings by the established pair-and-triple construction. Mix with the reference law for slack, round the cut to the prescribed parity, place the triple uniformly within its assigned sides, and draw a uniform target matching with the rounded crossing count. Use a uniform transporter of the source pairs. The residual matching factors show that prescribing singleton pair endpoints changes the limiting tuple ratio by zero. The moment test above includes every triple side assignment and every complete pair type, so the lifting applies to the full tuple law. <a href="HelfgottOddCutTailAudit.html">Finite-size lifting and tuple audit</a></p>
+
+<h2>Integer certificate</h2>
+<p>Monotonicity of ((1+x)/(1−x))<sup>48</sup> and the integer comparison 15·761<sup>48</sup> &gt; 17·759<sup>48</sup> put the entire requested range in 0 &lt; x &lt; 1/760. The verifier stores the numerators of q, the densities, and H and D over the common positive denominator K=4B(1+x)S<sub>x</sub>. It clears the two moment gaps M−H and D−M with denominator K·2<sup>3−h</sup>·125<sup>n</sup>. The resulting polynomials have integer coefficients and degree at most 99.</p>
+<p>For each nonzero numerator, remove its initial factor x<sup>s</sup> and write the remaining polynomial as Σ<sub>j=0</sub><sup>d</sup>c<sub>j</sub>x<sup>j</sup>. Its value on 0≤x≤1/760 is at least c<sub>0</sub> + Σ<sub>j≥1</sub>min(0,c<sub>j</sub>)/760<sup>j</sup>. The verifier checks this bound is positive by multiplying by 760<sup>d</sup> and comparing integers. The same rule certifies the masses. The seven claimed saturation gaps are checked coefficient by coefficient for exact vanishing. The reduced enumeration has 1,461 cylinder tests. Substituting <code>range(n + 1)</code> for the crossing-count loop also passes all 12,601 cylinder tests.</p>
+<pre><code>python3 HelfgottOddTripleInterval.py</code></pre>
+<p><a href="HelfgottOddTripleInterval.py">Download the standard-library verifier</a></p>
+</main>
+</body>
+</html>
