@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A mass-based tail for the exact-tuple giant</title>
+<style>
+body{max-width:77ch;margin:2.5rem auto;padding:0 1rem 3rem;color:#202c36;font:1.06rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2;color:#163448}h2{margin-top:1.65em}
+.eq{background:#edf4f7;padding:.65rem .85rem;overflow-wrap:anywhere}
+a{color:#195a77}
+</style>
+</head>
+<body><main>
+<h1>A mass-based tail for the exact-tuple giant</h1>
+<p>Let G<sub>N</sub>(r) be the supremum probability that the union of r independently relabeled graphs on N labels has no component strictly larger than 0.9N. Each source graph has minimum component size two, and every relabeling is exactly uniform on ordered injective 100-tuples. Uniformly for r ≫ log log N,</p>
+<p class="eq">limsup log G<sub>N</sub>(r)/(r log N) ≤ −4.98.</p>
+<p>This includes sublogarithmic r. The fixed balanced cut gives the exponent-25 lower bound on the probability. The improvement over the exponent-one connectivity bound comes from raising the size threshold for blocks containing almost all of the mass. <a href="HelfgottExactGiantTailAudit.html">Exact giant audit</a> · <a href="HelfgottCountTailStagesAudit.html">Staged connectivity audit</a></p>
+
+<h2>Two estimates for successor arcs</h2>
+<p>Condition on the past. Choose a directed cyclic successor in each source component and conjugate the resulting permutation by the fresh relabeling. For fixed label sets U and V, let Z(U,V) count arcs from U to V and put u = |U| and v = |V|. The mean is (uv − |U ∩ V|)/(N−1). Products of at most 50 arc indicators depend on at most 100 source images, so both estimates below transfer exactly from a uniform permutation.</p>
+<p>For the centered estimate, first expose the preimages of the u labels in U. Once these are known, the u source arcs contributing to Z have known origins. Expose the images of their successor vertices that have yet to be revealed, at most u further images. Under uniform relabeling, two options at each reveal have completions coupled by a transposition of image labels, also for a preimage reveal. This changes at most four source arc indicators. Pad the second phase with dummy steps to obtain at most 2u bounded martingale increments. Integrating the resulting sub-Gaussian tail gives</p>
+<p class="eq">E|Z(U,V) − E Z(U,V)|<sup>50</sup> ≤ K u<sup>25</sup>.</p>
+<p>For the raw estimate, color the arcs of each directed cycle with up to three colors so that each color has disjoint endpoints. In particular the reverse arcs of a pair have different colors. For a count Z<sub>j</sub> in one color and k ≤ 50, the ordered selections of k distinct source arcs number at most N<sup>k</sup>, and each selection hits U × V with probability at most u<sup>k</sup>v<sup>k</sup>/(N)<sub>2k</sub>. Convert these factorial moments into raw moments and use (Σ Z<sub>j</sub>)<sup>50</sup> ≤ 3<sup>49</sup>Σ Z<sub>j</sub><sup>50</sup>. For an absolute K and sufficiently large N,</p>
+<p class="eq">E Z(U,V)<sup>50</sup> ≤ K(1+uv/N)<sup>50</sup>.</p>
+
+<h2>Reach the count ceiling</h2>
+<p>After the first round the count C is at most N/2. Let I count old blocks left unmerged by one fresh round. For each such block its fixed representative has a fresh successor in that same block. For k distinct old blocks these tests use disjoint pairs of target endpoints, since they all land internally. For fixed ordered representatives and internal targets, sum over at most N<sup>k</sup> possible ordered source arcs. Each consistent assignment contributes 1/(N)<sub>2k</sub>. Summing over ordered old blocks and the internal targets costs at most N<sup>k</sup> further choices. Thus E[(I)<sub>50</sub>] is O(1). Since C′ ≤ (C+I)/2, trying to move from a ceiling L to 3L/4 fails with probability O(N<sup>−50</sup>) while L is a fixed positive multiple of N. A fixed number of successes reaches Ny<sub>0</sub> for any sufficiently small fixed y<sub>0</sub>.</p>
+<p>Now use the quadratic count statistic W from the staged audit. It bounds C′, has uniform mean μ ≤ K(1+C²/N), and transpositions change it by at most 16. Uniform exposure and integration give E(W−μ)<sup>24</sup> = O(N<sup>12</sup>). This transfers exactly because W is a sum of products of two arc indicators, so W<sup>24</sup> uses at most 96 images in each term. At C ≤ Ny, use the next ceiling T = N max(N<sup>−1/4</sup>, By²) for a sufficiently large fixed B and By<sub>0</sub> &lt; 1. Then T ≥ 2μ for large N, and the failure probability is O(N<sup>12</sup>/T<sup>24</sup>) = O(N<sup>−6</sup>). The unclipped recurrence squares By at each success. It reaches C ≤ N<sup>3/4</sup> in O(log log N) successes. <a href="HelfgottCountTailStagesAudit.html">Quadratic statistic and count recurrence</a></p>
+
+<h2>Raise the size threshold for 99% of the labels</h2>
+<p>At the count ceiling, blocks smaller than s = ⌈N<sup>0.24</sup>⌉ have aggregate mass at most N<sup>0.99</sup> labels. For large N, at least 0.99N labels are in blocks of size at least s. Use five successive thresholds s = ⌈N<sup>a</sup>⌉ and t = ⌈N<sup>a+0.10</sup>⌉ with a = 0.24, 0.34, 0.44, 0.54, 0.64.</p>
+<p>Suppose the current threshold is s, and let V be the union of old blocks of size at least s. For each such block A choose a fixed s-element subset U<sub>A</sub>. Demand Z(U<sub>A</sub>,V) ≥ s/2. Its mean is at least 0.98s for large N, and the centered estimate bounds the failure probability by O(s<sup>−25</sup>) for each A. There are at most N/s choices of A, so the total cost is O(N<sup>−5.24</sup>) or smaller.</p>
+<p>Also demand Z(U<sub>A</sub>,B) &lt; s²/(4t) for every such A and every old block B of size in [s,t). The raw estimate gives failure probability at most</p>
+<p class="eq">K[(1+st/N)·4t/s²]<sup>50</sup> = O(N<sup>−7</sup>)</p>
+<p>per ordered pair. Indeed t/s² = O(N<sup>0.10−a</sup>) and t²/(Ns) = O(N<sup>a−0.80</sup>), both O(N<sup>−0.14</sup>). Even allowing N² pairs, the total cost is O(N<sup>−5</sup>).</p>
+<p>If A lies in a new block of size less than t, then every old block hit by its successor arcs and belonging to V has size in [s,t). Under both tests, at least s/2 arcs enter V, with fewer than s²/(4t) per old block. They hit more than 2t/s distinct old blocks, each of size at least s and each in the new block containing A. This contradicts its size. Thus all of V lies in new blocks of size at least t. The threshold property persists after any failure as blocks only merge.</p>
+
+<h2>Join the large blocks and count retries</h2>
+<p>At s = ⌈N<sup>0.74</sup>⌉, choose an s-element subset in each old block of size at least s. For each distinct pair of these subsets U and V, the mean arc count is s²/(N−1). The centered estimate bounds the probability of zero arcs by O(N<sup>50</sup>/s<sup>75</sup>) = O(N<sup>−5.5</sup>). There are at most (N/s)² pairs, so the probability that any pair fails is O(N<sup>−4.98</sup>). When every pair has an arc, a single new block contains all of the old large blocks and hence at least 0.99N labels. If there is only one large block, it already meets that size bound.</p>
+<p>Let m = O(log log N) count the first image and one success per stage through the joining test. Every stage can be retried after failure, with the entry count or mass threshold still valid. Every attempt after the first has conditional failure probability at most p = K N<sup>−4.98</sup>, uniformly over the previous images. Stop testing after completion. If there is no giant at r ≥ m, at least r−m+1 of rounds 2 through r must have failed. Repeated conditioning bounds the probability of failure at any prescribed k indices by p<sup>k</sup>. The resulting bound is 2<sup>r−1</sup> p<sup>r−m+1</sup>. For r ≫ log log N the stage overhead is o(r), giving the claimed exponent.</p>
+</main></body></html>
