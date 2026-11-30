@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the coset matching construction</title>
+<style>
+body { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; font: 1.08rem/1.6 Georgia, serif; color: #202630; }
+h1,h2 { line-height: 1.2; }
+.eq { overflow-wrap: anywhere; padding: .55rem .75rem; background: #f1f4f7; }
+</style>
+<main>
+<h1>Audit of the coset matching construction</h1>
+<p>The construction proves a logarithmic lower bound under one-sided tuple domination. Dimension 54 suffices and is minimal for this sampler at width 100 uniformly over the ambient dimension. The upper tuple cap in Helfgott’s question fails already at width four. The logarithmic upper bound holds under the two-tuple floor alone and yields full connectivity.</p>
+
+<section>
+<h2>Tuple probabilities</h2>
+<p>Write N = 2<sup>n</sup> and M = 2<sup>D</sup>. A prescription of t distinct source vertices specifies s complete matching edges and q = t − 2s singletons. Its target matching must induce exactly those s edges on the prescribed target vertices. In a compatible target matching, the prescribed images fix the edge assignment and orientation of s + q distinct source edges. The conditional probability of the prescription under the uniform lift is 1/[2<sup>s+q</sup>(N/2)<sub>s+q</sub>], with the subscript denoting a falling factorial. This factor is identical for the coset sampler and the uniform permutation.</p>
+<p>The prescribed edge differences span a subspace of rank h ≤ s. The containment probability is the product of (M − 2<sup>i</sup>)/(N − 2<sup>i</sup>) for 0 ≤ i &lt; h. For D ≥ s, extending the product to s only lowers it. Given containment, sequential exposure of the disjoint specified edges costs at least (M − 1)<sup>−s</sup>. The remaining matchings are uniform in their residual cosets. A union bound over singleton pairs costs at most binom(q, 2)/(M − 2s − 1). These arguments include s = 0 and q = 0.</p>
+<p>In the uniform matching, the probability of the induced pattern is at most the probability of its forced edges, the product of 1/(N − 2i − 1) for 0 ≤ i &lt; s. Divide the two estimates. Each factor (N − 2i − 1)/(N − 2<sup>i</sup>) is at least 1 − (2i + 1)/M, since its numerator is positive and N ≥ M. Each factor (M − 2<sup>i</sup>)/(M − 1) is at least 1 − 2<sup>i</sup>/M. Thus the probability ratio is at least</p>
+<p class="eq">[∏<sub>i&lt;s</sub>(1 − 2<sup>i</sup>/M)] · [1 − s²/M] · [1 − binom(q, 2)/(M − 2s − 1)].</p>
+<p>For D = 54, the first factor is bounded below by the product through i = 49. Expanding its two largest losses together and applying the product union bound to the remaining factors gives at least 1 − (2<sup>50</sup> − 1)/M + 2<sup>97</sup>/M², which exceeds 15/16 + 1/2048. The total loss in the two other factors is bounded by 2500/M + 4950/(M − 101) &lt; 1/2048.</p>
+<p>Dimension 53 fails. Prescribe 50 edges with independent differences. Choose their 49 basepoint offsets from the first basepoint to be independent modulo the difference span. Given containment of the span, the probability that any two prescribed edges occupy the same coset tends to zero as n grows, by a union bound on the 1,225 nonzero differences of basepoints in the quotient. Therefore the ratio tends to ∏<sub>i&lt;50</sub>[(M − 2<sup>i</sup>)/(M − 1)]. At D = 53 the last factor is 15/16 + 15/[16(M − 1)], and the preceding factor is 31/32 + 31/[32(M − 1)]. Their product is below 15/16. The limiting product increases with M for D ≥ 50. For D &lt; 50 the rank-50 event is impossible.</p>
+<p>The lifted law is invariant under postcomposition by the affine group, which acts transitively on ordered triples of distinct points over F<sub>2</sub>. Hence the law is exactly uniform through width three.</p>
+</section>
+
+<section>
+<h2>The four-tuple upper cap fails</h2>
+<p>Prescribe two complete source edges to disjoint pairs with the same nonzero difference. That difference lies in the sampled subspace with probability (M − 1)/(N − 1). Given containment, both edges appear with probability at least 1/(M − 1)², including when they share a coset. After cancellation of the lift factor, the ratio to uniform is at least (N − 3)/(M − 1). The 17/16 cap fails for n ≥ D + 1 and the widths here. The width-100 cap would imply the width-four cap by summing over injective completions.</p>
+<p>The issue applies to any matching law that uses at most Q edge differences per realization. Put m = N/2. If m<sub>d</sub> is the number of edges with difference d, Cauchy–Schwarz gives Σ<sub>d</sub> binom(m<sub>d</sub>, 2) ≥ (m²/Q − m)/2. There are (N − 1)binom(m, 2) possible unordered parallel-edge pairs. A four-tuple cap B implies each appears with probability at most B/[(N − 1)(N − 3)], by summing over the disjoint source prescriptions for its endpoints. Taking expectations gives Q ≥ m/[1 + B(m − 1)/(N − 3)]. For B = 17/16 this is asymptotic to 16N/49. A support restriction to D-dimensional subspaces has Q ≤ 2<sup>D</sup> − 1 and therefore requires D ≥ n − 1 for all sufficiently large n.</p>
+</section>
+
+<section>
+<h2>Union of relabeled graphs</h2>
+<p>For r coset matchings, every connected component stays in a coset of the sum of their r subspaces. Its size is at most 2<sup>rD</sup>. If rD &lt; n, the largest component has size at most N/2. This holds for every realization, so the construction can use independent copies and the obstruction also holds under arbitrary coupling. Any additional base graph must be counted among the images or have its edge differences included in the sum.</p>
+<p>For the upper bound, let a be the two-tuple floor relative to uniform. Reveal the independent images sequentially. Before adding a graph without isolates, fix one neighbor of each source vertex. For a current component S of size s, let X count the s vertices in S whose relabeled chosen neighbor falls outside S. Conditional on the past, the two-tuple floor gives E[X] ≥ as(N − s)/(N − 1). Since X ≤ s, the probability that S touches another component is at least a(N − s)/(N − 1).</p>
+<p>With C current components, summing this bound gives at least aN(C − 1)/(N − 1) touched components in expectation. Each connected group of j ≥ 2 touched components loses j − 1 ≥ j/2 components. Consequently the conditional expectation of the new component count minus one is at most (1 − aN/[2(N − 1)])(C − 1). Starting from N isolated vertices gives failure probability at most (N − 1)(1 − aN/[2(N − 1)])<sup>r</sup> for full connectivity. For a = 15/16 one may use (N − 1)(17/32)<sup>r</sup>. Independence ensures the conditional floor for each fresh graph. The same proof allows history-dependent laws if that conditional floor is retained.</p>
+</section>
+</main>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collision stopping for the upper-only fixed-root bound</title>
+<style>
+body{max-width:79ch;margin:2.5rem auto;padding:0 1.2rem 3rem;color:#182b33;font:1.07rem/1.56 Georgia,serif}
+h1,h2{line-height:1.2}a{color:#165768}.eq{padding:.65rem 1rem;background:#edf4f4;overflow-wrap:anywhere}
+table{border-collapse:collapse}th,td{padding:.25rem .8rem;text-align:right;border-bottom:1px solid #cedbdd}th:first-child,td:first-child{text-align:left}
+</style>
+<h1>Collision stopping for the upper-only fixed-root bound</h1>
+<p>The probability that a fixed root has union component order at least 104 exceeds 0.037 for every <i>N</i> ≥ <b>16,122,717</b> under the same assumptions as the original transfer. The improvement comes from a 100-pin walk and a weight determined by the triple cells it sees. A deterministic connected exploration can be forced to use all 100 pins without a collision. <a href="HelfgottUpperRootTransfer.html">Original upper-only transfer</a></p>
+
+<h2>The short witness and the 100-pin walk</h2>
+<p>Fix one image and keep the other permutation random. The refined incidence graph is a bipartite multigraph with cell degrees 2 or 3. An edge pairs a fixed target label with its moving source preimage. Querying that pair in either direction costs one permutation equation. Its component has as many edges as the refined join has labels. In a connected incidence component, if <i>t</i> is the number of triples and <i>g</i> is the cycle rank, the degree sum gives <i>t</i> = 2(<i>g</i> − 1).</p>
+<p>The original 90-edge lollipop proof holds, with parallel-edge cycles allowed. After subdividing the root edge there are at most 104 edges. Two distinct simple cycles and their symmetric difference give three nonempty even subgraphs of total length at most 208, so some cycle has length ≤69. If a shortest path to that cycle and the cycle together use ≥91 edges, at most 13 edges remain. Follow the other edge from the subdivision vertex along a simple path until a repeat or contact with the original path or cycle. Minimum degree two ensures a continuation until one of those stops. A repeat gives a rooted witness of length at most 13, and contact with the cycle gives one of length at most 82. If contact is on the original path at distance <i>a</i> from the root, the original prefix of length <i>a</i> closes a cycle, while the remaining suffix plus cycle gives the other option. The smaller cost for these attachments is at most 52, so the new witness has length at most 65.</p>
+<p>Expose the root edge, mark both cells, and choose an endpoint uniformly. At each step choose uniformly from the one or two stubs other than the incoming stub and query its mate. Stop at the first hit on a seen cell or after 100 total pins. Prior to a hit the exposed graph is a simple path and every query is fresh. If the subdivided lollipop uses the root edge on its cycle, following it up to the first seen cell suffices because both root endpoints were marked. In all cases the 90-edge witness fits within the pin budget, including the root pin.</p>
+<p>Write <i>E</i> for the event that the root incidence component has at most 103 edges and contains a triple. If its rank is two or three, it has at most four triples. Along the witness there are at most four binary stub choices, in addition to the initial endpoint choice. The probability of following it to a hit is at least 1/32. If the rank is at least four, the component has at most 100 vertices. Every run hits because 100 collision-free edges would expose 101 vertices.</p>
+
+<h2>Weighted upper transfer</h2>
+<p>Let the score be zero on a miss, 32 on a hit for which at most four triple cells were seen before the last query, and 1 on every other hit. For each fixed incidence graph in <i>E</i>, the conditional mean score over the walk coins is at least 1 by the two rank cases. Thus Pr(<i>E</i>) is at most the mean score under the moving law. For fixed walk coins every terminal transcript is an injective prescription of at most 100 images, and these transcripts are disjoint. Upper transfer applies to their nonnegative scores with the single factor κ = 17/16. Conditioning on the fixed image is valid by independence.</p>
+<p>Before a query with <i>j</i> pins already exposed, where 1 ≤ <i>j</i> ≤ 99, a surviving walk sees <i>b</i> = ⌊<i>j</i>/2⌋ + 1 cells opposite the current cell. The opposite side contains exactly <i>j</i> used stubs. Therefore with <i>u</i> triples among those <i>b</i> cells, exactly 2<i>b</i> − <i>j</i> + <i>u</i> unused opposite stubs would cause a hit. Under a uniform permutation the next mate is uniform among <i>N</i> − <i>j</i> unused stubs. Set</p>
+<p class="eq"><i>c</i><sub><i>j</i></sub> = max{32[2<i>b</i> − <i>j</i> + min(4,<i>b</i>)], 3<i>b</i> − <i>j</i>}.</p>
+<p>Each surviving history has conditional expected score at this step at most <i>c</i><sub><i>j</i></sub>/(<i>N</i> − <i>j</i>). The first entry actually dominates throughout the tested range, with sum 17,120. Consequently</p>
+<p class="eq">Pr(<i>E</i>) ≤ κ Σ<sub><i>j</i>=1</sub><sup>99</sup> <i>c</i><sub><i>j</i></sub>/(<i>N</i> − <i>j</i>) ≤ 17,120κ/(<i>N</i> − 99).</p>
+<p>The unweighted uniform hazard sum is 2,697. Multiplying this entire sum by 32 would already suffice at 10<sup>8</sup>. The transcript weighting yields the smaller cutoff by using the actual number of available collision stubs in the low-triple case.</p>
+
+<h2>Why connected deterministic exploration can run out of pins</h2>
+<p>Fix partitions with enough pair cells on both sides and at least one triple on each side. Answer the root and subsequent fresh connected queries with a new pair cell on the far side through pin 99. The known component is a 99-edge path whose endpoints are on opposite sides. Its only fresh connected queries use one of those endpoint stubs. At pin 100, answer with a previously unseen triple on the far side. The two endpoints now lie on the same side, and have three unused stubs between them. Complete the component by matching those three stubs to the three stubs of an unseen triple on the opposite side. All other unused stubs can be paired arbitrarily across sides since the remaining side totals agree. The completed root component has 103 edges, 102 vertices, and rank two. This defeats any deterministic strategy required to keep fresh queries connected, including BFS with adaptive tie breaking or deferred frontier choices. The randomized walk needs no globally sampled edge deletion, which would require a separate argument to realize with connected queries and the same pin limit.</p>
+
+<h2>Finite constants in the full transfer</h2>
+<p>Take ρ = 1/1500. In the dense case the fixed side has triple mass ≥3ρ. The probability of failing the 50-stage trace is bounded above in the uniform reference by (1 − 3ρ)<sup>50</sup> + 2450/(<i>N</i> − 98) + 6325/<i>N</i>. The stale-successor numerators sum to 2450, coupling replacements sum to 2500/<i>N</i>, and ideal-cell repeats, including the root cell, contribute at most 3825/<i>N</i>. On a surviving trace the next departure is fresh because it lies in the latest new cell and differs from the arrival. The trace and the scored walk each have their own 100-pin transfer. Adding the resulting upper bounds on failure events needs no cap at their combined width. A successful trace reaches a triple, so it certifies success unless <i>E</i> occurs.</p>
+<p class="eq"><i>D</i>(<i>N</i>) = 1 − κ[(1 − 3ρ)<sup>50</sup> + 2450/(<i>N</i> − 98) + 6325/<i>N</i> + Σ<sub><i>j</i>=1</sub><sup>99</sup> <i>c</i><sub><i>j</i></sub>/(<i>N</i> − <i>j</i>)].</p>
+<p>In the sparse case the shared-blue-deficit matching bound stays 11<i>s</i><sub><i>M</i></sub>/96. Its product satisfies <i>s</i><sub><i>M</i></sub> ≥ 1 − 50/(<i>N</i> − 99), including the odd-order lift since <i>M</i> ≥ <i>N</i>. Each directional mark test uses at most 52 pins per law, and the artificial-edge and dummy-edge union bound stays 103κ²(ρ + 3/<i>N</i>). <a href="HelfgottOneSidedRootAudit.html">Matching bound and mark estimates</a></p>
+<p class="eq"><i>S</i>(<i>N</i>) = (11/96)[1 − 50/(<i>N</i> − 99)] − 103κ²(ρ + 3/<i>N</i>).</p>
+<p>Both bounds increase with <i>N</i>. Exact rational comparisons verify <i>D</i>(16,122,716) ≤ 37/1000 and min{<i>D</i>(16,122,717), <i>S</i>(16,122,717)} &gt; 37/1000. This cutoff is the first integer certified by these formulas. The original comparisons at 2<sup>115</sup> and the limiting lower bound 0.0370651 also pass exact checks. Displayed values below are rounded. <a href="HelfgottUpperRootCollisionAudit.py">Exact arithmetic checks</a></p>
+<table>
+<thead><tr><th>Order</th><th>Dense lower bound</th><th>Sparse lower bound</th></tr></thead>
+<tbody>
+<tr><td>16,122,717</td><td>0.037000000036</td><td>0.037043112760</td></tr>
+<tr><td>17,000,000</td><td>0.037088064291</td><td>0.037044247624</td></tr>
+<tr><td>100,000,000</td><td>0.038431371378</td><td>0.037061558555</td></tr>
+</tbody>
+</table>
+</html>

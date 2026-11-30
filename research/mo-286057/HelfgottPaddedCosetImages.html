@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padded coset images</title>
+<style>
+body{max-width:79ch;margin:2.5rem auto;padding:0 1rem 2rem;color:#20333b;background:#fff;font:1.05rem/1.56 Georgia,serif}
+h1,h2{line-height:1.2}a{color:#165768}.eq{background:#edf4f4;padding:.6rem 1rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;margin:1rem 0}td,th{border:1px solid #b9cfd2;padding:.3rem .6rem;text-align:left}
+@media print{body{margin:0;padding:0}}
+</style>
+</head>
+<body><main>
+<h1>Bounded components under the lower-only 15/16 hypothesis</h1>
+<p>The lower-only version of Helfgott's part (b) has a negative answer at every large order <i>N</i>. Here are explicit permutation laws, sampled independently, in which every injective prescription of 100 images has probability at least (15/16)/(<i>N</i>)<sub>100</sub>. Yet every component of the union of two images has at most 2<sup>122</sup> labels, deterministically and for every <i>N</i>. With <i>r</i> images the bound is about 2<sup>60<i>r</i></sup>. A component of linear size therefore needs <i>r</i> = Ω(log <i>N</i>). The fixed-root bound of the <a href="HelfgottLowerRootTransfer.html">lower root transfer</a> (components of order ≥ 104) is the most such a hypothesis can give. The coset family cannot be made two-sided (§7). <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">MathOverflow question</a></p>
+
+<table>
+<tr><th>Orders</th><th>Model</th><th>Proven ratio</th><th>Two-image component bound</th></tr>
+<tr><td><i>N</i> = 2<sup><i>n</i></sup>, <i>n</i> ≥ 56</td><td>pure, <i>D</i> = 55</td><td>≥ 0.96907</td><td>2<sup>110</sup></td></tr>
+<tr><td><i>N</i> = 2<sup><i>n</i></sup>, <i>n</i> ≥ 55</td><td>pure, <i>D</i> = 54</td><td>≥ 0.93879</td><td>2<sup>108</sup></td></tr>
+<tr><td>even <i>N</i> ≥ 2<sup>62</sup></td><td>fibres of 1 or 2 pairs (<i>k</i><sub>0</sub> = 1), <i>D</i> = 60</td><td>≥ 0.95143</td><td>4·2<sup>120</sup></td></tr>
+<tr><td>even <i>N</i> ≥ 3·2<sup>61</sup></td><td>fibres of <i>k</i> or <i>k</i>+1 pairs, 48 ≤ <i>k</i> &lt; 96, <i>D</i> = 55</td><td>≥ 0.93804</td><td>192·2<sup>110</sup></td></tr>
+<tr><td>odd <i>N</i></td><td>dummy transposition lift of <i>N</i>−1</td><td>same as <i>N</i>−1</td><td>at most 5 blocks of <i>N</i>−1, plus <i>d</i></td></tr>
+</table>
+
+<h2>1. The construction</h2>
+<p><b>Fibre model.</b> Let <i>N</i> = 2<i>m</i>, fix <i>k</i><sub>0</sub> ≥ 1 and <i>D</i>, and take <i>n</i> = ⌊log<sub>2</sub>(<i>m</i>/<i>k</i><sub>0</sub>)⌋, assuming <i>n</i> ≥ <i>D</i>+1. Put <i>k</i> = ⌊<i>m</i>/2<sup><i>n</i></sup>⌋, so that <i>k</i><sub>0</sub> ≤ <i>k</i> &lt; 2<i>k</i><sub>0</sub>, and <i>m</i> = <i>k</i>2<sup><i>n</i></sup> + <i>r</i> with 0 ≤ <i>r</i> &lt; 2<sup><i>n</i></sup>. Fix a map φ : [<i>m</i>] → F<sub>2</sub><sup><i>n</i></sup> with fibre sizes <i>w</i> = <i>k</i> + η, where η ∈ {0,1} and η equals 1 on exactly <i>r</i> points. The labels are [<i>m</i>]×{0,1}, and the point of label (<i>i</i>, ε) is φ(<i>i</i>). For a subspace <i>U</i>, the block of a coset <i>c</i> is φ<sup>−1</sup>(<i>c</i>)×{0,1}. It has 2<i>X<sub>c</sub></i> labels, where <i>k</i>2<sup><i>D</i></sup> ≤ <i>X<sub>c</sub></i> = Σ<sub><i>x</i>∈<i>c</i></sub> <i>w</i>(<i>x</i>) ≤ (<i>k</i>+1)2<sup><i>D</i></sup>.</p>
+<p>One draw works as follows. Choose a uniform <i>D</i>-dimensional subspace <i>U</i>. Independently in every block, choose a uniform perfect matching; their union is <i>M</i>. Finally choose π uniformly among the <i>m</i>!2<sup><i>m</i></sup> bijections carrying a fixed source matching Γ onto <i>M</i>. The pure model is the case <i>N</i> = 2<sup><i>n</i></sup> with labels F<sub>2</sub><sup><i>n</i></sup>, blocks equal to cosets, and no fibres. Every image πΓ = <i>M</i> has its edges inside blocks of <i>U</i>.</p>
+<p>The dense-subset padding ([<i>m</i>] ⊂ F<sub>2</sub><sup><i>n</i></sup>) was replaced for two reasons. First, its blocks can be empty or tiny, and then the singleton exclusion is not uniform in <i>U</i>. Second, its mean excess is 2<sup><i>h</i>+1</sup> rather than 2<sup><i>h</i></sup> (§4). Fibres make every block have at least 2<i>k</i>2<sup><i>D</i></sup> labels for every <i>U</i>.</p>
+
+<h2>2. From permutation prescriptions to matching events</h2>
+<p>Take an injective prescription <i>x<sub>j</sub></i> ↦ <i>y<sub>j</sub></i> of width 100, with target set <i>Y</i>. Say it touches <i>s</i> edges of Γ completely and <i>u</i> edges in one endpoint, so 2<i>s</i> + <i>u</i> = 100. Conditional on <i>M</i>, it has probability 1<sub><i>E</i></sub>/(<i>N</i>(<i>N</i>−2)⋯(<i>N</i>−2(<i>s</i>+<i>u</i>)+2)). Here <i>E</i> is the event that the <i>s</i> target pairs are edges of <i>M</i> and that <i>M</i>(<i>y</i>) ∉ <i>Y</i> for each of the <i>u</i> singleton targets. The touched Γ-edges must go to distinct <i>M</i>-edges, and the remaining (<i>m</i>−<i>s</i>−<i>u</i>)!2<sup><i>m</i>−<i>s</i>−<i>u</i></sup> completions are free. A uniform permutation gives a uniform <i>M</i> with the same conditional formula. The ratio to uniform is therefore Pr(<i>E</i>)/Pr<sub>unif</sub>(<i>E</i>). Since Pr<sub>unif</sub>(<i>E</i>) ≤ 1/<i>D<sub>s</sub></i> with <i>D<sub>s</sub></i> = (<i>N</i>−1)(<i>N</i>−3)⋯(<i>N</i>−2<i>s</i>+1), it suffices to bound Pr(<i>E</i>) below by <i>L</i>/<i>D<sub>s</sub></i>. Smaller widths follow by summing.</p>
+
+<h2>3. Containment and the Jensen step</h2>
+<p>Let the target pairs be <i>P</i> = {<i>p</i><sub>1</sub>, …, <i>p<sub>s</sub></i>}, where <i>p<sub>i</sub></i> has points <i>a<sub>i</sub></i>, <i>b<sub>i</sub></i> and difference <i>d<sub>i</sub></i> = <i>a<sub>i</sub></i>+<i>b<sub>i</sub></i>. A difference can be 0, for example in a vertical pair. Let <i>V</i> = span(<i>d<sub>i</sub></i>) and <i>h</i> = dim <i>V</i> ≤ <i>s</i> ≤ 50 &lt; <i>D</i>. Then <i>P</i> ⊂ <i>M</i> forces <i>V</i> ⊂ <i>U</i>, and</p>
+<p class="eq">Pr(<i>V</i> ⊂ <i>U</i>) = ∏<sub><i>j</i>&lt;<i>h</i></sub> (2<sup><i>D</i></sup>−2<sup><i>j</i></sup>)/(2<sup><i>n</i></sup>−2<sup><i>j</i></sup>) ≥ 2<sup>(<i>D</i>−<i>n</i>)<i>h</i></sup> ∏<sub><i>j</i>&lt;<i>h</i></sub>(1−2<sup><i>j</i>−<i>D</i></sup>).</p>
+<p>Given <i>V</i> ⊂ <i>U</i>, the subspace <i>U</i> is uniform among those containing <i>V</i>. Each vector outside <i>V</i> then lies in <i>U</i> with probability <i>q</i> = (2<sup><i>D</i></sup>−2<sup><i>h</i></sup>)/(2<sup><i>n</i></sup>−2<sup><i>h</i></sup>) ≤ 2<sup><i>D</i>−<i>n</i></sup>. Given <i>U</i>, the blocks are independent. A block containing <i>k<sub>c</sub></i> target pairs contains all of them with probability 1/((2<i>X<sub>c</sub></i>−1)⋯(2<i>X<sub>c</sub></i>−2<i>k<sub>c</sub></i>+1)) ≥ (2<i>X<sub>c</sub></i>)<sup>−<i>k<sub>c</sub></i></sup>. Write <i>X<sub>i</sub></i> for the block value of <i>a<sub>i</sub></i>+<i>U</i>. Then Pr(<i>P</i> ⊂ <i>M</i> | <i>U</i>) ≥ ∏<sub><i>i</i></sub>(2<i>X<sub>i</sub></i>)<sup>−1</sup>. Since <i>t</i> ↦ <i>e</i><sup>−<i>t</i></sup> is convex and log is concave,</p>
+<p class="eq">Pr(<i>P</i> ⊂ <i>M</i>) ≥ Pr(<i>V</i> ⊂ <i>U</i>) · ∏<sub><i>i</i></sub> (2 E[<i>X<sub>i</sub></i> | <i>V</i> ⊂ <i>U</i>])<sup>−1</sup>.</p>
+<p>Only the conditional means enter. Jensen points the favourable way, so neither concentration nor the covariance ≤ 0 property is needed. That property does hold, since two distinct nonzero vectors both lie in <i>U</i> with probability (2<sup><i>D</i></sup>−1)(2<sup><i>D</i></sup>−2)/((2<sup><i>n</i></sup>−1)(2<sup><i>n</i></sup>−2)), which is at most the square of (2<sup><i>D</i></sup>−1)/(2<sup><i>n</i></sup>−1).</p>
+
+<h2>4. The mean bound and assembly</h2>
+<p>Write <i>w</i> = <i>k</i> + η and η<sub><i>V</i></sub> = Σ<sub><i>x</i>∈<i>a</i>+<i>V</i></sub> η(<i>x</i>) ≤ 2<sup><i>h</i></sup>. Then</p>
+<p class="eq">E[<i>X</i> | <i>V</i> ⊂ <i>U</i>] = <i>k</i>2<sup><i>D</i></sup> + η<sub><i>V</i></sub>(1−<i>q</i>) + <i>qr</i> ≤ <i>T</i> + 2<sup><i>h</i></sup>, where <i>T</i> = 2<sup><i>D</i>−<i>n</i></sup><i>m</i> ≥ <i>k</i>2<sup><i>D</i></sup>.</p>
+<p>The first equality uses <i>k</i>(2<sup><i>h</i></sup> + <i>q</i>(2<sup><i>n</i></sup>−2<sup><i>h</i></sup>)) = <i>k</i>2<sup><i>D</i></sup>. It follows that <i>N</i>/(2E<i>X<sub>i</sub></i>) ≥ 2<sup><i>n</i>−<i>D</i></sup>/(1+2<sup><i>h</i>−<i>D</i></sup>/<i>k</i>). Combining this with §3 and <i>D<sub>s</sub></i> ≥ <i>N</i><sup><i>s</i></sup>(1−<i>s</i><sup>2</sup>/<i>N</i>) gives</p>
+<p class="eq">ratio ≥ [2<sup><i>n</i>−<i>D</i></sup>/(1+2<sup><i>h</i>−<i>D</i></sup>/<i>k</i>)]<sup><i>s</i>−<i>h</i></sup> · ∏<sub><i>j</i>&lt;<i>h</i></sub>(1−2<sup><i>j</i>−<i>D</i></sup>) · (1+2<sup><i>h</i>−<i>D</i></sup>/<i>k</i>)<sup>−<i>h</i></sup> · (1−<i>s</i><sup>2</sup>/<i>N</i>) · (1−ε).</p>
+<p>The first bracket is at least 1 because <i>n</i> ≥ <i>D</i>+1. Dependent or vertical pairs therefore only help, by a factor of up to (<i>N</i>/2<sup><i>D</i></sup>)<sup><i>s</i>−<i>h</i></sup>. The remaining product decreases in <i>h</i>, so the worst case is <i>s</i> = <i>h</i> = 50. In the pure model, and in the fibre model with η = 0, the excess vanishes: E<i>X</i> = <i>k</i>2<sup><i>D</i></sup> exactly. The bound is then ∏<sub><i>j</i>&lt;50</sub>(1−2<sup><i>j</i>−<i>D</i></sup>). These give the numbers in the table, computed to 60 digits.</p>
+<p><b>Singletons.</b> Fix <i>U</i> and condition on <i>P</i> ⊂ <i>M</i>. A singleton target <i>y</i> sits in a block with at least 2<i>k</i>2<sup><i>D</i></sup> − 100 free labels, so <i>M</i>(<i>y</i>) is any given label with probability at most 1/(2<i>k</i>2<sup><i>D</i></sup>−101). Only matches between two singleton targets violate <i>E</i>. Thus Pr(<i>E</i>) ≥ Pr(<i>P</i> ⊂ <i>M</i>)(1−ε), with ε = C(<i>u</i>,2)/(2<i>k</i>2<sup><i>D</i></sup>−101) ≤ 4950/(2<sup><i>D</i>+1</sup>−101), uniformly in <i>U</i>. In the pure model the same holds with denominator 2<sup><i>D</i></sup>−101.</p>
+<p><b>The 2<sup><i>h</i></sup> excess is real.</b> Suppose all 50 target pairs lie over a 50-flat <i>a</i>+<i>V</i> on which η ≡ 1, and <i>r</i> is about 2<sup>50</sup>. Then <i>X</i> ≥ <i>k</i>2<sup><i>D</i></sup> + 2<sup>50</sup> deterministically, and the exact ratio is at most about ∏(1−2<sup><i>j</i>−<i>D</i></sup>)(1+2<sup>50−<i>D</i></sup>/<i>k</i>)<sup>−50</sup>. At <i>D</i> = 55 and <i>k</i> = 1 that is about 0.208. Padding by fibres of 1 or 2 pairs therefore needs <i>D</i> = 60. Alternatively keep <i>D</i> = 55 and use fibres of at least 48 pairs.</p>
+
+<h2>5. Odd orders</h2>
+<p>Let <i>N</i> be odd, with a source graph made of a perfect matching on [<i>N</i>]∖{<i>d</i>} plus one edge {<i>d</i>, <i>x</i><sub>0</sub>}. Let π″ be the even construction on [<i>N</i>]∖{<i>d</i>}, extended by π″(<i>d</i>) = <i>d</i>, and put π = (<i>d</i> <i>J</i>)∘π″ with <i>J</i> uniform on [<i>N</i>] and independent. Consider a prescription of width 100.</p>
+<ul>
+<li>If its sources contain <i>d</i>, we need <i>J</i> = <i>y</i>(<i>d</i>). The other 99 values give a prescription for π″ on <i>N</i>−1 labels, so the probability is at least (1/<i>N</i>)·<i>L</i>/(<i>N</i>−1)<sub>99</sub> = <i>L</i>/(<i>N</i>)<sub>100</sub>.</li>
+<li>Otherwise exactly the values <i>J</i> ∉ <i>Y</i> work. There are <i>N</i>−100 of them, each giving a width-100 prescription for π″. The total is at least (<i>N</i>−100)/<i>N</i> · <i>L</i>/(<i>N</i>−1)<sub>100</sub> = <i>L</i>/(<i>N</i>)<sub>100</sub>.</li>
+</ul>
+<p>Each image differs from a block-confined matching by renaming one label and adding one edge. Each image glues <i>d</i> to the block of <i>J<sub>i</sub></i>, and <i>J<sub>i</sub></i> to one further block. A component of a two-image union therefore lies in at most five blocks of <i>U</i><sub>1</sub>+<i>U</i><sub>2</sub>, together with <i>d</i>.</p>
+
+<h2>6. Confinement</h2>
+<p>For independent draws π<sub>1</sub>, …, π<sub><i>r</i></sub>, every edge of ∪π<sub><i>i</i></sub>Γ lies in a block of <i>U</i><sub>1</sub>+⋯+<i>U<sub>r</sub></i>. Every component therefore has at most 2(<i>k</i>+1)2<sup><i>rD</i></sup> labels. The one-image form Γ ∪ πΓ is also confined when Γ pairs (<i>i</i>,0) with (<i>i</i>,1), since Γ then stays inside fibres. Its components have at most 2(<i>k</i>+1)2<sup><i>D</i></sup> labels. In the pure model with Γ = {<i>x</i>, <i>x</i>+<i>e</i>}, they have at most 2<sup><i>D</i>+1</sup>. A component with a fixed positive fraction of the labels needs <i>rD</i> ≥ <i>n</i> − O(1), that is <i>r</i> ≥ (log<sub>2</sub> <i>N</i> − O(1))/<i>D</i>.</p>
+
+<h2>7. No two-sided variant in the coset family</h2>
+<p>In the pure model, take <i>x</i>+<i>y</i> ∉ {0, <i>d</i>}. Then Pr({<i>x</i>,<i>x</i>+<i>d</i>}, {<i>y</i>,<i>y</i>+<i>d</i>} ⊂ <i>M</i>) ≥ Pr(<i>d</i> ∈ <i>U</i>)/(2<sup><i>D</i></sup>−1)<sup>2</sup> = 1/((<i>N</i>−1)(2<sup><i>D</i></sup>−1)). Its ratio to the uniform value is therefore at least (<i>N</i>−3)/(2<sup><i>D</i></sup>−1). The fibre model behaves the same way. An upper ratio <i>C</i> at strength 4 thus forces 2<sup><i>D</i></sup> ≥ (<i>N</i>−3)/<i>C</i>, which makes blocks linear in size and the sum of two draws' subspaces the whole space with high probability. Mixing with uniform laws cannot lower an upper ratio. Draw-independent random partitions are two-sided, but they lose the shared structure that confines the union.</p>
+<p>Any two-sided or exact counterexample must therefore break translation structure, and that structure is exactly what keeps independent images coherent. Whether exact 100-wise laws admit giant-free products remains open. The <a href="HelfgottRelativeLawFactorization.html">anchored factorization theorem</a> excludes one natural route.</p>
+
+<h2>8. Verification</h2>
+<p>The checker <a href="HelfgottPaddedCosetImages.py">HelfgottPaddedCosetImages.py</a> passes. It runs in 2 min 43 s with exact rational arithmetic and covers the following.</p>
+<ul>
+<li><b>Margins.</b> The bounds are computed to 60 digits. The least <i>k</i> is 1 at <i>D</i> ≥ 60, 2 at <i>D</i> = 59, 4 at 58, 7 at 57, 16 at 56, 48 at 55 and 2272 at 54.</li>
+<li><b>Jensen step and mean bound.</b> Four fibre models with <i>n</i> ≤ 5 were enumerated over all subspaces, with 950 random pin sets. There were no violations, and (E<i>X</i>−<i>T</i>)/2<sup><i>h</i></sup> stayed between 0 and 0.594.</li>
+<li><b>Prescription identity.</b> In the <i>N</i> = 8, <i>D</i> = 2 model the full law of π was enumerated. The identity of §2, its uniform analogue and the singleton inequality hold on 450 prescriptions of widths 2–4.</li>
+<li><b>Odd lift.</b> The <i>N</i> = 9 lift was checked exhaustively at width 2 and on 400 width-3 samples.</li>
+<li><b>Obstruction and confinement.</b> The obstruction of §7 holds in four exact cases. A simulation at <i>n</i> = 14, <i>D</i> = 3 confirmed the component bound 2<sup><i>rD</i></sup> for <i>r</i> ≤ 5.</li>
+</ul>
+</main></body>
+</html>
