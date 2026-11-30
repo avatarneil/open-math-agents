@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entropy and high-degree overlap in the matching giant kernel</title>
+<style>
+:root{color-scheme:light;--ink:#192334;--muted:#435269;--rule:#ccd7e5;--accent:#174e6a;--wash:#eef5f8}
+body{margin:0;background:white;color:var(--ink);font:1.08rem/1.58 Georgia,serif}
+main{max-width:53rem;margin:auto;padding:2.8rem 1.25rem} h1,h2,h3{line-height:1.18;color:#122d41}
+h1{font-size:clamp(2rem,5vw,3.1rem);margin:0 0 1rem} h2{margin-top:2.35rem} h3{margin-top:1.6rem}
+header{border-bottom:1px solid var(--rule);padding-bottom:1rem} p{margin:.8rem 0}
+aside,.eq{background:var(--wash);padding:.7rem 1rem;border-left:3px solid var(--accent);margin:1rem 0}
+.eq{overflow-wrap:anywhere} a{color:var(--accent)} li{margin:.5rem 0}
+@media print{main{padding:0;max-width:none} h2,h3{break-after:avoid}.eq{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Entropy and high-degree overlap in the matching giant kernel</h1>
+<p>Let two independent perfect matchings on 2m labels have combined KL deficit D relative to full matching uniform. If either law satisfies the upper uniform inclusion bound through 50 disjoint edges with a fixed ratio cap, an all-bad Cartesian support must have <strong>D ≥ (104 − o(1)) log m</strong>. It must also have negative success-weighted overlap on a common matching harmonic of degree at least 51. An all-bad pair has no overlay component strictly larger than 90% of the labels.</p>
+<p>For unrestricted independent laws the corresponding entropy lower bound is (4 − o(1)) log m. Both estimates come from the strict giant kernel. The first uses a bound on the low-degree part that applies to the original laws and to their unnormalized density truncations.</p>
+<p><a href="HelfgottComplementaryProfileBias.html">Complementary profile bias</a> · <a href="HelfgottIndependentWindowSpectrum.html">Exact moments and the finite Hamiltonian window</a></p>
+</header>
+
+<section>
+<h2>Product theorem</h2>
+<p>Write Ω for the matchings, U for uniform measure, and f,g for the two densities. Use natural logarithms, and write D(f) = E<sub>U</sub>[f log f]. Set L = ⌊0.9m⌋ + 1, and let J(x,y) indicate a component containing at least L matching edges of either color. The operator T has kernel J with respect to U. Its constant eigenvalue is p = E<sub>U×U</sub>J.</p>
+<p>Suppose f satisfies E<sub>U</sub>[f 1<sub>P⊆x</sub>] ≤ A U(P⊆x) for every partial matching P with at most t edges, where t ≥ 0 and A ≥ 1 are fixed. For t = 0 this is automatic. The ordered tuple cap through 100 labels implies the edge cap with t = 50 by summing the disjoint tuple prescriptions over ordered preimages of the prescribed target edges.</p>
+<aside>
+<p><strong>For each fixed η &gt; 0</strong>, if D(f)+D(g) ≤ [2(t+2)−η] log m, then the success probability is bounded below by a positive constant for all sufficiently large m, uniformly in the laws. The constant can depend on t, A and η.</p>
+<p>For the original densities, write θ<sub>λ</sub> for the eigenvalue of T on the constituent indexed by the partition λ of m and put k(λ) = m−λ₁. If the rectangle is all bad, then</p>
+<div class="eq">Σ<sub>k(λ)&gt;t</sub> θ<sub>λ</sub> ⟨f<sub>λ</sub>,g<sub>λ</sub>⟩ = −p + O<sub>t,A</sub>(1/m).</div>
+<p>If either law is exact through t edges, the right side is exactly −p. At least one summand is negative for large m. Equivalently, the tensor f⊗g has nonzero overlap with the diagonal-invariant tensor for a common constituent above degree t that contributes negatively to success.</p>
+</aside>
+<p>The harmonic and entropy requirements hold together under the cap. In particular, a high-degree harmonic by itself does not give an all-bad rectangle. The entropy conclusion is a lower bound on a possible obstruction, with sharpness open.</p>
+</section>
+
+<section>
+<h2>Low harmonics of the strict giant kernel</h2>
+<p>The matching module decomposes multiplicity-free into the Specht modules S<sup>2λ</sup>, where every row length of λ is doubled. The functions spanned by indicators of partial matchings with at most k edges are exactly the constituents with k(λ) ≤ k. For a fixed reference x, average those functions under its stabilizer H. This leaves one dimension per constituent, so, for m ≥ 2k, the resulting radial space has dimension Σ<sub>j=0…k</sub> p<sub>part</sub>(j), where p<sub>part</sub> counts partitions. Indeed, the rows after the first in λ form a partition of j. <a href="https://alco.centre-mersenne.org/item/10.5802/alco.104.pdf">Matching association scheme</a> · <a href="https://yuvalfilmus.cs.technion.ac.il/Papers/2_intersecting_families_of_permutations.pdf">Matching polynomial degree, Section 2</a></p>
+<p>Let C<sub>i</sub> count components of half-width i in x∪y. For a multi-index a define d(a) = Σ i a<sub>i</sub> and F<sub>a</sub> = ∏ (C<sub>i</sub>)<sub>a<sub>i</sub></sub>, using falling factorials. Each F<sub>a</sub> is a nonnegative sum of indicators of d(a) prescribed y-edges. The terms choose an ordered disjoint list of short cycles for each width. Its uniform mean is</p>
+<div class="eq">μ<sub>a,m</sub> = (m)<sub>d</sub> ∏<sub>i</sub>(2<sup>i−1</sup>/i)<sup>a<sub>i</sub></sup> / ∏<sub>j=0…d−1</sub>(2m−2j−1) → ∏<sub>i</sub>(1/(2i))<sup>a<sub>i</sub></sup>.</div>
+<p>For the count, assign d distinct reference edges to the ordered cycles, divide by i! for each cycle, then multiply by its 2<sup>i−1</sup>(i−1)! cyclic matchings. The denominator is the reciprocal inclusion probability of the d required edges. Products F<sub>a</sub>F<sub>b</sub> expand into factorial monomials of weight at most d(a)+d(b). Their means therefore converge to the Gram matrix for independent Poisson variables of means 1/(2i). That matrix is positive definite because the joint law has full support on the nonnegative integer grid and the factorial monomials are independent polynomials. For fixed k and large m the monomials with d(a) ≤ k are a basis of the radial space by dimension. Their Gram inverse is uniformly bounded.</p>
+
+<h3>Deleting finitely many prescribed cycles</h3>
+<p>Define p(n,L) as the uniform overlay probability of a component of half-width at least L on 2n labels. For L &gt; n/2, let b<sub>r</sub> = 4<sup>−r</sup> binom(2r,r). Counting the unique possible giant gives</p>
+<div class="eq">p(n,L) = Σ<sub>r=0…n−L</sub> b<sub>r</sub> / [2(n−r)b<sub>n</sub>].</div>
+<p>To obtain the term, choose the n−r reference edges of the giant, overlay them in one cycle in 2<sup>n−r−1</sup>(n−r−1)! ways, and choose an arbitrary residual matching on the other 2r labels. Divide by (2n−1)!!. With n = m and L = ⌊0.9m⌋+1, the sum tends to p<sub>∞</sub> = ∫<sub>0</sub><sup>0.1</sup> dt/[2(1−t)√t] = arctanh(√0.1). This follows by Stirling and a Riemann sum, bounding the part r ≤ δm by O(√δ + m<sup>−1/2</sup>).</p>
+<p>For fixed d, the terms shared by p(m−d,L) and p(m,L), aligned by the same residual r, change by a relative O<sub>d</sub>(1/m) since b<sub>m</sub>/b<sub>m−d</sub> = 1+O<sub>d</sub>(1/m) and m−r ≥ L. The d lost boundary terms are each O<sub>d</sub>(1/m) since r is of order m there. Thus p(m−d,L)−p(m,L) = O<sub>d</sub>(1/m). A prescribed list of short cycles uses up d reference edges and leaves a uniform overlay on the rest. The original threshold stays L. Consequently</p>
+<div class="eq">E<sub>U</sub>[(J(x,y)−p) F<sub>a</sub>(x,y)] = μ<sub>a,m</sub>[p(m−d(a),L)−p(m,L)] = O<sub>k</sub>(1/m).</div>
+<p>Call B<sub>k</sub>(x,y) the projection of the centered row J(x,·)−p onto degrees at most k. The Gram inverse gives the representation</p>
+<div class="eq">B<sub>k</sub>(x,y) = Σ<sub>d(a)≤k</sub> c<sub>a,m</sub> F<sub>a</sub>(x,y), &nbsp; |c<sub>a,m</sub>| = O<sub>k</sub>(1/m).</div>
+<p>Transitivity makes the coefficients independent of x. In particular the row has L²(U) norm O<sub>k</sub>(1/m). This bound uses the actual giant threshold and accounts for all even-row shapes of fixed degree. For degree one there is also the exact formula θ<sub>(m−1,1)</sub> = [p(m−1,L)−p(m,L)]/(2m−2), obtained by applying T to the centered indicator of a fixed edge and evaluating at a matching that contains it.</p>
+</section>
+
+<section>
+<h2>From radial coefficients to an operator bound</h2>
+<p>Let d<sub>λ</sub> = dim S<sup>2λ</sup>. For fixed degree k, d<sub>λ</sub> = Ω<sub>k</sub>(m<sup>2k</sup>). A uniform version is min<sub>k(λ)≥s</sub> d<sub>λ</sub> = Ω<sub>s</sub>(m<sup>2s</sup>) for fixed s. Here is an elementary tableau proof. If a Young shape has first row of length R and at least b boxes below it, retain its first row and a subdiagram of b boxes below. Its standard tableaux extend to the full shape by a fixed order on the remaining boxes. For R ≥ b the subshape has at least binom(R,b) tableaux: fix the first b row entries to be 1,…,b, choose b of the R remaining labels for the lower diagram, and put them in any fixed standard order there. This construction also applies to the transpose.</p>
+<p>Take the longer of the first row and first column, of length at least √(2m). If at least 4s boxes lie outside that line, use b = 4s. Otherwise the line has length 2m−O<sub>s</sub>(1). It must be the first row for large m, since every nonempty row is even and the first column has length at most m. Then there are at least 2s boxes below it by k(λ) ≥ s, and b = 2s suffices. In degree one the hook-length formula gives d<sub>(m−1,1)</sub> = (2m)(2m−3)/2. Degree at least two has dimension Ω(m⁴), so the degree-one constituent has the smallest nonconstant dimension for large m. Using this multiplicity alone in the centered Hilbert–Schmidt bound gives O(m<sup>−1</sup>) for the giant operator norm.</p>
+<p>There is an extra power on each fixed degree of the giant kernel. The projection kernel on a constituent has squared row norm d<sub>λ</sub> by transitivity and the trace of the projector. Orthogonality of the rows from distinct constituents gives ‖B<sub>k</sub>(x,·)‖² = Σ<sub>0&lt;k(λ)≤k</sub> d<sub>λ</sub> θ<sub>λ</sub>². Thus θ<sub>λ</sub> = O<sub>k</sub>(m<sup>−k−1</sup>) on degree k ≥ 1. Handle degree t+1 by this estimate, and degrees ≥ t+2 by the dimension bound and the total squared centered Hilbert–Schmidt norm p(1−p). The kernel R<sub>t</sub> = J−p−B<sub>t</sub> therefore satisfies</p>
+<div class="eq">‖R<sub>t</sub>‖<sub>2→2</sub> = O<sub>t</sub>(m<sup>−(t+2)</sup>).</div>
+<p>In particular the first degree above the 50-edge cap already has the m<sup>−52</sup> bound. The multiplicity estimate by itself gives m<sup>−51</sup> there.</p>
+</section>
+
+<section>
+<h2>Using moments after truncation</h2>
+<p>Suppose 0 ≤ f′ ≤ f and 0 ≤ g′ ≤ g. Regard them as subprobability densities. For every fixed y, the low kernel has the same representation by F<sub>a</sub>(x,y) as for fixed x because it is symmetric. The inclusion cap on f therefore gives E<sub>U</sub>[f′(x)F<sub>a</sub>(x,y)] ≤ A μ<sub>a,m</sub>. Integrate against g′ and use the coefficient bound to get</p>
+<div class="eq">|⟨f′, B<sub>t</sub>g′⟩| ≤ A Σ<sub>d(a)≤t</sub> |c<sub>a,m</sub>| μ<sub>a,m</sub> = O<sub>A,t</sub>(1/m).</div>
+<p>This works for any bounded upper ratio, including 17/16, and for exact uniform moments. Exactness kills the low kernel before truncation since f−1 is orthogonal to all inclusion indicators. Truncation can reintroduce these components. For example, on six labels mix the uniform laws of two distinct 1-factorizations of K₆ sharing exactly one matching. Obtain the second factorization by swapping the endpoints of one edge in the shared matching. Each other matching moves, retaining an edge, so its image cannot be another member of the first factorization. The mixture has exact one-edge marginals, but dropping the double-weight matching removes more mass from its edges than from any other edge. The bound above uses one-sided control of nonnegative moments, which survives this deletion. It uses no assumption of a moment identity for the truncated laws.</p>
+<p>Take f′ = f 1<sub>f≤M₁</sub> and g′ = g 1<sub>g≤M₂</sub>. Their retained masses a₁,a₂ satisfy a<sub>i</sub> ≥ 1−(D<sub>i</sub>+1/e)/log M<sub>i</sub>, by bounding the negative part of h log h below by −1/e pointwise. Their squared L² norms are at most M<sub>i</sub>a<sub>i</sub>. Since J is nonnegative, keep the truncated product to get the finite estimate</p>
+<div class="eq">Pr(giant) ≥ p a₁a₂ − O<sub>A,t</sub>(1/m) − O<sub>t</sub>(m<sup>−(t+2)</sup>√(M₁M₂a₁a₂)).</div>
+<p>For D₁+D₂ ≤ [2(t+2)−η] log m choose log M<sub>i</sub> = D<sub>i</sub> + (η/4) log m. Both a<sub>i</sub> stay bounded below uniformly, and √(M₁M₂) ≤ m<sup>t+2−η/4</sup>. This proves the probability and all-bad entropy conclusions. In support language, apply the theorem to any capped law carried by the first support and any law carried by the second. For two uniform support laws with the required cap, their density product in an all-bad rectangle is at most m<sup>−2(t+2)+o(1)</sup>.</p>
+<p>For the harmonic conclusion, apply the low-kernel bound to the original f,g and expand T in its constituents. For an all-bad pair the expansion forces the high-degree sum to cancel p up to O<sub>A,t</sub>(1/m). Exact moments give exact cancellation by the high degrees alone. For an orthonormal real basis e<sub>j</sub> of a constituent, its invariant tensor is Σ<sub>j</sub> e<sub>j</sub>⊗e<sub>j</sub>, with overlap ⟨f<sub>λ</sub>,g<sub>λ</sub>⟩ against f⊗g. The weighted contribution is θ<sub>λ</sub> times this overlap.</p>
+</section>
+
+<section>
+<h2>Relation to the cut arguments</h2>
+<ul>
+<li><strong>Complementary profile bias.</strong> The full-space entropy range there gives each deficit below (1/2) log m by a coarse multiplicity bound. Even-row dimensions increase that to log m per factor for the giant. The giant eigenvalue estimate doubles it again without moments, and the cap makes all 50 low degrees harmless after truncation. These bounds concern KL to full matching uniform. The kernel between two fixed profile spheres has different symmetry. <a href="HelfgottComplementaryProfileBias.html">Full-space and profile-sphere estimates</a></li>
+<li><strong>Dense supports.</strong> Three random images have exponentially small uniform failure, and the sharp density-product exponent for all-bad triples is linear in the label count. Here uniform failure tends to 1−arctanh(√0.1), so the uniform failure mass alone gives only a constant entropy bound. A fixed cut with its smaller side the least even size at least 0.1(2m) still yields an unrestricted all-bad pair by conditioning both laws on closing it. Its combined deficit is 2m H(0.1)+O(log m), where H is binary entropy. Such conditioning increases the probability of an edge in the smaller side by a ratio tending to 10, so it violates the 17/16 cap already on one edge. <a href="HelfgottDenseSupports.py">Dense support bounds and the fixed-cut example</a></li>
+<li><strong>Mixed sample products.</strong> There the fixed base matching supplies a third color. The certificate controls common eligible cut counts via collisions of iid copies, and a partner can work with much larger ambient KL deficit. The diagonal term blocks that certificate on sparse capped examples. The present two-color test uses the success kernel directly, so it does not pay for diagonal tuples inside either marginal. Polynomial-size supports can still have KL deficit of order m log m, far beyond the range proved here. Neither estimate resolves arbitrary admissible independent pairs. <a href="HelfgottMixedSampleProduct.md">Mixed-sample polarization and its diagonal barrier</a></li>
+</ul>
+</section>
+</main></body>
+</html>

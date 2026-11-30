@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the odd-component image transfer</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:2.5rem auto;max-width:54rem;padding:0 1rem;font:1.06rem/1.6 Georgia,serif}
+h1,h2{line-height:1.2} h2{margin-top:2rem}
+.eq{padding:.4rem .75rem;border-left:3px solid #458783;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<h1>Audit of the odd-component image transfer</h1>
+<p><strong>Baseline certified at N ≤ 2.007w.</strong> For all sufficiently large N, two independent images under any separately prescribed exact width-w permutation laws of an isolate-free N-vertex graph have a component of size strictly greater than 0.9N with positive probability. The same holds for two different isolate-free graphs with equal odd-component counts.</p>
+<p><strong>Improved ratio 2.00935.</strong> The same theorem holds at N ≤ 2.00935w. A fixed mixed inside/outside sample does not improve the per-pair cut bound. The gain comes from a nonnegative polynomial in the cut overlap, whose expectation is determined by the same width. Both results use the matching Hamilton theorem with residual ratio R = 2.04338. <a href="HelfgottMiddleInteriorAudit.html">Matching theorem</a> · <a href="HelfgottLinearOddTransferAudit.py">Independent rational certificate</a></p>
+
+<h2>Common deletion and padding</h2>
+<p>Let q be the common odd-component count. In each source mark one label per odd component, then pair all unmarked labels within their components. Each source component contains an unmarked label. A virtual pair is joined by an original path, which may pass through a mark. The parity identity q ≡ N mod 2 ensures an even residual order.</p>
+<p>For either color, fixing a bijection of h designated marks to a given h-set S has probability 1/(N)<sub>h</sub>. For a disjoint ordered t-tuple prescription into the complement, the joint probability is 1/(N)<sub>h+t</sub> if h+t ≤ w. The ratio is 1/(N−h)<sub>t</sub>, independent of the bijection. Summing over the bijections gives the same conditional law on the fiber where only the target set S is specified. Here (x)<sub>t</sub> denotes a falling factorial. The two color laws remain independent on each common fixed-S fiber. The disjoint union of these product fibers has mass binom(N,h)<sup>−1</sup>. Any use of product independence is made within an individual fiber.</p>
+<p>Set h=q for the even residual pairing. A prescription of b disjoint output edges is a disjoint union of endpoint assignments with 2b real labels, giving exact matching pins through B=⌊(w−q)/2⌋. The matching theorem applies at m=(N−q)/2 ≤ RB for sufficiently large m. Its conditional Hamilton probability is (1+o(1)) times 2<sup>m−1</sup>(m−1)!/(2m−1)!!, uniformly over fixed S. This is the exact uniform reference probability by counting alternating Hamilton partners of a fixed matching. The cycle lifts to one original union component, and every mark attaches to the residual domain in its original image component. This yields a spanning component with probability at least (1+o(1)) times the uniform reference probability divided by binom(N,q).</p>
+<p>For q≥1, set h=q−1 and pair the omitted mark to one fixed dummy. A uniform permutation of the real residual labels acts transitively on all matchings of the padded domain, since every matching has exactly one dummy partner. Pins with a dummy edge use 2b−1 real labels and other pins use 2b. Thus B=⌊(w−q+1)/2⌋ suffices, with m=(N−q+2)/2. Removing the one dummy from a spanning alternating cycle leaves all real residual vertices on a spanning path regardless of the two dummy partners. The aligned marks attach as before. For q=1 the alignment cost is one. Either padding construction respects parity, and the improved ratio below uses h=q.</p>
+<p>For q≤ηN and N≤rw, the exact floor gives 2RB−(N−q) ≥ [R/r−1−(R−1)η]N−R. At (r,η)=(2.007,.0172) the bracket is 45263131/250875000000, giving m≤RB for N≥11326. At (2.00935,.01622) it is also strictly positive. In both cases m tends to infinity uniformly. <a href="HelfgottLinearOddImageTransfer.html">Original transfer and constants</a></p>
+
+<h2>Cut event and baseline entropy</h2>
+<p>Refine each source into q triples and (N−3q)/2 pairs within its components. The join of their images refines original union connectivity. For any partition into components, absence of a component greater than 0.9N forces a closed cut of size in [0.1N,N/2]. If the largest component exceeds N/2, its complement works. If no component is in the interval, all components have size below 0.1N, so accumulate them until first reaching 0.1N. The endpoints are sharp for general partitions: sizes .9N and .1N force the lower endpoint, and two equal halves force the upper. A closed cut in this interval also precludes a component greater than 0.9N, so this is the exact failure event for the join. The original proof uses a wider interval starting at .05N, which is valid for its upper bound.</p>
+<p>Pull the join back by the first permutation. For any ordered tuple in the second source prescribed to map to one in the first, its relative-map probability is the probability that the two output tuples agree. By independence and exact uniformity this is 1/(N)<sub>t</sub> up to width w. Thus for each cut size s the candidate pairs A,B of closed source sets number A<sub>s</sub><sup>2</sup>, where A<sub>s</sub> is the coefficient of x<sup>s</sup> in (1+x²)<sup>(N−3q)/2</sup>(1+x³)<sup>q</sup>.</p>
+<p>Write p=s/N, H for binary entropy in natural logarithms, and F(p)=p<sup>3/2</sup>+(1−p)<sup>3/2</sup>. Evaluating the polynomial at x=√(p/(1−p)) gives A<sub>s</sub>≤exp(NH(p)/2)F(p)<sup>q</sup>. The binomial mass at its mode gives binom(N,s)≥exp(NH(p))/(N+1). Consequently any bound on the individual cut-pair probability of the form C/binom(N,s) gives a size-s failure bound (N+1)F(p)<sup>2q</sup>C.</p>
+<p>For a one-sided sample of t=min(s,w) inside A, the required event is that every image lands inside B. Its probability gives C=binom(N−t,s−t). At s≤w this is 1. For .05≤p≤.5, √p≤.709 and √(1−p)≤1−p/2 give F≤1−.541p and hence 2log F≤−.05. At s&gt;w and r=2.007, both square roots are at most .709, so 2log F&lt;−.68. Define E(T,k)=TH(k/T). The elementary entropy upper bound on C gives log C≤E(N−w,s−w)≤N E(1007/2007,7/4014). The first argument and chosen size can be maximized jointly by taking s=N/2 and w=N/2.007. Indeed E(N−w,s−w)=E(N−w,N−s) decreases with w and increases with s up to N/2. Using H(u)≤u(1+log(1/u)) gives E(1007/2007,7/4014)&lt;4669/401400. The certificate checks that both ranges have margin above .00006 when q≥.0172N. Summing over s gives at most N(N+1)exp(−.00006N) failure in the high-count regime.</p>
+
+<h2>Why a fixed mixed sample cannot improve the bound</h2>
+<p>Test a prescribed sample of a inside labels and t−a outside labels against B and its complement. The test has exact success probability (s)<sub>a</sub>(N−s)<sub>t−a</sub>/(N)<sub>t</sub>. Its correction relative to 1/binom(N,s) is binom(N−t,s−a). For t≤s≤N/2, the feasible chosen size k=s−a ranges from s−t to s. The distance to the nearest endpoint of [0,N−t] is always at least s−t, since N−t−s≥s−t. The binomial coefficient is minimized at k=s−t, attained by the one-sided sample. In a balanced cut the opposite endpoint ties. For t≥s we already have the exact full inside test within budget. This rules out improvement by that per-pair mixed-cylinder bound.</p>
+
+<h2>Shifted overlap bound at ratio 2.00935</h2>
+<p>Take the effective width W=2⌊N/(2r)⌋≤w, which is even, and set α=1/r. For a cut pair define X=|σ(A)∩B|. For k≤W, the factorial moment of X counts ordered distinct labels of A sent into B and so equals the uniformly random permutation moment. Thus every polynomial in X of degree at most W has exactly its uniform expectation. For a positive integer shift L≤s−W use</p>
+<p class="eq">P(X)=binom(X−L,W)/binom(s−L,W), with the binomial interpreted as a falling-factorial polynomial.</p>
+<p>P(s)=1. At integer X in [L,L+W−1] the value is zero. For X&lt;L, its numerator equals binom(W+L−X−1,W) because W is even. The other values are nonnegative. Therefore the cut coincidence event X=s has probability at most the uniform expectation of P. The uniform overlap probability at X=x is binom(s,x)binom(N−s,s−x)/binom(N,s).</p>
+<p><strong>Upper portion, X≥W+L.</strong> Put d=s−W−L and j=s−X. The contribution to the correction C is</p>
+<p class="eq">∑<sub>0≤j≤d</sub> binom(s,j)binom(N−s,j)(d)<sub>j</sub>/(s−L)<sub>j</sub> ≤ (s/W)<sup>d</sup>binom(N−s+d,d).</p>
+<p>Indeed binom(s,j)(d)<sub>j</sub>/(s−L)<sub>j</sub> = binom(d,j)(s)<sub>j</sub>/(s−L)<sub>j</sub> ≤ binom(d,j)(s/W)<sup>j</sup>. Vandermonde sums the two binomials.</p>
+<p><strong>Lower portion, X&lt;L.</strong> When N−2s+L≤(N−s)/2, the contribution to C is at most</p>
+<p class="eq">binom(N−s,N−2s+L) binom(s+W+L,L−1) / binom(s−L,W).</p>
+<p>For x&lt;L, bound binom(N−s,s−x) by the first binomial using monotonicity up to the midpoint. Also bound binom(W+L−x−1,W)=binom(W+L−x−1,L−1−x) by binom(W+L,L−1−x), and apply Vandermonde after multiplication by binom(s,x).</p>
+<p>Set η=.01622, p₀=.49934, λ=.00066 and D=.5−α−λ. For s≤W use the full inside test. For W&lt;s&lt;p₀N use the truncated one-sided test with W. For s≥p₀N set L=⌊λN⌋ and apply the shifted polynomial. The certificate checks that L≤s−W and the lower-tail binomial is in its increasing range for all sufficiently large N. For s&gt;W, concavity of the square root gives F(p)≤√(p²+(1−p)²), so 2log F(p)≤−.6931 for all sufficiently large N by the strict inequality verified at α.</p>
+<p>The following are uniform upper bounds on log C/N up to O(log N/N). For the two polynomial portions these apply to each correction separately, before adding them.</p>
+<table>
+<thead><tr><th scope="col">Test</th><th scope="col">Entropy bound</th><th scope="col">Certified ceiling</th></tr></thead>
+<tbody>
+<tr><td>Truncated inside</td><td>E(1−α,p₀−α)</td><td>.011178</td></tr>
+<tr><td>Polynomial upper portion</td><td>D log(.5/α)+E(1−p₀+D,D)</td><td>.011186</td></tr>
+<tr><td>Polynomial lower portion</td><td>E(.5+α+λ,λ)+E(1−p₀,1−2p₀+λ)−E(p₀−λ,p₀−α−λ)</td><td>.011172</td></tr>
+</tbody>
+</table>
+<p>For each numerator binomial use the entropy upper bound and increase either argument of E up to the displayed limit. This uses monotonicity in total size and monotonicity in chosen size up to half the total. In the polynomial lower portion the denominator has entropy E(s−L,W), increasing in s, so its lower bound comes from s=p₀N with only the mode factor lost. The arguments at the displayed limits are strictly interior. Integer roundings affect the entropy bounds by O(1) before normalization, and the binomial mode factor costs O(log N). Adding the two portions costs at most log 2 in the exponent. The checker encloses the logarithms with a rational atanh series and proves a gap greater than .000056 between .6931η and the largest of the three entropy bounds. The s≤W range has margin at least .05η. Thus for q≥ηN the failure probability tends uniformly to zero, and the deletion argument covers q≤ηN.</p>
+</main>
+</body>
+</html>

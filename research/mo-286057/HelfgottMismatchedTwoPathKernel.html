@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mismatched two-path kernel</title>
+<style>
+:root{--ink:#172033;--accent:#1a6572;--link:#135d69;--panel:#f1f5f7;--bg:#ffffff;--rule:#d5dde2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#dfe6ee;--accent:#5fb3c0;--link:#7cc6d2;--panel:#1c2630;--bg:#11171d;--rule:#2c3944}}
+:root[data-theme="dark"]{--ink:#dfe6ee;--accent:#5fb3c0;--link:#7cc6d2;--panel:#1c2630;--bg:#11171d;--rule:#2c3944}
+body{max-width:48rem;margin:2.5rem auto;padding:0 1rem;font:1.08rem/1.55 Georgia,serif;color:var(--ink);background:var(--bg)}
+h1,h2{line-height:1.2} h2{margin-top:1.6em}
+.result{border-left:3px solid var(--accent);padding-left:1rem}
+.formula{padding:.4rem .8rem;background:var(--panel);overflow-x:auto}
+table{border-collapse:collapse;font-size:.95rem;width:100%}
+td,th{border-bottom:1px solid var(--rule);padding:.25rem .4rem;text-align:right}
+th:first-child,td:first-child{text-align:left}
+.wrap{overflow-x:auto}
+a{color:var(--link)}
+</style>
+<main>
+<h1>Two mismatched swaps: a rectangular kernel, its positive limit, and signed designs</h1>
+<p>This is the first new case of the two-domain problem at the end of <a href="HelfgottFewTripleEntropy.html">the few-odd-blocks note</a>. Take |<var>S</var>∖<var>T</var>| = <var>j</var> = 2 with <var>q</var> = |<var>S</var>| fixed. Let <var>X</var> = {<var>x</var>₁,<var>x</var>₂}, <var>Y</var> = {<var>y</var>₁,<var>y</var>₂}, and let <var>I</var> have fixed size. 𝒜 is a family of perfect matchings of <var>V</var>₀∪<var>Y</var>, and ℬ is a family of perfect matchings of <var>V</var>₀∪<var>X</var>. Every cross union on the <var>N</var> labels has all components of size at most 0.9<var>N</var>. Write <var>m</var> = |<var>V</var>₀| = 2<var>M</var> and <var>h</var> = <var>H</var>(0.1). No mark density or tuple floor is assumed for 𝒜 or ℬ.</p>
+<div class="result">
+<p><b>Theorem A (exact reduction).</b> αβ ≤ 4 max over four cases. Three of the cases have rate <var>h</var> by the matching theorem. The fourth is the <em>marked problem</em>. Families of pairs (<var>a</var>,<var>e<sub>a</sub></var>) and (<var>b</var>,<var>e<sub>b</sub></var>) are given. Here <var>a</var> and <var>b</var> are perfect matchings of <var>V</var>₀, <var>e<sub>a</sub></var> is a marked edge of <var>a</var>, and <var>e<sub>b</sub></var> is a marked edge of <var>b</var>. The real components are the components of <var>a</var>∪<var>b</var> after both marked edges are deleted, with one pendant label attached at each endpoint of each marked edge.</p>
+<p><b>Theorem B (proved bound).</b> For <var>j</var> = 2 and fixed <var>q</var>, αβ ≤ exp[−<var>H</var>(0.05)<var>N</var> + O(log <var>N</var>)]. Here <var>H</var>(0.05) = 0.19851 = 0.611<var>h</var>. The proof uses a nonnegative Sym(<var>V</var>₀)-equivariant rectangular kernel whose outputs have exact low-order statistics.</p>
+<p><b>Theorem C (limit of positive kernels).</b> No nonnegative exact giant-supported marked kernel has strength above about 0.63<var>B</var>, where <var>B</var> ≈ 0.05<var>N</var> is the waste budget in pairs. One-domain designs reach strength <var>B</var>. So this route cannot give more than rate about <var>H</var>(0.063) ≈ 0.73<var>h</var>. The exact LP optimum at the tested sizes equals the strength reached by Theorem B's design (about <var>B</var>/2).</p>
+<p><b>Evidence for <var>h</var>.</b> <em>Signed</em> giant-supported exact kernels exist at the full one-domain strength <var>g</var>, with maximum pointwise density 432 at <var>M</var> = 100, 562 at <var>M</var> = 120 and 702 at <var>M</var> = 140. If such designs exist for all <var>M</var> with density e<sup>o(<var>N</var>)</sup>, the same spectral argument gives the sharp rate exp[−<var>hN</var> + o(<var>N</var>)] for <var>j</var> = 2. This is not proved for all <var>M</var>.</p>
+</div>
+<p>No counterexample was found. The fixed-cut families still give exp[−<var>hN</var> + O(log <var>N</var>)], and the signed LP is consistent with <var>h</var> being the right answer.</p>
+
+<h2>1. The reduction (Theorem A)</h2>
+<p>Write 𝒜 = 𝒜₀ ⊔ 𝒜₁ according to whether <var>y</var>₁<var>y</var>₂ ∈ <var>a</var>, and split ℬ = ℬ₀ ⊔ ℬ₁ in the same way. For <var>a</var> ∈ 𝒜₁ with <var>y<sub>i</sub></var>–<var>u<sub>i</sub></var>, define <var>a</var>″ = <var>a</var>|<sub><var>V</var>₀∖{<var>u</var>₁,<var>u</var>₂}</sub> + <var>u</var>₁<var>u</var>₂, marked at <var>e<sub>a</sub></var> = <var>u</var>₁<var>u</var>₂. This is a bijection onto pairs (<var>a</var>″, oriented <var>e<sub>a</sub></var>). The counts agree: <var>m</var>(<var>m</var>−1)!! = (<var>m</var>+1)!! − (<var>m</var>−1)!!. Component sizes ignore the orientation, so forgetting it can only raise densities.</p>
+<p>The real union is obtained from <var>a</var>″∪<var>b</var>″ by deleting <var>e<sub>a</sub></var> and <var>e<sub>b</sub></var> and hanging <var>y</var>'s at the ends of <var>e<sub>a</sub></var> and <var>x</var>'s at the ends of <var>e<sub>b</sub></var>. The checker confirms this exactly on all 144 and 8,100 pairs for |<var>V</var>₀| = 4 and 6.</p>
+<p>The easy cases work as follows.</p>
+<ul>
+<li>(0,0) is the aligned problem on <var>V</var>₀.</li>
+<li>In (0,1) and (1,0), one side carries no mark. Deleting a single marked edge turns a cycle into a path of at least the same size, so the unmarked projection is giant-free at the same cutoff. The matching theorem then gives rate <var>h</var>.</li>
+</ul>
+<p>The general <var>j</var> gives <var>j</var> marked edges on each side in the same way.</p>
+
+<h2>2. Kernel framework</h2>
+<p>Let 𝓛 and 𝓡 be the marked spaces, both acted on by Sym(<var>V</var>₀). Let <var>K</var> be a real Sym(<var>V</var>₀)-equivariant kernel with these properties:</p>
+<ul>
+<li>it has row sums 1;</li>
+<li>it is supported on pairs whose real union has a component larger than 0.9<var>N</var>;</li>
+<li>it has pointwise |<var>K</var>| ≤ <var>D</var>/|𝓡|;</li>
+<li>it agrees with uniform averaging on every function of a <var>U</var>-pattern with |<var>U</var>| ≤ <var>s</var>.</li>
+</ul>
+<p>A <var>U</var>-pattern records the edges of <var>b</var> inside <var>U</var>, which vertices of <var>U</var> leave <var>U</var>, and where <var>e<sub>b</sub></var> sits. These functions span the isotypic components with ν₁ ≥ <var>m</var>−<var>s</var>.</p>
+<p>All-bad families give ⟨1<sub>𝒜</sub>,<var>K</var>1<sub>ℬ</sub>⟩ = 0. As in <a href="HelfgottTwoSupportEntropy.html">the two-support note</a>, this yields</p>
+<p class="formula">αβ ≤ <var>D</var>² / <var>d</var><sub>min</sub>,  where <var>d</var><sub>min</sub> ≥ binom(<var>m</var>−2, <var>s</var>)/poly(<var>m</var>) is the smallest dimension of a surviving constituent.</p>
+<p>Signed kernels are allowed. Only the Frobenius norm and the vanishing pairing are used, and multiplicities do not enter.</p>
+<p>The bound on <var>d</var><sub>min</sub> comes from a restriction argument. Every constituent of 𝓡 restricts to Sym(<var>m</var>−2) with a constituent of the unmarked matching space whose first row is at most ν₁. The dimension bound for that space is cited from the two-support proof, not re-proved here.</p>
+<p>Patterns with |<var>U</var>| ≤ <var>s</var> follow by inclusion–exclusion from inclusion probabilities of at most <var>s</var>/2+1 blue edges, where the edge <var>e<sub>b</sub></var> may be designated. Call exactness of all of these <em>strength t</em>, so <var>s</var> = 2<var>t</var>−2.</p>
+<p>For laws invariant under Stab(<var>a</var>,<var>e<sub>a</sub></var>), strength <var>t</var> is equivalent to matching the uniform expectations of a basis of degree at most <var>t</var>. The basis consists of the products binom(<var>c</var>,α)·<var>X</var>, where <var>c</var> is the unmarked cycle profile and <var>X</var> is one of 1, <var>A</var><sub>ℓ</sub>, <var>B</var><sub>ℓ</sub>, <var>A</var><sub>ℓ</sub><var>B</var><sub>ℓ′</sub>, <var>S<sub>d</sub></var> or <var>J</var><sub>ℓ,p</sub>.</p>
+<ul>
+<li><var>A</var><sub>ℓ</sub> and <var>B</var><sub>ℓ</sub> indicate that the cycle of <var>e<sub>a</sub></var>, or of <var>e<sub>b</sub></var>, has length ℓ.</li>
+<li><var>S<sub>d</sub></var> counts the sides from which <var>e<sub>b</sub></var> is the <var>d</var>-th blue edge after <var>e<sub>a</sub></var>, mod ℓ.</li>
+<li><var>J</var> describes a short joint cycle.</li>
+</ul>
+<p>The checker verifies this for <var>M</var> = 5 and <var>t</var> = 2, 3. Every averaged inclusion statistic lies in the span, with residual at most 4·10<sup>−15</sup>, and the ranks agree (17 = 17 and 29 = 29).</p>
+<p>The uniform marked law is a weighted species. In pair units it is</p>
+<p class="formula">Pr(joint, cycle ℓ, position <var>p</var>, rest <var>c</var>) = <var>W</var>(<var>c</var>)/(2<var>M</var>²<var>h<sub>M</sub></var>),   Pr(separate ℓ<sub><var>a</var></sub>, ℓ<sub><var>b</var></sub>, rest <var>c</var>) = <var>W</var>(<var>c</var>)/(4<var>M</var>²<var>h<sub>M</sub></var>).</p>
+<p>The generating function is (1−<var>z</var>)<sup>−5/2</sup>(<var>z</var>+<var>z</var>²/2), and the checker confirms the weights exactly for <var>M</var> ≤ 4. In the joint case the two arcs <var>d</var>₁ = <var>p</var> and <var>d</var>₂ = ℓ+1−<var>p</var> become real pieces of 2<var>d</var>₁+1 and 2<var>d</var>₂+1 labels.</p>
+
+<h2>3. The explicit positive design (Theorem B)</h2>
+<p>Given (<var>a</var>,<var>e<sub>a</sub></var>), the design works in three steps.</p>
+<ol>
+<li>Draw <var>b</var> from the one-domain design <var>Q<sub>t</sub></var> of <a href="HelfgottGiantDesign.html">the giant-design note</a>. It is exact at strength <var>t</var>, has a cycle <var>C</var> of at least <var>M</var>−<var>t</var> pairs, and has density at most 2√<var>M</var>.</li>
+<li>Draw <var>e<sub>b</sub></var> uniformly among the <var>M</var> blue edges.</li>
+<li>If <var>e<sub>a</sub></var> and <var>e<sub>b</sub></var> both lie on <var>C</var> and both arcs exceed <var>t</var>+1, move <var>e<sub>b</sub></var> to arc <var>t</var>+1 on a uniformly chosen side.</li>
+</ol>
+<p>Far positions on a cycle longer than 2<var>t</var>+2 are invisible to every basis statistic: <var>S<sub>d</sub></var> needs <var>d</var> ≤ <var>t</var>, and <var>A</var>, <var>B</var> and <var>c</var> are unchanged. So the move preserves strength <var>t</var> exactly, and the uniform choice of <var>e<sub>b</sub></var> preserves designated-edge statistics. The checker confirms in exact rationals that all inclusion statistics are unchanged under the move: 9,192 statistics for <var>M</var> = 7, <var>t</var> = 2, plus the <var>t</var> = 1 cases.</p>
+<p>Every output has a real giant. If <var>e<sub>a</sub></var> ∉ <var>C</var>, then <var>C</var> survives whole or as a longer path. If <var>e<sub>b</sub></var> ∉ <var>C</var>, then <var>C</var>−<var>e<sub>a</sub></var> is a path of 2ℓ+2 labels. Otherwise the long arc has at least 2(<var>M</var>−2<var>t</var>)+1 labels. So the design is giant-supported whenever 2(<var>M</var>−2<var>t</var>)+1 &gt; 0.9<var>N</var>.</p>
+<p>The density is at most 2√<var>M</var>·<var>M</var>. Taking the largest admissible <var>t</var> gives <var>s</var> = 2<var>t</var>−2 = 0.05<var>N</var> − O(1). Hence αβ ≤ poly(<var>N</var>)/binom(<var>N</var>, 0.05<var>N</var>), which proves Theorem B.</p>
+<p>The only waste beyond the profile is the forced arc of length <var>t</var>+1. This is exactly the "minimal unconstrained path" predicted in the few-odd-blocks note.</p>
+
+<h2>4. Why positive kernels stop there (Theorem C)</h2>
+<p>Let the off-giant budget be <var>B</var> = (<var>N</var>−⌊0.9<var>N</var>⌋−2)/2 pairs. In every giant outcome, the pieces outside the giant include at least one marked piece. Its degree <var>d</var> is attested by <var>S<sub>d</sub></var>+<var>A<sub>d</sub></var>+<var>B<sub>d</sub></var> ≥ 1 and costs 2<var>d</var>+1 labels.</p>
+<p>If both marks are invisible (<var>d</var> &gt; <var>t</var>), the unmarked cycles in that outcome have total length at most <var>B</var>−<var>t</var>−1. If a mark is visible at degree <var>d</var>, they have total length at most <var>B</var>−<var>d</var>. For a nonnegative design exact at strength <var>t</var>, every term below is pinned to its uniform value, so</p>
+<p class="formula">Σ<sub><var>B</var>−<var>t</var> ≤ <var>k</var> ≤ <var>t</var></sub> <var>k</var>·E<sub>U</sub>[<var>C<sub>k</sub></var>]  ≤  Σ<sub><var>d</var>≤<var>t</var></sub> (<var>B</var>−<var>d</var>)·E<sub>U</sub>[<var>S<sub>d</sub></var>+<var>A<sub>d</sub></var>+<var>B<sub>d</sub></var>].</p>
+<p>Asymptotically E<var>C<sub>k</sub></var> ≈ 1/(2<var>k</var>) and E[<var>S<sub>d</sub></var>+<var>A<sub>d</sub></var>+<var>B<sub>d</sub></var>] ≈ 3/<var>M</var>. With τ = <var>t</var>/<var>M</var> and β = <var>B</var>/<var>M</var> = 0.1, the inequality becomes (2τ−β)/2 ≤ 3(βτ−τ²/2), which fails once τ &gt; 0.0629. The exact finite computation gives impossibility from <var>t</var>/<var>B</var> ≈ 0.633 at <var>M</var> = 400 and 1000.</p>
+<p>The full LP with the exact basis constraints cuts off lower still. Its optimum equals the explicit design's strength at <var>M</var> = 100, 120 and 140.</p>
+<div class="wrap"><table>
+<tr><th><var>M</var></th><th><var>B</var></th><th>one-domain <var>g</var></th><th>Thm B <var>t</var><sub>D</sub></th><th>LP nonneg max</th><th>rigorous cap (first impossible <var>t</var>)</th><th>signed at <var>t</var> = <var>g</var>: min density</th></tr>
+<tr><td>100</td><td>9.5</td><td>8</td><td>4</td><td>4</td><td>6</td><td>432</td></tr>
+<tr><td>120</td><td>11.5</td><td>10</td><td>5</td><td>5</td><td>7</td><td>562</td></tr>
+<tr><td>140</td><td>13.5</td><td>12</td><td>6</td><td>6</td><td>8</td><td>702</td></tr>
+<tr><td>180</td><td>17.5</td><td>16</td><td>8</td><td>≥ 8</td><td>11</td><td>—</td></tr>
+</table></div>
+<p>At <var>M</var> = 180 the unscaled solver wrongly reported strength 8 infeasible. After column scaling, strength 8 is feasible, with minimal density 362 and residual 7·10<sup>−9</sup>, so it agrees with the explicit design. Strength 9 was not rerun at this size.</p>
+
+<h2>5. Signed kernels and what remains</h2>
+<p>Positivity is what kills the positive route. The demand Σ<var>k</var>E<var>C<sub>k</sub></var> for long-ish unmarked cycles must sit on outcomes with a short visible mark, and those outcomes have only about 3/<var>M</var> pinned mass per degree.</p>
+<p>A signed kernel can overload those outcomes and cancel the excess elsewhere. In the class LP, signed laws with exact strength <var>g</var>, the full one-domain strength, exist at every tested <var>M</var>. Their minimal maximum density grows mildly (432, 562, 702 for <var>M</var> = 100, 120, 140) and uses a few hundred to a thousand negative classes. Equality residuals are at most 2.6·10<sup>−10</sup>.</p>
+<p>The open step is therefore concrete. Prove that for every large <var>M</var> there is a signed Stab(<var>a</var>,<var>e<sub>a</sub></var>)-invariant law on marked outcomes with all real pieces outside one giant, exact at strength <var>g</var> − o(<var>M</var>), with density e<sup>o(<var>M</var>)</sup>. That would give <var>h</var> for <var>j</var> = 2 at fixed <var>q</var>. A natural candidate is a truncated inversion of the marked species with signed germ weights, but its positivity and size have not been analysed.</p>
+<p>For general <var>j</var>, the same positive design moves each far mark to arc <var>t</var>+1. This presumably gives rate <var>H</var>(0.1/<var>j</var>)-type bounds, which have not been checked.</p>
+
+<h2>Files and checks</h2>
+<p>Run <a href="HelfgottMismatchedTwoPathKernel.py">HelfgottMismatchedTwoPathKernel.py</a> for all checks (about 1.5 minutes), or pass <code>quick</code> to skip the <var>M</var> = 7 far-move enumeration. It checks:</p>
+<ol>
+<li>the reduction, by brute force;</li>
+<li>the marked weights, exactly;</li>
+<li>the span and rank equality of the statistic basis;</li>
+<li>the far-move invariance, in exact rationals;</li>
+<li>the LP and cap figures for <var>M</var> = 100 and 120.</li>
+</ol>
+<p>The <var>M</var> = 140 and 180 rows came from the same functions with larger arguments. No other files were changed.</p>
+</main>
+</html>
