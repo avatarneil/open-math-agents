@@ -27,17 +27,20 @@ resulting paths into one cycle. For a cycle of length two the remaining
 path is its B-edge. Repeating produces the required connected pair.
 
 Consequence for the independent-image question. Suppose each of two
-independent blue laws is invariant under the automorphisms of R and has
-expected number of common edges with R strictly below one. Each law
-charges a type without singleton parts, hence with at most floor(m/2)
-parts. Invariance charges every matching of its type. The criterion
-gives a connected pair of positive joint probability. Exact pairwise
+independent blue laws has expected number of common edges with R below
+one, and the support of the second image is closed under automorphisms
+of R. Each law charges a type without singleton parts, hence with at
+most floor(m/2) parts. Choose a positive-mass representative of the
+first type. A simultaneous red-preserving relabelling of a connected
+pair puts its first member at that representative and leaves its
+second member in a positive-mass orbit. Independence gives positive
+probability to the resulting pair. Exact pairwise
 uniform permutation images satisfy the expectation hypothesis for m>1:
 each fixed red edge is in the random matching with probability 1/(2m-1),
 so the expectation is m/(2m-1). A relative error epsilon < 1-1/m
-also suffices. More generally, the criterion works for any two invariant
-laws which charge types with r+s <= m+1. Original part (b) allows
-noninvariant laws, for which the orbit-support step is unavailable.
+also suffices. More generally, the criterion applies whenever the laws
+charge types with r+s <= m+1 and the second image support is closed.
+Part (b) allows arbitrary image supports.
 """
 
 from itertools import chain, repeat
