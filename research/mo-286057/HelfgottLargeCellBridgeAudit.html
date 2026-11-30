@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Large-cell bridge audit</title>
+<style>
+body{max-width:80ch;margin:2.5rem auto;padding:0 1rem 2rem;font:1.05rem/1.56 Georgia,serif;color:#202b29;background:#fbfcf9}
+h1,h2{line-height:1.2}h2{margin-top:1.6em}.eq,.result{background:#edf4f0;padding:.6rem .85rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}th,td{padding:.3rem .5rem;border-bottom:1px solid #d4dddd;text-align:left}
+@media print{body{margin:0;background:white}}
+</style></head><body>
+<h1>Audit of the large-cell bridge lemma</h1>
+<p class="result">Confirmed, with corrections. For the relative map π=σ⁻¹τ with two-sided multiplier 1±η on all prescriptions of at most 100 assignments, fix any two big cells on the <em>same</em> shore. A layered 50-edge bridge exists with probability at least 1−η(3−η)/(1+η)−o(1). This is 1−767/65792 ≈ 0.98834 at η=1/256, uniformly in the pair, if b/N<sup>1/51</sup>→∞ and b=o(N). An opposite-shore pair needs an odd length, so the direct route is d=49, which requires b≫N<sup>1/50</sup>. Same-shore seeds recover the exponent 1/51 for opposite shores only through a separate merging step, and its constants are worse. With one large side, pair/triple cells give exponent 1/26, not 1/51. Exact moment code: <a href="HelfgottLargeCellBridgeAudit.py">HelfgottLargeCellBridgeAudit.py</a>.</p>
+
+<h2>Setup</h2>
+<p>Each label x is an edge of the bipartite incidence multigraph, from its left cell to the right cell of π(x). Cells are subsets of source components, and every component of size ≥b is partitioned into cells with sizes in [b,2b−1]. A bridge of length d runs from C<sub>0</sub>=A to C<sub>d</sub>=B, with C<sub>i</sub> taken from layer i. The layers are pairwise disjoint and are fixed by the source graphs alone, with A and B removed from them. A bridge prescribes d assignments π(u<sub>i</sub>)=w<sub>i</sub>. Disjoint layers make every bridge simple, so its labels are automatically distinct. Every edge switches shore, so same-shore bridges have even d and opposite-shore bridges have odd d.</p>
+
+<h2>First moment</h2>
+<div class="eq">μ = |A||B| ∏<sub>i=1</sub><sup>d−1</sup> Σ<sub>C∈layer i</sub>|C|(|C|−1) / (N)<sub>d</sub> ≍ ρ<sup>d−1</sup> b<sup>d+1</sup> / (L<sub>1</sub><sup>k<sub>1</sub></sup>L<sub>2</sub><sup>k<sub>2</sub></sup> N)</div>
+<p>For d=50 with both ends on the left there are 24 left and 25 right interior layers, so μ≈ρ<sup>49</sup>b<sup>51</sup>/(24<sup>24</sup>25<sup>25</sup>N). For d=49 there are 24 interior layers on each side, so μ≈ρ<sup>48</sup>b<sup>50</sup>/(24<sup>48</sup>N). Cell sizes in [b,2b−1] change these by bounded factors. The weak law gives E X ≥ (1−η)μ, since each bridge uses d≤50 assignments.</p>
+
+<h2>Second moment</h2>
+<p>A pair of bridges with j shared edges prescribes 2d−j≤100 assignments. A pair that reuses a label with different partners has probability zero under both laws. Hence E<sub>weak</sub>X² ≤ (1+η)E<sub>unif</sub>X². For the uniform law, write R=E X²/μ². A union graph with j shared edges and cycle rank β has ratio of order (b/N)<sup>β−1</sup>b<sup>−j</sup>. Identical bridges give 1/μ. With layers, the exact transfer-matrix values decompose as</p>
+<div class="eq">R = (N)<sub>d</sub>²/(N)<sub>2d</sub> · [1 + 1/μ + N/(|A|m<sub>1</sub>) + N/(|B|m<sub>d−1</sub>) + O(L²/(ρb)²) + O(dLb/(ρN))]</div>
+<p>Here m<sub>i</sub> is the mass of layer i. The dominant proper overlap is therefore a shared run at a fixed endpoint, of size about 2L/(ρb), and not a generic O(1/b). With L=25 and ρ=1/2 this is 100/b, matching the exact values R−1 = 9.87·10⁻³, 9.81·10⁻⁴, 9.80·10⁻⁵ at b=10⁴, 10⁵, 10⁶ (N=10⁴⁰). Shared nodes without shared edges cost O(dLb/(ρN)), so only b=o(N) is used. The hypothesis b=o(√N) is never needed for this lemma. It only marks the range where endpoint mass alone cannot bridge.</p>
+<p>Cauchy–Schwarz gives P(X>0) ≥ (1−η)²/((1+η)R). The failure bound is therefore 1−(1−η)²/((1+η)R), which tends to 767/65792. At d=50 the 100-assignment budget allows only the second moment, so this constant is the best this method can give.</p>
+<p>Disjoint layers are a convenience. The union-graph bound above also covers unlayered bridges with misaligned shared edges. Dropping the layers improves μ by the factor 24<sup>24</sup>25<sup>25</sup>, about 10<sup>68</sup> (a factor of about 21.6 in the threshold for b), and lowers the endpoint term to about 2/(ρb). In exchange, the overlap patterns must be enumerated. This is derived but not machine-checked.</p>
+
+<h2>Exponents and the seed comparison</h2>
+<table><tr><th>Connection</th><th>Length</th><th>μ scale</th><th>Threshold</th></tr>
+<tr><td>Same shore (left–left or right–right)</td><td>50</td><td>b<sup>51</sup>/N</td><td>b≫N<sup>1/51</sup></td></tr>
+<tr><td>Opposite shore, direct</td><td>49</td><td>b<sup>50</sup>/N</td><td>b≫N<sup>1/50</sup></td></tr>
+<tr><td>Opposite shore, length 50 or 51</td><td>—</td><td colspan="2">50 is impossible by parity; 51 needs 102 assignments</td></tr>
+<tr><td>One large side, pair/triple cells</td><td>50</td><td>b<sup>26</sup>((s−1)ρ′)<sup>25</sup>/N</td><td>b≫N<sup>1/26</sup></td></tr></table>
+<p>With a left seed S<sub>L</sub> and a right seed S<sub>R</sub>, every big cell joins its same-shore seed with failure f=767/65792+o(1) at the 1/51 scale. Joining S<sub>L</sub> to S<sub>R</sub> needs an odd bridge, which a single 49-edge bridge provides only at N<sup>1/50</sup>. Between N<sup>1/51</sup> and N<sup>1/50</sup> use a mass argument instead. Let U<sub>L</sub> and U<sub>R</sub> be the unbridged big masses, so E U ≤ fρN by uniformity. If U<sub>L</sub>+U<sub>R</sub> &lt; (ρ<sub>L</sub>+ρ<sub>R</sub>−1)N, some label has both ends bridged (pigeonhole). Alternatively, the count X<sub>1</sub> of big-left→big-right labels uses 2-assignment moments. When it exceeds U<sub>L</sub>+U<sub>R</sub>, some such label is bridged at both ends. Applying Cantelli to X<sub>1</sub> and Markov to U gives</p>
+<table><tr><th>ρ</th><th>1</th><th>0.75</th><th>0.5</th><th>0.3</th><th>0.1</th><th>0.05</th></tr>
+<tr><td>seed merge failure ≤</td><td>0.0233</td><td>0.0350</td><td>0.1386</td><td>0.1968</td><td>0.4471</td><td>0.7806</td></tr>
+<tr><td>opposite-shore pair ≤ 2f+merge</td><td>0.0466</td><td>0.0583</td><td>0.1619</td><td>0.2201</td><td>0.4704</td><td>0.8039</td></tr></table>
+<p>The seed route therefore gains the exponent 1/51 for opposite shores at a constant cost, and it loses all content below ρ≈0.05.</p>
+
+<h2>One large side</h2>
+<p>Partition every component of size at least 2 on the small side into cells of size 2 or 3. These cells need only lie inside one component. A 50-edge left–left bridge has 24 big and 25 small interior nodes. The mean is μ≈ρ<sup>24</sup>((s−1)ρ′)<sup>25</sup>b<sup>26</sup>/(24<sup>24</sup>25<sup>25</sup>N), where ρ′ is the small-side mass in cells. Triples give the factor 2<sup>25</sup> over pairs. At most 26 of the 51 nodes can be big, so 1/26 is the best exponent for this method. Proper overlaps remain O(1/b), but runs are forced through pair cells, since s−2=0. The exact constants are R−1 ≈ 4800/b for pairs and 2450/b for triples (ρ=ρ′=1/2). The same limit 767/65792 holds. Singleton components on the small side are useless, so ρ′&gt;0 is required.</p>
+
+<h2>Scope</h2>
+<p>“Uniform” means uniform for each pair, not simultaneous. There are about N/b big cells, so no union bound is available. Downstream use is through the expected unbridged mass, as above. Exact first and second moments were verified against full permutation enumeration (N=8, d=3 and N=9, d=2). The large-N values are exact rational computations with equal cell sizes in each layer. Attaching arbitrary vertices is not covered here.</p>
+</body></html>

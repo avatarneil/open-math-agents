@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helfgott mesoscopic seed exterior audit</title>
+<style>
+body{max-width:52rem;margin:2rem auto;padding:0 1rem;color:#18252d;background:#fcfcf9;font:1.1rem/1.55 Georgia,serif}
+h1,h2{line-height:1.2} h2{margin-top:2rem} .math{background:#edf2f3;padding:.6rem .85rem;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,td{padding:.4rem;text-align:right;border-bottom:1px solid #c3ccce}
+caption{text-align:left;margin-bottom:.4rem} a{color:#16466a}
+</style>
+<main>
+<h1>Attaching the exterior to a mesoscopic seed</h1>
+<p>The proposed bound is valid. Counting all marked visits gives a stronger bound under the same 100-query hypothesis. With 10% marked port mass on each side, it gives an expected exterior fraction of at most 2.987% + O(1/N). The first-contact bound at those densities is 6.095% + O(1/N).</p>
+
+<h2>Setup and transcript coupling</h2>
+<p>There are N ports per side. Cells and marked sets are fixed, and a fixed seed cell determines its connected component in the resulting incidence graph. A port counts the matching edge incident to it. Thus the fraction F outside the seed component is the same on both sides, and equals the fraction of original labels outside that component. The root is uniform on the left independently of the matching. At each step the walk crosses the matching and then applies the destination cell's fixed cyclic successor. Every recorded port lies in the root component. Successors are permutations without fixed points because each cell has at least two ports.</p>
+<p>Under the uniform law, couple the root and 100 raw arrivals to independent uniform ports on their respective sides. Before crossing j, if the departure is fresh, the matching partner is uniform outside the exposed destination set S of size j−1. Accept the independent candidate unless it is in S, resampling a uniform unused partner for the actual walk on rejection. For j &lt; 100, also declare failure when the candidate's successor belongs to S. Its successor differs from the candidate itself, so on success the next departure is fresh.</p>
+<p>On a successful prefix, if D is the earlier arrival set on the destination side and s is its successor, then S = D ∪ s(D), with the root added on left destinations. Hence S ∪ s<sup>−1</sup>(S) has size at most 3k for j = 2k+1 and at most 3k−1 for j = 2k. The last step need only avoid its 99 exposed destination ports. Summing gives a total variation error at most e = min(1, 7400/N). The independent sample contains 51 left ports and 50 right ports, including the root.</p>
+<p>For each fixed root, a complete adaptive transcript specifies a partial bijection of at most 100 pairs. Repeated queries add no constraints, and inverse queries still specify ordinary matching pairs. A transcript cylinder has weak-to-uniform density in [α, β], where α = 255/256 and β = 257/256. Summing disjoint cylinders gives the same bound for visible events. For any visible 0 ≤ H ≤ 1 with independent-reference mean h, the weak-law mean is bounded by T(h+e), with</p>
+<p class="math">T(z) = min(β min(1,z), 1 − α(1 − min(1,z))).</p>
+<p>This comparison also holds with independent auxiliary coins used by the walk. Its complement term uses the lower tuple bound and improves the upper factor when h is above 1/2. The comparison applies directly to mark patterns, which are visible from the transcript. Actual seed attachment may depend on the rest of the matching.</p>
+
+<h2>Charge every marked visit</h2>
+<p>Let ρ<sub>L</sub>, ρ<sub>R</sub> denote the two fixed marked masses. Write X for the number of marked visits, with repetitions counted, and A for the event that the root is outside the seed component. Conditional on any fixed matching, each record is uniform on its side because it is obtained from the root by a bijection. On A, every marked visit is to a failed cell. Conversely, a visit to any failed cell puts the root outside. Even when the failure events are dependent, the per-cell bound δ gives</p>
+<p class="math">E[1<sub>A</sub>X] ≤ δμ, &nbsp; μ = 51ρ<sub>L</sub> + 50ρ<sub>R</sub>, &nbsp; δ = 767/65792 ≈ 0.011657952.</p>
+<p>For any integer t from 1 to 101, use 1<sub>A</sub> ≤ (1 − X/t)<sub>+</sub> + 1<sub>A</sub>X/t. With Z distributed as the sum of independent Bin(51, ρ<sub>L</sub>) and Bin(50, ρ<sub>R</sub>) variables, this gives</p>
+<p class="math">E[F] ≤ min<sub>1≤t≤101</sub> { T(E[(1 − Z/t)<sub>+</sub>] + e) + δμ/t }.</p>
+<p>The choice t = 1 recovers the submitted bound, with the additional complement correction and explicit finite-N error. The bound uses fractional charges for paths with fewer than t visits. A hard split at t would charge such paths their full mass. If the seed itself is marked, its port mass may be removed from the failure budget δμ while still counting its visits in X.</p>
+<p>For asymmetric marks, let X<sub>L</sub>, X<sub>R</sub> be the side counts and use H = (1 − a<sub>L</sub>X<sub>L</sub> − a<sub>R</sub>X<sub>R</sub>)<sub>+</sub> with nonnegative weights. Compute its independent mean from the two binomials and add δ(51a<sub>L</sub>ρ<sub>L</sub> + 50a<sub>R</sub>ρ<sub>R</sub>). The weights may include zero, and the walk may instead start on the right to swap the 51 and 50. Independent per-visit thinning to densities p<sub>s</sub> ≤ ρ<sub>s</sub> gives the same bound with p<sub>s</sub> throughout. The coins can be tossed afresh on revisits, and multiply the stationarity charge by p<sub>s</sub>/ρ<sub>s</sub>. This lets a certificate at a given pair of densities apply whenever both marked masses are at least those densities.</p>
+
+<h2>First contact</h2>
+<p>Let J be the first marked record, indexed from 0, with ∞ for no mark. In the independent sample let p<sub>j</sub> be the marked density on record j's side and q<sub>j</sub> = p<sub>j</sub>∏<sub>i&lt;j</sub>(1−p<sub>i</sub>). Stationarity and transcript visibility give two separate upper bounds on P(A, J=j), namely δp<sub>j</sub> and T(q<sub>j</sub>+e). Therefore</p>
+<p class="math">E[F] ≤ T(∏<sub>i</sub>(1−p<sub>i</sub>) + e) + ∑<sub>j=0</sub><sup>100</sup> min(δp<sub>j</sub>, T(q<sub>j</sub> + e)).</p>
+<p>This improves the union bound when first hits late in the walk become rare enough. A failed cell can receive more first contacts when it lies after a long unmarked stretch. The unconditional failure guarantee cannot be multiplied by P(J=j) or by the expected first-contact weight without a conditional estimate. At the level of these probability inputs, two events with common base event {record j is marked} may overlap by the full smaller probability. For instance, under independent marks one can put all the allowed failure probability on the first-contact subset when q<sub>j</sub> ≤ δp<sub>j</sub>. This illustrates the conditioning issue for an individual record.</p>
+
+<h2>Constants and the 90% criterion</h2>
+<table>
+<caption>Asymptotic exterior upper bounds for equal marked masses, rounded</caption>
+<thead><tr><th scope="col">Mass per side</th><th scope="col">One-hit charge</th><th scope="col">First contact</th><th scope="col">All visits</th><th scope="col">Best t</th></tr></thead>
+<tbody>
+<tr><td>2.50%</td><td>10.727%</td><td>10.727%</td><td>10.727%</td><td>1</td></tr>
+<tr><td>3%</td><td>8.163%</td><td>8.163%</td><td>8.163%</td><td>1</td></tr>
+<tr><td>5%</td><td>6.452%</td><td>6.229%</td><td>5.009%</td><td>2</td></tr>
+<tr><td>10%</td><td>11.777%</td><td>6.095%</td><td>2.987%</td><td>5</td></tr>
+<tr><td>20%</td><td>23.549%</td><td>5.821%</td><td>2.124%</td><td>12</td></tr>
+</tbody>
+</table>
+<p>For equal mass the lower crossing of 0.1 occurs at ρ ≈ 0.02612944, with t = 1. Thinning makes any fixed pair of densities at least 0.02614 sufficient for large enough N. A simpler threshold with more finite-size slack is 3% on each side. For any computed bound u &lt; 0.1, P(F &lt; 0.1) ≥ 1 − 10u. The inequality needs strict slack to establish a component strictly larger than 90%. The displayed error bound is uniform over the cell partitions.</p>
+
+<h2>Repeated roots and factorial moments</h2>
+<p>For the scalar information consisting of the full marginal law of X and a budget on E[1<sub>A</sub>X], the optimized fractional charge is sharp. The maximizing allocation of outside probability fills the smallest values of X first and, if necessary, takes a fraction at the threshold. This is a linear program in the mass P(A, X=k). Its dual is the positive-part bound above, with the trivial bound 1 also available. This statement concerns scalar information. It does not assert sharpness among matching laws, and separate side budgets or fixed-matching constraints provide additional information.</p>
+<p>Visible factorial moments of X transfer, since they are functions of the transcript. They recover the same finite count distribution when all are used. To gain from a factorial moment of <em>failed</em> hits, one needs a joint failure estimate for the marked cells. Unconditional per-cell failure bounds allow a shared failure event, so a δ<sup>r</sup> charge does not follow. Repeated visits to one cell also share exactly the same failure flag.</p>
+<p>Multiple independent roots on the same matching give a different valid moment estimate. Give each of r walks m crossings with rm ≤ 100, and for each matching write H<sub>m</sub> for the root-averaged fractional charge (1−X/t)<sub>+</sub> on one walk. Conditional independence over roots gives E[H<sub>m</sub><sup>r</sup>] ≤ βh<sub>m</sub><sup>r</sup> + O((rm+r)<sup>2</sup>/N), where h<sub>m</sub> is its independent-reference expectation. In the joint coupling a new root must avoid already exposed departure ports. Each fresh arrival must avoid the used destination ports and the preimages of those ports under the successor. The total query budget transfers the entire joint transcript once. The bound concentrates the visible charge at the cost of shorter walks. For example, for 0 &lt; y &lt; x, the probability F ≥ x is at most the displayed moment bound divided by y<sup>r</sup>, plus δμ<sub>m</sub>/[t(x−y)]. The second term follows from the first moment of the failed-visit charge. The same idea supplies no product estimate for attachment failures.</p>
+
+<p><a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott's MathOverflow problem and weak permutation hypothesis</a></p>
+</main>
+</html>

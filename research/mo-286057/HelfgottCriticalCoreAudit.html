@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of the critical-scale mesoscopic giant theorem</title>
+<style>
+body{max-width:53rem;margin:2rem auto;padding:0 1rem;font:17px/1.55 Georgia,serif;color:#192333}
+h1,h2{line-height:1.2} table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #becada;padding:.45rem;text-align:left}
+.math{background:#eef3f9;padding:.65rem;overflow-wrap:anywhere}
+</style>
+<main>
+<h1>Audit of the critical-scale mesoscopic giant theorem</h1>
+<p><strong>Confirmed under the standing no-isolates assumption on both source graphs.</strong> The uniform lower limits exceed 1.4388405% when each graph has 2.7% of its labels in components of size at least ⌈1000 N<sup>1/51</sup>⌉, and 0.1320125% when one graph has 5.1% in components of size at least ⌈20000 N<sup>1/26</sup>⌉. The other graph in the second case may be any graph without isolates. The event is a component containing strictly more than 90% of the labels.</p>
+
+<h2>Relative permutation and marked cells</h2>
+<p>Write η = 1/256. The required relative law has each injection prescription of up to 100 pairs within 1 ± η of uniform. For two independent image laws with error 1/16, fix the source tuples and sum over the common image tuple. The normalized tuple densities each have uniform average 1. Their product has average 1 plus the average product of the centered densities, whose absolute value is at most (1/16)². Lower-order marginals follow by summing extensions of the 100-tuple prescriptions.</p>
+<p>Partition each component of size at least b into cells of sizes from b to 2b−1, by cutting into blocks of b and adding the remainder to the last block. On each qualifying shore, select whole cells until the marked mass first reaches ρN. The selected mass differs from ρN by O(b). Partition every remaining component into pairs and triples if needed to obtain a partition with all cells of size at least two. In the one-large-shore case use pairs and triples everywhere on the other shore. Each cell lies inside its source component, so every incidence component certifies connectivity of its matching-edge labels in the original union.</p>
+
+<h2>Exact asymptotic floors for the bridge mean</h2>
+<p>Fix distinct marked endpoint cells A and B on the same shore. Use a route of 50 edges and 49 interior layers, with 24 on the endpoint shore and 25 on the opposite shore. Remove A and B, then distribute the remaining eligible cells on each shore among that shore's layers by assigning each cell to a layer of least current mass. The difference between largest and smallest layer masses never exceeds the largest cell size. Thus each eligible large-cell layer has mass at least ρN/L − O(b) when there are L layers on that shore. Pair/triple layers have mass at least N/25 − O(1).</p>
+<p>For an interior layer i, put W<sub>i</sub> = Σ<sub>D in layer i</sub> |D|(|D|−1). The exact uniform mean μ is |A||B| ∏<sub>i</sub> W<sub>i</sub> divided by (N)<sub>50</sub>, since the ordered ports within each interior cell must be distinct. Every large layer has W<sub>i</sub> at least (b−1) times its mass. Pair/triple layers have W<sub>i</sub> at least their mass.</p>
+<p class="math">Both shores: liminf μ ≥ C<sup>51</sup>(ρ/24)<sup>24</sup>(ρ/25)<sup>25</sup> ≥ C<sup>51</sup>(ρ/26)<sup>49</sup>.<br>
+One shore: liminf μ ≥ C<sup>26</sup>(ρ/24)<sup>24</sup>/25<sup>25</sup> ≥ C<sup>26</sup>(ρ/25)<sup>24</sup>/26<sup>25</sup>.</p>
+<p>Use the weaker floors on the right for the certificate. The ceiling in b changes the scaled mean by a relative o(1); the marked mass removal and balancing errors also contribute a uniform o(1) to the lower bound.</p>
+
+<h2>The full overlap survives at critical scale</h2>
+<p>Sample two independent uniform candidate routes before requiring either to occur. Each route chooses independently across layers, uniformly over the W<sub>i</sub> ordered pairs of ports in a common cell. The endpoints choose one port uniformly in their fixed cells. A compatible pair with j common prescriptions has uniform occurrence probability 1/(N)<sub>100−j</sub>. Layers force shared edges to occupy the same index, even when the route alternates between forward and inverse queries.</p>
+<p>Fix the first candidate route and a proper nonempty subset S of shared edge indices. A constrained interior layer with one prescribed port costs at most (2b−2)/W<sub>i</sub> in a large layer or 2/W<sub>i</sub> in a small layer, both O(1/N). A layer with two prescribed ports costs 1/W<sub>i</sub>, also O(1/N). Each constrained endpoint costs O(1/b). A consecutive run of s shared edges touches s+1 distinct positions. Because the subset is proper, each run touches at most one endpoint. After multiplying by O(N<sup>s</sup>) for the savings in prescription count, it costs O(1/N) if internal or O(1/b) if incident to an endpoint. Distinct runs constrain disjoint positions. The finitely many proper nonempty patterns therefore contribute o(1) to the normalized uniform second moment, uniformly over the partitions and endpoints.</p>
+<p>Zero overlap contributes at most (N)<sub>50</sub>²/(N)<sub>100</sub> = 1 + o(1). Full overlap means the candidates coincide and contributes exactly 1/μ. Incompatible candidates contribute zero. Applying the weak law once per first- or second-moment term gives a same-shore miss probability at most δ + o(1), with δ = 1 − (1−η)²/[(1+η)(1+1/μ<sub>floor</sub>)]. Dropping 1/μ at a fixed critical prefactor would lose the certified bound.</p>
+
+<h2>Shared-core traffic and the 100th moment</h2>
+<p>On each marked shore choose a component of largest marked stub mass. If p<sub>i</sub> is its missed marked fraction, then E p<sub>i</sub> ≤ δ + o(1). Indeed, two independent marked stubs miss each other conditionally with probability 1−Σ a<sub>j</sub>² ≥ 1−max a<sub>j</sub>, where a<sub>j</sub> are the realized marked fractions of the components. The fixed-cell bridge bound controls the unconditional pair miss.</p>
+<p>Let z be a marked cell's traffic to the opposite marks, divided by its uniform mean ρ<sub>opp</sub>d, where d is the cell degree. The first-moment comparison gives E z ≥ 1−η. The kth power of the traffic count expands into falling factorials with nonnegative coefficients. Each term uses at most k distinct pairs. Under uniformity its factorial moment of order r is (d)<sub>r</sub>(ρ<sub>opp</sub>N)<sub>r</sub>/(N)<sub>r</sub> ≤ (ρ<sub>opp</sub>d)<sup>r</sup>. Thus E z<sup>k</sup> ≤ (1+η)(1+O(1/b)) for fixed k≤100, uniformly over marked cells.</p>
+<p class="math">z<sup>k</sup>−kz+k−1 = (z−1)² Σ<sub>j=0</sub><sup>k−2</sup>(k−1−j)z<sup>j</sup> ≥ (k−1)(z−1)² for z≥0.</p>
+<p>At k=100, the expected mean-square deviation is at most v + o(1), where v = η·101/99. Average this quantity over cells weighted by marked stub mass and over the two shores to obtain a realized V with E V ≤ v + o(1). The normalized count of marked edges reaching both selected cores is at least 1−p<sub>L</sub>−p<sub>R</sub>−√V. For this inequality, charge each edge missing a core to its endpoint on that shore and use coefficient 1/2−1{outside the core} on the traffic at each cell. These coefficients have absolute value 1/2, so weighted Cauchy–Schwarz gives √V. On the zero-edge event, multiply by its indicator and take expectations to get f ≤ 2δ + √(fv) + o(1) for its probability f. This applies to the cores chosen after the permutation. Solving the quadratic in √f gives the split bound used below.</p>
+
+<h2>Charging the exterior</h2>
+<p>Follow 100 matching crossings, applying a fixed cyclic successor inside the destination cell each time. The uniformly sampled initial port and the 100 arrivals all lie in one incidence component. Each record is uniform on its shore conditional on the full permutation, because the maps used are bijections. Under the uniform law the mark pattern couples to independent uniform ports with error O(1/N): at each fresh exposure, reject candidates already used on the destination shore or whose successor would make the next query repeat. The union of these two finite forbidden sets has O(100) ports per step, and the successor has no fixed points. For each fixed root, the complete adaptive transcript specifies at most 100 pairs, so any nonnegative visible score transfers with upper multiplier 1+η.</p>
+<p>Use 51 left and 50 right records when both shores are marked, or start on the only marked shore and count its 51 records. Independently thin marks on each visit from the selected mass fraction down to exactly ρ. This preserves the uniform-port reference law for marks and multiplies the conditional stationarity charge by the thinning rate. Let X be the number counted after thinning, and let A be the event that the root is outside the union of the selected cores, or outside the sole core in the one-shore case. Every counted visit on A is outside its shore's selected core. Thus E[1<sub>A</sub>X] ≤ δmρ + o(1), with m equal to 101 or 51. The pointwise inequality 1<sub>A</sub> ≤ (1−X/t)<sub>+</sub> + 1<sub>A</sub>X/t yields the exterior bound u = (1+η)E(1−Z/t)<sub>+</sub> + δmρ/t for Z distributed as Bin(m,ρ), up to o(1). Markov charges at most 10u + o(1) for exterior mass at least 10%. In the two-shore case add the split bound once.</p>
+
+<h2>Independently certified constants</h2>
+<table>
+<thead><tr><th>Marked shores</th><th>Density</th><th>Best t</th><th>Exterior bound u, approx.</th><th>Split bound, approx.</th><th>Strict lower limit</th></tr></thead>
+<tbody>
+<tr><td>Both</td><td>2.7%</td><td>1</td><td>0.095045956</td><td>0.035152036</td><td>1.4388405%</td></tr>
+<tr><td>Both</td><td>3%</td><td>1</td><td>0.081629710</td><td>0.035151664</td><td>14.8551232%</td></tr>
+<tr><td>Both</td><td>10%</td><td>5</td><td>0.029867568</td><td>0.035151662</td><td>66.6172653%</td></tr>
+<tr><td>One</td><td>5.1%</td><td>1</td><td>0.099867987</td><td>0</td><td>0.1320125%</td></tr>
+<tr><td>One</td><td>5.2%</td><td>1</td><td>0.096821889</td><td>0</td><td>3.1781107%</td></tr>
+<tr><td>One</td><td>6%</td><td>1</td><td>0.078450666</td><td>0</td><td>21.5493341%</td></tr>
+</tbody>
+</table>
+<p>The local <a href="HelfgottCriticalCoreAudit.py">rational certificate</a> evaluates the binomial charges exactly and rounds up the split root on a 10<sup>−12</sup> grid. It agrees with all six lower limits printed by <a href="HelfgottMesoscopicGiant.py">the supplied calculator</a>.</p>
+
+<h2>Scope and wording</h2>
+<p>The no-isolates assumption is needed on the qualifying graph or graphs too. If each graph has a clique of size ⌈0.027N⌉ and all other vertices are isolated, their union under every relabeling has at most 2⌈0.027N⌉ nonisolated labels. In the one-shore case, take a clique of size ⌈0.051N⌉ plus isolates and take a perfect matching on the other shore for even N. A component meeting the clique contains at most twice its size, and all other components have size at most two. Both examples meet the size and coverage thresholds for large N and rule out the stated giant if isolates are allowed on the qualifying shores.</p>
+<p>Audit inputs: <a href="HelfgottSharedCellCore.html">SharedCellCore</a>, <a href="HelfgottLargeCellBridgeAudit.html">LargeCellBridgeAudit</a>, and <a href="HelfgottCoreExteriorAudit.html">CoreExteriorAudit</a>.</p>
+</main>

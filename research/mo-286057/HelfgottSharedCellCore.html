@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joining the two large-cell cores at exponent 1/51</title>
+<style>
+body{max-width:48rem;margin:3rem auto;padding:0 1.25rem;font:1.11rem/1.58 Georgia,serif;color:#172920;background:#fbfaf6}
+h1,h2{line-height:1.16} h2{margin-top:2rem;font-size:1.4rem}
+.eq{padding:.65rem 1rem;background:#eaf0e9;overflow-wrap:anywhere}
+@media(prefers-color-scheme:dark){body{color:#e5ede7;background:#18201c}.eq{background:#28382e}}
+</style>
+</head>
+<body>
+<main>
+<h1>Joining the two large-cell cores at exponent 1/51</h1>
+<p>A two-prescription estimate bridges the shore cores with probability at least <strong>0.95328717 − o(1)</strong> when each same-shore large-cell pair misses with probability at most 1 − (1 − η)²/(1 + η) + o(1), with η = 1/256. The bridge is a single incidence edge. The two cores can be selected after the full relative permutation is known.</p>
+
+<h2>Setup and quantitative bound</h2>
+<p>Take two partitions of N labels and join their cells by the edges of a relative permutation. Mark cells with degree at least b on each shore, with marked stub fractions ρ<sub>L</sub>, ρ<sub>R</sub> &gt; 0. Both fractions can be fixed constants as small as 0.027. Assume each prescribed injection of one or two labels has probability within a factor 1 ± η of uniform. Let C<sub>L</sub> and C<sub>R</sub> be incidence components chosen by any rule, and let p<sub>i</sub> be the fraction of marked stubs on shore i outside C<sub>i</sub>. All component and probability statements also hold if the cores are connected subgraphs.</p>
+<p>Let q bound E(p<sub>L</sub> + p<sub>R</sub>) and set</p>
+<p class="eq">v = 3η + (1 + η)/(2b) · [(1 − ρ<sub>L</sub>)/ρ<sub>L</sub> + (1 − ρ<sub>R</sub>)/ρ<sub>R</sub>].</p>
+<p>Write B for the number of incidence edges whose left endpoint is a marked cell in C<sub>L</sub> and whose right endpoint is a marked cell in C<sub>R</sub>. For 0 ≤ t &lt; 1,</p>
+<p class="eq">P(B ≤ tρ<sub>L</sub>ρ<sub>R</sub>N) ≤ min{1, [(√v + √(v + 4(1 − t)q))/(2(1 − t))]²}.</p>
+<p>In particular, the probability that the two cores belong to different components is bounded by the t = 0 case.</p>
+
+<h2>Proof</h2>
+<p>On shore i, sample a marked stub uniformly. Its cell c has degree d(c). Give that cell weight w<sub>i</sub>(c) = d(c)/(ρ<sub>i</sub>N), and write D(c) for its number of edges to marked cells on the other shore j. Let z(c) = D(c)/(ρ<sub>j</sub>d(c)) and V<sub>i</sub> = Σ<sub>c</sub> w<sub>i</sub>(c)(z(c) − 1)². Use the inverse permutation on the right shore, whose prescriptions satisfy the same bounds.</p>
+<p>Under uniformity D(c) is hypergeometric with mean ρ<sub>j</sub>d(c) and variance at most ρ<sub>j</sub>(1 − ρ<sub>j</sub>)d(c). The one-prescription bound gives E z(c) ≥ 1 − η. Expand D(c)² into its one-stub indicators and ordered products of distinct indicators. Their coefficients are positive, so E z(c)² ≤ (1 + η)[1 + (1 − ρ<sub>j</sub>)/(ρ<sub>j</sub>d(c))]. Consequently E[(V<sub>L</sub> + V<sub>R</sub>)/2] ≤ v.</p>
+<p>Normalize edge counts by A = ρ<sub>L</sub>ρ<sub>R</sub>N. On each shore Σ<sub>c</sub> w<sub>i</sub>(c)z(c) is the full normalized count of edges with both endpoints marked. Edges missing either core are covered by the two off-core incidence counts. Therefore, with h<sub>i</sub>(c) = 1/2 − 1{c outside C<sub>i</sub>},</p>
+<p class="eq">B/A ≥ Σ<sub>i,c</sub> w<sub>i</sub>(c)h<sub>i</sub>(c)z(c) ≥ 1 − p<sub>L</sub> − p<sub>R</sub> − √[(V<sub>L</sub> + V<sub>R</sub>)/2].</p>
+<p>The last inequality uses Σw<sub>i</sub>h<sub>i</sub>² = 1/2 when summed over both shores. It holds for every realized permutation and every choice of the cores. On the event B/A ≤ t, it gives 1 − t ≤ p<sub>L</sub> + p<sub>R</sub> + √[(V<sub>L</sub> + V<sub>R</sub>)/2]. Multiply by the event indicator and take expectations. If f is the probability of the event, Cauchy–Schwarz gives (1 − t)f ≤ q + √(fv). Solving the quadratic in √f proves the bound.</p>
+
+<h2>Inputs from the same-shore and exterior estimates</h2>
+<p>Choose C<sub>i</sub> to maximize marked stub mass on its shore. Conditional on the permutation, write a<sub>k</sub> for the fractions of the shore's marked stubs in the incidence components. Two independent uniformly sampled marked stubs on this shore miss each other with probability 1 − Σ a<sub>k</sub>² ≥ 1 − max a<sub>k</sub> = p<sub>i</sub>. Thus an unconditional same-shore bridge bound for such sampled cells gives E p<sub>i</sub> ≤ δ<sub>i</sub>. The same bound applies if the path estimate holds uniformly for fixed distinct marked cells, since two sampled stubs in the same cell are already connected. The input needed here is explicitly in marked-stub mass on each shore.</p>
+<p>With δ<sub>L</sub>, δ<sub>R</sub> ≤ 1 − (1 − η)²/(1 + η) + o(1), use q = 0.02331590467 + o(1). For fixed positive marked fractions and b → ∞, v = 0.01171875 + o(1). Then P(B = 0) ≤ 0.04671282606 + o(1). The bound also yields P(B ≤ 0.1A) ≤ 0.05380756235 + o(1). The exponent 1/51 enters through the supplied same-shore bound. The cut argument uses no extra prescriptions in its second moment.</p>
+<p>For the strict giant, let U be the fraction of all labels outside the union of C<sub>L</sub> and C<sub>R</sub>. On B &gt; 0 this union is one component. Thus</p>
+<p class="eq">P(component larger than 0.9N) ≥ 1 − P(B = 0) − 10 E[U].</p>
+<p>In particular, any exterior transfer proving limsup E[U] &lt; 0.09532871739 gives positive probability of a strict giant at the same b scale. For a benchmark, (1 + η)(1 − 0.027)<sup>100</sup> = 0.06500955374, leaving 0.03031916365 of expected label mass for additional transfer losses if that benchmark is the no-hit term. This criterion uses the exterior estimate unconditionally.</p>
+</main>
+</body>
+</html>
