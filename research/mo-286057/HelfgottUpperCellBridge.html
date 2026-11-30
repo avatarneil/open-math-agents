@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upper-only cell bridges</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--muted:#5b5b66;--rule:#d9d9de;--accent:#2b5fab}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#e8e8ec;--muted:#a0a0ab;--rule:#34353c;--accent:#86aef0}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#e8e8ec;--muted:#a0a0ab;--rule:#34353c;--accent:#86aef0}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:4px 8px;text-align:left}
+code{font-size:.9em}.muted{color:var(--muted)}a{color:var(--accent)}
+</style></head><body>
+<h1>Upper-only cell bridges: individual versus relative caps</h1>
+<p><strong>Correction.</strong> The averaged one-shore calculation below counts immediate returns through pair and triple cells. Its claimed 25.11% threshold is withdrawn. Removing immediate returns and proving the weighted simple-path estimate gives a positive bound at 36% old coverage for a single upper-capped relative law. See the <a href="HelfgottUpperTerminalAudit.html">corrected terminal theorem</a> and <a href="HelfgottUpperWalkAudit.html">diagnosis of the walk</a>. The two-shore estimates use large cells on both sides and require discarding repeated-cell walks before computing the second moment.</p>
+<p class="muted">MO 286057(b). Builds on LargeCellBridgeAudit, SharedCellCore, CoreExteriorAudit, OneSideSeed and UpperFragmentedPools. The checker is <code>HelfgottUpperCellBridge.py</code>. It uses exact rationals for every stated bound and takes about 20 s.</p>
+
+<h2>Summary</h2>
+<ol>
+<li><b>Individual caps already give the lower first moment.</b> Suppose σ<sub>1</sub> and σ<sub>2</sub> are independent and each satisfies only P ≤ (17/16)·uniform on injective prescriptions of at most 100 labels. Then every cylinder {πx = y} of π = σ<sub>1</sub><sup>−1</sup>σ<sub>2</sub> has density in [255/256, 17/16]. Large-cell bridges between subsets of <i>source</i> components are π-cylinders. The per-pair LargeCellBridge lemma therefore holds without any symmetry of the laws. Its failure limit changes from 767/65792 ≈ 0.01166 to 1 − L²/U = 0.066162.</li>
+<li><b>A relative-only cap has a per-pair obstruction.</b> Here only π is capped, for example when one image is fixed. Already at distance 1, the uniform law conditioned on “no A→B label” is within 1+o(1) of uniform on every prescription of at most 100 labels, for all cell sizes o(N). So no per-pair lower first moment exists in this regime.</li>
+<li><b>Averaging over all pairs and paths recovers it, using upper caps only.</b> Mulholland–Smith gives a pointwise walk inequality. A complement moment of order 100 lower-bounds the averaged traffic. Cauchy–Schwarz then puts expected stub-pair mass at least (1−κ)<sup>100</sup>/U − o(1) in connected pairs of marked cells, at b ≫ N<sup>1/51</sup>. Here κ = (U<sup>1/100</sup>−1)(1−ρ′)/ρ′ ≤ 0.000607(1−ρ′)/ρ′, and ρ′ is the marked mass on the partner shore. When the partner shore has no isolated labels, κ = 0.</li>
+<li><b>Two-image theorems without law symmetries</b> follow at b ≫ N<sup>1/51</sup> (both shores) or N<sup>1/26</sup> (one shore), at the coverages listed below. The bottleneck is not the bridge. It is the hard floor δ ≥ 1 − 1/U = 1/17 on the core failure, multiplied by 10 in the Markov step at 0.9N.</li>
+</ol>
+
+<h2>1. Individual versus relative caps</h2>
+<p><b>Product lemma.</b> Fix ordered injective t-tuples x and y, with t ≤ 100. The event πx = y is σ<sub>2</sub>x = σ<sub>1</sub>y. Let 1+F(z) and 1+G(z) be the densities of σ<sub>2</sub>x and σ<sub>1</sub>y against uniform on the (N)<sub>t</sub> injective image tuples. Both F and G have mean 0 and values in [−1, ε], with ε = 1/16. By independence the relative density is 1 + E[FG]. Two inequalities bound it:</p>
+<ul>
+<li>(ε−F)(ε−G) ≥ 0 gives E[FG] ≥ −ε².</li>
+<li>(1+F)(ε−F) ≥ 0 gives E[F²] ≤ ε, and likewise for G. Cauchy–Schwarz then gives E[FG] ≤ ε.</li>
+</ul>
+<p>Both ends are attained by two-valued densities on 17 points, and the checker verifies them. This is the OneSideSeed computation. The new point is that it covers every quantity used in LargeCellBridge and SharedCellCore, because those are positive sums of π-cylinders on fixed source labels.</p>
+<p><b>Consequences under individual caps.</b> Take (L, U) = (255/256, 17/16).</p>
+<ul>
+<li>Bridge: P(X>0) ≥ L²/(U·R) with R → 1, so the per-pair failure tends to 0.066162.</li>
+<li>SharedCellCore: E z ≥ L and E z² ≤ U(1+O(1/b)) give v = U − 2L + 1 = 9/128.</li>
+<li>CoreExterior: use T(h) = min(U h, 1). The complement improvement is not needed.</li>
+</ul>
+<p><b>The distinction.</b> The lemma requires cells that move with their own image. For cells fixed in the <i>target</i> space, such as the pools of UpperFragmentedPools, the events concern a single image and only the upper cap is available. A relative-only cap on π likewise gives no lower bound.</p>
+
+<h2>2. Per-pair obstruction for relative-only caps</h2>
+<p>Let A be a left cell and B a right cell, of sizes a and b′ with a + b′ = o(N). Let μ be uniform conditioned on E = {π(A) ∩ B = ∅}. For a prescription C of t ≤ 100 labels compatible with E, μ(C)/P<sub>u</sub>(C) = P(E|C)/P(E). The residual permutation is uniform on N−t labels, and the remaining A labels must avoid the remaining B targets. So</p>
+<p style="padding-left:1em">log P(E|C)/P(E) ≤ t(a+b′)/(N−t) + O(t·ab′/N²) = o(1),</p>
+<p>even when ab′/N → ∞, which is the regime where uniform almost surely gives direct edges. The error terms in this display come from the product formula. The switching argument of UpperFragmentedPools, transplanted to π, gives the same 1+o(1) bound without them. Thus no per-pair lower first moment can be proved from a relative upper cap at any cell size o(N). For distance d ≥ 2, conditioning on “no layered d-bridge between A and B” appears to have the same ratio 1+O(μ·L/(ρN)), where L is the layer count. That would extend the obstruction to the bridge statistic itself whenever 1 ≪ μ ≪ N/L. <i>This is heuristic.</i> The ratio bound needs a negative-dependence estimate for the permutation, which I have not proved. In any case it kills only one statistic for one pair, and it says nothing about a giant.</p>
+
+<h2>3. Averaged walk bound (upper caps only)</h2>
+<p><b>Operator.</b> Work on the marked left stubs S<sub>L</sub>, which are labels in marked left cells. Define three operators on them:</p>
+<ul>
+<li>K(x,x′) = Σ<sub>R</sub> 1{πx∈R}1{πx′∈R}/d<sub>R</sub>, summed over the partner-shore cells R allowed in the walk.</li>
+<li>J averages over the stub’s left cell.</li>
+<li>A = JKJ, which is symmetric and entrywise nonnegative.</li>
+</ul>
+<p>The quantity A<sup>k</sup>(x,x″) &gt; 0 certifies that the cells of x and x″ are connected, because cells lie inside source components.</p>
+<p><b>Pointwise.</b> Mulholland–Smith gives ⟨1,A<sup>k</sup>1⟩·|S<sub>L</sub>|<sup>k−1</sup> ≥ ⟨1,A1⟩<sup>k</sup>. By Cauchy–Schwarz, ⟨1,A1⟩ = Σ<sub>R</sub> t<sub>R</sub>²/d<sub>R</sub> ≥ T²/|S<sub>R</sub>|, where T is the marked-to-marked traffic. So the stub walk of 2k edges stays marked with probability at least (T/E<sub>u</sub>T)<sup>2k</sup>·(ρ<sub>L</sub>ρ<sub>R</sub>)<sup>k</sup>. This holds for every π. Stub normalization removes all cell-size irregularity.</p>
+<p><b>Complement moment.</b> Write T = |S<sub>L</sub>| − Y·|S<sub>L</sub>|(1−ρ<sub>R</sub>), where Y counts marked-left labels sent outside S<sub>R</sub>, normalized to uniform mean 1. Y<sup>100</sup> is a positive sum of cylinders of at most 100 labels, so E Y ≤ (E Y<sup>100</sup>)<sup>1/100</sup> ≤ U<sup>1/100</sup> + o(1). Then Jensen gives E(T/E<sub>u</sub>T)<sup>50</sup> ≥ (1−κ)<sup>50</sup>. This is the nonnegative-polynomial truncation asked for: the bad complement is bounded above by a moment, and the moment is upper-capped. The same argument at cell level, with d(c) ≥ b → ∞, gives E z(c) ≥ 1−κ for SharedCellCore.</p>
+<p><b>Connected mass.</b> Let W<sub>AB</sub> be the A<sup>25</sup> mass from cell A to cell B, which is a walk of 50 edges, and let c<sub>AB</sub> = d<sub>A</sub>d<sub>B</sub>/|S<sub>L</sub>|². Pointwise, Σc<sub>AB</sub>1{W<sub>AB</sub>&gt;0} ≥ (ΣW)²/Σ(W²/c). Taking expectations with E[P²/Q] ≥ (EP)²/EQ, and bounding E Σ(W²/c) ≤ U·R·(E<sub>u</sub>ΣW)², since pairs of walks use at most 100 labels, gives</p>
+<p style="padding-left:1em">E Σ<sub>k</sub> a<sub>k</sub>² ≥ (1−κ)<sup>100</sup>/(U·R),  so  E p<sub>L</sub> ≤ δ := 1 − (1−κ)<sup>100</sup>/U + o(1).</p>
+<p>Here a<sub>k</sub> are the component shares of marked left stubs, and p<sub>L</sub> = 1 − max a<sub>k</sub>. The factor R → 1 requires the expected number of walks, about ρ<sup>49</sup>b<sup>51</sup>/N, to tend to infinity. That is b ≫ N<sup>1/51</sup>, with no layer penalty. With pair/triple cells on the partner shore it is b ≫ N<sup>1/26</sup>.</p>
+<table><tr><th>partner marked mass ρ′</th><th>1 (no isolates)</th><th>1/2</th><th>1/5</th><th>1/10</th><th>3/100</th></tr>
+<tr><td>averaged δ ≤</td><td>0.05882</td><td>0.11422</td><td>0.26176</td><td>0.45551</td><td>0.87009</td></tr></table>
+
+<h2>4. Two-image theorems</h2>
+<p>Both graphs are arbitrary, the laws need no symmetry, and U = 17/16 throughout. The quantity is the liminf of P(component &gt; 0.9N), and ρ is the marked fraction on the large shore(s). There are two chains:</p>
+<ul>
+<li><b>one core</b>: a single left core, with 51 marked left visits charged by CoreExterior;</li>
+<li><b>two cores</b>: both cores joined by SharedCellCore (t = 0), with 101 visits.</li>
+</ul>
+<table>
+<tr><th>caps</th><th>cells</th><th>scale</th><th>chain</th><th>positive for ρ ≥</th><th>exact certificate</th></tr>
+<tr><td>individual</td><td>both shores large</td><td>N<sup>1/51</sup></td><td>one core, per-pair δ = 0.0662</td><td>0.3389</td><td>ρ = 0.35: &gt; 0.00696</td></tr>
+<tr><td>individual</td><td>both shores large</td><td>N<sup>1/51</sup></td><td>two cores</td><td>0.8183</td><td>ρ = 0.83: &gt; 0.00282</td></tr>
+<tr><td>individual</td><td>one shore, partner without isolates</td><td>N<sup>1/26</sup></td><td>one core, averaged δ = 1/17</td><td>0.2511</td><td>ρ = 0.26: &gt; 0.01231</td></tr>
+<tr><td>individual</td><td>one shore, partner cell mass 1/2</td><td>N<sup>1/26</sup></td><td>one core, per-pair</td><td>0.3389</td><td>ρ = 0.35: &gt; 0.00696</td></tr>
+<tr><td>relative only</td><td>both shores large</td><td>N<sup>1/51</sup></td><td>one core, averaged</td><td>0.6977</td><td>ρ = 0.70: &gt; 0.00336</td></tr>
+<tr><td>relative only</td><td>both shores large</td><td>N<sup>1/51</sup></td><td>two cores</td><td>0.8641</td><td>ρ = 0.87: &gt; 0.00717</td></tr>
+<tr><td>relative only</td><td>one shore, partner without isolates</td><td>N<sup>1/26</sup></td><td>one core, κ = 0</td><td>0.2511</td><td>ρ = 0.26: &gt; 0.01231</td></tr>
+<tr><td>relative only</td><td>one shore, partner cell mass 1/2</td><td>N<sup>1/26</sup></td><td>one core</td><td colspan="2">none (δ = 0.114 is too large)</td></tr>
+</table>
+<p><b>Comparison.</b> OneSideSeed reaches 4.75% (individual caps) and 6.7% (two-sided relative) at a ≥ 300√N. The table trades that coverage for the scale N<sup>1/51</sup> or N<sup>1/26</sup>. The per-pair route with a two-sided 1/256 law reached 2.7% (MesoscopicGiant). The difference comes entirely from δ: 0.0662 or 1/17 here, against 0.0117 there. Under 17/16 upper caps, δ ≥ 1 − 1/U = 1/17 for both routes. The exterior charge is about δ, so the 0.9N Markov step costs about 10δ ≈ 0.59. This floor is the real limit of the second-moment method at this budget. It is not a property of the exponent.</p>
+
+<h2>5. Target-fixed pools (UpperFragmentedPools setting)</h2>
+<p>The same pointwise argument applies to the pool graph of one matching image. Each edge costs two labels, so walks have 25 edges, the complement moment has order 50, and the scale is b ≫ N<sup>1/26</sup> rather than √N. The expected connected pool-pair mass is at least (1−κ<sub>50</sub>)<sup>50</sup>/U:</p>
+<table><tr><th>θ</th><th>0.03</th><th>0.10</th><th>0.30</th><th>0.50</th></tr>
+<tr><td>averaged pool-pair mass at N<sup>1/26</sup></td><td>0.127</td><td>0.544</td><td>0.817</td><td>0.886</td></tr>
+<tr><td>UpperFragmentedPools E(1−a) bound at √N</td><td>0.0425</td><td>0.0128</td><td>0.0043</td><td>0.0026</td></tr></table>
+<p>So a pool anchor of positive expected share exists at N<sup>1/26</sup> under upper caps alone. The UpperFragmentedPools chain to a strict giant then needs distributional control of the anchor share a, not just its mean. That step is open here. The direct-edge obstruction in UpperFragmentedPools is per pair, so it does not contradict this averaged bound.</p>
+
+<h2>Answers to the brief</h2>
+<ul>
+<li><b>Lower first moment under upper-only laws.</b> For source cells and independent images, it is automatic: the factor is 255/256 per pair. Under a relative-only cap, no per-pair version exists, by the d = 1 obstruction. The averaged version holds with loss (1−κ)<sup>100</sup>.</li>
+<li><b>A true obstruction at 1/51 for arbitrary marked cells.</b> None exists for the averaged statement. Only per-pair obstructions exist: proved at d = 1, heuristic at d ≥ 2. Neither blocks the giant.</li>
+<li><b>Two-image theorem without law symmetries.</b> It holds at N<sup>1/51</sup> with ρ ≥ 0.339 for individual caps and ρ ≥ 0.698 for relative-only caps. At N<sup>1/26</sup> it holds with ρ ≥ 0.251 when the small shore has no isolates.</li>
+</ul>
+
+<h2>Dependencies and gaps</h2>
+<ul>
+<li>R → 1 for unlayered walks is the union-graph enumeration of LargeCellBridgeAudit. That enumeration is derived but not machine-checked. The averaged route needs it because the pointwise inequality fails for layered products. The individual per-pair rows can instead use the checked layered moments, at the cost of the layer factor in the o(1).</li>
+<li>Backtracking and cell-revisiting walks are included in W. Under uniform they carry relative weight O(d/b) and O(b/N), which only enters R.</li>
+<li>The constants are not optimized. Candidate improvements: thinning per visit, asymmetric weights in CoreExterior, and the 101/99 variance refinement in MesoscopicGiant.</li>
+<li>All asymptotics are for fixed ρ, then b → ∞ with b = o(N), then N → ∞. No finite-N cutoff is given.</li>
+</ul>
+</body></html>

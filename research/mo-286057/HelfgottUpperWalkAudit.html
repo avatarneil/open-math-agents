@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upper walk audit</title>
+<style>
+:root{--bg:#fff;--fg:#1d1d1f;--muted:#5b5b66;--rule:#d9d9de;--accent:#2b5fab;--warn:#a3341f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15161a;--fg:#e8e8ec;--muted:#a0a0ab;--rule:#34353c;--accent:#86aef0;--warn:#f08a74}}
+:root[data-theme="dark"]{--bg:#15161a;--fg:#e8e8ec;--muted:#a0a0ab;--rule:#34353c;--accent:#86aef0;--warn:#f08a74}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--rule);padding:4px 8px;text-align:left}
+code{font-size:.9em}.muted{color:var(--muted)}a{color:var(--accent)}.bad{color:var(--warn);font-weight:600}
+</style></head><body>
+<h1>Audit of upper-only cell bridges: backtracking and the walk second moment</h1>
+<p class="muted">MO 286057(b). Audits <a href="HelfgottUpperCellBridge.html">UpperCellBridge</a> and compares it with <a href="HelfgottCappedCoreAudit.html">CappedCoreAudit</a>, <a href="HelfgottIndependentTraffic.html">IndependentTraffic</a> and <a href="HelfgottAssignedCellLoad.html">AssignedCellLoad</a>. The checker is <code>HelfgottUpperWalkAudit.py</code>. It checks the one-jump identity exactly with matrix products and certifies every asserted floor in exact rationals, in about 2 s.</p>
+
+<h2>Verdict</h2>
+<ol>
+<li><span class="bad">Wrong: R → 1 for the one-shore averaged walk.</span> The averaged walk uses A = JKJ, and K keeps the diagonal term K(x,x) = 1/d<sub>R</sub>. When the partner shore is refined into pairs and triples, an immediate return has probability 1/2 or 1/3, not O(1/b). Short lazy walks then dominate the normalized L². Take k = 25 and pair cells. The walks from A to B ≠ A with exactly one jump have mass exactly k2<sup>−k</sup>e<sub>AB</sub>/|S|, where e<sub>AB</sub> is the number of pair cells linking A and B. The checker verifies this identity by exact matrix products. Hence
+ Σ<sub>A≠B</sub> W<sub>AB</sub>²/c<sub>AB</sub> ≥ (k2<sup>−k</sup>)² Σ e<sub>AB</sub>²/(d<sub>A</sub>d<sub>B</sub>), which is of order 3.5·10<sup>−14</sup>·N/b² under uniform.
+ This tends to ∞ for every b = o(√N). If diagonal pairs are kept, as in the note's Σc<sub>AB</sub>1{W<sub>AB</sub>&gt;0}, the all-lazy class alone gives Σ<sub>A</sub>W<sub>AA</sub>²/c<sub>AA</sub> ≥ 2<sup>−50</sup>·#cells → ∞ for every b = o(N). There is also a pointwise failure. The lower bound ⟨1,A1⟩ ≥ T²/|S<sub>R</sub>| = ρ|S<sub>L</sub>| can be met entirely by lazy mass when ρ ≤ 1/2, because the lazy part alone is ≥ |S<sub>L</sub>|/3. So the claim "κ = 0 when the partner has no isolates" certifies nothing about connectivity. The note's remark that backtracking carries relative weight O(d/b) is false for d<sub>R</sub> ∈ {2,3}.</li>
+<li><b>The two-shore averaged walk survives with a trimming step.</b> When both shores have cells of size at least b, the lazy weight is 1/d<sub>R</sub> ≤ 1/b. A class with r lazy or reversal steps contributes O(N/b<sup>51</sup>) to R − 1, the same order as the diagonal. The proof does not need to enumerate walk shapes, however. It suffices to trim to cell-simple walks (see below). So the rows for N<sup>1/51</sup> with relative caps stand: ρ ≥ 0.6977 with one core and 0.8641 with two cores. They rest on CappedCoreAudit's simple-path enumeration rather than the unlayered union-graph enumeration.</li>
+<li><b>Repair for one shore.</b> Contract each partner pair or triple into a pair switch, delete the diagonal, and trim. This is rigorous modulo the same simple-path enumeration. The loss κ is now nonzero and is controlled by the marked fraction of the <i>large</i> shore: δ<sub>1</sub>(ρ) = 1 − (1−κ<sub>50</sub>)<sup>50</sup>/U, with κ<sub>50</sub> = (U<sup>1/50</sup>−1)(1−ρ)/ρ. In the UpperCellBridge chain the relative one-shore threshold moves from 0.2511 to <b>0.6978</b>. The individual-cap one-shore row falls back to the per-pair δ = 0.0662, which gives 0.3390.</li>
+<li><b>New: a direct upper-only giant at b ≫ N<sup>1/26</sup>.</b> The repaired averaged δ<sub>1</sub> can replace the two-sided 47/272 in AssignedCellLoad, whose load term E<sub>0</sub> already uses only the upper factor. This gives a one-fresh-permutation theorem with a <i>relative upper cap only</i>. The floor is <b>0.4426 at p = 0.6</b>, against 0.0090 in AssignedCellLoad with two-sided 1/16 error. The floor is positive for <b>p ≥ 0.36</b>. It supersedes every one-shore relative row of UpperCellBridge.</li>
+</ol>
+
+<h2>1. Where the walk second moment breaks</h2>
+<p>Write the walk mass between cells as a sum over walk classes. For each class, let μ be its expected number of realisations per cell pair and w its share of the walk measure. The class then contributes about w²/μ to R − 1. The sizes of w and μ depend on the setting:</p>
+<table>
+<tr><th>Setting</th><th>Class</th><th>Share w</th><th>Paths μ per pair</th><th>Contribution w²/μ</th></tr>
+<tr><td>Two shores, cells ≥ b</td><td>j of the 25 K-steps non-lazy</td><td>b<sup>−(25−j)</sup></td><td>b<sup>2j+1</sup>/N</td><td>N/b<sup>51</sup>, the same for every j</td></tr>
+<tr><td>One shore, pair cells</td><td>j jumps</td><td>C(25,j)2<sup>−25</sup></td><td>b<sup>j+1</sup>/N</td><td><span class="bad">≍ N/b<sup>j+1</sup>; j = 1 needs b ≫ √N</span></td></tr>
+<tr><td>One shore, diagonal</td><td>0 jumps (A = B)</td><td>2<sup>−25</sup></td><td>N/b cells, each with W<sub>AA</sub> ≥ 2<sup>−25</sup>d<sub>A</sub>/|S|</td><td><span class="bad">2<sup>−50</sup>N/b</span></td></tr>
+</table>
+<p>The two-shore case is balanced: every class gives N/b<sup>51</sup>. It is still cleaner to remove all non-simple walks than to enumerate them by shape.</p>
+
+<h2>2. Rigorous repair: pair switches, Mulholland–Smith, then trimming</h2>
+<p><b>Operator.</b> On the marked large-shore stubs S, put K′(x,x′) = Σ<sub>R</sub>1{πx∈R}1{πx′∈R}1{x′≠x}/(d<sub>R</sub>−1) and A′ = JK′J. Then A′ is symmetric and nonnegative. Each step is a pair switch, which costs 2 labels. For partner cells of size at least b one may keep K, because the diagonal is removed by trimming.</p>
+<p><b>Pointwise mass.</b> By Mulholland–Smith, ⟨1,A′<sup>k</sup>1⟩ ≥ |S|(⟨1,A′1⟩/|S|)<sup>k</sup>. Here ⟨1,A′1⟩ = |S|(1 − (1−ρ)Y), and Y is the normalized count of unmarked co-stubs. Y is a positive sum of 2-label cylinders with uniform mean 1 + O(1/N), and it is bounded by 1/(1−ρ). So Y<sup>50</sup> uses at most 100 labels, which gives E Y ≤ U<sup>1/50</sup> + o(1). Jensen then gives E(mass/ρ<sup>k</sup>) ≥ (1−κ<sub>50</sub>)<sup>k</sup>. No lower bound on the law is used, and none is available: an adversarial matching can pair every marked label with an unmarked one when ρ ≤ 1/2.</p>
+<p><b>Trimming.</b> Split the walk mass into its cell-simple part P and the rest. The rest is a positive sum of walk cylinders of at most 50 labels. Its uniform weight is O(k/b + k²b/N), coming from reversals through J and from cell revisits. Its true expectation is at most U times that, which is o(1). Hence E P ≥ (1−κ<sub>50</sub>)<sup>k</sup>E<sub>u</sub>P − o(1).</p>
+<p><b>Second moment.</b> Simple walks are exactly the unlayered simple paths of CappedCoreAudit, weighted by Π1/d over the visited cells. These weights are deterministic and lie within a fixed factor 4<sup>O(k)</sup> of each other. So every proper overlap pattern still costs O(N<sup>a−c</sup>b<sup>−a</sup>)·O(1), which is o(1). The empty pattern contributes 1 + O(1/N), and full overlap contributes 1/μ → 0. This gives E Q ≤ U(1+o(1))(E<sub>u</sub>P)² for Q = Σ W<sub>AB</sub>²/c<sub>AB</sub>, provided b<sup>k+1</sup>/N → ∞ (one shore, k = 25) or b<sup>2k+1</sup>/N → ∞ (two shores).</p>
+<p><b>Conclusion.</b> By Cauchy–Schwarz and E[P²/Q] ≥ (EP)²/EQ, the expected marked-pair mass in connected cell pairs is at least (1−κ<sub>50</sub>)<sup>50</sup>/U − o(1) on one shore and (1−κ<sub>100</sub>)<sup>100</sup>/U − o(1) on two shores. Both are the same to first order, about U<sup>−1−(1−ρ)/ρ</sup>.</p>
+
+<h2>3. Corrected rows (relative-only unless stated, U = 17/16)</h2>
+<table>
+<tr><th>Setting</th><th>UpperCellBridge</th><th>Status</th><th>Corrected</th></tr>
+<tr><td>Relative, one shore, partner isolate-free, N<sup>1/26</sup>, CoreExterior chain</td><td>ρ ≥ 0.2511 (κ = 0)</td><td class="bad">withdrawn</td><td>ρ ≥ 0.6978; exact: ρ = 0.70 gives &gt; 0.00324</td></tr>
+<tr><td>Relative, one shore, partner allowed mass 1/2</td><td>none</td><td>stands</td><td>none</td></tr>
+<tr><td>Individual, one shore, isolate-free partner, averaged δ = 1/17</td><td>ρ ≥ 0.2511</td><td class="bad">withdrawn</td><td>per-pair δ = 0.0662 gives ρ ≥ 0.3390</td></tr>
+<tr><td>Relative, two shores, N<sup>1/51</sup>, one or two cores</td><td>0.6977 / 0.8641</td><td>stands, with trimming</td><td>unchanged</td></tr>
+<tr><td>Individual rows on the per-pair route</td><td>0.3389 / 0.8183</td><td>stands (layered or simple paths, no walks)</td><td>unchanged</td></tr>
+<tr><td><b>Relative, one shore, N<sup>γ</sup> with γ &gt; 1/26, AssignedCellLoad chain</b></td><td>—</td><td>new</td><td><b>p ≥ 0.36 positive; 0.4426 at p = 0.6</b></td></tr>
+<tr><td>Individual, one shore, AssignedCellLoad chain with per-pair δ</td><td>—</td><td>new</td><td>p ≥ 0.2049; 0.6122 at p = 0.6</td></tr>
+</table>
+<p>AssignedCellLoad terminal floor 1 − c(10A)δ − 10E<sub>0</sub>:</p>
+<table>
+<tr><th>p</th><th>two-sided 1/16 (δ = 47/272)</th><th>upper only, averaged δ<sub>1</sub></th><th>δ<sub>1</sub></th></tr>
+<tr><td>0.60</td><td>0.00903</td><td>0.44261</td><td>0.09614</td></tr>
+<tr><td>0.70</td><td>0.02050</td><td>0.52523</td><td>0.08298</td></tr>
+<tr><td>0.80</td><td>0.02880</td><td>0.58698</td><td>0.07299</td></tr>
+<tr><td>0.90</td><td>0.03509</td><td>0.63491</td><td>0.06515</td></tr>
+</table>
+<p>The reason is that the per-pair route loses L² = (15/16)² ≈ 0.879, while the averaged route loses only (1−κ)<sup>50</sup> ≈ 0.96 at p = 0.6. The fresh graph is refined into pairs and triples, which is exactly the setting repaired in §2. AssignedCellLoad's load moments and forward miss already transfer with the single upper factor U. Two-shore inputs are a special case, since the fresh side can always be refined into pairs and triples. So the same floor holds there at N<sup>γ</sup>, γ &gt; 1/26. At N<sup>1/51</sup> only the CoreExterior chain (0.6977) is available.</p>
+
+<h2>4. Scale versus δ, and stronger warranties</h2>
+<p>For larger b one can use shorter walks. With k pair switches the scale is N<sup>1/(k+1)</sup> on one shore and N<sup>1/(2k+1)</sup> on two shores, and the moment order stays 50 or 100. At ρ = 1/2:</p>
+<table><tr><th>k</th><th>one shore</th><th>δ<sub>1</sub></th><th>two shores</th><th>δ<sub>2</sub></th></tr>
+<tr><td>25</td><td>N<sup>1/26</sup></td><td>0.11425</td><td>N<sup>1/51</sup></td><td>0.11422</td></tr>
+<tr><td>13</td><td>N<sup>1/14</sup></td><td>0.08807</td><td>N<sup>1/27</sup> (covers N<sup>1/26</sup>)</td><td>0.08805</td></tr>
+<tr><td>6</td><td>N<sup>1/7</sup></td><td>0.07243</td><td>N<sup>1/13</sup></td><td>0.07243</td></tr>
+<tr><td>1</td><td>N<sup>1/2</sup></td><td>0.06111</td><td>N<sup>1/3</sup></td><td>0.06110</td></tr></table>
+<p>The floor 1 − 1/U = 1/17 cannot be beaten under a single upper factor. A wider warranty, width w at the same U, makes the scale N<sup>1/(w/4+1)</sup> at the same δ, about 1 − U<sup>−1/ρ</sup>. Any real gain needs a smaller U or a lower cap.</p>
+
+<h2>5. Per-pair hypotheses compared</h2>
+<table>
+<tr><th>Hypothesis</th><th>Per-pair lower first moment</th><th>Per-pair δ</th><th>Source</th></tr>
+<tr><td>Relative upper cap only (one image fixed)</td><td>none (obstruction at d = 1)</td><td>—; averaged only</td><td>UpperCellBridge §2</td></tr>
+<tr><td>Independent σ<sub>1</sub>, σ<sub>2</sub>, each upper 17/16</td><td>255/256 (product lemma)</td><td>0.0662</td><td>UpperCellBridge §1</td></tr>
+<tr><td>Relative two-sided 1/16</td><td>15/16</td><td>47/272 = 0.1728, worse than averaged upper-only</td><td>AssignedCellLoad</td></tr>
+<tr><td>Independent, each two-sided 1/16, replica with diffuse samples</td><td>1 − a<sub>50</sub>²</td><td>→ 0.00578</td><td>IndependentTraffic</td></tr>
+<tr><td>Relative two-sided 1/256</td><td>255/256</td><td>0.0117</td><td>CappedCoreAudit</td></tr>
+</table>
+<p>CappedCoreAudit and IndependentTraffic use simple paths or layered paths, never lazy walks, so §1 does not affect them. Their gains come from lower caps. Under upper caps alone, the best one-shore route is the AssignedCellLoad chain with the repaired averaged δ.</p>
+
+<h2>Remaining gaps</h2>
+<ul>
+<li>The simple-path enumeration is derived in CappedCoreAudit but not machine-checked. The weighted transfer (Π1/d weights) is argued here, not checked.</li>
+<li>The target-fixed pools in UpperCellBridge §5 have a pool-walk return probability of about 1/|P| ≤ 1/b, so they are not affected by §1. They still need the same trimming step.</li>
+<li>The d ≥ 2 per-pair obstruction remains heuristic, as stated in UpperCellBridge.</li>
+<li>All limits are taken at fixed ρ, then b → ∞ with b = o(N), then N → ∞. No finite-N cutoff is given.</li>
+</ul>
+</body></html>

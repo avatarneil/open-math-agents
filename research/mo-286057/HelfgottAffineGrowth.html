@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affine growth</title>
+<style>
+:root{--fg:#20282c;--h:#183747;--eq:#edf3f5;--a:#165879;--bg:#fdfdfc;--rule:#c9d5da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dfe6e9;--h:#a9cddd;--eq:#1f2a30;--a:#8cc4e0;--bg:#14191c;--rule:#33434b}}
+:root[data-theme="dark"]{--fg:#dfe6e9;--h:#a9cddd;--eq:#1f2a30;--a:#8cc4e0;--bg:#14191c;--rule:#33434b}
+body{max-width:80ch;margin:2.5rem auto;padding:0 16px;color:var(--fg);background:var(--bg);font:1.05rem/1.55 Georgia,serif}
+h1,h2,h3{line-height:1.2;color:var(--h)}.eq{background:var(--eq);padding:.5rem .8rem;overflow-wrap:anywhere;margin:.6rem 0}
+a{color:var(--a)} table{border-collapse:collapse;margin:.6rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border:1px solid var(--rule);padding:.25rem .5rem;text-align:left;vertical-align:top}
+code{font-size:.92em}.box{border-left:4px solid var(--a);padding:.2rem .9rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<h1>Affine growth: generic alternating walks reach width log<sub>4</sub> N (MO 286057(b))</h1>
+<p>Checker: <a href="HelfgottAffineGrowth.py">HelfgottAffineGrowth.py</a>. Run <code>python3 -I HelfgottAffineGrowth.py</code>.
+It uses only the standard library, takes about a minute, and all checks pass. The proofs are written mathematics, and nothing is
+kernel-checked. Starting point: <a href="HelfgottFourthTupleSeed.html">FourthTupleSeed</a> (Lemma P, Lemma X, Theorem A,
+Corollary B, Theorem C). Related reading: <a href="HelfgottIndependentSeedDeficit.html">IndependentSeedDeficit</a> (seed completion,
+the strength-three affine example), <a href="HelfgottCyclicSampleRectangle.html">CyclicSampleRectangle</a> (Lemma P, Theorem S at
+N = 16), <a href="HelfgottExactFixedCellDesign.html">ExactFixedCellDesign</a> and
+<a href="HelfgottFixedCellSeparationAudit.html">FixedCellSeparationAudit</a> (conditional fixed-cell confinement).</p>
+
+<div class="box">
+<p><b>Verdict.</b> This is a partial positive result. It is not a giant, and it is not a counterexample. FourthTupleSeed's
+affine-configuration count holds up under testing, but its constants are poor. Replacing its union bound over deficiency classes with
+an exploration of a single alternating walk improves the width scale exponentially, from (1/2)√(log<sub>2</sub> N) to
+log<sub>4</sub> N − O(1). The bound is linear in the parallel-pair statistic λ. It needs only two-pin (strength-four) control and
+AGL(n,2)-closure on one side.</p>
+<p><b>Theorem E (deterministic, any two matchings).</b> Let g be uniform in AGL(n,2), let x be a uniform label, and suppose
+4<sup>w</sup> ≤ N. Then the probability that x lies in a component of A ∪ gB of width at most w is at most</p>
+<p class="eq">4<sup>w</sup>(3 + 2λ<sub>A</sub> + 4λ<sub>B</sub>) / (6N(1−θ)²),   θ = 4<sup>w−1</sup>/N.</p>
+<p><b>Corollary E1 (Cartesian).</b> Suppose T is closed under AGL-conjugation, and S and T each contain a matching with λ ≤ Λ<sub>0</sub>.
+This always happens at strength four, with Λ<sub>0</sub> ≤ 1 + c by Lemma P. Then for every ε, some pair (A, gB) ∈ S × T has at least
+1 − ε of its labels in components of width greater than log<sub>4</sub>(εN/(1+2Λ<sub>0</sub>)) − 1. Theorem A certified only width 7
+at N = 2<sup>256</sup>. Theorem E certifies width 125 there.</p>
+<p><b>Corollary E2 (in law).</b> Let μ have a two-pin upper factor c, with no symmetry required. Let ν be AGL-invariant with a two-pin
+upper factor c. Then the expected share of labels in components of width ≤ w is at most
+4<sup>w</sup>(3+c′)/(2N(1−θ)²), where c′ = c(N−2)/(N−3). Thus 1 − O(ε) of the labels lie in components of width
+≥ log<sub>4</sub>(εN) − 1. At the U = 17/16 strength-100 normalization the constant is about 2.03. Through seed completion the same
+holds at every seed density ρ.</p>
+<p><b>Not reached.</b> I found no positive fraction in N<sup>α</sup> components, no 0.9N giant, and no affine-equivariant
+counterexample. §4 proves that log<sub>4</sub> N is where AGL randomness runs out. Beyond the saturation width, AGL-averaging and
+fixed-strength pin statistics together say nothing about the counts that decide the component structure. Any further progress must
+use information about configurations of more than n/2 edges.</p>
+</div>
+
+<h2>0. Setting and notation</h2>
+<p>There are N = 2<sup>n</sup> = 2m labels in V = F<sub>2</sub><sup>n</sup>. For a perfect matching X, a<sub>d</sub>(X) is the
+number of edges {x, x+d}, Σ<sub>d</sub> a<sub>d</sub> = m, and λ<sub>X</sub> = Σ a<sub>d</sub>²/m = 1 + 2·par(X)/m ≥ 1. Width
+means the number of A-edges in a component, as in FourthTupleSeed. Write B<sup>g</sup> = gBg<sup>−1</sup> and h = g<sup>−1</sup>, so h
+is uniform in AGL(n,2).</p>
+<p><b>The walk.</b> Start from a label x<sub>0</sub>. Set y<sub>i</sub> = A x<sub>i</sub>, z<sub>i</sub> = h(y<sub>i</sub>) and
+x<sub>i+1</sub> = h<sup>−1</sup>(B z<sub>i</sub>) = B<sup>g</sup>y<sub>i</sub>. List the label-frame points as p<sub>0</sub> = x<sub>0</sub>,
+p<sub>1</sub> = y<sub>0</sub>, p<sub>2</sub> = x<sub>1</sub>, p<sub>3</sub> = y<sub>1</sub>, … and their B-frame images as
+q<sub>t</sub> = h(p<sub>t</sub>), so q<sub>2i+1</sub> = z<sub>i</sub> and q<sub>2i+2</sub> = B z<sub>i</sub>. Let P<sub>t</sub> = aff(p<sub>0</sub>,…,p<sub>t</sub>)
+with direction space L<sub>t</sub>, and let Q<sub>t</sub> = h(P<sub>t</sub>) with direction space L′<sub>t</sub>. The event
+G<sub>T</sub> says that p<sub>0</sub>,…,p<sub>T</sub> are affinely independent, so that |P<sub>t</sub>| = 2<sup>t</sup> for t ≤ T. Step t
+is <i>deficient</i> if p<sub>t</sub> ∈ P<sub>t−1</sub>.</p>
+<p>If x<sub>0</sub>'s component has width j ≤ w, then x<sub>j</sub> = x<sub>0</sub> ∈ P<sub>2j−1</sub>. So G<sub>2w</sub> fails, and</p>
+<p class="eq">Pr(width(x<sub>0</sub>) ≤ w) ≤ Pr(not G<sub>2w</sub>).</p>
+<p>The converse fails, because deficiency is much more common than closure (§5, check 2).</p>
+
+<h2>1. Three lemmas</h2>
+<p><b>Lemma 1 (fresh images).</b> Suppose h is uniform in AGL(n,2) and its values on affinely independent points
+p<sub>0</sub>,…,p<sub>s</sub> are revealed, where each point may be chosen as a function of the values revealed before it. Then for every
+y ∉ P<sub>s</sub>, h(y) is uniform on V ∖ Q<sub>s</sub>. For every u ∉ Q<sub>s</sub>, h<sup>−1</sup>(u) is uniform on
+V ∖ P<sub>s</sub>.</p>
+<p><i>Proof.</i> AGL(n,2) acts regularly on ordered affinely independent tuples of each length up to n+1 (FourthTupleSeed, orbit count).
+The h consistent with the revealed values form a coset of the pointwise stabilizer of p<sub>0</sub>,…,p<sub>s</sub>, and that stabilizer is
+transitive on V ∖ P<sub>s</sub>. Adaptive choice of the points changes nothing, because each conditional law is uniform on the current
+coset. ∎</p>
+
+<p><b>Lemma 2 (one step).</b> On G<sub>t−1</sub>, conditionally on the history:</p>
+<p class="eq">odd t = 2i+1: Pr(deficient) ≤ [2<sup>t−2</sup> + 2 Σ<sub>d ∈ L<sub>t−2</sub>∖0</sub> a<sub>d</sub>(A)] / (N − 2<sup>t−2</sup>);<br>
+even t = 2i: Pr(deficient) ≤ [2<sup>t−2</sup> + 2 Σ<sub>d ∈ L′<sub>t−2</sub>∖0</sub> a<sub>d</sub>(B)] / (N − 2<sup>t−2</sup>).<br>
+Step t = 1 is never deficient.</p>
+<p><i>Proof.</i> Odd t. Write x = x<sub>i</sub>. If i ≥ 1, the previous step was not deficient, and by Lemma 1, x is uniform on
+V ∖ P<sub>t−2</sub>; x<sub>0</sub> is uniform on V. Since P<sub>t−1</sub> = P<sub>t−2</sub> ∪ (x + L<sub>t−2</sub>), the point Ax lies in
+P<sub>t−1</sub> only if Ax ∈ P<sub>t−2</sub> or x + Ax ∈ L<sub>t−2</sub>∖0. The first case has at most |P<sub>t−2</sub>| solutions x,
+because A is a bijection. The second has at most 2Σ<sub>d∈L∖0</sub>a<sub>d</sub>(A) solutions. Even t, in the B frame. The point
+z = q<sub>t−1</sub> is uniform on V ∖ Q<sub>t−2</sub> by Lemma 1, and the step is deficient if and only if Bz ∈ Q<sub>t−1</sub> =
+Q<sub>t−2</sub> ∪ (z + L′<sub>t−2</sub>). Count the same way. ∎</p>
+
+<p><b>Lemma 3 (subspace occupancy along the walk).</b> For s ≥ 1,</p>
+<p class="eq">E[1<sub>G<sub>s</sub></sub> Σ<sub>d∈L<sub>s</sub>∖0</sub> a<sub>d</sub>(A)] ≤ (2<sup>s</sup>−1) λ<sub>A</sub> N/(N−2<sup>s</sup>),
+    E[1<sub>G<sub>s</sub></sub> Σ<sub>d∈L′<sub>s</sub>∖0</sub> a<sub>d</sub>(B)] ≤ (2<sup>s</sup>−1) λ<sub>B</sub> N/(N−2<sup>s</sup>).</p>
+<p><i>Proof.</i> On G<sub>s</sub>, L<sub>s</sub> has the basis e<sub>j</sub> = p<sub>j</sub> + p<sub>j−1</sub> (1 ≤ j ≤ s). Here
+e<sub>2i+1</sub> = x<sub>i</sub> + Ax<sub>i</sub> is an A-difference and e<sub>2i</sub> = x<sub>i</sub> + y<sub>i−1</sub>. Every nonzero
+d ∈ L<sub>s</sub> is Σ<sub>S</sub> e<sub>j</sub> for exactly one nonempty S ⊆ [s]. Fix S and let i be the index with max S ∈ {2i, 2i+1}.
+Then the sum is c + v, where c is a function of p<sub>0</sub>,…,p<sub>2i−1</sub> and v is one of three things.</p>
+<ul>
+<li>v = x<sub>i</sub>, when max S = 2i.</li>
+<li>v = Ax<sub>i</sub>, when 2i and 2i+1 are both in S.</li>
+<li>v = x<sub>i</sub> + Ax<sub>i</sub>, otherwise.</li>
+</ul>
+<p>By Lemma 1, the sub-probability that x<sub>i</sub> takes a given value and the walk stays non-deficient is at most
+1/(N − 2<sup>2i−1</sup>). In the first two cases this gives E a(c+v) ≤ Σ<sub>u</sub> a<sub>u</sub>/(N−2<sup>s</sup>) = m/(N−2<sup>s</sup>).
+In the third case it gives</p>
+<p class="eq">E a(c+v) ≤ Σ<sub>e</sub> 2a<sub>e</sub> a<sub>c+e</sub>/(N−2<sup>s</sup>) ≤ 2λ<sub>A</sub>m/(N−2<sup>s</sup>)</p>
+<p>by Cauchy–Schwarz. Since λ ≥ 1/2, every subset contributes at most λ<sub>A</sub>N/(N−2<sup>s</sup>). Sum over the
+2<sup>s</sup>−1 subsets. The B-frame case is the same, with basis e′<sub>2i+1</sub> = z<sub>i</sub> + h(x<sub>i</sub>) and
+e′<sub>2i+2</sub> = z<sub>i</sub> + Bz<sub>i</sub>, and z<sub>i</sub> uniform on V ∖ Q<sub>2i</sub>. ∎</p>
+<p>The factor λ is the only place where the matchings enter. It comes from a size-biased direction: the walk's own edge
+x<sub>i</sub>Ax<sub>i</sub> is a direction of L, so a single random A-edge is parallel to it with probability 2λ/N. This is what Lemma X
+bounded by the worst case Λ = max a<sub>d</sub> ≤ √(λm). That bound costs a factor √N for each affine relation and forces the
+2<sup>4K²</sup> constants. Averaged along the walk, the cost is λ instead.</p>
+
+<h2>2. Theorem E</h2>
+<p class="eq">Pr<sub>x<sub>0</sub>,g</sub>(not G<sub>T</sub>) ≤ Bound(T) := Σ<sub>t=2</sub><sup>T</sup> [2<sup>t−2</sup> + 2(2<sup>t−2</sup>−1) λ<sub>X(t)</sub> N/(N−2<sup>t−2</sup>)] / (N−2<sup>t−2</sup>),</p>
+<p>with X(t) = A for odd t and X(t) = B for even t. The first deficient step t occurs on G<sub>t−1</sub> ⊆ G<sub>t−2</sub>. So apply
+Lemma 2, then Lemma 3 with s = t−2. The t = 2 term is exactly 1/(N−1), the probability of a common edge, so the bound is attained there
+(check 1). Summing the geometric series separately over odd and even t, and using 2<sup>t−2</sup> ≤ 4<sup>w−1</sup> = θN for
+t ≤ 2w, gives the displayed form</p>
+<p class="eq">Pr(width ≤ w) ≤ Pr(not G<sub>2w</sub>) ≤ 4<sup>w</sup>(3 + 2λ<sub>A</sub> + 4λ<sub>B</sub>)/(6N(1−θ)²).</p>
+<p>The expected number of labels in components of width ≤ w is therefore O(4<sup>w</sup>(λ<sub>A</sub>+λ<sub>B</sub>)), with no dependence
+on N. Theorem A of FourthTupleSeed gave 2R<sub>K</sub>(λ<sub>A</sub>λ<sub>B</sub>)<sup>K−1</sup>, where log<sub>2</sub> R<sub>K</sub> ~ 4K².
+At λ = 1.5 the two bounds are 2<sup>69.0</sup> and 2<sup>9.8</sup> for K = 4, and 2<sup>430.9</sup> and 2<sup>21.8</sup> for K = 10
+(check 4).</p>
+<p><b>Corollary E1 (Cartesian, every n).</b> Suppose A ∈ S and B ∈ T have λ ≤ Λ<sub>0</sub>, and T is AGL-conjugation closed. Then
+E<sub>g</sub>[share of labels in width ≤ w] ≤ 4<sup>w</sup>(1+2Λ<sub>0</sub>)/(2N(1−θ)²). Markov's inequality gives at least
+1−δ of the g with share at most 1/δ times that, and every such (A, gB) lies in S × T. Under a two-pin upper factor c, Lemma P
+gives E λ ≤ 1 + c(N−2)/(2(N−3)), so some A ∈ S and some B ∈ T have λ ≤ Λ<sub>0</sub> = 1 + c. Only the support of μ is used.</p>
+<p><b>Corollary E2 (in law).</b> If ν is AGL-invariant, then E<sub>B∼ν</sub> f(A,B) = E<sub>B</sub>E<sub>g</sub> f(A, gB). The bound
+of Theorem E is linear in λ<sub>A</sub> and λ<sub>B</sub>, so it can be averaged directly, with no Markov truncation:</p>
+<p class="eq">E<sub>μ⊗ν</sub>[share in width ≤ w] ≤ 4<sup>w</sup>(9 + 3c′)/(6N(1−θ)²) = 4<sup>w</sup>(3+c′)/(2N(1−θ)²),   c′ = c(N−2)/(N−3).</p>
+<p>Taking 4<sup>w</sup> = εN, at most about 2ε of the labels lie in components of width ≤ log<sub>4</sub>(εN). Theorem C gave o(1) only for
+fixed K. Through Theorem 1 of IndependentSeedDeficit, every seed density ρ inherits the statement.</p>
+
+<h2>3. Stress test of FourthTupleSeed's affine-configuration count</h2>
+<table>
+<tr><th>Item</th><th>Status</th></tr>
+<tr><td>Orbit count, Lemma X, averaging inequality</td><td>Re-derived; correct. The checker reruns in 14.7 s and all checks pass. The averaging inequality is an equality at w ≤ 2, because each 2- and 4-point type is one orbit.</td></tr>
+<tr><td>Slack in the deficiency-class union bound</td><td>At N = 16 the averaging bound is 3.33 against an exact 0.21 at w = 3, and 280 against 0.17 at w = 4. The loss is the worst-case Λ in the "+1" steps of Lemma X and the 4<sup>(w−1)²</sup> from bounding |P<sub>i</sub>| by 2<sup>2w−3</sup> at every step.</td></tr>
+<tr><td>Corollary B scale (1/2)√(log<sub>2</sub> N)</td><td>Confirmed as stated: at λ = 1.5 it certifies widths 2, 2, 3, 5, 7 at n = 20, 40, 64, 128, 256. Theorem E gives 7, 17, 29, 61, 125.</td></tr>
+<tr><td>Theorem C (o(1) for fixed K)</td><td>Correct, and superseded by Corollary E2, which allows w up to log<sub>4</sub>(εN) and needs no truncation.</td></tr>
+<tr><td>"Translation-only invariance does not suffice"</td><td>Agreed. Lemma 1 needs the stabilizer of up to n+1 independent points to be transitive on the complement of their span, and translations alone give one fresh point.</td></tr>
+<tr><td>Corrections needed</td><td>None found. The constants are crude, as the page says.</td></tr>
+</table>
+
+<h2>4. Where the affine method stops</h2>
+<p><b>Proposition F (saturation).</b> After at most n+1 non-deficient points, P<sub>t</sub> = V and h is determined. From then on, the
+walk is a deterministic function of x<sub>0</sub> and the revealed values. Every argument whose only randomness is g has at most about
+n/2 fresh steps per walk. This covers Theorem A, Theorem E, and any union bound over affine configuration types. Equivalently,
+E<sub>g</sub> c<sub>w</sub>(A, gB) equals Σ<sub>τ</sub> X<sub>τ</sub>(A)X<sub>τ</sub>(B)·(closures)/(orbit size), summed over affine
+types τ of w-edge configurations. For w > (n+1)/2, every type is saturated.</p>
+<p>Saturated counts are not controlled by the hypotheses. A strength-2k law fixes the means of X<sub>τ</sub> only for types with at most
+k edges. When k is fixed and n → ∞, those types are unsaturated, so they never decide whether a long walk closes. λ-type statistics
+are the k = 2 case. Heuristically, an AGL-invariant strength-2k law can be a mixture of about N<sup>k+O(1)</sup> random AGL-orbits; this
+is <i>not proved here</i>. Such a law carries only O(k log N) bits beyond g. So at fixed strength, even strength 100 adds at most O(k)
+fresh steps on top of n/2. Two further routes give nothing new.</p>
+<ul>
+<li><i>Random affine gluing.</i> If μ is also AGL-invariant, then A<sup>g<sub>1</sub></sup> ∪ B<sup>g<sub>2</sub></sup> has the law of
+A ∪ B<sup>g</sup> with g = g<sub>1</sub><sup>−1</sup>g<sub>2</sub>.</li>
+<li><i>Cap-selected profiles.</i> Choosing A ∈ S with small λ is already the content of Corollary E1. Nothing in the profile of a
+k-edge configuration reaches saturated types.</li>
+</ul>
+<p><b>No affine-subspace confinement exists at strength four.</b> Every simple affine mechanism has λ far above Lemma P's 1 + c/2.</p>
+<ul>
+<li>If every A-edge lies in a coset of a subspace W with dim W = d, then Cauchy–Schwarz gives λ<sub>A</sub> ≥ m/(2<sup>d</sup>−1).</li>
+<li>If A is an affine involution x ↦ Mx + t, then (M+I)² = 0. The differences fill a coset of Im(M+I), of rank r ≤ n/2, each with
+multiplicity 2<sup>n−r−1</sup>, so λ<sub>A</sub> = 2<sup>n−r−1</sup> ≥ √N/2.</li>
+<li>The strength-three example has λ ≈ m.</li>
+<li>The checked coset-translation blocks have λ ≈ m/15.</li>
+</ul>
+<p>So no counterexample to a larger scale can come from subspaces, translations or affine pieces. Any construction that defeats
+log<sub>4</sub> N must have typical λ, which makes it random-like up to saturation, and atypical saturated types. I did not find one.</p>
+<p><b>What the numbers suggest.</b> For random pairs and random g (check 3), the largest component has mean share 0.75–0.77, and a
+component above 0.9N appears with frequency 0.30–0.34. This matches the uniform-pair Poisson–Dirichlet(1/2) values of about 0.76 and
+1/3. Past saturation, the share in width ≤ w grows like w/N, not 4<sup>w</sup>/N. The gap between log<sub>4</sub> N and a giant is
+therefore structural (unconstrained saturated types), not a weakness of the constants.</p>
+
+<h2>5. Comparison</h2>
+<table>
+<tr><th>Result</th><th>Hypotheses</th><th>Conclusion</th></tr>
+<tr><td>Theorem S, <a href="HelfgottCyclicSampleRectangle.html">CyclicSampleRectangle</a></td><td>N = 16, exact 4-wise, both sides invariant under one of six affine groups</td><td>no K-capped rectangle for K ≤ 6 (finite, exact). Theorem E does not recover N = 16, because it is meaningful only at w ≤ 2 there.</td></tr>
+<tr><td>Corollary B / Theorem C, <a href="HelfgottFourthTupleSeed.html">FourthTupleSeed</a></td><td>T AGL-closed; two-pin factor</td><td>width ≥ (1/2 − o(1))√(log<sub>2</sub> N) in S × T; o(1) share for fixed K</td></tr>
+<tr><td>Corollary E1 / E2, here</td><td>same hypotheses</td><td>width ≥ log<sub>4</sub>(εN/(1+2Λ<sub>0</sub>)) − 1 for 1 − ε of labels; explicit in-law bound linear in λ</td></tr>
+<tr><td>Conditional fixed-cell designs (<a href="HelfgottExactFixedCellDesign.html">ExactFixedCellDesign</a>)</td><td>exact t-wise law allowed to depend on the first draw; W = S<sub>s</sub>≀S<sub>h</sub> symmetry</td><td>bounded components are possible. Theorem E shows that this needs either dependence on A or an imprimitive symmetry. An AGL-invariant ν independent of A cannot confine below log<sub>4</sub> N. Cell-preserving groups fail Lemma 1, because their stabilizers do not move points outside a cell's closure.</td></tr>
+</table>
+<p><b>Required symmetry.</b> One side must be closed under conjugation by a group satisfying Lemma 1. The proof uses AGL(n,2). The same
+argument works for any group with a closure operator whose pointwise stabilizers act transitively off the closure. In that case the
+number of fresh steps is half the base length. For AGL this is about n/2. For S<sub>N</sub> it would be about N/2, and the walk argument
+would then give the full uniform picture. Translations alone, and sharply 3-transitive groups such as PGL(2,q), give O(1) fresh steps.</p>
+
+<h2>6. Checks (output of the checker)</h2>
+<table>
+<tr><th>#</th><th>What</th><th>Result</th></tr>
+<tr><td>1</td><td>Exact over all 322,560 g ∈ AGL(4,2) and all 16 starts, for random/random and coset-block/coset-block pairs: Pr(not G<sub>T</sub>) for T = 2, 3, 4; Pr(width ≤ w) for w = 1, 2; Lemma 3 for s = 1, 2</td><td>All hold. T = 2 is an equality at 1/15. Lemma 3 at s = 1 is equality up to the factor N/(N−2), e.g. 1.25 against 1.43.</td></tr>
+<tr><td>2</td><td>n = 8–16, 20,000 independent (x<sub>0</sub>, g) per row; random, √m-spike, √(7m)-spike (λ ≈ 8) and coset-block (λ ≈ m/15) matchings; Pr(not G<sub>2w</sub>) against Bound(2w), w ≤ n/2</td><td>All within 4 s.e. At n = 16, random: 0.0024/0.0075 (w = 4), 0.2281/0.5408 (w = 7). Pr(width ≤ w) stays at ~w/N. Translation pair: λ = m and every width ≤ 2.</td></tr>
+<tr><td>3</td><td>Post-saturation, random pairs, n = 10, 12, 14, 200 g each</td><td>Mean largest share 0.75–0.77; frequency of a component above 0.9N is 0.30–0.34 (uniform-like)</td></tr>
+<tr><td>4</td><td>Theorem A against Theorem E: expected labels in width ≤ K, and width certified for 90% of labels</td><td>2<sup>69.0</sup> against 2<sup>9.8</sup> at K = 4. At n = 256, width K = 7 against K = 125.</td></tr>
+</table>
+<p>Check 2 is a sampled test of a proved inequality. Check 3 is illustration only.</p>
+
+<h2>Proof status</h2>
+<p><b>Proved (written):</b> Lemmas 1–3, Theorem E, Corollaries E1 and E2, the seed transfer, Proposition F, and the λ lower bounds for
+coset-preserving and affine matchings. <b>Computed:</b> checks 1–4. <b>Heuristic:</b> the orbit-mixture remark in §4. <b>Open:</b> a
+positive share in N<sup>α</sup> components or a 0.9N giant in the AGL class (both need control of saturated affine types); an
+AGL-closed all-fail pair at strength four, or a proof that the log<sub>4</sub> N scale is sharp for some pair with λ = O(1); and every
+law class without a primitive symmetry on either side.</p>
+</body>
+</html>

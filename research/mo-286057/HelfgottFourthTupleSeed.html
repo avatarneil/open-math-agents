@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourth-tuple seeds</title>
+<style>
+:root{--fg:#20282c;--h:#183747;--eq:#edf3f5;--a:#165879;--bg:#fdfdfc;--rule:#c9d5da}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fg:#dfe6e9;--h:#a9cddd;--eq:#1f2a30;--a:#8cc4e0;--bg:#14191c;--rule:#33434b}}
+:root[data-theme="dark"]{--fg:#dfe6e9;--h:#a9cddd;--eq:#1f2a30;--a:#8cc4e0;--bg:#14191c;--rule:#33434b}
+body{max-width:80ch;margin:2.5rem auto;padding:0 16px;color:var(--fg);background:var(--bg);font:1.05rem/1.55 Georgia,serif}
+h1,h2,h3{line-height:1.2;color:var(--h)}.eq{background:var(--eq);padding:.5rem .8rem;overflow-wrap:anywhere;margin:.6rem 0}
+a{color:var(--a)} table{border-collapse:collapse;margin:.6rem 0;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border:1px solid var(--rule);padding:.25rem .5rem;text-align:left;vertical-align:top}
+code{font-size:.92em}.box{border-left:4px solid var(--a);padding:.2rem .9rem;margin:1rem 0}
+</style>
+</head>
+<body>
+<h1>Fourth-tuple seeds: affine actions cannot confine at strength four (MO 286057(b))</h1>
+<p>Checker: <a href="HelfgottFourthTupleSeed.py">HelfgottFourthTupleSeed.py</a>. Run <code>python3 -I HelfgottFourthTupleSeed.py</code>.
+It uses only the standard library, takes about 15 s, and all checks pass. The proofs are written mathematics, and nothing is
+kernel-checked. Starting point: Theorem 2 of <a href="HelfgottIndependentSeedDeficit.html">IndependentSeedDeficit</a>. That law is
+AGL(n,2)-equivariant, exact on ordered 3-tuples, and gives every Cartesian pair components of at most 4 labels outside the
+seed region. Related reading: <a href="HelfgottCyclicSampleRectangle.html">CyclicSampleRectangle</a> (Lemma P, Theorem S at
+N = 16), <a href="HelfgottVaryingLiftProduct.html">VaryingLiftProduct</a> (affine towers, shallow-tower bound),
+<a href="HelfgottColoredCoverProduct.md">ColoredCoverProduct</a> (Cayley vs Schreier, k = 1 vs k ≥ 2), and
+<a href="HelfgottResolvingClassImages.html">ResolvingClassImages</a> (Theorem R, width k+1).</p>
+
+<div class="box">
+<p><strong>Verdict.</strong> No construction. This report proves a strength-four statement for every n. The class is all pairs in
+which one side's support is closed under affine conjugation, and it contains the strength-three seed example and every repair of
+it. Within that class, strength four forces components of unbounded width. With exact laws, the expected share of labels in
+components of width ≤ K tends to 0 for every fixed K. The only 4-label input is the parallel-pin count, the probability that
+two image edges span an affine plane.</p>
+<ul>
+<li><strong>Theorem A (affine averaging; deterministic, any two matchings).</strong> On V = F<sub>2</sub><sup>n</sup> with
+N ≥ 2<sup>2K−1</sup>, take uniform g ∈ AGL(n,2). Then the expected number of labels in components of A ∪ gB of width ≤ K is at
+most 2R<sub>K</sub>(λ<sub>A</sub>λ<sub>B</sub>)<sup>K−1</sup>. Here λ<sub>X</sub> = 1 + 2·par(X)/m, and R<sub>K</sub>
+depends only on K.</li>
+<li><strong>Corollary B (Cartesian, all n).</strong> Let the support T of ν be closed under AGL(n,2)-conjugation. If both laws
+have a two-pin upper factor c (in particular, if both are exact on ordered 4-tuples), then S × T contains a pair with a component
+of width at least (1/2 − o(1))√(log<sub>2</sub> N). No bounded-component Cartesian pair exists in the class.</li>
+<li><strong>Theorem C (in law).</strong> Suppose also that ν is AGL(n,2)-invariant. Then for each fixed K the expected share of
+labels in components of width ≤ K is o(1). μ needs no symmetry, and the same holds for every seed density ρ.</li>
+<li><strong>Actions exact on ordered 4-tuples (Proposition D, via CFSG).</strong> A law invariant under a 4-transitive group of even
+degree N ∉ {12, 24} induces the uniform law on matchings, so it cannot confine. The degrees 12 and 24 (M<sub>12</sub>,
+M<sub>24</sub>) are not checked here.</li>
+</ul>
+<p>Not reached: no giant (&gt; 0.9N) component is proved, and the width growth is only of order √log N with crude constants.
+Laws without affine symmetry on either side are untouched, and so are elementary trades outside this class.</p>
+</div>
+
+<h2>0. Setting</h2>
+<p>There are N = 2m labels, and μ, ν are independent laws on perfect matchings with supports S, T. The width of a component of
+A ∪ B is its number of A-edges, so a common edge has width 1. c<sub>w</sub>(A,B) counts width-w cycles, and
+Σ<sub>w</sub> w c<sub>w</sub> = m. Strength 2k means an exact (or upper-factor c) probability for every partial matching of ≤ k
+edges. Ordered 4-tuple exactness of the permutation law gives the two-pin case k = 2, and the uniform transporter gives the
+converse. For seed sources, Theorem 1 of IndependentSeedDeficit replaces the seed by a fixed matching on its labels. Every
+component of the completed overlay then lies inside a component of the seed overlay. Short seed components therefore give
+short completed components, and the results below transfer to every ρ.</p>
+<p>Labels are V = F<sub>2</sub><sup>n</sup>. For a matching X, a<sub>d</sub>(X) is the number of edges {x, x+d}, par(X) =
+Σ C(a<sub>d</sub>,2), and Σ a<sub>d</sub><sup>2</sup> = m + 2 par(X) = λ<sub>X</sub> m. Hence
+Λ<sub>X</sub> := max a<sub>d</sub> ≤ √(λ<sub>X</sub> m). Conjugation by g = (M, t) sends a<sub>d</sub> to a<sub>Md</sub>, so
+λ is AGL-invariant.</p>
+<p><strong>Lemma P (CyclicSampleRectangle).</strong> There are (N−1)C(m,2) parallel 2-pins. Under a two-pin upper factor c,</p>
+<div class="eq">E par(A) ≤ c·N(N−2)/(8(N−3)), hence E λ<sub>A</sub> ≤ 1 + c(N−2)/(2(N−3)) → 1 + c/2,</div>
+<p>with equality for exact laws. In the strength-three example a single translation carries every pair edge, so par ≈ m²/2 and
+λ ≈ m. That parallel-pin count is exactly the 4-tuple statistic that example violates.</p>
+
+<h2>1. Two counting lemmas</h2>
+<p><strong>Orbit count.</strong> Write F<sub>ρ</sub> = N(N−1)(N−2)(N−4)⋯(N−2<sup>ρ−1</sup>) for the number of ordered affinely
+independent (ρ+1)-tuples. AGL(n,2) acts regularly on them. So for ordered point tuples q′, q with affine span of dimension ρ, the
+number of g with g q′ = q is either 0 or |AGL|/F<sub>ρ</sub>. It is 0 unless q′ and q have the same affine rank. (Check 1
+verifies this exhaustively at n = 3, 4.)</p>
+<p>For a w-edge partial matching P, its <em>deficiency</em> is r(P) = 2w − 1 − dim aff(V(P)). Let X<sub>r</sub>(X) be the number
+of w-edge sub-matchings of X with deficiency r.</p>
+<p><strong>Lemma X.</strong> For every perfect matching X of F<sub>2</sub><sup>n</sup>, w ≥ 1 and 0 ≤ r ≤ 2w − 2,</p>
+<div class="eq">X<sub>r</sub>(X) ≤ c<sub>w</sub> λ<sub>X</sub><sup>r/2</sup> m<sup>w−r/2</sup>, &nbsp; c<sub>w</sub> = 3<sup>w−1</sup>4<sup>(w−1)<sup>2</sup></sup>.</div>
+<p><em>Proof.</em> Count ordered sequences of distinct edges e<sub>1</sub>, …, e<sub>w</sub>. Let P<sub>i</sub> be the affine
+span of the first i edges' endpoints, with direction space L<sub>i</sub>, so |P<sub>i</sub>| = |L<sub>i</sub>| ≤
+2<sup>2w−3</sup> for i &lt; w. The first edge has m choices, and each later edge raises dim P by 2, 1 or 0.</p>
+<ul>
+<li><em>+2:</em> at most m choices.</li>
+<li><em>+0:</em> both endpoints lie in P. One point of P determines the edge, so there are at most 2<sup>2w−3</sup>
+choices.</li>
+<li><em>+1:</em> either an endpoint lies in P (at most 2<sup>2w−3</sup> choices), or neither does. In the second case, x + d lies
+in aff(P ∪ {x}) = P ∪ (x + L), so d ∈ L. That gives at most Σ<sub>d∈L</sub> a<sub>d</sub> ≤ 2<sup>2w−3</sup>Λ choices.
+Altogether there are at most 2<sup>2w−2</sup>Λ choices.</li>
+</ul>
+<p>With j<sub>1</sub> steps of +1 and j<sub>0</sub> steps of +0, the deficiency is r = j<sub>1</sub> + 2j<sub>0</sub>. The number
+of sequences is at most m<sup>w−j<sub>1</sub>−j<sub>0</sub></sup>(2<sup>2w−2</sup>)<sup>j<sub>1</sub>+j<sub>0</sub></sup>Λ<sup>j<sub>1</sub></sup>.
+Since Λ ≤ √(λm), this is at most 4<sup>(w−1)<sup>2</sup></sup>λ<sup>j<sub>1</sub>/2</sup>m<sup>w−r/2</sup>. There are at most
+3<sup>w−1</sup> step patterns, and unordered sets number at most the ordered ones. ∎ (Check 2 compares exact X<sub>r</sub>
+counts with the bound at n = 5, 6 and w ≤ 3. The matchings tested are random, √m-spike and translation matchings, and the bound
+is attained at w = 1.)</p>
+
+<h2>2. Theorem A: the affine average of short cycles</h2>
+<p><strong>Averaging inequality.</strong> For all perfect matchings A, B of F<sub>2</sub><sup>n</sup> and every w,</p>
+<div class="eq">E<sub>g∈AGL</sub> c<sub>w</sub>(A, gB) ≤ 2<sup>2w−1</sup> w!(w−1)! Σ<sub>r</sub> X<sub>r</sub>(A) X<sub>r</sub>(B) / F<sub>2w−1−r</sub>.</div>
+<p><em>Proof.</em> A width-w cycle is a pair (P, Q) with P ⊆ A, |P| = w, and Q one of at most 2<sup>w−1</sup>(w−1)! closures
+of P into a single alternating cycle on V(P). Then</p>
+<div class="eq">Pr<sub>g</sub>(Q ⊆ gB) = |AGL|<sup>−1</sup> Σ<sub>Q′⊆B, |Q′|=w</sub> #{g : gQ′ = Q} ≤ 2<sup>w</sup>w!·X<sub>r(Q)</sub>(B)/F<sub>2w−1−r(Q)</sub>,</div>
+<p>by the orbit count over the 2<sup>w</sup>w! ways to match the ordered endpoint lists. Also r(Q) = r(P), because V(Q) = V(P).
+Summing over P counted by X<sub>r</sub>(A) proves the inequality. ∎ (Check 3 enumerates all 322,560 elements of AGL(4,2) for four
+pairs, using exact rationals. The inequality is an equality at w = 1, 2, where every 2- and 4-point configuration type is a single
+orbit.)</p>
+<p><strong>Theorem A.</strong> Let N ≥ 2<sup>2K−1</sup> and</p>
+<div class="eq">R<sub>K</sub> = Σ<sub>w=1</sub><sup>K</sup> w(2w−1)2<sup>2w−1</sup>w!(w−1)! c<sub>w</sub><sup>2</sup>.</div>
+<p>Then for all perfect matchings A, B,</p>
+<div class="eq">E<sub>g∈AGL(n,2)</sub> #{labels of A ∪ gB in components of width ≤ K} ≤ 2R<sub>K</sub>(λ<sub>A</sub>λ<sub>B</sub>)<sup>K−1</sup>.</div>
+<p><em>Proof.</em> For ρ = 2w−1−r ≤ 2w−1, every factor of F<sub>ρ</sub> is at least N − 2<sup>ρ−1</sup> ≥ N/2 = m, so
+F<sub>ρ</sub> ≥ m<sup>2w−r</sup>. By Lemma X each of the at most 2w−1 terms is at most
+c<sub>w</sub><sup>2</sup>(λ<sub>A</sub>λ<sub>B</sub>)<sup>r/2</sup> ≤ c<sub>w</sub><sup>2</sup>(λ<sub>A</sub>λ<sub>B</sub>)<sup>w−1</sup>.
+A width-w component has 2w labels. ∎</p>
+<p>The bound does not depend on N. Generic configurations, of deficiency 0, contribute what independent uniform matchings would.
+Each affine relation costs a factor of order N in F<sub>ρ</sub>, but at most √(λN) in each of X<sub>r</sub>(A) and
+X<sub>r</sub>(B). So confinement in bounded width would need about N/2 labels from a quantity that stays O<sub>K,λ</sub>(1).</p>
+
+<h2>3. Consequences at strength four</h2>
+<p><strong>Corollary B (Cartesian).</strong> Suppose T is closed under AGL(n,2)-conjugation. Suppose S contains some A with
+λ<sub>A</sub> ≤ Λ<sub>0</sub>, and T contains some B with λ<sub>B</sub> ≤ Λ<sub>0</sub>. If N ≥ 2<sup>2K−1</sup> and
+2R<sub>K</sub>Λ<sub>0</sub><sup>2K−2</sup> &lt; N, some (A, gB) ∈ S × T has a component of width &gt; K. Indeed, if every
+g gave widths ≤ K, all N labels would be counted for every g. Under a two-pin upper factor c, Lemma P supplies such A and B
+with Λ<sub>0</sub> = 1 + c(N−2)/(2(N−3)) ≤ 1 + c. Since log R<sub>K</sub> ~ 4K² log 2, the maximal width over S × T is at least
+(1/2 − o(1))√(log<sub>2</sub> N). Only the support of μ is used, and μ needs no symmetry.</p>
+<p><strong>Theorem C (in law).</strong> Let μ have two-pin upper factor c, and let ν be AGL(n,2)-invariant with two-pin upper factor
+c. Let Y be the number of labels in components of width ≤ K. For every M &gt; 1,</p>
+<div class="eq">E<sub>μ⊗ν</sub> Y/N ≤ 2R<sub>K</sub>M<sup>2K−2</sup>/N + c(N−2)/((N−3)(M−1)).</div>
+<p><em>Proof.</em> Invariance gives E<sub>B∼ν</sub> f(A, B) = E<sub>B</sub>E<sub>g</sub> f(A, gB). On λ<sub>A</sub>, λ<sub>B</sub> ≤ M,
+apply Theorem A. Otherwise use Y ≤ N together with Markov on λ − 1 = 2par/m and Lemma P. ∎ Take M = N<sup>1/(4K)</sup>; then the
+share is o(1) for each fixed K. By diagonalization it is o(1) for some K(N) → ∞. Through seed completion the same bound holds for
+every seed density ρ, with the permutation law exact on ordered 4-tuples. That is the requested 4-tuple statement. It applies to
+every AGL-equivariant repair of the strength-three example, against an arbitrary independent μ at strength four.</p>
+<p><strong>Relation to earlier results.</strong> Theorem S (CyclicSampleRectangle) proved non-existence at N = 16 for K ≤ 6 and
+six invariant groups on both sides. Corollary B holds at every n, needs invariance on one side only, and for fixed K excludes
+large N. It does not recover the N = 16 cases, because its constants are crude. The statement CyclicSampleRectangle left open,
+"compatible with a whole affine orbit ⇒ few differences", is not needed. Lemma X controls all affine relations at once. In the
+language of ColoredCoverProduct, deficiency-0 (transverse) configurations carry the uniform amount, and a Cayley-type
+confinement (one translation) costs λ ≈ m. Translation-only invariance does not suffice for this proof, because the orbit count
+needs the GL part.</p>
+
+<h2>4. Proposition D: actions exact on ordered 4-tuples</h2>
+<p>If a group G ≤ Sym(V) leaves the permutation law invariant (the law of g∘a equals that of a) and is transitive on ordered
+4-tuples, the law is automatically exact on ordered 4-tuples. This is how the strength-three example gets its exactness, from
+the 3-transitivity of AGL(n,2). By the classification of finite simple groups (CFSG), the 4-transitive groups are S<sub>N</sub>,
+A<sub>N</sub>, M<sub>11</sub>, M<sub>12</sub>, M<sub>23</sub> and M<sub>24</sub>. For even N ∉ {12, 24}, G ⊇ A<sub>N</sub>.
+A<sub>N</sub> is transitive on perfect matchings, since the stabilizer of a matching contains a transposition. The induced matching
+law is therefore uniform, both supports are all of PM(K<sub>N</sub>), and the success probability equals the uniform one. So
+equivariance alone cannot produce confinement at strength four. The only remaining route is the one in §3, a 3-transitive
+symmetry plus a separate 4-tuple condition, and §3 rules that out for AGL(n,2). Not checked: N = 12 with conjugates of
+M<sub>12</sub> on the two sides, and N = 24 with M<sub>24</sub>.</p>
+
+<h2>5. Checks (output of the checker)</h2>
+<table>
+<tr><th>#</th><th>What</th><th>Result</th></tr>
+<tr><td>1</td><td>#{g : gq′ = q} ∈ {0, |AGL|/F<sub>ρ</sub>}, n = 3, 4 (exhaustive over the group, 120 random tuples)</td><td>holds</td></tr>
+<tr><td>2</td><td>Lemma X, exact X<sub>r</sub>, n = 5, 6, w ≤ 3 (random, √m-spike and translation matchings)</td><td>holds; equality at w = 1</td></tr>
+<tr><td>3</td><td>Averaging inequality, all of AGL(4,2), w ≤ 4, four pairs</td><td>e.g. w = 1: 0.5333 = 0.5333; w = 2: 0.2889 = 0.2889; w = 3: 0.2097 ≤ 3.33; w = 4: 0.1698 ≤ 280</td></tr>
+<tr><td>4</td><td>Lemma P for the uniform law on F<sub>2</sub><sup>3</sup></td><td>mean par = 6/5 = N(N−2)/(8(N−3))</td></tr>
+<tr><td>5</td><td>Sampled share of labels in width ≤ 4, n = 6, 8, 10, 12</td><td>random B: 0.067, 0.015, 0.003, 0.001; √m-spike B: 0.056, 0.018, 0.004, 0.001; translation pair: 1.000 throughout</td></tr>
+</table>
+<p>Check 5 is only an illustration. The √m-spike has the largest Λ allowed by λ = O(1). The translation pair is the
+strength-three mechanism, with λ ≈ m, and it is the case Lemma P excludes at strength four.</p>
+
+<h2>Proof status</h2>
+<p><strong>Proved (written):</strong> Lemma X, the averaging inequality, Theorem A, Corollary B, Theorem C and the seed transfer.
+Proposition D is proved assuming CFSG. <strong>Computed:</strong> checks 1–5. <strong>Open:</strong> a giant component in this
+class; better than √log N growth; the N = 12, 24 Mathieu cases; any law without affine symmetry, including elementary-trade
+constructions and the general width-(k+2) = 4 problem.</p>
+</body>
+</html>
