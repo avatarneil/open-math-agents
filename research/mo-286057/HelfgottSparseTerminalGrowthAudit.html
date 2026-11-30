@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audit of sparse terminal capture after logarithmic growth</title>
+<style>
+body{font:1.05rem/1.55 Georgia,serif;max-width:55rem;margin:2.5rem auto;padding:0 1rem;color:#202832}
+h1,h2{line-height:1.2}h2{margin-top:2rem}a{color:#12547c}
+.eq,.summary{padding:.65rem .9rem;background:#eff4f6;overflow-wrap:anywhere}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:.45rem;text-align:left;border-bottom:1px solid #cad2d6;vertical-align:top}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Sparse terminal capture after logarithmic growth</h1>
+<p class="summary">The conditional 25-turn proof is valid. Keeping the disconnected-pair probability through the capture step gives a strict 90% giant with a limiting inferior probability above <strong>31%</strong> at seed load λ = 1,000 under the original size assumptions. For seeds with b² ≫ N/d, one turn suffices and λ = 100 gives a floor above <strong>32%</strong>. Both estimates apply after a logarithmic startup and cover sources consisting of a vanishing mass of polynomial-size paths and an exterior of pairs or triples.</p>
+<p><a href="HelfgottSparseSeedTerminal.html">Terminal proof</a> · <a href="HelfgottSparseSeedTerminal.py">Original rational check</a> · <a href="HelfgottSparseTerminalGrowthAudit.py">New rational checks</a></p>
+</header>
+
+<section>
+<h2>Conditional hypotheses</h2>
+<p>Fix a history of the first two images. All but βN labels belong to old components of size at least d, with β → 0, d → ∞ and n = N/d → ∞. Refine each eligible component into cells of orders D in [d,2d]. Let G = (1−β)N be their total order. In the third source, designate whole components with orders B in [b,2b] and total order s ∼ λn. The third permutation has conditional upper cap U = 17/16 on all injective prescriptions through width 100. Assume b/n → 0. For a fixed number of old turns t in {1,…,25}, assume b<sup>t+1</sup>/n → ∞. Any incidence component of the refinement lies in a true component, since all artificial connections within cells stay within their original connected components. All errors below are uniform when β is bounded by a specified vanishing sequence and the displayed numerical parameters are fixed or have the stated limits.</p>
+</section>
+
+<section>
+<h2>Walk audit, including the shorter walk</h2>
+<p><strong>Global lower mass.</strong> Give every old turn between distinct ports weight 1/(D−1). At each interior seed visit give a turn weight 1/B and initially allow the same port twice. For a realized permutation let T<sub>ij</sub> sum the old-turn weights from seed i to seed j, including loops. With X<sub>C</sub> the seed occupancy of old cell C and m = ΣX<sub>C</sub>, the total M = ΣT<sub>ij</sub> satisfies</p>
+<p class="eq">M = Σ<sub>C</sub>(X<sub>C</sub>)<sub>2</sub>/(D<sub>C</sub>−1) ≥ m²/N − m/(d−1).</p>
+<p>The quadratic term follows from weighted Cauchy–Schwarz. The one-pin cap gives E(1−m/s) ≤ Uβ, so dM/s ≥ λ−1−o(1) with probability 1−o(1). With r<sub>i</sub> = Σ<sub>j</sub>T<sub>ij</sub>, the transition T<sub>ij</sub>/r<sub>i</sub> on positive rows is stationary for r<sub>i</sub>/M by symmetry. Multiplying its path law by M and by r<sub>i</sub>/B<sub>i</sub> at the t−1 interior seeds gives exactly the unrestricted t-turn weight. Jensen and relative entropy give E<sub>stat</sub> log(r<sub>i</sub>/B<sub>i</sub>) ≥ log(M/s), so the global unrestricted weight is at least M(M/s)<sup>t−1</sup>. At t = 1 the weight is simply M. The estimate is global across seeds and includes turns with loops before removal.</p>
+<p><strong>Revisits and collisions.</strong> For a connected equality pattern of the alternating incidence walk, let v<sub>O</sub> and v<sub>S</sub> count distinct cells and e count distinct physical matching edges, including parallel edges. There are O(n<sup>v<sub>O</sub></sup>(n/b)<sup>v<sub>S</sub></sup>d<sup>e</sup>b<sup>e</sup>) port assignments. Incompatible assignments contribute zero. A compatible assignment has probability O(N<sup>−e</sup>) and weight O(d<sup>−t</sup>b<sup>1−t</sup>). Relative to nd<sup>−t</sup> this is O((b/n)<sup>e−v<sub>O</sub>−v<sub>S</sub>+1</sup>b<sup>v<sub>O</sub>−t</sup>). Both a cycle (including parallel edges) and an old revisit give vanishing factors. If the quotient is a tree with t distinct old cells, each is visited once with two distinct incident edges. Hence all 2t edges and all t+1 seed cells are distinct. This removes all discarded patterns, including immediate reversals through a seed port and coincident endpoint seeds. Let W<sub>ij</sub> denote the retained weight.</p>
+<p><strong>Normalization.</strong> Let H = Σ(B−1) over all seeds. The unrestricted independent local factors have old-turn weight G and distinct-port seed-turn weight H. With endpoints sampled independently by B/s, divide W<sub>ij</sub> by μ<sub>ij</sub> = B<sub>i</sub>B<sub>j</sub>G<sup>t</sup>H<sup>t−1</sup>/(N)<sub>2t</sub>. This is a reference normalizer and may include tuples subsequently rejected by cell simplicity. The two endpoint factors cancel under mass sampling. The denominator for the summed weights is then asymptotic to s(λ/d)<sup>t</sup>. Subtracting the expected discarded mass gives liminf E(W<sub>ij</sub>/μ<sub>ij</sub>) ≥ (1−1/λ)<sup>t</sup> for λ &gt; 1.</p>
+<p><strong>Second moment.</strong> For fixed endpoints, disjoint walk pairs cost U(N)<sub>2t</sub>²/(N)<sub>4t</sub> after normalization. For overlaps fix the first walk and map the shared edge positions of the second injectively to its edges. Under the independent local factors of the second walk, one pinned port costs O(1/N) at an old turn and O(1/s) at a seed turn. A second port at that turn adds O(1/d) or O(1/b), respectively. A pinned endpoint costs O(1/b). Each shared edge restores O(N) in the union cylinder denominator. An interior run of ℓ consecutive shared edges touches ℓ+1 turns and has at most one more touched seed turn than doubly pinned old turn. It costs O(d/N). A proper endpoint run touches ℓ turns and has equally many touched seed turns and doubly pinned old turns, leaving O(1/b) from its endpoint. Distinct runs touch disjoint local factors even if only one unshared edge separates them. The full run costs O(N<sup>2t</sup>/[(Nd)<sup>t</sup>(sb)<sup>t−1</sup>b²]) = O(n/b<sup>t+1</sup>). There are finitely many overlap types and the cap is applied once to the union of at most 4t prescriptions. The resulting limsup E[(W<sub>ij</sub>/μ<sub>ij</sub>)²] ≤ U includes mass-sampled endpoints.</p>
+<p>Let p<sub>j</sub> be the seed-mass proportions of the realized refined incidence components, including seeds without eligible ports. Set A = 1−max p<sub>j</sub> and J = 1−Σp<sub>j</sub>². A disconnected sampled pair has no witness, so Cauchy–Schwarz gives limsup EJ ≤ δ<sub>t</sub> = 1−(1−1/λ)<sup>2t</sup>/U. In particular EA is bounded by the same constant asymptotically since A ≤ J. This transfer uses an averaged first moment, with no claim of a lower moment for each fixed seed pair.</p>
+</section>
+
+<section>
+<h2>Occupancy and the stronger probability floor</h2>
+<p>Put w<sub>C</sub> = D<sub>C</sub>/N, x<sub>C</sub> = X<sub>C</sub>/(sw<sub>C</sub>) and V = Σw<sub>C</sub>(x<sub>C</sub>−1)². The quadratic factorial term is Q = Σ(X<sub>C</sub>)<sub>2</sub>/(s²w<sub>C</sub>). In Q<sup>50</sup> the all-distinct terms cost at most U times the unrestricted product of pair weights with per-label density s/N. In an overlap with r distinct labels in u cells, u ≤ 49, there are O(n<sup>u</sup>d<sup>r</sup>) assignments, coefficients O(n<sup>−50</sup>) and membership probability O(d<sup>−r</sup>). The latter follows by summing the width-r cap over injective seed preimages. Hence E Q<sup>50</sup> ≤ U+o(1). The linear diagonal term in V is at most N/(sd), and the remaining terms are −2m/s+G/N. Thus limsup EV ≤ v = U<sup>1/50</sup>−1+1/λ.</p>
+<p>Let F be the eligible old mass outside the component of the largest seed mass. Occupancy mass in these cells is at most A. The original Cauchy–Schwarz bound F ≤ A+√(FV) yields limsup EF at most the larger root of (x−δ<sub>25</sub>)² = vx. At λ = 10,000 this root is strictly below 0.0734 by rational substitution. Failure to capture strictly more than 0.9N requires F ≥ 0.1−β, so the limiting inferior success probability is strictly above 26.6%.</p>
+<p>For the stronger estimate, center the outside-cell indicator by F/g where g = G/N. Since Σw<sub>C</sub>x<sub>C</sub> = m/s and Σw<sub>C</sub> = g, Cauchy–Schwarz implies</p>
+<p class="eq">A ≥ (F/g)(m/s) − √[VF(1−F/g)] ≥ F − ε − √[VF(1−F)], &nbsp; ε = 1−m/s.</p>
+<p>On capture failure F ≥ f = 0.1−β. Then A+ε ≥ a = [f−√(Vf(1−f))]<sub>+</sub>. Indeed, if a is positive, factor out F and use (1−F)/F ≤ (1−f)/f. For 0 ≤ z ≤ min(A,1/2), J ≥ 2z(1−z). If A ≤ 1/2, the other components have squared masses summing to at most A², so J ≥ 2A(1−A). If A ≥ 1/2, use J ≥ A ≥ 1/2. Apply this with z = [a−ε]<sub>+</sub>. The function 2z(1−z) is 2-Lipschitz on [0,1/2], and truncating a at zero only raises the lower bound obtained by expanding its untruncated polynomial. Consequently on failure,</p>
+<p class="eq">J ≥ 2f(1−f) − 2(1−2f)√[Vf(1−f)] − 2Vf(1−f) − 2ε.</p>
+<p>For any subsequential limit p of the failure probabilities, integrate this inequality over failure, use J ≥ 0 everywhere, Eε ≤ Uβ and E[1<sub>failure</sub>√V] ≤ √(Pr(failure)EV). The resulting test is</p>
+<p class="eq">0.18p − 0.48√(vp) − 0.18v ≤ δ<sub>t</sub>.</p>
+<p>The function on the left is a quadratic in √p, and the rational checker verifies that it is increasing from each tested failure threshold and exceeds δ<sub>t</sub> there. This gives a strict margin in each row.</p>
+<div class="scroll"><table>
+<thead><tr><th>Old turns</th><th>Sufficient seed orders when d ≍ log N</th><th>Load λ</th><th>Strict limiting inferior floor</th></tr></thead>
+<tbody>
+<tr><td>25</td><td>b ≍ N<sup>1/26</sup></td><td>500 / 866 / 1,000</td><td>2% / 26.6% / 31%</td></tr>
+<tr><td>9</td><td>b ≍ N<sup>1/10</sup></td><td>500</td><td>36%</td></tr>
+<tr><td>1</td><td>b ≍ N<sup>3/5</sup></td><td>44 / 82 / 100</td><td>Positive / 26.6% / 32%</td></tr>
+</tbody></table></div>
+</section>
+
+<section>
+<h2>Explicit three-image profiles</h2>
+<p>Take d = ⌊(log₂ N)/8⌋+1. Fix either t = 25, λ = 1,000 and b equal to N<sup>1/26</sup> rounded down to an even integer, or t = 1, λ = 100 and b equal to N<sup>3/5</sup> rounded down to an even integer. Define S by taking k = ⌊λN/(db)⌋ disjoint b-vertex paths, with the remaining vertices in pairs and one triple if the remainder is odd. Then s = kb ∼ λN/d because db/N → 0. There are a diverging number of seed paths, b<sup>t+1</sup>/(N/d) → ∞, and the selected mass fraction tends to zero.</p>
+<ul>
+<li><strong>Identical source.</strong> Use S in all three positions, with independently sampled permutations. Apply the AllOrderSparseFrame modification to the second law. Its startup holds for any independent admissible base laws on the first two positions, and the third law needs only its conditional upper cap.</li>
+<li><strong>Two different sources.</strong> Let P consist of pairs and one triple at odd orders. Use P, P, S in order with the same frame modification. All of the seed mass is in the third source.</li>
+</ul>
+<p>AllOrderSparseFrame bounds the expected first-pair mass below d by O((ln N)²N<sup>−1/8</sup>); a vanishing deterministic cutoff for β therefore holds with probability 1−o(1). The fresh cap survives conditioning directly by independence. The two examples inherit the corresponding 31% or 32% floor. For a prescribed second law, the startup must already hold or be supplied by an allowed change of law. If a frame branch is selected with probability q<sub>N</sub>, the conditional floor on that branch gives an unconditional bound multiplied by q<sub>N</sub>. For identical sources and identical laws at all orders, one may use the same half-base, half-framed mixture on each independent draw and use the event that the first draw uses the base and the second the frame. This gives one quarter of the stated floors.</p>
+<p>At dyadic orders the same examples have perfect matching refinements, since all path orders and the exterior are even. AffineGrowth gives the startup if the second refined matching law is AGL-invariant and the first has the two-pin upper bound. This follows, for example, by independently applying a uniform ambient affine relabeling to the base second draw. Tuple bounds survive that operation. Theorem E2 at w = ⌊(log₂ N)/8⌋ makes the expected mass below d vanish, since width above w implies order above 2w. Identical dyadic source laws can all be AGL-symmetrized and independently drawn, giving the full floors for identical laws there. The Cartesian version alone supplies qualifying histories or support points, with their probabilities depending on the laws. <a href="HelfgottAllOrderSparseFrame.html">AllOrderSparseFrame</a> · <a href="HelfgottAffineGrowth.html">AffineGrowth</a></p>
+</section>
+
+<section>
+<h2>Comparison with earlier criteria</h2>
+<div class="scroll"><table>
+<thead><tr><th>Earlier sufficient criterion</th><th>Comparison for these sources</th></tr></thead>
+<tbody>
+<tr><td><a href="HelfgottCriticalThirdSeed.html">CriticalThirdSeed</a> and <a href="HelfgottThirdSeedAudit.html">ThirdSeedAudit</a></td><td>With the same logarithmic startup, those results require a single connected third-source subset of positive limiting load. Here the largest possible single seed has load bd/N → 0. The aggregate load comes from diverging numbers of paths. The earlier sufficient loads, including the audited 3.625, measure mass in one connected seed.</td></tr>
+<tr><td><a href="HelfgottFreshSeedAbsorption.html">FreshSeedAbsorption</a> and <a href="HelfgottUpperTerminalAudit.html">UpperTerminalAudit</a></td><td>These use stronger information about the realized old partition, such as polynomial-sized components holding a stated fraction of the mass. The startup here certifies logarithmic order. A stronger realization could meet one of those tests.</td></tr>
+<tr><td><a href="HelfgottPolynomialScale.html">PolynomialScale</a>, <a href="HelfgottThreePolynomialConnect.html">ThreePolynomialConnect</a> and <a href="HelfgottSparseIterationAudit.html">SparseIterationAudit</a></td><td>For every fixed α &gt; 0, the mass in components of size at least N<sup>α</sup> is at most s/N = O(1/log N) in S and is eventually zero in P. This falls below every fixed positive polynomial coverage requirement, including the sparse marked-source criteria.</td></tr>
+<tr><td><a href="HelfgottFiniteDonorPool.html">FiniteDonorPool</a>, <a href="HelfgottDonorEntranceAudit.html">DonorEntranceAudit</a> and <a href="HelfgottMultiscaleSizeAudit.html">MultiscaleSizeAudit</a></td><td>Those two-image criteria have growing marked cells carrying fixed positive fractions of the source mass, together with donor paths on the relevant shores. Growing cells in these sources can carry at most the vanishing path mass. The P source has no donors. The terminal arrangement instead uses the exposed old union as the near-full logarithmic shore. Its load and floor therefore measure a different regime from the smaller reciprocal donor loads.</td></tr>
+</tbody></table></div>
+<p>The separation is between sufficient hypotheses. It establishes three-image examples with a specified startup under weak laws, and leaves open whether two images already suffice for any particular laws on these sources.</p>
+</section>
+</main></body>
+</html>

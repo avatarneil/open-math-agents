@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Independent audit of fragmented seed capture</title>
+<style>
+:root { color-scheme: light dark; }
+body { max-width: 79ch; margin: 2.5rem auto; padding: 0 1.1rem; font: 1.04rem/1.58 Georgia, serif; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+.eq { border-inline-start: 2px solid; padding: .5rem .8rem; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; border-bottom: 1px solid GrayText; padding: .32rem .48rem; }
+th:first-child, td:first-child { text-align: left; }
+</style>
+</head>
+<body>
+<header>
+<h1>Independent audit of fragmented seed capture</h1>
+<p>The two-image proof passes in the growing-cell regime. The overlap count covers bridges assembled from edges of several earlier paths. The exterior-mass transfer is valid for an anchor drawn uniformly from source seed ports before relabeling. The separate 3.03 connected-seed guarantee also passes, with a certified floor of 7.6891 × 10<sup>−28</sup> before rounding down.</p>
+<p><a href="HelfgottFragmentedCaptureAudit.py">Independent arithmetic checks</a> · <a href="HelfgottFluctuatingSeedLoads.html">Fluctuating loads proof</a> · <a href="HelfgottFragmentedSeedCapture.html">Fragmented capture proof</a> · <a href="HelfgottFragmentedSeedCapture.py">Reference checker</a></p>
+</header>
+<main>
+<section>
+<h2>Full cylinders and the connected-seed certificate</h2>
+<p>For the 2.495 witness, condition on the mixture state and on the occupancy vector. If target cell <var>i</var> has <var>aᵢ</var> seed prescriptions and <var>bᵢ</var> complement prescriptions, the occupancy factor is (X<sub>i</sub>)<sub>aᵢ</sub>(d−X<sub>i</sub>)<sub>bᵢ</sub>/(d)<sub>aᵢ+bᵢ</sub>. The transporter factors are 1/(s)<sub>∑aᵢ</sub> and 1/(N−s)<sub>∑bᵢ</sub>. Multiplication by (N)<sub>∑(aᵢ+bᵢ)</sub> gives the native ratio. Conditional on the state, bounded occupancies at distinct target cells converge to independent histogram draws as the number of cells grows. Taking d→∞ cancels the complement factors after normalization. One-seed and complement-only cells contribute 1. Since only finitely many profiles have width at most 100, the strict margin persists for all sufficiently large parameters.</p>
+<p>The reference checker certifies all the limiting ratios using outward product bounds. Each branch chooses the multiplicity of its current order, with the knapsack table covering every remaining admissible multiplicity. The factors at orders 13–100 contribute at most seven rounded near-unit terms. The independent checker also sums all 101 factorial moments of each exact histogram directly. Both zero masses exceed 0.10103, so the construction obstructs direct hits on the fixed partition. The giant-component event can also use fresh edges beyond the seed.</p>
+<p>For 3.03, weigh uniform d-subsets of old components of size at least d by their component vertex mass. The resulting measure μ has mass 1−β and each eligible label has inclusion weight d/N. In a product of factorial moments, reveal tuples one at a time. For a tuple of order j sharing r distinct labels already seen, its weight after summing all free labels is at most (d/N)(d−r)<sub>j−r</sub> when r≥1. Multiplying by the membership cost O((s/N)<sup>j−r</sup>) gives O(d/N) for that step. This also bounds the overlapped terms removed in passing from the unrestricted product weights to the disjoint main term. The native bound applies once to the union, using at most 100 labels.</p>
+<p>The normalized signed polynomial has expectation gap 0.00005092242918… by independent expansion of the multiplier before multiplication by the signed sextic factor. On the event that the seed fraction in small components is at most √β, positivity implies ∫P dμ≤1980 and hence the certified cap on the positive polynomial. The exceptional event has vanishing probability by the one-pin upper bound. Its expectation contribution vanishes as well. For each monomial of width J and ℓ factors, interpolation against bounded ∫X dμ bounds it by a constant times (1+∫X<sup>100</sup>dμ)<sup>(J−ℓ)/99</sup>. The exponent is strictly below 1 because the orders are at most six. The width-100 one-block estimate bounds the first moment of the quantity in parentheses. The quotient of the limiting gap and the positive cap exceeds 7×10<sup>−28</sup>. The same verifier reproduces 0.099996518184 for the 2.494 local small-fluctuation estimate under its stated cap and variance assumptions.</p>
+</section>
+<section>
+<h2>Mean and overlapping paths</h2>
+<p>Take independent native relabelings of the two fixed source graphs, with d→∞, n=N/d→∞, β=o(1), and seed size s∼λn for fixed λ&gt;0. For bridges, partition the eligible old components into cells in [d,2d] and use seed cells in [b,2b] within fresh components. Require b=o(n) and b<sup>k+1</sup>/n→∞ for a fixed 1≤k≤25. Endpoints lie in two fixed distinct seed cells. On each shore, choose ordered distinct ports for each interior turn and exclude repeated cells, including the endpoint seed cells. Old turn pair count is Θ(Nd), seed turn pair count is Θ(nb), and each endpoint offers Θ(b) ports. Under uniform relative relabeling the expected bridge count is Θ(b²(Nd)<sup>k</sup>(nb)<sup>k−1</sup>/(N)<sub>2k</sub>) = Θ(b<sup>k+1</sup>/n). Conditioning on cell simplicity costs a factor 1+o(1), from maximum per-turn cell probabilities O(d/N) and O(b/n).</p>
+<p>Fix the earlier candidate paths. Specify the shared edge positions and, for each position, which edge in their union it equals. There are boundedly many choices. For t shared edges in c runs with A touched ends, denote by O₁,O₂ the counts of old turns with one or two pins, and by S₁,S₂ the corresponding interior seed counts. The relative cost on the old shore is O(N<sup>−O₁−O₂</sup>d<sup>−O₂</sup>), and on the seed shore it is O(n<sup>−S₁−S₂</sup>b<sup>−S₂−A</sup>). These costs follow by counting available ordered pairs with one port fixed or two ports fixed. The gain in the joint matching probability is O(N<sup>t</sup>). The identities O₁+2O₂=t, S₁+2S₂+A=t, and O₂+S₂=t−c give the ratio</p>
+<p class="eq">O(n<sup>A−c</sup>b<sup>−A−S₂</sup>).</p>
+<p>In a proper nonempty pattern c≥A, and either c&gt;A or A&gt;0. A full shared pattern has ratio O(n/b<sup>k+1</sup>). Both vanish, even when different earlier paths supply adjacent shared edges. Shared single-shore ports without a matching edge make the prescriptions incompatible. Induct over the paths for each fixed overlap pattern, bounding each new extension against its uniform unpinned count. The independent verifier compresses all binary overlap patterns by their statistics and checks these identities at every k from 1 to 25.</p>
+</section>
+<section>
+<h2>Diffuse transfer and the exterior</h2>
+<p>For a width j source sampler with maximum single-coordinate atom o(1), put q=⌊100/j⌋ and a<sub>j</sub>=(17/16)<sup>1/q</sup>−1. For a target of uniform mass t, let h be its conditional hit probability under the relabeling. The q independent source tuples are disjoint with probability 1−o(1). Applying the upper native bound to disjoint replicas and Jensen yields (E h)<sup>q</sup>≤(17/16)t<sup>q</sup>(1+o(1))+o(1). Choosing the set where the marginal image density exceeds 1+a<sub>j</sub> gives vanishing integrated excess. If x and y are the centered image densities, each has mean zero and is bounded below by −κ, with κ=1/16 under both native bounds and κ=1 under the upper bound alone. Integrating (a<sub>j</sub>−x)(a<sub>j</sub>−y) and (x+κ)(a<sub>j</sub>−y) gives a match ratio between 1−a<sub>j</sub><sup>2</sup>−o(1) and 1+κa<sub>j</sub>+o(1). These estimates use independence of the relabelings and are uniform in the fixed seed endpoints.</p>
+<p>For a bridge, j=2k and r=⌊100/j⌋≥2. Coordinate atoms are O(1/b+1/n+1/N). For the disjoint part of the rth moment, use each shore's concatenation of r candidate tuples conditioned on mutual port disjointness. The conditioned sampler remains diffuse since conditioning costs 1+o(1). Its match ratio at width rj is at most 1+κa<sub>rj</sub>+o(1). The overlap estimate handles all remaining terms. Hölder on the positive bridge count bounds the fixed pair failure by δ+o(1), where</p>
+<p class="eq">δ = 1 − [(1−a<sub>j</sub><sup>2</sup>)<sup>r</sup>/(1+κa<sub>rj</sub>)]<sup>1/(r−1)</sup>.</p>
+<p>Choose a source seed port uniformly as anchor. Let I indicate that a randomly sampled weighted old d-subset belongs to a component outside the anchor's union component, and X count its seed hits. Complete the sample space with the β mass from the ineligible old components, setting X=0 there and testing I against the anchor as usual. Thus p=E I is expected exterior vertex mass. Each eligible label has inclusion weight d/N. Consequently E[X I]/λ≤δ+o(1) by averaging the bridge failure between the anchor and a second uniform source seed port. Two ports in the same cell already communicate. This also shows p≤β+E μ(X=0)+λδ+o(1), where μ here retains only the eligible subsets. The bridge failure estimates are unconditional over both relabelings. The argument needs no independence between hits on an old component and the bridge event.</p>
+<p>The reference proof fixes a seed piece instead and uses E for the event that the sampled subset misses all ports from its union component. Every seed hit on E belongs to a disconnected piece, so the same bound holds with 1<sub>E</sub> in place of I. Here p=Pr(E) bounds the expected exterior from above, because a subset of an attached old component can still miss every attached seed port. Both definitions support the same covariance argument.</p>
+<p>With Z=X/λ, the excluded seed fraction has expectation O(β) by the one-pin bound, so E Z=1+o(1). The second factorial moment transfer at width two gives Var(Z)≤1/λ+κa₂+o(1). Cauchy–Schwarz in E[ZI]=E Z·p+Cov(Z,I) gives p≤δ+√(vp(1−p))+o(1) with v=1/λ+κa₂. For x&gt;δ, (x−δ)²/[x(1−x)] is strictly increasing up to x=1. Testing at x=(1−desired probability)/10 and using Markov proves the reference covariance floors. This proof works for any β=o(1) uniformly in the source component sizes. A single old relabeling preserves β exactly.</p>
+</section>
+<section>
+<h2>Order-100 arithmetic and concentration</h2>
+<p>For order j≥2, match a uniform injective j-tuple of source seed ports against ordered distinct ports from a weighted old d-subset. The old sampler has O(1/N) coordinate atoms after normalization and the fresh sampler has O(1/s). Its uniform reference is (1−β)(d)<sub>j</sub>(s)<sub>j</sub>/(N)<sub>j</sub>→λ<sup>j</sup>. The first moment tends to λ by the previous mass identity. Insert the upper ratio on even j and the lower ratio on odd j in the degree-20 Bonferroni majorant for the empty mass. Independent rational root brackets verify all six probability floors, as well as the upper-only covariance floors below.</p>
+<table>
+<thead><tr><th scope="col">Native law</th><th scope="col">Load</th><th scope="col">k</th><th scope="col">Success floor</th></tr></thead>
+<tbody>
+<tr><td>Two-sided</td><td>2.31</td><td>1</td><td>0.00098</td></tr>
+<tr><td>Two-sided</td><td>2.32</td><td>1</td><td>0.01070</td></tr>
+<tr><td>Two-sided</td><td>2.5</td><td>25</td><td>0.02870</td></tr>
+<tr><td>Two-sided</td><td>3</td><td>25</td><td>0.31680</td></tr>
+<tr><td>Upper only</td><td>2.5</td><td>1</td><td>0.05560</td></tr>
+<tr><td>Upper only</td><td>3</td><td>6</td><td>0.05670</td></tr>
+<tr><td>Upper only</td><td>65</td><td>25</td><td>0.00890</td></tr>
+<tr><td>Upper only</td><td>100</td><td>25</td><td>0.08920</td></tr>
+<tr><td>Upper only</td><td>200</td><td>25</td><td>0.17730</td></tr>
+</tbody>
+</table>
+<p>If either relabeling is exactly uniform through width 100, the relative relabeling is exact through that width. The bridge's first two moments then give pair failure o(1). For each j≤50, the weighted occupancy factorial moment converges in probability to λ<sup>j</sup> by the disjoint-product and overlap calculation at width 2j. The empty-mass upper bound therefore concentrates below 0.1 at λ=2.302585093, as verified by the strict degree-50 rational Bonferroni sum. The nonempty exterior has expectation o(1), so the giant probability tends to one. The certificate establishes this stated load with strict slack.</p>
+</section>
+</main>
+</body>
+</html>

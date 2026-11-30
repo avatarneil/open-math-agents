@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thin seed entrance audit</title>
+<style>
+body{font:1rem/1.55 system-ui,sans-serif;color:#162537;margin:2rem auto;padding:0 1rem;max-width:56rem}
+h1,h2{line-height:1.2} h2{margin-top:2rem} table{border-collapse:collapse;width:100%}
+td,th{text-align:left;padding:.45rem;border-bottom:1px solid #cbd5e1}
+.math{background:#eef4fa;padding:.65rem .85rem;overflow:auto}
+a{color:#11568c} @media print{body{max-width:none;margin:0}}
+</style>
+</head>
+<body><main>
+<h1>Thin seed entrance audit</h1>
+<p>A fixed reference seed piece captures more than 90% of the labels with limiting probability at least <strong>14.780496%</strong> under the upper-only width-100 tuple caps and <strong>86.419007%</strong> under the two-sided caps. The proof works whenever the 48-edge bridge mean scale η<sup>23</sup>b<sup>25</sup>/n diverges, with b=o(ηn) and ηd→∞. It therefore also covers polynomially small seed densities.</p>
+
+<h2>Uniform entrance and bridge counts</h2>
+<p>Work in the relative matching of two copies of the N labels. Fix an eligible old root cell C. A three-edge entrance goes from C through a second-shore pair and a different eligible old cell D to a seed piece B. A record specifies the two ordered ports at each turn and one port at each endpoint. Let P be the number of ordered nonseed pair turns, so P=Θ(N), and let W be the sum of (cell size)<sub>2</sub> over eligible old cells, so W=Θ(Nd). The seed union has s=ηn labels. The uniform entrance mean is exactly</p>
+<p class="math">λ = |C| P (W−(|C|)<sub>2</sub>)s / (N)<sub>3</sub> = Θ(ηd).</p>
+<p>The equality in order is uniform in C. Its coefficient depends on the actual cell and turn weights. Entrance records that end at the reference F account for the fraction |F|/s of this mean. The seed label and entrance pair always belong to distinct cells.</p>
+
+<p>For an entrance ending at B≠F, use a cell-simple 48-edge bridge from B to F, with 24 old turns and 23 interior seed turns. Exclude C and D on the old shore and the used entrance port in B. Seed turn weight S=Σ(|piece|)<sub>2</sub>=Θ(sb). The uniform bridge mean given an entrance is (1+o(1))μ<sub>B</sub>, where</p>
+<p class="math">μ<sub>B</sub> = |B||F| W<sup>24</sup>S<sup>23</sup>/N<sup>48</sup> = Θ(η<sup>23</sup>b<sup>25</sup>/n).</p>
+<p>Sampling turns with replacement incurs an O(1/n+b/s) probability of repeated or forbidden cells. A specified entrance port in B is reused with probability O(1/b). Fixing the three entrance matches changes each later uniform denominator by a relative 1+O(1/N). These estimates are uniform in the entrance and in B.</p>
+
+<h2>Overlap costs</h2>
+<p>For the entrance second moment expose the first record and pin each shared edge of the second to a compatible representative from the first. A touched pair turn costs O(1/N) with either one or two pins. An old turn costs O(1/N) or O(1/(Nd)), the root endpoint costs O(1/d), and the seed endpoint costs O(1/s). The restored matching probability contributes O(N<sup>|J|</sup>) for a subset J of shared edges.</p>
+<table>
+<thead><tr><th>Shared entrance edges J</th><th>Cost relative to λ</th></tr></thead>
+<tbody><tr><td>1 or 1,2</td><td>O(1/d)</td></tr>
+<tr><td>2</td><td>O(1/N)</td></tr>
+<tr><td>3</td><td>O(1/s)</td></tr>
+<tr><td>1,3 or 2,3</td><td>O(1/(ds))</td></tr>
+<tr><td>1,2,3</td><td>O(1/(ηd))</td></tr></tbody>
+</table>
+<p>Every nonempty row tends to zero. With zero shared edges, compatible records have disjoint ports. Independent sampling of the two entrance records followed by imposing disjointness loses o(1) mass. The normalized uniform raw second moment therefore tends to one.</p>
+
+<p>For bridges fix the entrance and expose the first bridge. A second bridge shares a set J of edges with this first bridge. The entrance matches cannot recur under the cell exclusions. Choose representatives for shared edges in O(1) ways, allowing either orientation when compatible with the shores. Let c be the number of runs in J and A the number of touched endpoints. Let O and R count touched old and interior seed turns, respectively, and let O₂ and R₂ count those touched twice. An interior seed turn costs O(1/s) with one pin and O(1/(sb)) with two. The normalized cost is</p>
+<p class="math">O(N<sup>|J|</sup> b<sup>−A</sup> N<sup>−O</sup>d<sup>−O₂</sup> s<sup>−R</sup>b<sup>−R₂</sup>) = O(n<sup>A−c</sup>η<sup>−R</sup>b<sup>−A−R₂</sup>).</p>
+<p>Here |J|=O+O₂ and O+R+A−|J|=c. For nonempty proper J, A≤c. Among interior turns exactly 2c−A have a single pin, so R−R₂≤2c−A. For η≤1 the cost is at most a constant times</p>
+<p class="math">(nη²)<sup>A−c</sup>(ηb)<sup>−A−R₂</sup>.</p>
+<p>If A&lt;c, the first factor tends to zero. If A=c then A≥1 because J is nonempty, so the second factor tends to zero. For full J the cost is O(1/μ<sub>B</sub>), including a bridge entirely assembled from an earlier union if more bridges are exposed. Indeed the full pattern has (c,A,R,R₂)=(1,2,23,23). These estimates apply uniformly to fixed admissible entrance ports. A reused port paired to a different partner gives an incompatible record of probability zero.</p>
+
+<h2>Factorization and actual-law moments</h2>
+<p>Use the independent source image laws with tuple-density upper cap U=17/16 through width 100 and optional lower cap 15/16. Put a<sub>h</sub>=U<sup>1/⌊100/h⌋</sup>−1, L<sub>h</sub>=1−a<sub>h</sub>² and H<sub>h</sub>=1+κa<sub>h</sub>, where κ=1 in the upper-only case and 1/16 in the two-sided case.</p>
+<p>Before exclusions, the entrance record is a product across shores. For an entrance with one or two bridges, the old shore chooses the root port and entrance turn followed by bridge turns. The seed shore chooses the pair turn and the entrance seed label, which determines B, then draws the bridge endpoint ports and interior seed turns. All exclusions are shore-local, including B≠F, the two forbidden old cells, within-bridge simplicity, and port disjointness across records. Before exclusions, the maximum coordinate atom is O(1/d+1/b+1/s+1/N); given B the bridge endpoint port has atom at most 1/b. The constraints discard o(1) product sample mass, using b/s→0. The analogous product description for two fresh entrances allows the same pair, old or seed cell in different entrances when ports remain disjoint.</p>
+<p>For the normalized bridge moments, weighting a fresh record by μ<sub>B</sub><sup>−r</sup> gives exactly the within-cell port sampler just described, up to a constant independent of the record. In fact each bridge has unrestricted count |B||F|W<sup>24</sup>S<sup>23</sup> before exclusions, which cancels μ<sub>B</sub><sup>−1</sup>. Uniform matching denominators depend only on the total width of a fresh record. Its normalized mass is consequently 1+o(1). The conditional uniform overlap bounds sum over entrances and remain o(1) after normalizing. Under the actual law each overlap cylinder on the distinct matches has ratio at most U by independence and the pointwise upper cap. This transfer uses widths up to 99 and keeps the entrance in every cylinder.</p>
+<p>For each fresh product sample of width h, the averaged output densities f and g have mean one and lower bound 1−κ. For any test set, applying Jensen to ⌊100/h⌋ independent input records conditional on the image permutation bounds the replicated test probability by U times the uniform test mass raised to that power, plus o(1). Input record collisions cost o(1) by diffuseness. Under uniform injective outputs, conditioning the independent tuples on cross-tuple disjointness changes the probability bound by a factor 1+O(1/N). Testing the upper excess set gives ∫(f−1−a<sub>h</sub>)<sub>+</sub>=o(1) and the same for g. Independence across shores gives average relative cylinder ratio ∫fg. Integrating the products (1+a<sub>h</sub>−f)(1+a<sub>h</sub>−g) and (f−1+κ)(1+a<sub>h</sub>−g) gives the lower and upper bounds L<sub>h</sub>−o(1) and H<sub>h</sub>+o(1), since the densities are bounded. All errors are uniform in C and in the capped image laws. <a href="HelfgottDonorEntranceAudit.html">Donor entrance transfer</a></p>
+
+<h2>Closure and component size</h2>
+<p>Let X be the number of realized entrances divided by λ. The above bounds give EX≥L₃−o(1) and EX²≤H₆+o(1). On the space of matching outcomes ω and candidate entrances e with B≠F, give each slice e the measure I<sub>e</sub>(ω)dPr(ω)/λ. Write Z<sub>e</sub> for its bridge count. The measure has mass at most H₃+o(1). Its integral of Z<sub>e</sub>/μ<sub>B</sub> is at least L₅₁−o(1), and its integral of the square is at most H₉₉+o(1). Weighted Cauchy–Schwarz makes the positive-bridge mass at least L₅₁²/H₉₉−o(1). This mass lies on entrances with B connected to F. Arrivals at F itself already succeed, and their normalized mass is O(b/s).</p>
+<p>Let E be the event that C lies outside F's component and write p=Pr(E). On E all realized entrances end outside the reference component. Thus E[X1<sub>E</sub>]≤B₀+o(1), where B₀=H₃−L₅₁²/H₉₉. The covariance bound gives</p>
+<p class="math">L₃p ≤ B₀ + √(V p(1−p)) + o(1), &nbsp; V=H₆−L₃².</p>
+<p>For p≥B₀/L₃ the upper root of the squared inequality is [2L₃B₀+V+√(V(V+4B₀(L₃−B₀)))]/[2(L₃²+V)]. The floor follows by averaging over the eligible root labels and using Markov on the fraction outside F's component. Ineligible roots have total fraction o(1). A component of size exactly 0.9N is included in the failure event.</p>
+<table>
+<thead><tr><th>Tuple caps</th><th>B₀ (approx.)</th><th>V (approx.)</th><th>Certified upper limit on p</th><th>Certified success floor</th></tr></thead>
+<tbody><tr><td>Upper-only</td><td>0.068000908</td><td>0.003802989</td><td>0.085219504</td><td>14.780496%</td></tr>
+<tr><td>Two-sided</td><td>0.011772877</td><td>0.000244026</td><td>0.013580993</td><td>86.419007%</td></tr></tbody>
+</table>
+<p>The checker rounds the cap excesses upward by exact rational comparisons and certifies the probability bounds by squaring at the stated rational cutoffs. It also checks the overlap identities for the seven nonempty entrance patterns and every 48-edge bridge pattern by grouped enumeration. <a href="HelfgottThinEntranceAudit.py">Exact checker</a></p>
+
+<h2>Polynomially small seed density</h2>
+<p>Write μ for the common bridge mean scale. The identity μ=η<sup>23</sup>b<sup>25</sup>/n=(ηb)<sup>24</sup>b/s shows that μ→∞ and b/s→0 imply ηb→∞. Since nη²=(ηb)/(b/s), it also diverges. These are precisely the conditions used for proper bridge overlaps. The original subpolynomial inverse density and b≥n<sup>1/25+c</sup> imply mean divergence. The proof also applies at η=n<sup>−γ</sup>, b of order n<sup>β</sup>, given ηd→∞ and</p>
+<p class="math">(1+23γ)/25 &lt; β &lt; 1−γ.</p>
+<p>There is room for such a β for every fixed 0&lt;γ&lt;1/2. If β stays fixed at 1/25+c, use γ&lt;25c/23 and γ&lt;1−β. More generally b=o(s) and bridge mean divergence can be met whenever nη²→∞ by choosing b of order s/(nη²)<sup>α</sup> for fixed 0&lt;α&lt;24/25. They cannot both hold if nη² stays bounded. This restriction is specific to this diverging-mean bridge certificate. <a href="HelfgottFragmentedSeedCapture.html">Original bridge overlap count</a></p>
+</main></body></html>

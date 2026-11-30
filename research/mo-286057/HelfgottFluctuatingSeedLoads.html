@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluctuating occupancies in third-seed capture</title>
+<style>
+:root { color-scheme: light dark; }
+body { margin: 2.5rem auto; max-width: 76ch; padding: 0 1.15rem; font: 1.05rem/1.62 Georgia, serif; }
+h1,h2,h3 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+.eq { padding: .65rem .8rem; border-inline-start: 2px solid; overflow-wrap: anywhere; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th,td { padding: .25rem .55rem; border-bottom: 1px solid GrayText; text-align: right; }
+th:first-child { text-align: left; }
+code,pre { font: .92em ui-monospace, monospace; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+<h1>Random occupancies obstruct direct capture at 2.495</h1>
+<p>A two-state mixture at load <strong>499/200 = 2.495</strong> misses more than 10.103% of a fixed equal-cell partition in every outcome. It satisfies both native width-100 permutation bounds for all sufficiently large cell sizes and numbers of cells. The previous upper bound for deterministic histograms starts at 2.494. In the other direction, a mixed-moment certificate gives positive direct-capture probability at <strong>303/100 = 3.03</strong>, improving the previous guarantee at 3.255 and allowing unequal old components. <a href="HelfgottFluctuatingSeedLoads.py">Exact arithmetic verifier</a> · <a href="HelfgottSeedCaptureThresholdAudit.html">Threshold audit</a></p>
+</header>
+<main>
+<section>
+<h2>The two-state witness</h2>
+<p>Take λ = 499/200 and let e be the rational sum of (−λ)<sup>k</sup>/k! for 0 ≤ k ≤ 35. Start with masses eλ<sup>x</sup>/x! for 0 ≤ x ≤ 200. In state i add the coefficients of the following polynomial to those masses, where v<sub>ij</sub> denotes the integer in column j of the corresponding vector below.</p>
+<div class="eq">∑<sub>j=2,…,12</sub> (199/200)(v<sub>ij</sub>/10<sup>10</sup>)(λ<sup>j</sup>/j!)(z−1)<sup>j</sup>.</div>
+<pre>State 1
+−97962348  −277560487  −201804590  −229734546  −307818579
+−238385707 −418861340  −422493716  −456643574  −1028218638 −733881055
+
+State 2
+59374070   78787895    121091525  65018279    184114631
+67494592   249311049   121123369  292997949   309215345    406404171</pre>
+<p>After the correction, set h(1) = λ − ∑<sub>x≥2</sub> xh(x) and h(0) = 1 − ∑<sub>x≥1</sub> h(x). The verifier checks that every entry is strictly positive and both empty masses exceed 101/1000. Their approximate values are 0.101030254220 and 0.101030254408. Draw state 1 with probability 3852416337/10<sup>10</sup> and state 2 with the complementary probability. Draw the state before assigning occupancies to cells.</p>
+<h3>All ordered profiles</h3>
+<p>Write r<sub>ij</sub> = E<sub>i</sub>(X)<sub>j</sub>/λ<sup>j</sup>, with (X)<sub>j</sub> the falling factorial. For j ≥ 2, the verifier computes r<sub>ij</sub> by adding (199/200)v<sub>ij</sub>/10<sup>10</sup> to e∑<sub>k=0</sub><sup>200−j</sup> λ<sup>k</sup>/k!, taking v<sub>ij</sub> = 0 above order 12. Orders zero and one are exactly 1 in each state. If a profile has n<sub>j</sub> distinct cells with j seed pins, its limiting ratio to uniform is</p>
+<div class="eq">w ∏<sub>j</sub> r<sub>1j</sub><sup>nⱼ</sup> + (1−w) ∏<sub>j</sub> r<sub>2j</sub><sup>nⱼ</sup>, with ∑<sub>j</sub> jn<sub>j</sub> ≤ 100.</div>
+<p>For j ≥ 13 the verifier checks |r<sub>ij</sub>−1| ≤ 10<sup>−12</sup>. Each profile has at most seven factors with those orders. Their product lies between (1−10<sup>−12</sup>)<sup>7</sup> and (1+10<sup>−12</sup>)<sup>7</sup>, also when there are fewer than seven. Any number of order-one cells allowed by the width budget contributes exactly 1. The certificate checks every profile in the remaining orders 2 through 12 of total width at most 100, including unsaturated profiles and the empty profile.</p>
+<p>The exact search branches on the counts n<sub>12</sub>,…,n<sub>2</sub>. In each state a knapsack table bounds the products of the unassigned factors at each remaining width. Its recurrence selects the extremum of skipping order j or including that order once and reducing the available width by j. Products use outward rounding on a rational grid of spacing 10<sup>−12</sup>. Combining the two state bounds with the tail bounds can certify whole branches at once. Every branch is enclosed strictly inside [15/16 + 10<sup>−6</sup>, 17/16 − 10<sup>−6</sup>]. The verifier visits 6,604,309 nodes. A floating-point two-state search on pure and two-order tests supplied the candidate. Only the exact full-profile check certifies it.</p>
+<h3>From the histogram to a permutation</h3>
+<p>Partition N = md labels into m fixed cells of size d. For each state, round down the cell counts for occupancies at least two. Use cells of occupancies zero and one to obtain exactly m cells and total seed size s = ⌊λm⌋. Both masses are positive, so the adjustments to cell counts are bounded independently of m and are possible for all large m. Assign the rounded occupancies uniformly to the cells, choose a uniform subset of that size in each cell, and use independent uniform bijections from the fixed source seed and its complement to their assigned image sets.</p>
+<p>In an injective ordered prescription, suppose cell i receives a<sub>i</sub> pins from the seed and b<sub>i</sub> from its complement. Write a and b for their totals and X<sub>i</sub> for the assigned occupancy. The exact probability divided by the uniform probability is</p>
+<div class="eq">(N)<sub>a+b</sub> / [(s)<sub>a</sub>(N−s)<sub>b</sub>] · E ∏<sub>i</sub> [(X<sub>i</sub>)<sub>aᵢ</sub>(d−X<sub>i</sub>)<sub>bᵢ</sub> / (d)<sub>aᵢ+bᵢ</sub>].</div>
+<p>Conditional on the state, the bounded occupancies in finitely many labelled cells converge jointly to independent draws from its histogram as m grows. As d grows, the complement factors cancel after normalization, uniformly through width 100. The conditional limit is the full product with a<sub>i</sub> seed pins in each cell, including cells with one seed pin and those with only complement pins. Averaging over the state gives the certified limiting ratio. The strict margin and the finite number of profiles give both native bounds for all sufficiently large m and d. Every outcome still misses more than 10% of the fixed old cells.</p>
+</section>
+<section>
+<h2>How fluctuation changes the tests</h2>
+<p>The five negative-coefficient orders in the degree-12 empty-mass majorant fluctuate together in the witness. Write Z<sub>j</sub> for the normalized factorial moment of the random histogram.</p>
+<table>
+<thead><tr><th scope="col">Order</th><th scope="col">State 1</th><th scope="col">State 2</th><th scope="col">Variance</th></tr></thead>
+<tbody>
+<tr><th scope="row">3</th><td>0.972382732</td><td>1.007839396</td><td>0.00029773741</td></tr>
+<tr><th scope="row">5</th><td>0.977141413</td><td>1.006469319</td><td>0.00020370410</td></tr>
+<tr><th scope="row">7</th><td>0.976280622</td><td>1.006715712</td><td>0.00021937485</td></tr>
+<tr><th scope="row">9</th><td>0.957961875</td><td>1.012051775</td><td>0.00069289914</td></tr>
+<tr><th scope="row">11</th><td>0.897692246</td><td>1.030766927</td><td>0.00419400100</td></tr>
+</tbody>
+</table>
+<p>For profile monomials Y and W of widths at most 50, the centered entries E[YW]−E[Y]E[W] form a positive semidefinite covariance matrix across profiles. For a two-state law the matrix has rank at most one, with each entry equal to w(1−w) times the product of the two state differences. Every E[YW] also has the native two-sided constraint at the sum of the two widths. For example, take Y = Z<sub>3</sub><sup>15</sup>Z<sub>5</sub> and W = Z<sub>5</sub><sup>10</sup>, each of width 50. The width-100 constraint on E[Z<sub>3</sub><sup>15</sup>Z<sub>5</sub><sup>11</sup>] applies alongside the bounds on E[Y²], E[W²] and their means. The same state draw enters every factor. The full-profile checker enforces these mixed restrictions directly.</p>
+<p>Small fluctuation cannot account for this example. At load 2.494, suppose each of the five odd Z<sub>j</sub> is bounded above by 1.01 and has variance at most 10<sup>−8</sup>. For k = ⌊100/j⌋, Taylor’s inequality gives E[Z<sub>j</sub><sup>k</sup>] − (E Z<sub>j</sub>)<sup>k</sup> ≤ binom(k,2)·1.01<sup>k−2</sup>·Var(Z<sub>j</sub>). The lower test then bounds E Z<sub>j</sub> from below, while the upper tests and Jensen bound the positive-coefficient orders from above. Inserting these bounds into the threshold audit’s degree-12 majorant gives expected empty mass below 0.099997. For an equal-cell histogram at any higher load, independently thinning the occupancy of a sampled cell down to mean 2.494 preserves every normalized factorial moment within each histogram and increases empty mass. Thus these same small-fluctuation conditions exclude an all-failure mixture above 2.494.</p>
+</section>
+<section>
+<h2>A full mixed-moment certificate at 3.03</h2>
+<p>Fix a qualifying old history. Let β → 0 be the vertex mass in old components of size below d, with d → ∞ and d/N → 0. Assume a fixed connected fresh seed of size s with λ<sub>N</sub> = sd/N → 3.03. Weight a uniformly sampled d-subset of each eligible old component by its share of the total vertex mass, yielding a measure μ of mass 1−β. For each subset let X count fresh seed images in it, and put T<sub>j</sub> = ∫(X)<sub>j</sub>dμ. If F is the fraction of the fresh seed in ineligible components, T<sub>1</sub> = λ<sub>N</sub>(1−F) and E F ≤ (17/16)β.</p>
+<p>For a profile of positive orders with index sum J ≤ 100, the expected product of the T<sub>j</sub> lies between (15/16)λ<sup>J</sup>−o(1) and (17/16)λ<sup>J</sup>+o(1). Expand it as a nonnegative weighted sum of membership events and apply the native bounds to the union of the labels in each term. Under the uniform law, disjoint terms give λ<sup>J</sup>+o(1). Each term pattern with an overlap contributes O(d/N) in total, using the subset inclusion weight d/N of one shared label and charging s/N for each new label. These estimates are uniform over qualifying old partitions. <a href="HelfgottSeedCaptureThresholdAudit.html">Aggregate-moment argument and audit</a></p>
+<p>Use the integer-nonnegative polynomial P(x) = (x−2)(x−3)(x−5)(x−6)(x−10)(x−11). Its coefficient vector in falling factorials is (19800,−16200,6300,−1500,232,−22,1). Write A = 6300T<sub>2</sub>+232T<sub>4</sub>, O = 1500T<sub>3</sub>+22T<sub>5</sub>, and B = T<sub>6</sub>. On F ≤ √β, define Δ<sub>N</sub> = 16200λ<sub>N</sub>(1−√β)−17820+O−A−B. The missed mass is at most β + ∫P(X)dμ/19800. The factorial identity gives</p>
+<div class="eq">Δ<sub>N</sub> = 19800(0.1−β) + 16200λ<sub>N</sub>(F−√β) − ∫P(X)dμ.</div>
+<p>Thus failure implies Δ<sub>N</sub> ≤ 0 on this event. Let h = 16200λ−17820 at λ = 3.03. Let a, o, b be A, O, B evaluated at T<sub>j</sub> = λ<sup>j</sup>. The verifier supplies a polynomial S in A/a, O/o, B/b with nonnegative rational coefficients. It was found by searching the full weighted simplex 4i+5j+6k ≤ 94 for its coefficient vector. Set Q<sub>N</sub> = (Δ<sub>N</sub>/h)S. Its expansion uses profiles of width at most 100, including contributions from the sixth moment in the multiplier itself.</p>
+<p>At the limiting load, expand (1+(O−A−B)/h)S into native profile monomials in Z<sub>2</sub>,…,Z<sub>6</sub>, where Z<sub>j</sub> = T<sub>j</sub>/λ<sup>j</sup>. The exact verifier combines coefficients at each identical profile before bounding the expectation. It uses 15/16 on positive coefficients, 17/16 on negative coefficients, and 1 on the constant. The rational sum exceeds 1/20000. The original simplex search minimizes the corresponding coefficient penalty in the three aggregate variables. The expanded check verifies the resulting polynomial against the native profiles directly.</p>
+<p>The exceptional event F &gt; √β contributes o(1) to E Q<sub>N</sub><sup>+</sup>. In fact, each nonconstant profile of Q<sub>N</sub> is uniformly integrable. Write R = ∫X<sup>100</sup>dμ, with E R bounded by the width-100 one-block estimate and X<sup>100</sup> ≤ C(1+(X)<sub>100</sub>). Interpolation against the bounded T<sub>1</sub> bounds a monomial of width J and number of factors k by a constant times R<sup>(J−k)/99</sup>. Here J ≤ 100, the factors have orders at most 6, and J−k &lt; 99. This also handles the o(1) perturbation of the constant in Δ<sub>N</sub>.</p>
+<p>On F ≤ √β and Q<sub>N</sub> &gt; 0, we have Δ<sub>N</sub> ≤ 1980 and ∫P dμ ≤ 1980. The verifier checks pointwise envelopes for the three numerator polynomials A, O, B with respective linear coefficients 240000, 250000, 31000 and coefficients of P equal to 94, 142, 64. The finite check covers x &lt; 1000 and the estimate P(x) ≥ x<sup>6</sup>/64 handles the rest. Integrating the envelopes bounds Q<sub>N</sub><sup>+</sup> by a finite rational expression plus o(1) on the good event. The verified expectation gap divided by this upper bound exceeds 7×10<sup>−28</sup>. Hence the limiting inferior probability of covering strictly more than 90% by direct capture is at least 7×10<sup>−28</sup>. If the source has a larger connected seed, use a connected subset with load tending to 3.03.</p>
+</section>
+<section>
+<h2>Fixed cells and the actual fresh graph</h2>
+<p>The construction controls direct capture against a predeclared partition. Its permutation law can be independent of a fixed old history. In the original three-image problem the fresh law is specified independently of the realized earlier permutations, so a law designed for one partition does not automatically work on other histories. A full obstruction would need admissible old laws producing suitable histories and control of the remaining fresh edges.</p>
+<p>Those remaining edges can change the outcome even with the old cells fixed. For the certified law, choose a source graph whose seed and complement are both connected. The seed misses more than 10% of the old cells, yet the fresh image of the complement alone is connected on N−s vertices, which exceeds 90% of N for large d. The direct-capture failure therefore coexists with certain giant-component success for that fresh graph. The positive 3.03 result goes in the other direction for any qualifying graph and history: the fresh seed joins its touched old components, and additional edges preserve the resulting connected vertex set. <a href="https://mathoverflow.net/questions/286057/">Helfgott’s question</a></p>
+</section>
+</main>
+</body>
+</html>
