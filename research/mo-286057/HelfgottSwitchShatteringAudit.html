@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single switches shatter giant-overlay tests</title>
+<style>
+body{max-width:76ch;margin:2.5rem auto;padding:0 1rem 3rem;font:1.05rem/1.55 Georgia,serif;color:#203239}
+h1,h2{line-height:1.2}h2{margin-top:1.6em}a{color:#125568}
+.lead{background:#edf4f2;border-left:3px solid #327566;padding:.8rem 1rem}
+table{border-collapse:collapse}th,td{padding:.2rem .65rem;border-bottom:1px solid #aaa;text-align:left}
+@media print{body{margin:0}h2{break-after:avoid}}
+</style>
+</head>
+<body><main>
+<h1>Single switches shatter giant-overlay tests</h1>
+<p class="lead">On 2m labels, a single cyclic order of the base pairs gives VC dimension exactly m−1 for giant-overlay tests on single-switch targets, for m ≥ 4. Allowing the partner to choose the cyclic order raises the lower bound to 6⌊m/4⌋ for m ≥ 4000. Both target and partner sets can be included in the supports of exact tuple laws, with independent draws. The shattered targets lie in a set of small admissible mass.</p>
+<p>Write H for a fixed perfect matching on the labels (i,0), (i,1), where 0 ≤ i &lt; m. Call a component giant if it contains strictly more than 90% of the labels. The ground points are target matchings X. A partner Y defines the range of targets X for which X ∪ Y has a giant. This is a support-level statement about the matching case of part (b). <a href="https://mathoverflow.net/questions/286057/when-is-the-union-of-a-graph-and-a-random-permutation-thereof-connected">Helfgott’s MathOverflow question</a>.</p>
+
+<h2>One switch and one cyclic order</h2>
+<p>For distinct i,j, let X<sub>ij</sub> replace H’s two pairs i,j by (i,0)–(j,1) and (i,1)–(j,0). For a cyclic order of H-pairs and bits x, traverse each pair i from (i,x<sub>i</sub>) to (i,1−x<sub>i</sub>). The matching Y connects each exit to its successor’s entry. Then H ∪ Y is Hamiltonian. Removing H-pairs i,j leaves two paths, one from the exit of i to the entry of j, the other from the exit of j to the entry of i. If x<sub>i</sub> = x<sub>j</sub>, the replacement edges close the two paths separately. The resulting cycles have 2s and 2(m−s) vertices, where s is the directed distance between i and j in the order, counting steps. If the bits differ, the replacement edges join the two paths into one Hamiltonian cycle. The argument includes the case of adjacent pairs, with a doubled edge counted as a two-vertex component.</p>
+<p>In particular X<sub>ij</sub> ∪ Y has a giant exactly when x<sub>i</sub> ≠ x<sub>j</sub> or min(s,m−s) &lt; m/10. The other single-switch reconnection reverses the parity condition. For any fixed order, a chord with min(s,m−s) ≥ m/10 gives an XOR test, possibly complemented, and every other chord gives a constant giant test. Edge parities on a graph realize every binary pattern exactly when the graph is a forest. A cycle constrains the XOR of its edge values, and on a forest propagation from each root realizes any requested values. Thus a family of distinct useful chords is shattered precisely when it forms a forest. Taking both reconnections of one chord constrains their two outputs and cannot help.</p>
+<p>For odd m ≥ 5, the chord step ⌊m/2⌋ generates a connected graph because it is coprime to m. For even m ≥ 4, the steps m/2 and m/2−1 generate a connected graph since their difference is 1. These steps all have distance at least m/10. Any spanning tree gives m−1 shattered targets. The upper bound also follows from the 2<sup>m−1</sup> possible traces under global bit complementation. If the split must be exactly in half, the even-m diameters form a matching of size m/2. The near-antipodal tree relaxes the split sizes by at most one H-pair from the corresponding balanced split. If the test is Hamiltonicity, allowing the order to vary still leaves only the XOR condition and the bound m−1 for single-switch targets.</p>
+
+<h2>Changing the order gives six tests per four pairs</h2>
+<p>Partition the m pairs into ⌊m/4⌋ blocks of four, leaving at most three unused. Inside each block use all six targets X<sub>ij</sub>. In the table, positions are in units of 1/40 on a circle of circumference 1. Vertex i has orientation bit i of the integer in the last column, with the least significant bit numbered 0. A test is 1 when its distance is &lt; 4 units or its two bits differ. The trace integer uses bits in edge order 01, 02, 03, 12, 13, 23, starting at the least significant bit.</p>
+<table>
+<thead><tr><th scope="col">Trace</th><th scope="col">Positions</th><th scope="col">Orientation integer</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>0, 5, 10, 15</td><td>0</td></tr>
+<tr><td>1</td><td>0, 0, 5, 10</td><td>0</td></tr>
+<tr><td>3</td><td>0, 2, 37, 7</td><td>0</td></tr>
+<tr><td>7</td><td>0, 0, 5, 10</td><td>1</td></tr>
+<tr><td>11</td><td>0, 0, 0, 5</td><td>0</td></tr>
+<tr><td>12</td><td>0, 5, 5, 0</td><td>0</td></tr>
+<tr><td>13</td><td>0, 2, 5, 37</td><td>0</td></tr>
+<tr><td>15</td><td>0, 0, 0, 5</td><td>1</td></tr>
+<tr><td>30</td><td>0, 5, 0, 5</td><td>3</td></tr>
+<tr><td>31</td><td>0, 0, 0, 5</td><td>3</td></tr>
+<tr><td>63</td><td>0, 0, 0, 0</td><td>0</td></tr>
+</tbody>
+</table>
+<p>The rows represent the 11 unlabeled simple graphs on four vertices. At two edges there are incident and disjoint cases, at three edges there are a star, a triangle and a path, and the larger cases are complements of the smaller ones. Relabeling each row covers all 64 labeled traces. All distances differ from the threshold by at least 1/40.</p>
+<p>For any prescribed global trace, assign each block a relabeling of its table row. For a row used b times, rotate those copies by k/b for k = 0,…,b−1. Regardless of relabeling, the resulting points for that row consist of four equally spaced sequences, one per original slot. Place unused pairs at 0 and rank all m points around the circle, breaking ties arbitrarily. For any half-open arc of length L, an equally spaced sequence of b points contributes within one point of bL. Hence the count over all rows and unused pairs differs from mL by at most 47, and at most 47 points share any coordinate. For clockwise directed rank gaps the endpoint tie adjustments change the count by at most 47 more. For two tied points use a directed arc of length zero and the rank gap within their tie block. Therefore the shorter cyclic rank distance divided by m differs from the template’s shorter distance by at most 94/m. At m ≥ 4000 this is strictly below 1/40. The switch formula now realizes the prescribed trace in the actual matching overlay. This proves the bound for every assignment to all 6⌊m/4⌋ targets simultaneously.</p>
+
+<h2>What exact partner laws can support</h2>
+<p><strong>Exact completion with quantitative weight.</strong> Let V be the span of partial-matching inclusion indicators through d edges in the uniform matching space, including constants, and let D = dim V = O<sub>d</sub>((2m)<sup>2d</sup>). Write U for uniform and K for the orthogonal projection kernel relative to U. Transitivity gives K(z,z) = D for every matching z, by invariance and the trace identity. Cauchy–Schwarz gives |K(z,w)| ≤ D. For any prescribed probability law ρ on matchings, put k<sub>ρ</sub>(z) = E<sub>w∼ρ</sub>K(z,w) and δ = 1/(2D). The law δρ + (1−δk<sub>ρ</sub>)U is nonnegative, normalized, and exact on V. For f ∈ V, the correction integrates to δ E<sub>ρ</sub>f by reproduction. Normalize the residual (1−δk<sub>ρ</sub>)U and apply Carathéodory in the feature space, whose constant coordinate leaves affine dimension at most D−1. This replaces the residual by at most D support points while retaining the δρ component.</p>
+<p>Take ρ uniform on one chosen partner for every trace. This gives a right law with at least δ/2<sup>r</sup> mass on each of the 2<sup>r</sup> trace classes, where r is either shattering bound. One may force any smaller list of traces at weight at least δ divided by its length. One can use the same completion on the left with ρ uniform over targets, or force both lists into a single exact law and draw iid. A uniform transporter from a fixed source matching to the sampled matching lifts exact d-edge pins to exact ordered tuple probabilities through 2d labels. In a tuple prescription with a full source pairs and b source singletons, the transporter probability is constant on compatible matchings. Compatibility pins those a target edges and forbids edges between singleton targets. Inclusion–exclusion uses at most a + ⌊b/2⌋ ≤ d edges. In particular d = 50 yields exact strength 100. <a href="HelfgottNeutralReference.html">Uniform transporter lift</a>.</p>
+<p><strong>Restrictions and quantifiers.</strong> Every tested target differs from H at only two pairs. Fix d+2 H-pairs and take a union bound over their d-edge subsets. Under any law with d-edge pins bounded by κ times uniform, the entire family of single-switch targets has mass at most κ·binom(d+2,2)/[(2m−1)(2m−3)⋯(2m−2d+1)]. The completion leaves most of the left mass outside this local family. The all-zero trace supplies a supported partner that is bad against every tested target, while the all-one trace supplies a partner good against each of them. Exact completion preserves both patterns and supplies no all-bad product of admissible marginals. Conversely, Carathéodory applied directly to U yields exact laws supported on at most D points, and such a support can shatter at most log<sub>2</sub>D = O<sub>d</sub>(log m) targets. Thus exactness alone cannot force linear shattering. The single-order witness also occupies just one fold fibre, whose exact mass is polynomially small by the pin bound for fibres.</p>
+
+<h2>Relation to the other audits</h2>
+<ul>
+<li><strong>ProductRamsey</strong> gives an induced all-bad rectangle with an exact right restriction and linear VC dimension for eligible-cut closure on its right side. Here the test is the giant in an actual two-image overlay, and the exponential family of partners ranges over both outcomes. These shattering results have different consequences for cut selection and for giant-test patterns. <a href="HelfgottProductRamsey.html">ProductRamsey</a>.</li>
+<li><strong>AdaptiveOrientationSupport</strong> identifies a fixed-order partner cube as one fold fibre and constructs exact supports with at most two points in every fibre of every anchor. Such a support supplies at most two patterns in any particular fixed-order witness cube. The changing-order construction uses multiple folds. A polynomial-size exact support still has too few points to shatter linearly many targets by any orders. <a href="HelfgottAdaptiveOrientationSupport.html">AdaptiveOrientationSupport</a>.</li>
+</ul>
+<p>The maximum dimension with varying orders and the existence of a giant pair for arbitrary admissible matching products remain open here.</p>
+
+<h2>Checks</h2>
+<p>The standard-library checker enumerates 29,664 explicit overlays over every mask and every chord for 4 ≤ m ≤ 9. It verifies all 64 traces from the table under relabeling. At m = 4000 and 4003 it checks 36,000 packed tests by exact ranked distances for constant all-bad, constant all-good, and seeded mixed assignments, cross-checking 324 of them by explicit component traversal. <a href="HelfgottSwitchShatteringAudit.py">Python checker</a>.</p>
+</main></body></html>

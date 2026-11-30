@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Block geometry and independent matching supports</title>
+<style>
+body { max-width: 50rem; margin: 2rem auto; padding: 0 1rem; color: #202529; font: 1.07rem/1.6 Georgia, serif }
+h1, h2 { line-height: 1.2 }
+.math { background: #f2f5f5; padding: .6rem .85rem; overflow-x: auto }
+a { color: #17576e }
+</style>
+</head>
+<body>
+<main>
+<h1>Block geometry and independent matching supports</h1>
+<p>A common closed cut that is close to a union of blocks for each of two fixed vertex partitions forces overlap between two spectral subspaces. Independence bounds that overlap by multiplying return probabilities from the two marginal matching laws. For equal blocks of size <i>N</i><sup>γ</sup> with 1/51 &lt; γ &lt; 1, the resulting bound tends to zero even when the palette contains exponentially many cuts. The partitions may differ between the two sides.</p>
+
+<h2>Support theorem</h2>
+<p>Let <i>M</i> and <i>L</i> be independent perfect matchings of <i>N</i> vertices. For each law, assume the probability of containing any prescribed partial matching with at most 50 edges is exactly its uniform probability. Exactness for ordered 100-tuples of a permutation implies this assumption for the image of a fixed perfect matching by summing over the disjoint preimages of the prescribed edges.</p>
+<p>Fix two partitions <i>P</i>, <i>Q</i> with equal block sizes <i>d</i>, <i>e</i> within each, and write <i>h</i> = <i>N</i>/<i>d</i>, <i>j</i> = <i>N</i>/<i>e</i>. Assume <i>h,j</i> ≥ 2. A cut <i>S</i> is eligible if its fraction <i>a</i> = |<i>S</i>|/<i>N</i> satisfies 0.1 ≤ <i>a</i> ≤ 0.9 and it differs from a union of blocks of <i>P</i> and from a union of blocks of <i>Q</i> in at most <i>a</i>(1 − <i>a</i>)<i>N</i>/80 vertices each. In particular, a Hamming radius of 0.001<i>N</i> suffices uniformly. A matching closes a cut if each edge has both endpoints on the same side.</p>
+<p>Write <i>P</i><sub>0</sub>, <i>Q</i><sub>0</sub> for orthogonal projections onto the centered block-constant spaces. For a uniform perfect matching <i>U</i>, let <i>R</i><sub>U</sub> act by swapping each matched pair, and set</p>
+<div class="math">β<sub>P</sub> = E tr[(<i>P</i><sub>0</sub><i>R</i><sub>U</sub><i>P</i><sub>0</sub>)<sup>50</sup>]/(<i>h</i> − 1).</div>
+<p>Define β<sub>Q</sub> in the same way, using <i>j</i>. Then</p>
+<div class="math">
+Pr[there exists an eligible cut closed by both <i>M</i> and <i>L</i>]
+≤ 4 · 2<sup>100</sup> β<sub>P</sub> β<sub>Q</sub> tr(<i>P</i><sub>0</sub><i>Q</i><sub>0</sub>),<br>
+tr(<i>P</i><sub>0</sub><i>Q</i><sub>0</sub>) =
+Σ<sub>C ∈ P, D ∈ Q</sub> |<i>C</i> ∩ <i>D</i>|²/(<i>de</i>) − 1.
+</div>
+<p>When both radii are zero, the factor 4 · 2<sup>100</sup> can be replaced by 1. If the right side is below one, some pair in the Cartesian product of the two actual supports has no common eligible cut. Consequently, an all-bad product cannot have such block geometry for at least one macroscopic witness in every supported pair. A pair with all components of size at most 0.9<i>N</i> always has some closed cut in the size range, by taking a qualifying component or accumulating components smaller than 0.1<i>N</i>. Eligibility additionally requires the two block approximations.</p>
+
+<h2>Pointwise spectral certificate</h2>
+<p>Use the uniform inner product on vertices and let <i>f</i> be the centered, unit-normalized indicator of a common closed cut. The approximation on side <i>P</i> gives δ² = ‖<i>f</i> − <i>P</i><sub>0</sub><i>f</i>‖² ≤ 1/80, by centering and scaling the indicator of the approximating union. Write <i>g</i> = <i>P</i><sub>0</sub><i>f</i> and <i>A</i> = <i>P</i><sub>0</sub><i>R</i><sub>M</sub><i>P</i><sub>0</sub>. Since <i>R</i><sub>M</sub><i>f</i> = <i>f</i> and <i>R</i><sub>M</sub> is a self-adjoint involution,</p>
+<div class="math">⟨<i>g</i>, (<i>I</i> − <i>A</i>)<i>g</i>⟩ = ⟨<i>g</i> − <i>f</i>, (<i>I</i> − <i>R</i><sub>M</sub>)(<i>g</i> − <i>f</i>)⟩ ≤ 2δ².</div>
+<p>If <i>E</i> projects onto eigenvalues of <i>A</i> in [1/2, 1], the part of <i>g</i> outside <i>E</i> has squared norm at most 4δ². Orthogonality gives ‖<i>f</i> − <i>Ef</i>‖² ≤ 5δ² ≤ 1/16. The projection <i>F</i> from side <i>Q</i> obeys the same bound for the same <i>f</i>. Thus ‖<i>EFf</i>‖ ≥ 1/2 by the triangle inequality, and tr(<i>EF</i>) = ‖<i>EF</i>‖<sub>HS</sub>² ≥ 1/4. In positive semidefinite order, <i>E</i> ≤ 2<sup>50</sup><i>A</i><sup>50</sup> and <i>F</i> ≤ 2<sup>50</sup><i>B</i><sup>50</sup>, with <i>B</i> the compression for <i>Q,L</i>. Monotonicity of the trace against positive semidefinite operators proves the pointwise indicator bound by 4 · 2<sup>100</sup> tr(<i>A</i><sup>50</sup><i>B</i><sup>50</sup>). At radius zero, <i>f</i> is a common eigenvector of eigenvalue one, so tr(<i>A</i><sup>50</sup><i>B</i><sup>50</sup>) ≥ 1 directly.</p>
+
+<h2>Tensorization and the return estimate</h2>
+<p>For the following calculation let <i>P̄</i> project onto all block-constant functions, including constants. In the normalized block basis, <i>P̄R</i><sub>M</sub><i>P̄</i> is the stochastic matrix of the walk that picks a uniform vertex of the current block and moves to the block of its partner. Each entry of its 50th power expands as a nonnegative combination of products of at most 50 distinct matching-edge indicators. Incompatible edges give zero. By exactness each entry equals its uniform mean after taking expectations. This equality also holds after removing the constant projection.</p>
+<p>Block permutation symmetry makes the mean scalar on the centered block space, with scalar β<sub>P</sub>. Therefore independence gives E tr(<i>A</i><sup>50</sup><i>B</i><sup>50</sup>) = β<sub>P</sub>β<sub>Q</sub> tr(<i>P</i><sub>0</sub><i>Q</i><sub>0</sub>). The overlap formula follows by summing squared inner products of normalized block indicators and subtracting the constant dimension.</p>
+<p>For uniform <i>U</i>, expose the partner of a selected vertex only when its edge is fresh. Over 50 steps there are at most 100 exposed vertices. A step uses an already exposed edge with conditional probability at most min(1, 100/<i>d</i>). Given a fresh step, the partner is uniform among unused vertices other than the selected vertex, so the chance of landing in a previously visited block is at most 51<i>d</i>/(<i>N</i> − 101) for <i>N</i> &gt; 101. Unless there is such a collision, fresh edges build a tree on the visited blocks. A return of length 50 on that tree traverses every used tree edge at least twice, so at least 25 of its steps use already exposed edges. Summing over 25-step index sets bounds the latter probability by ⎛50 choose 25⎞ min(1, 100/<i>d</i>)<sup>25</sup>. The union bound on collisions contributes at most 50 · 51<i>d</i>/(<i>N</i> − 101). The trace on the full block space is the sum of the return probabilities from each block. Removing the constant eigenvector gives</p>
+<div class="math">β<sub>P</sub> = O(<i>d</i><sup>−25</sup> + <i>h</i><sup>−1</sup>)</div>
+<p>with an absolute constant as <i>N</i> grows. The same argument applies to <i>Q</i>.</p>
+
+<p>For two-sided relative error ε, the same walk gives a weaker bound. The error matrix on the full block space has entries bounded in absolute value by ε times their uniform means, and its row sums vanish. The uniform mean matrix has eigenvalues 1 and β<sub>P</sub> (multiplicity <i>h</i> − 1), so its squared Hilbert–Schmidt norm is 1 + (<i>h</i> − 1)β<sub>P</sub>². Thus ‖E<sub>M</sub><i>A</i><sup>50</sup>‖<sub>HS</sub> ≤ β<sub>P</sub>√(<i>h</i> − 1) + ε√(1 + (<i>h</i> − 1)β<sub>P</sub>²), with the corresponding bound on side <i>Q</i>. Cauchy–Schwarz bounds the expected product trace by the product of these norms. In the example below the latter product is at most ε<sub>M</sub>ε<sub>L</sub> + o(1) for bounded errors. At radius zero this directly excludes cross-covering when ε<sub>M</sub>ε<sub>L</sub> is bounded strictly below one.</p>
+
+<h2>An exponential palette and the remaining condition</h2>
+<p>Take <i>N</i> = <i>t</i><sup>40</sup> for even <i>t</i> and <i>P</i> = <i>Q</i> with blocks of size <i>t</i>. There are at least ½⎛<i>t</i><sup>39</sup> choose <i>t</i><sup>39</sup>/2⎞ unoriented balanced cuts in the palette before adding their Hamming neighborhoods. The bound under exact marginals is O(<i>t</i><sup>−11</sup>), since β<sub>P</sub> = O(<i>t</i><sup>−25</sup>) and the overlap trace is <i>t</i><sup>39</sup> − 1. More generally for a common partition the bound tends to zero when <i>h</i> grows and <i>h</i>/<i>d</i><sup>50</sup> tends to zero. A one-law estimate from the same return argument has scale <i>h</i>/<i>d</i><sup>25</sup>, which grows in the displayed example.</p>
+<p>The certificate applies pointwise to the existence of an eligible common cut, with arbitrary dependence of the witness on the pair. It makes no assumption about the distribution of a sampled cut or the number of components of the overlay. The geometric condition requires partitions fixed across the support draws and a witness approximated by both. An unrestricted all-bad product may have pairs whose macroscopic common cuts all escape one of these block palettes. The argument does not derive the fixed block geometry from tuple marginals alone.</p>
+<p>The <a href="HelfgottCutGeometryProduct.py">finite checker</a> enumerates all matchings of eight vertices and all ordered pairs, with two distinct equal-block partitions. It checks the pointwise exact-cut certificate and the independent trace formula at power four using integer and rational arithmetic. The Hamming-radius extension follows from the spectral proof above.</p>
+</main>
+</body>
+</html>

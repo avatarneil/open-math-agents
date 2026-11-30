@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weak finite rounding</title>
+<style>
+body{max-width:53rem;margin:2.6rem auto;padding:0 1.15rem;color:#202b32;background:#fff;font:1.04rem/1.57 Georgia,serif}h1,h2{line-height:1.2}h2{margin-top:2rem}a{color:#13556b}.eq,aside{padding:.65rem .95rem;background:#eff5f5;overflow-wrap:anywhere}aside{border-left:3px solid #287080}table{border-collapse:collapse;font-size:.92rem;margin:.6rem 0;display:block;overflow-x:auto}td,th{border:1px solid #c9d6d9;padding:.25rem .5rem;text-align:right}th{background:#eff5f5}@media print{body{margin:0;max-width:none}.eq,aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>Two-sided weak finite rounding: the slack threshold is ε<sub>out</sub>·<i>u</i><sub>*</sub></h1>
+
+<aside><b>Verdict.</b> This note gives neither a counterexample nor a theorem for MO 286057(b). It extends <a href="HelfgottFiniteExchangeRounding.html">FiniteExchangeRounding</a> (Theorem A) from exact input to input with per-copy slack ε<sub>in</sub>, with two-sided output ε<sub>out</sub> = 1/16. The answer has a sharp threshold. In the theorems below, <i>u</i><sub>*</sub> ≈ <i>N</i><sup>−50</sup> is the smallest probability of a 100-label matching record.
+<ol>
+<li><b>Positive (Theorem W).</b> Let ε<sub>in</sub> &lt; ε<sub>out</sub><i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). Then feasibility of the LP at one finite level <i>q</i><sub>W</sub> yields a genuinely independent pair of two-sided ε<sub>out</sub>-weak laws with the same cap. The proof uses only the <i>upper</i> half of the input bounds. No signed inclusion–exclusion is used. The lower tail is read off the upper tail of the <i>absence</i> count, which is a nonnegative sum of record tests.</li>
+<li><b>Sharp for the probabilistic method (Proposition D).</b> Let ε<sub>in</sub> &gt; ε<sub>out</sub><i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). Then there is an infinite de Finetti mixture that satisfies <i>every</i> joint product test at <i>every</i> level with two-sided per-copy slack ε<sub>in</sub>. In this mixture, an atom with a good empirical measure has probability exp(−Ω(<i>qu</i><sub>*</sub>)). The two thresholds coincide exactly.</li>
+<li><b>Support-level obstruction (Proposition E).</b> Let ε<sub>in</sub> ≥ <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). Then a mixture of "absence" components passes every two-sided joint test at all levels up to <i>M</i>′/<i>N</i> ≈ 10<sup>215</sup> for <i>N</i> = 10³. This is far beyond <i>q</i><sub>W</sub> ≈ 10<sup>155</sup>. Yet <i>every</i> atom's empirical measure gives probability 0 to some record. Below this slack, absence is certified away (Proposition S), so the support-level threshold is also sharp.</li>
+</ol>
+So a two-sided hierarchy with constant slack (for example ε<sub>in</sub> = 1/32) certifies the upper empirical tail and nothing about the lower tail. Repeated-record tests do not change this, and neither do all the other one-prescription-per-copy joint tests. Any proof at constant slack must use the cap or support constraints. Matching records give a cap that is about <i>N</i><sup>50</sup> wider than permutation records (§4). Checker: <code>python3 HelfgottWeakFiniteRounding.py</code> (numpy, about 6 s, all checks pass).</aside>
+
+<h2>0. Hypotheses</h2>
+<p>The conventions are those of FiniteExchangeRounding §0: prescriptions <i>T</i> fix σ on at most 100 inputs, and <i>u</i>(<i>T</i>) is the uniform probability. A record <i>R</i> on a 100-set <i>Y</i> is the set of image edges inside <i>Y</i>, and its probability is <i>u</i><sub><i>R</i></sub> = <i>u</i><sub><i>k</i></sub> when it has <i>k</i> internal edges. The minimum is <i>u</i><sub>*</sub> = <i>u</i><sub>50</sub> = 1/∏<sub><i>j</i>&lt;50</sub>(<i>N</i>−1−2<i>j</i>), and there are <i>M</i> records in total. A <b>perfect record</b> is one with 50 internal edges. There are <i>M</i>′ = C(<i>N</i>,100)·99!! of them.</p>
+<p><b>The slack hierarchy H<sub><i>q</i></sub>(ε<sub>−</sub>,ε<sub>+</sub>).</b> This is a law on (σ<sub>1..<i>q</i></sub>) (and on τ<sub>1..<i>q</i></sub>, together with the cap constraint, in the LP). It must satisfy one condition for every <i>I</i> ⊆ [<i>q</i>] and every choice of one prescription <i>T</i><sub><i>i</i></sub> per copy <i>i</i> ∈ <i>I</i>:</p>
+<p class="eq">(1−ε<sub>−</sub>)<sup>|<i>I</i>|</sup> ∏<i>u</i>(<i>T</i><sub><i>i</i></sub>) ≤ <i>P</i>(σ<sub><i>i</i></sub> ∈ <i>T</i><sub><i>i</i></sub> ∀<i>i</i> ∈ <i>I</i>) ≤ (1+ε<sub>+</sub>)<sup>|<i>I</i>|</sup> ∏<i>u</i>(<i>T</i><sub><i>i</i></sub>).</p>
+<p>The prescriptions on different copies are arbitrary. They may be different records, on different 100-sets, or the same record repeated. These are the full joint hypotheses, not moments of a single record. The multiplier is charged <i>per constrained copy</i>, which is the strongest natural form, since iid copies of a two-sided ε-weak law satisfy H(ε,ε). With the "all-copy" multiplier (1±ε)<sup><i>q</i></sup> on every test, the hypotheses are weaker. The obstructions of §2 then hold a fortiori, and even the upper-tail argument fails (FiniteExchangeRounding, caveat on (b)). By Fact 1 of FiniteExchangeRounding, every product of record events is a nonnegative sum of product prescription tests, so record tests inherit the same bounds.</p>
+
+<h2>1. Positive results, using only positive coefficients</h2>
+<p><b>The absence trick.</b> Fix a record <i>R</i> on <i>Y</i>. Let <i>Y</i><sub><i>i</i></sub> = 1[rec<sub><i>Y</i></sub>(σ<sub><i>i</i></sub><i>M</i>₀) = <i>R</i>] and let <i>Z</i><sub><i>i</i></sub> = 1 − <i>Y</i><sub><i>i</i></sub>. Then <i>Z</i><sub><i>i</i></sub> = Σ<sub><i>R</i>′≠<i>R</i> on <i>Y</i></sub> 1[rec = <i>R</i>′] is a <i>nonnegative</i> sum of record indicators. So for every <i>I</i>,</p>
+<p class="eq"><i>E</i>∏<sub><i>i</i>∈<i>I</i></sub><i>Z</i><sub><i>i</i></sub> = Σ<sub><i>R</i>′<sub><i>i</i></sub>≠<i>R</i></sub> <i>P</i>(rec<sub><i>i</i></sub> = <i>R</i>′<sub><i>i</i></sub> ∀<i>i</i>∈<i>I</i>) ≤ ((1+ε<sub>+</sub>)(1−<i>u</i><sub><i>R</i></sub>))<sup>|<i>I</i>|</sup> =: <i>p</i><sub><i>Z</i></sub><sup>|<i>I</i>|</sup>.</p>
+<p>The upper half of Lemma B (mgf domination, with positive coefficients only) then gives <i>P</i>(Σ<i>Z</i><sub><i>i</i></sub> ≥ <i>aq</i>) ≤ exp(−<i>q</i> D(<i>a</i>‖<i>p</i><sub><i>Z</i></sub>)) for <i>a</i> &gt; <i>p</i><sub><i>Z</i></sub>, where D is the binary KL divergence. A low count of <i>R</i> is the same event as a high count of absences. Take <i>a</i> = 1−(1−ε)<i>u</i><sub><i>R</i></sub>. Then <i>a</i> &gt; <i>p</i><sub><i>Z</i></sub> exactly when ε<sub>+</sub>(1−<i>u</i><sub><i>R</i></sub>) &lt; ε<i>u</i><sub><i>R</i></sub>. This replaces the signed expansion of ∏(1−<i>cY</i><sub><i>i</i></sub>) that FiniteExchangeRounding §2 could not control.</p>
+
+<p><b>Theorem W (weak-in, two-sided-out rounding).</b> Fix <i>N</i>, ε = ε<sub>out</sub> ∈ (0,1) and <i>K</i>. Assume ε<sub>+</sub> &lt; ε<i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>), and let</p>
+<p class="eq"><i>D</i><sub>W</sub> = min<sub><i>k</i>≤50</sub> min{ D((1+ε)<i>u</i><sub><i>k</i></sub> ‖ (1+ε<sub>+</sub>)<i>u</i><sub><i>k</i></sub>), D((1−ε)<i>u</i><sub><i>k</i></sub> ‖ <i>u</i><sub><i>k</i></sub> − ε<sub>+</sub>(1−<i>u</i><sub><i>k</i></sub>)) } &gt; 0, &nbsp; <i>q</i> &gt; ln(4<i>M</i>)/<i>D</i><sub>W</sub>.</p>
+<p>Suppose the LP<sub><i>q</i>,<i>q</i></sub>(<i>K</i>) with only the upper bounds of H<sub><i>q</i></sub>(·,ε<sub>+</sub>) on each side is feasible. Then some atom has two-sided ε-weak empirical measures μ<sub>emp</sub> and ν<sub>emp</sub> on every record. After lifting by uniform transporters, μ<sub>emp</sub> ⊗ ν<sub>emp</sub> is an honest independent pair of two-sided ε-weak laws on prescriptions, and its support rectangle has cap ≤ <i>K</i>.</p>
+<p><i>Proof.</i> Fix a record <i>R</i> and one side. The upper tail is bounded by Lemma B with <i>p</i> = (1+ε<sub>+</sub>)<i>u</i><sub><i>R</i></sub> &lt; (1+ε)<i>u</i><sub><i>R</i></sub>. The lower tail is bounded by the absence trick; note D(1−<i>a</i>‖1−<i>b</i>) = D(<i>a</i>‖<i>b</i>). Each of the 4<i>M</i> bad events (2 tails, <i>M</i> records, 2 sides) has probability at most e<sup>−<i>qD</i><sub>W</sub></sup> &lt; 1/(4<i>M</i>). A finite law has an atom outside their union. The transfer from records to prescriptions and the cap argument are those of Theorem A. ∎</p>
+<p><b>Calibration.</b> The worst type is <i>k</i> = 50 (checker [6]). Take ε<sub>+</sub> at half the threshold. Then <i>D</i><sub>W</sub> = 5.10·10<sup>−4</sup><i>u</i><sub>*</sub>, so <i>q</i><sub>W</sub> ≈ 1960 ln(4<i>M</i>)/<i>u</i><sub>*</sub>, against 768 ln(4<i>M</i>)/<i>u</i><sub>*</sub> for exact input. At <i>N</i> = 10³ this gives log₁₀ <i>q</i><sub>W</sub> = 154.88, against 154.47 for Theorem A(a). As ε<sub>+</sub> approaches the threshold, <i>q</i><sub>W</sub> blows up like (threshold − ε<sub>+</sub>)<sup>−2</sup>.</p>
+<p><b>Certificate form.</b> Assume that at order <i>N</i> no two-sided ε-weak independent pair has cap <i>K</i>. Then by Farkas, for each ε<sub>+</sub> below the threshold, the upper-only LP at level <i>q</i><sub>W</sub>(ε<sub>+</sub>) has an infeasibility certificate. The certificate uses only these tests:</p>
+<ul>
+<li>diagonal record products (the same record on several copies);</li>
+<li>"absence" products, each a positive sum of record products on one 100-set.</li>
+</ul>
+<p>Theorem W needs no lower input at all. Upper input at slack below ε<i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>) already returns two-sided output. This does not contradict FiniteExchangeRounding §4: the "avoid one edge" law there has upper slack about 1/<i>N</i>, which is far above <i>u</i><sub>*</sub>.</p>
+
+<p><b>Proposition S (absence is certified away up to slack u<sub>*</sub>).</b> Let ρ = (1+ε<sub>+</sub>)(1−<i>u</i><sub>*</sub>) &lt; 1, that is, ε<sub>+</sub> &lt; <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). Take <i>q</i> &gt; ln(2<i>M</i>)/ln(1/ρ). Then under the upper bounds alone, some atom has every record present at least once on the σ side and on the τ side. <i>Proof.</i> <i>P</i>(<i>R</i> absent from all copies) = <i>E</i>∏<i>Z</i><sub><i>i</i></sub> ≤ ρ<sup><i>q</i></sup>. Take a union bound over <i>M</i> records and 2 sides. ∎</p>
+
+<p><b>What the lower half of the input does buy.</b> The only use I found is positivity. Assign copies to records in blocks of sizes <i>m</i><sub><i>R</i></sub>, all on one 100-set <i>Y</i>. The lower bound gives <i>P</i> ≥ (1−ε<sub>−</sub>)<sup><i>Q</i></sup>∏<i>u</i><sub><i>R</i></sub><sup><i>m</i><sub><i>R</i></sub></sup> &gt; 0. So for <i>any</i> ε<sub>−</sub> &lt; 1, some atom realises any prescribed record profile on that single <i>Y</i>. Two 100-sets cannot be prescribed jointly, because one copy carries one prescription of strength at most 100. The same idea at level ≥ <i>M</i> (one copy per record) shows that some atom contains every record. No absence mixture can therefore survive at levels ≥ <i>M</i>. Positivity statements say nothing about tails, however, and §2 shows that tails are where lower input fails.</p>
+
+<h2>2. Obstructions: de Finetti mixtures over absence cylinders</h2>
+<p>Let θ be uniform over the <i>M</i>′ perfect records <i>R</i><sub>θ</sub>, and let <i>c</i> ∈ (0,1]. Define</p>
+<p class="eq">μ<sub>θ</sub>(<i>A</i>) = <i>u</i>(<i>A</i>)·(1 − <i>c</i>·1[<i>R</i><sub>θ</sub> ⊆ <i>A</i>]) / (1 − <i>cu</i><sub>*</sub>), &nbsp; lifted to permutations by uniform transporters, &nbsp; <i>L</i><sub><i>c</i></sub> = ∫ μ<sub>θ</sub><sup>⊗∞</sup> dθ.</p>
+<p><b>Counting identity.</b> Every matching contains exactly C(<i>N</i>/2,50) perfect records, and C(<i>N</i>/2,50)/<i>M</i>′ = <i>u</i><sub>*</sub>. Checker [1] confirms this in exact integers, including <i>N</i> = 200, 400 and 1000 at strength 100. So for <i>every</i> prescription <i>T</i>, <i>a</i><sub><i>T</i></sub>(θ) := <i>P</i><sub>unif</sub>(<i>R</i><sub>θ</sub> ⊆ σ<i>M</i>₀ | σ ∈ <i>T</i>) ∈ [0,1] has θ-average exactly <i>u</i><sub>*</sub>. In particular, the one-copy marginal of <i>L</i><sub><i>c</i></sub> is exactly uniform. For any joint test,</p>
+<p class="eq"><i>L</i><sub><i>c</i></sub>(σ<sub><i>i</i></sub> ∈ <i>T</i><sub><i>i</i></sub>, <i>i</i> ∈ <i>I</i>) / ∏<i>u</i>(<i>T</i><sub><i>i</i></sub>) = (1−<i>cu</i><sub>*</sub>)<sup>−|<i>I</i>|</sup> · <i>E</i><sub>θ</sub> ∏<sub><i>i</i>∈<i>I</i></sub>(1 − <i>c</i>·<i>a</i><sub><i>T</i><sub><i>i</i></sub></sub>(θ)).</p>
+
+<p><b>Proposition D (depletion mixture, all levels).</b> Let 0 &lt; <i>c</i> ≤ 0.796. Then <i>L</i><sub><i>c</i></sub> satisfies H<sub><i>q</i></sub>(ε<sub><i>c</i></sub>,ε<sub><i>c</i></sub>) for every <i>q</i>, with ε<sub><i>c</i></sub> = <i>cu</i><sub>*</sub>/(1−<i>cu</i><sub>*</sub>). Under each component, the count of <i>R</i><sub>θ</sub> is Bin(<i>q</i>,<i>p</i><sub><i>c</i></sub>), where <i>p</i><sub><i>c</i></sub> = (1−<i>c</i>)<i>u</i><sub>*</sub>/(1−<i>cu</i><sub>*</sub>). Hence</p>
+<p class="eq"><i>L</i><sub><i>c</i></sub>(empirical measure two-sided ε-good) ≤ exp(−<i>q</i>·D((1−ε)<i>u</i><sub>*</sub> ‖ <i>p</i><sub><i>c</i></sub>)) &nbsp; whenever <i>c</i> &gt; <i>c</i><sub>crit</sub> = ε/(1−(1−ε)<i>u</i><sub>*</sub>).</p>
+<p><i>Proof.</i> Upper bound: each factor is at most 1. Lower bound: <i>a</i> ↦ ln(1−<i>ca</i>) is concave on [0,1], so ln(1−<i>ca</i>) ≥ <i>a</i> ln(1−<i>c</i>). Jensen and the counting identity then give <i>E</i><sub>θ</sub>∏(1−<i>ca</i><sub><i>i</i></sub>) ≥ (1−<i>c</i>)<sup>|<i>I</i>|<i>u</i><sub>*</sub></sup>. Finally, (1−<i>c</i>)<sup><i>u</i></sup>/(1−<i>cu</i>) ≥ 1−ε<sub><i>c</i></sub> is equivalent to (1−<i>c</i>)<sup><i>u</i></sup> ≥ 1−2<i>cu</i>, which holds when −ln(1−<i>c</i>) ≤ 2<i>c</i>. The tail bound is Chernoff for Bin(<i>q</i>,<i>p</i><sub><i>c</i></sub>), since a good atom needs count ≥ (1−ε)<i>qu</i><sub>*</sub> &gt; <i>qp</i><sub><i>c</i></sub>. ∎</p>
+<p><b>Exact sharpness.</b> At <i>c</i> = <i>c</i><sub>crit</sub> one has ε<sub><i>c</i></sub> = ε<i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>), which is exactly the threshold of Theorem W. One also has <i>p</i><sub><i>c</i></sub> = (1−ε)<i>u</i><sub>*</sub> = 1−<i>p</i><sub><i>Z</i></sub>, so <i>L</i><sub><i>c</i></sub> is the extremal law for the absence mgf (checker [5], exact Fractions). Above the threshold, good atoms still exist, because components have full support. But their probability decays exponentially in <i>qu</i><sub>*</sub>. This defeats every rounding that finds a good atom by bounding the probability of the bad events (union bound, averaging, Theorem W). Checker [5] shows the exact tails crossing over at <i>c</i>/<i>c</i><sub>crit</sub> = 1.</p>
+
+<p><b>Proposition E (absence mixture: every atom bad).</b> Let <i>c</i> = 1, <i>N</i> ≥ 400 and <i>q</i> ≤ <i>M</i>′/<i>N</i>. Then <i>L</i><sub>1</sub> satisfies H<sub><i>q</i></sub>(ε,ε) with ε = <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). Every atom at every level has an empirical measure that gives record <i>R</i><sub>θ</sub> probability 0. It therefore violates the lower bound for every ε<sub>out</sub> &lt; 1.</p>
+<p><i>Proof.</i> The upper bound holds as in Proposition D. For the lower bound, call θ <i>forced</i> by <i>T</i> if <i>a</i><sub><i>T</i></sub>(θ) = 1. A prescription on at most 100 inputs forces at most 50 image edges, so it forces at most one θ. If θ is not forced, some edge {<i>y</i>,<i>z</i>} of <i>R</i><sub>θ</sub> is not forced. Condition on <i>T</i> and on the other 49 edges. The relabellings of the free unpinned labels preserve the conditioning, so the partner of <i>y</i> is uniform over at least <i>N</i>−199 candidates. Hence <i>a</i><sub><i>T</i></sub>(θ) ≤ β = 1/(<i>N</i>−199).</p>
+<p>Let <i>Z</i> be the set of forced θ. Then <i>P</i>(<i>Z</i>) ≤ <i>k</i>/<i>M</i>′, where <i>k</i> = |<i>I</i>|. Set γ = −ln(1−β)/β ≤ 1+β. Jensen on <i>Z</i><sup>c</sup> gives</p>
+<p class="eq">ratio ≥ (1−<i>k</i>/<i>M</i>′)·exp(−γ<i>ku</i><sub>*</sub>/(1−<i>k</i>/<i>M</i>′))·(1−<i>u</i><sub>*</sub>)<sup>−<i>k</i></sup> ≥ exp(−<i>k</i>(<i>u</i><sub>*</sub>(β+3/<i>N</i>) + 2/<i>M</i>′)) ≥ (1−ε)<sup><i>k</i></sup>.</p>
+<p>The support claim is immediate, because μ<sub>θ</sub>(<i>R</i><sub>θ</sub>) = 0. ∎</p>
+<p><b>Range.</b> Proposition S detects <i>L</i><sub>1</sub> at level ln(2<i>M</i>)/ln(1/ρ) as soon as ε<sub>+</sub> &lt; <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). So the support-level threshold is sharp at <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>). The validity range <i>M</i>′/<i>N</i> exceeds <i>q</i><sub>W</sub> by more than 10<sup>60</sup> for every <i>N</i> in the table (checker [6]). At level ≥ <i>M</i>′, a covering test (each perfect record on its own copy) gives <i>L</i><sub>1</sub> probability 0, so <i>L</i><sub>1</sub> is not feasible at every level. Proposition D is.</p>
+
+<p><b>The questions in the brief.</b></p>
+<ul>
+<li><b>Do all-copy ± multipliers allow an infinite de Finetti mixture in which every component violates a lower bound?</b> Yes, and they are not needed. Per-copy multipliers already allow it, with slack of order <i>u</i><sub>*</sub>:
+<ul>
+<li>absence cylinders give a support-level violation (Proposition E);</li>
+<li>depletion gives a violation with high probability (Proposition D).</li>
+</ul>
+The tests used are the full joint family: different records, different 100-sets and repeated records on any subset of copies. For repeated tests on the depleted record, the hit components contribute (1−<i>c</i>)<sup><i>k</i></sup>/<i>M</i>′, and the rest carry the bound.</li>
+<li><b>Many rare records.</b> A component depleted on <i>m</i> records costs normalisation (1−<i>cmu</i>)<sup>−1</sup>, so it needs slack of about <i>cmu</i>. Depleting one record of the <i>rarest</i> type is the cheapest violation. This is why the threshold is set by <i>u</i><sub>*</sub>, the perfect-record probability, and not by <i>u</i><sub><i>k</i></sub> for <i>k</i> &lt; 50.</li>
+<li><b>Caps.</b> <i>L</i><sub><i>c</i></sub> is a test-only object and carries no τ side. The propositions show that in the window ε<sub>in</sub> ≥ ε<i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>), any lower-tail certificate must use the cap or support constraints. I have no capped version of <i>L</i><sub>1</sub>. Thinning a capped LP law by absence keeps the caps, but its lower-bound proof used the uniform base (β ≈ 1/<i>N</i>), which a capped base need not have.</li>
+</ul>
+
+<h2>3. Toy verification (N = 10, strength 4)</h2>
+<p>The checker builds the scaled model exhaustively. It uses all 945 matchings and the 630 perfect 4-records as θ. The tests are all 2681 prescription types on at most 4 inputs, each represented by its exact conditional image set, together with all 2100 records on 4-sets. On this model it verifies the following.</p>
+<ul>
+<li><i>E</i><sub>θ</sub><i>a</i><sub><i>T</i></sub> = <i>u</i> = 1/63 exactly for every test.</li>
+<li>Each prescription forces at most one θ, and otherwise <i>a</i><sub><i>T</i></sub> ≤ 1/(<i>N</i>−2<i>t</i>+1).</li>
+<li>The marginals are exactly uniform for <i>c</i> = 1/2 and <i>c</i> = 1.</li>
+<li>Proposition D's two-sided per-copy bounds hold for <i>c</i> ∈ {1/16, 1/8, 1/2, 0.79}: exhaustively for <i>k</i> = 1, 2 (4781² pairs) and on sampled, repeated and near-repeated tuples for <i>k</i> ≤ 8.</li>
+<li>Proposition E's lower bound holds for <i>k</i> ≤ 6.</li>
+</ul>
+<p>The observed per-copy ratios lie well inside the proved bands. For example, at <i>c</i> = 1/16 they lie in [0.999999, 1.000046], against the band [0.999968, 1.000993]. So the constructions are not tight against any single test. The binding constraint is the normalisation 1/(1−<i>cu</i>), which no test can avoid paying.</p>
+
+<h2>4. Cap widths: permutation records vs matching records</h2>
+<p>Here "cap" means the largest admissible input slack ε<sub>in</sub>. The component cap <i>K</i> is an image property and is the same in both columns.</p>
+<p>Rounding can be run on <b>permutation records</b>, meaning full 100-input prescriptions with <i>u</i><sub>perm</sub> = 1/<i>N</i><sup>(100)</sup>, and outputting the empirical permutation law without a lift. Then Theorem W and Propositions D and E hold verbatim, with <i>u</i><sub>perm</sub> in place of <i>u</i><sub>*</sub>, because each σ lies in exactly C(<i>N</i>,100) full prescriptions. The cap is ε<i>u</i><sub>perm</sub>/(1−<i>u</i><sub>perm</sub>), and <i>q</i><sub>W</sub> ≈ <i>N</i><sup>100</sup>.</p>
+<p>Rounding on <b>matching records</b>, followed by the uniform-transporter lift, has a cap wider by <i>u</i><sub>*</sub>/<i>u</i><sub>perm</sub> ≈ <i>N</i><sup>50</sup>.</p>
+<p>The two absence obstructions also differ in kind. The permutation version, which mixes uniform laws conditioned on σ ∉ <i>T</i><sub>θ</sub>, is erased by the lift. Its image records keep ratio 1 − <i>O</i>(<i>u</i><sub>perm</sub>/<i>u</i><sub>*</sub>), and Theorem A-type sampling then yields a good image empirical measure. This step is a sketch and is not in the checker. The matching version (Proposition E) survives <i>every</i> lift, because lifts preserve images. So the matching cap is the operative one, and Proposition E is the operative obstruction.</p>
+<table>
+<tr><th>log₁₀ <i>N</i></th><th>log₁₀ <i>u</i><sub>*</sub></th><th>log₁₀ cap (matching)</th><th>log₁₀ <i>q</i><sub>W</sub> (matching)</th><th>log₁₀ <i>u</i><sub>perm</sub></th><th>log₁₀ cap (permutation)</th><th>log₁₀ <i>q</i><sub>W</sub> (permutation)</th><th>log₁₀ <i>M</i>′/<i>N</i> (Prop E range)</th></tr>
+<tr><td>3</td><td>−148.88</td><td>−150.08</td><td>154.88</td><td>−297.78</td><td>−298.98</td><td>304.07</td><td>215.24</td></tr>
+<tr><td>4</td><td>−199.89</td><td>−201.10</td><td>206.06</td><td>−399.78</td><td>−400.99</td><td>406.25</td><td>316.25</td></tr>
+<tr><td>6</td><td>−300.00</td><td>−301.20</td><td>306.37</td><td>−600.00</td><td>−601.20</td><td>606.67</td><td>514.46</td></tr>
+<tr><td>9</td><td>−450.00</td><td>−451.20</td><td>456.57</td><td>−900.00</td><td>−901.20</td><td>906.87</td><td>811.47</td></tr>
+</table>
+<p>The columns use ε<sub>out</sub> = 1/16, and <i>q</i><sub>W</sub> is computed at half the cap. The sampling level needed for the permutation column, about 10<sup>304</sup> at <i>N</i> = 10³, also exceeds Proposition C's minimal image count by the same factor of <i>N</i><sup>50</sup>.</p>
+
+<h2>5. Consequences for MO 286057(b)</h2>
+<ul>
+<li><b>Constant-slack two-sided hierarchies</b> (ε<sub>in</sub> = 1/32, for example) collapse at a finite level for the <i>upper</i> output only. This is Theorem A(b) with κ = 1+ε<sub>in</sub>. Their lower output cannot be certified from product tests. Proposition D refutes any probabilistic rounding and Proposition E refutes any atom selection, for any ε<sub>in</sub> ≥ <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>).</li>
+<li>Helfgott's "weak" is upper-only. The upper output is what (b) needs, and the upper output <i>is</i> certified at constant slack. The two-sided question matters only for the stronger "counterexample in the strongest sense" of FiniteExchangeRounding §4. For that, the honest input regime is ε<sub>in</sub> &lt; <i>u</i><sub>*</sub>/16, which means exact input up to a factor of <i>N</i><sup>−50</sup>.</li>
+<li>The known-feasible range (<a href="HelfgottAllOrderAdaptiveDepth.html">AllOrderAdaptiveDepth</a>, <i>q</i> ≤ log<sub>52</sub> log <i>N</i>) is unaffected. The window between log log <i>N</i> and <i>q</i><sub>W</sub> ≈ <i>N</i><sup>50</sup> log <i>N</i> is the same as in FiniteExchangeRounding, up to a factor of 2.6 in <i>q</i>.</li>
+<li>This note does not touch the multiport or whole-shuffle constructions. The finite-exchangeable "insert <i>R</i><sub>θ</sub> into exactly <i>m</i> copies" variant, which would give a support-level obstruction inside the window, fails. Copies conditioned to contain <i>R</i><sub>θ</sub> give records that share 49 edges with <i>R</i><sub>θ</sub> conditional probability about 1/<i>N</i> ≫ <i>u</i><sub>*</sub>, and repeated tests on such records blow up the upper bound. So the support-level question for ε<i>u</i><sub>*</sub> ≤ ε<sub>in</sub> &lt; <i>u</i><sub>*</sub> stays open.</li>
+</ul>
+
+<h2>6. Status and checks</h2>
+<ul>
+<li><b>Written proofs:</b> the absence trick, Theorem W, Proposition S, the lower-input positivity remark, the counting identity, and Propositions D and E. These are elementary: Lemma B upper, Chernoff/KL, Jensen, and a symmetry bound for β. The §4 permutation-lift remark is a sketch.</li>
+<li><b>Open:</b> the support-level obstruction for ε<sub>in</sub> ∈ [ε<i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>), <i>u</i><sub>*</sub>/(1−<i>u</i><sub>*</sub>)); a capped version of Proposition E; and whether caps can certify lower tails at constant slack.</li>
+<li><b>Checker</b> (<code>HelfgottWeakFiniteRounding.py</code>, about 6 s, needs numpy, all checks pass):
+[1] the counting identity in exact integers at strength 4, 6 and 100;
+[2] the toy test family, <i>E</i><sub>θ</sub><i>a</i> = <i>u</i>, forcing and β, and exact marginals;
+[3] the per-copy bands of Proposition D for four values of <i>c</i>, with <i>k</i> ≤ 2 exhaustive and <i>k</i> ≤ 8 sampled;
+[4] the upper and lower bands of Proposition E and the support claim;
+[5] the exact threshold identities (Fractions) and exact binomial tails on both sides of <i>c</i><sub>crit</sub>;
+[6] the calibration table.</li>
+</ul>
+</main>
+</body>
+</html>
